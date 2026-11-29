@@ -802,3 +802,14 @@
   #bonus-design[aria-label$="Bonus Games"] .gm-live-standings col:nth-child(2){width:36.5%!important}
   #bonus-design[aria-label$="Bonus Games"] .gm-live-standings > tbody > tr > td:nth-child(2){padding-left:1px}
 }
+
+/* Keep the main standings sort headings visible during page scrolling. */
+#bonus-design[aria-label$="Bonus Games"] #race-view,
+#bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll { overflow: visible; }
+#bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll > table > thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--gm-paper);
+  box-shadow: 0 1px 0 var(--gm-line);
+}
