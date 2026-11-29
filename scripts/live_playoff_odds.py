@@ -61,7 +61,12 @@ def week12_playoff_odds(snapshot, samples):
     current = np.rint(np.column_stack([samples[fid] for fid in ids])*10)
     # MFL has no distribution for live optimal lineups. Use its live projected
     # Potential Points for the final tiebreak, with sampled actual PF as a floor.
-    live_pot = np.maximum(current/10,np.array([float(by_id[fid]['projectedPotential']) for fid in ids]))
+    live_potential = np.array([float(by_id[fid]['projectedPotential'])
+        if by_id[fid].get('projectedPotential') is not None else np.nan for fid in ids])
+    # Score-only snapshots can omit potential projections; retain the team's
+    # observed scoring-to-potential gap for the last-resort tiebreak.
+    prior_gap = np.maximum(0, (potential-scores/10).mean(0))
+    live_pot = np.where(np.isfinite(live_potential), np.maximum(current/10,live_potential), current/10+prior_gap)
     if not np.isfinite(current).all() or not np.isfinite(live_pot).all() or not np.isfinite(potential).all(): raise ValueError('Missing playoff scores')
     past_ap = (scores[:,:,None]>scores[:,None,:]).sum(2)+.5*((scores[:,:,None]==scores[:,None,:]).sum(2)-1)
     live_ap = (current[:,:,None]>current[:,None,:]).sum(2)+.5*((current[:,:,None]==current[:,None,:]).sum(2)-1)
@@ -93,7 +98,15 @@ def week12_playoff_odds(snapshot, samples):
         bonus_means.append(bonus.mean(0))
     credits=np.concatenate((np.broadcast_to(past_credit,(len(current),11,32)),live_credit[:,None,:]),axis=1)
     qualified,division,seeds=rank_field(wins,all_ap,all_pf,all_pot,credits,opp,conf,div)
-    return {fid:dict(playoff=float(qualified[:,i].mean()),division=float(division[:,i].mean()),
+    # Rank one complete projected field using the same expected season totals
+    # and H2H credits as the live simulations.
+    field,field_div,field_seed=rank_field(
+        wins.mean(0,keepdims=True), all_ap.mean(0,keepdims=True),
+        all_pf.mean(0,keepdims=True), all_pot.mean(0,keepdims=True),
+        credits.mean(0,keepdims=True),opp,conf,div)
+    return {fid:dict(projectedSeed=int(field_seed[0,i]),
+        projectedQualification='y' if field_div[0,i] else 'x' if field[0,i] else '',
+        projectedAllPlayPct=float(all_ap[:,i].mean()/372*100),playoff=float(qualified[:,i].mean()),division=float(division[:,i].mean()),
         projectedWins=float(wins[:,i].mean()), currentWins=float(past_credit[:,i].sum()+past_bonuses[i]),
         matchup=dict(probability=float(live_credit[:,i].mean()), projectedScore=float(current[:,i].mean()/10), opponentProjectedScore=float(live_opp[:,i].mean()/10)),
         bonus=dict(q4=float(bonus_means[0][i]), rs=float(bonus_means[1][i])),

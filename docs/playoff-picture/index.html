@@ -167,7 +167,7 @@ function activateWeek12LiveOutlook(){
       const response=await fetch('https://raw.githubusercontent.com/TheMathNinja/ADL-GM-Dashboard/live-bonus-watch/live.json',{cache:'no-store'});
       if(!response.ok)return;
       let feed=await response.json();
-      if(!feed.livePlayoffOdds){
+      if(Object.values(feed.livePlayoffOdds||{}).length!==32||!Object.values(feed.livePlayoffOdds).every(x=>Number.isInteger(x.projectedSeed))){
         const initial=await fetch('week-12-live.json',{cache:'no-store'});
         if(initial.ok)feed=await initial.json();
       }
@@ -177,10 +177,17 @@ function activateWeek12LiveOutlook(){
       if(feed.fetchedAt===updated)return;
       updated=feed.fetchedAt;
       const winsAvailable=results.every(x=>[x.projectedWins,x.currentWins,x.matchup?.probability,x.matchup?.projectedScore,x.matchup?.opponentProjectedScore,x.bonus?.q4,x.bonus?.rs].every(Number.isFinite));
+      const projectedFieldAvailable=results.every(x=>Number.isInteger(x.projectedSeed)&&x.projectedSeed>=1&&x.projectedSeed<=16&&['x','y',''].includes(x.projectedQualification)&&Number.isFinite(x.projectedAllPlayPct));
       teams.forEach((t,i)=>{
         const x=results[i];
         const pct=v=>(100*v).toFixed(1).replace(/\.0$/,'')+'%';
         Object.assign(t,{odds:pct(x.playoff),div:pct(x.division),bye:pct(x.seeds[0]),seedProbabilities:x.seeds,playoffProbability:x.playoff,divisionProbability:x.division,byeProbability:x.seeds[0]});
+        if(projectedFieldAvailable){
+          t.finish=x.projectedSeed;
+          t.projectedQual=x.projectedQualification;
+          t.playoffSeed=x.projectedQualification?String(x.projectedSeed):'NA';
+          t.predPct=x.projectedAllPlayPct;
+        }
         if(winsAvailable){
           t.wins=x.projectedWins;
           t.winDetails.currentWins=x.currentWins;
