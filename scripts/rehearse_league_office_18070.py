@@ -135,7 +135,7 @@ def run():
     cookie=verified_cookies[sandbox]
     target='https://www46.myfantasyleague.com/2026/import'
     direct=urllib.request.build_opener(NoOfficeRedirect())
-    allowed={'salaries','fcfsWaiver','ir','lineup'}
+    allowed={'salaries','fcfsWaiver','ir','lineup','tradeProposal','tradeResponse'}
     def write(kind, fields):
         if kind not in allowed or any(key in fields for key in ('L','TYPE')):
             raise RuntimeError('Unexpected sandbox mutation')
@@ -224,37 +224,117 @@ def run():
                    for row in events)
 
 
-    original_roster=roster()
-    player=original_roster.get(pid)
-    if not player:
-        print('SANDBOX_CLEANUP: test player is already off the roster')
-        return
-    if len(original_roster)!=41 or Decimal(player.get('salary') or '0')!=Decimal('2.10') or player.get('contractYear')!='1' or player.get('contractInfo')!='2026 UFA':
-        raise RuntimeError('Sandbox roster no longer matches only the known test fixture')
-    if not has_tx({'FREE_AGENT','WAIVER','BBID_WAIVER'},int(time.time())-3600):
-        raise RuntimeError('Sandbox add transaction could not be verified')
-    since=int(time.time())
-    result=write('fcfsWaiver',{'FRANCHISE_ID':franchise,'DROP':pid})
-    updated=roster()
-    original_roster.pop(pid)
-    print('SANDBOX_CLEANUP: response='+result+'; roster restored='+str(updated==original_roster))
-    if updated!=original_roster:
-        raise RuntimeError('Sandbox fixture cleanup requires manual review')
-    events=many(fresh('transactions',{'TRANS_TYPE':'*','DAYS':'2'}).get('transaction'))
-    drops=[row for row in events if row.get('franchise')==franchise and int(row.get('timestamp') or 0)>=since
-           and pid in re.findall(r'\d+',row.get('dropped') or str(row.get('transaction') or '').partition('|')[2])]
-    print('SANDBOX_CLEANUP_DROP_EVENT: '+str(len(drops)==1))
-    free=free_agent()
-    prior={'salary':'','contractYear':'1','contractInfo':'2025 UFA'}
-    def restored(row):
-        return bool(row) and all(row.get(key,'')==value for key,value in prior.items())
-    if free and not restored(free):
-        root=ET.Element('salaries')
-        section=ET.SubElement(root,'leagueUnit',{'unit':unit})
-        ET.SubElement(section,'player',{'id':pid,**prior})
-        reverted=write('salaries',{'APPEND':'1','DATA':ET.tostring(root,encoding='unicode')})
-        print('SANDBOX_FREE_AGENT_RESTORE: response='+reverted)
-    print('SANDBOX_FREE_AGENT_BASELINE: '+str(restored(free_agent())))
+
+    supplies={'0009':'17795','0001':'16291'}
+    source,destination='0009','0001'
+    pid,other=supplies[source],supplies[destination]
+    def all_rosters():
+        rows=many(fresh('rosters').get('franchise'))
+        if len(rows)!=32: raise RuntimeError('Cannot verify all sandbox rosters')
+        return {r['id']:{p['id']:p for p in many(r.get('player'))} for r in rows}
+
+    def lock_report():
+        req=urllib.request.Request('https://www46.myfantasyleague.com/2026/locked_players?L=18070')
+        html=read_with_retry(opener.open,req,10,'MFL 18070 locks').decode(errors='replace')
+        if 'Locked Players' not in html or 'ADL 2026 Scoring Update 1' not in html:
+            raise RuntimeError('Sandbox lock report did not identify test league')
+        return html
+
+    def is_locked(html, player):
+        return bool(re.search(r'(?:[?&;]P=|/player/)'+player+r'(?!\d)',html,re.I))
+
+    def proposal_for():
+        data=fresh('pendingTrades',{'FRANCHISE_ID':destination})
+        rows=many((data or {}).get('pendingTrade',(data or {}).get('trade')))
+        for row in rows:
+            a=row.get('offeringteam',row.get('franchise'))
+            b=row.get('offeredto',row.get('franchise2'))
+            serialized=json.dumps(row)
+            if a==source and b==destination and pid in serialized and other in serialized:
+                trade_id=row.get('trade_id',row.get('id'))
+                if re.fullmatch(r'\d+',str(trade_id)): return str(trade_id)
+        return None
+
+    def status_of(fixture):
+        table=all_rosters()
+        return [fid for fid in supplies if fixture in table[fid]]
+
+    baseline=all_rosters()
+    free_units={u['unit']:many(u.get('player')) for u in many(fresh('freeAgents').get('leagueUnit'))}
+    nfc={p['id']:p for p in free_units.get(unit,[])}
+    prior={p:nfc.get(p) for p in supplies.values()}
+    if any(len(baseline[team])>=int(league['rosterSize']) for team in supplies):
+        raise RuntimeError('Both test franchises need one open roster spot')
+    if any(not row for row in prior.values()) or any(is_locked(lock_report(),p) for p in prior):
+        raise RuntimeError('The two selected sandbox free agents are not verified unlocked')
+    upcoming={t['id']:int(g['kickoff']) for g in many(fresh('nflSchedule',{'W':'12'},public=True).get('matchup'))
+             for t in many(g.get('team'))}
+    def sufficiently_before_kickoff():
+        return all(upcoming.get(team,0)>time.time()+120 for team in ('NEP','IND'))
+    if not sufficiently_before_kickoff():
+        raise RuntimeError('A test fixture game is too close to kickoff')
+    proposal=None
+    executed=False
+    written=[]
+    try:
+        for franchise,player in supplies.items():
+            result=write('fcfsWaiver',{'FRANCHISE_ID':franchise,'ADD':player})
+            actual=status_of(player)
+            if actual==[franchise]: written.append(player)
+            print(f'SANDBOX_FIXTURE_ADD {franchise}/{player}: response={result}; verified={actual==[franchise]}')
+            if actual!=[franchise]:
+                raise RuntimeError('Disposable setup add failed')
+        locks=lock_report()
+        if any(is_locked(locks,player) for player in written):
+            raise RuntimeError('FCFS setup created a lock before trade so a trade-only lock cannot be isolated')
+        print('SANDBOX_PRE_TRADE_UNLOCKED: True')
+        outcome=write('tradeProposal',{'FRANCHISE_ID':source,'OFFEREDTO':destination,
+                        'WILL_GIVE_UP':pid,'WILL_RECEIVE':other,'EXPIRES':str(int(time.time())+300)})
+        proposal=proposal_for()
+        print('SANDBOX_TRADE_PROPOSAL: response='+outcome+'; verified='+str(bool(proposal)))
+        if not proposal:
+            raise RuntimeError('MFL did not return a verifiable matching pending trade')
+        result=write('tradeResponse',{'FRANCHISE_ID':destination,'TRADE_ID':proposal,'RESPONSE':'accept'})
+        swapped=all_rosters()
+        executed=pid in swapped[destination] and other in swapped[source] and pid not in swapped[source] and other not in swapped[destination]
+        print('SANDBOX_TRADE_EXECUTION: response='+result+'; ownership swapped='+str(executed))
+        if not executed:
+            raise RuntimeError('Trade did not execute immediately')
+        locks=lock_report()
+        locked=is_locked(locks,pid)
+        print('SANDBOX_TRADE_INDUCED_LOCK: '+str(locked and sufficiently_before_kickoff()))
+        if not locked or not sufficiently_before_kickoff():
+            raise RuntimeError('MFL did not provide a verified trade-only lock')
+        requested_at=int(time.time())
+        result=write('ir',{'FRANCHISE_ID':destination,'DROP':pid})
+        actual=status_of(pid)
+        events=many(fresh('transactions',{'TRANS_TYPE':'*','DAYS':'2'}).get('transaction'))
+        confirmed=[row for row in events if row.get('franchise')==destination and int(row.get('timestamp') or 0)>=requested_at
+                   and row.get('type') in ('IR','FREE_AGENT','WAIVER','BBID_WAIVER')
+                   and pid in re.findall(r'\d+',str(row.get('dropped') or str(row.get('transaction') or '').partition('|')[2]))]
+        print('SANDBOX_LOCKED_DROP: response='+result+'; removed='+str(not actual)+'; matching drop events='+str(len(confirmed)))
+        if actual or len(confirmed)!=1:
+            raise RuntimeError('The trade-locked drop did not verify end to end')
+    finally:
+        if proposal and not executed:
+            revoke=write('tradeResponse',{'FRANCHISE_ID':source,'TRADE_ID':proposal,'RESPONSE':'revoke'})
+            print('SANDBOX_PENDING_TRADE_CLEANUP: response='+revoke)
+        for fixture in written:
+            for franchise in status_of(fixture):
+                removed=write('ir',{'FRANCHISE_ID':franchise,'DROP':fixture})
+                if franchise in status_of(fixture):
+                    removed=write('fcfsWaiver',{'FRANCHISE_ID':franchise,'DROP':fixture})
+                print(f'SANDBOX_DISPOSABLE_CLEANUP {franchise}/{fixture}: {removed}; removed={not status_of(fixture)}')
+        after=all_rosters()
+        same=all(after[franchise]==baseline[franchise] for franchise in supplies)
+        print('SANDBOX_ORIGINAL_ROSTERS_RESTORED: '+str(same))
+        free_units={u['unit']:many(u.get('player')) for u in many(fresh('freeAgents').get('leagueUnit'))}
+        nfc={p['id']:p for p in free_units.get(unit,[])}
+        fields=('salary','contractYear','contractInfo')
+        matched=all(p in nfc and all(nfc[p].get(k,'')==prior[p].get(k,'') for k in fields) for p in prior)
+        print('SANDBOX_FREE_AGENT_CONTRACTS_UNCHANGED: '+str(matched))
+        if not same or not matched:
+            raise RuntimeError('Sandbox fixture cleanup needs review')
     print('SANDBOX TARGET ID VERIFIED: 18070')
 
 
