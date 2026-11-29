@@ -154,9 +154,11 @@
  function draw(){
   hideStakes();shared().closeStats();
   $('through').textContent=week?'Week '+week+' · '+(data?.final?'Final results':'Matchup preview & live scores'):'Loading Gameday…';$('race-caption').textContent='';$('race-summary').hidden=true;
-  $('status-dot').className='gm-dot '+(error?'preliminary':data?.final?'official':'live');$('status').textContent=busy?'Loading matchups…':error|| (data?((!data.final&&data.teams.some(teamLive))?'Live '+String.fromCodePoint(183)+' ':'')+'Updated '+new Date(data.fetchedAt).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'}):'');
-  if(location.pathname.split('/').includes('gameday')&&$('status').textContent.startsWith('Live ')){
-    $('status-dot').classList.add('gameday-live');
+  $('status-dot').className='gm-dot '+(error?'preliminary':data?.final?'official':'live');$('status').textContent=busy?'Loading matchups…':error|| (data?((!data.final&&data.teams.some(teamLive))?'Live '+String.fromCodePoint(183)+' ':'')+'Updated '+new Date(data.fetchedAt).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'}):'');
+  const gamedayLive=location.pathname.split('/').includes('gameday')&&$('status').textContent.startsWith('Live ');
+  $('status-dot').parentElement.classList.toggle('gm-live-update',gamedayLive);
+  if(gamedayLive){
+    $('status-dot').classList.add('gm-live-update-dot');
     const label=document.createElement('span');
     label.className='gm-live-status-label';
     label.textContent='Live';

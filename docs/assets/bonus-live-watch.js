@@ -221,7 +221,6 @@
  const diagnosticKey='gameday:diagnostics:v1:'+DATA.league+':'+DATA.season;
  let diagnosticEntries=[];
  if(gameday)try{const saved=JSON.parse(sessionStorage.getItem(diagnosticKey));if(Array.isArray(saved))diagnosticEntries=saved.slice(-64)}catch{}
- let diagnosticText;
  function note(event,data,detail=''){
   if(!gameday)return;
   const clock=data?.fetchedAt||'';
@@ -230,18 +229,8 @@
   diagnosticEntries.push({at:new Date().toISOString(),summary});
   diagnosticEntries=diagnosticEntries.slice(-64);
   try{sessionStorage.setItem(diagnosticKey,JSON.stringify(diagnosticEntries))}catch{}
-  if(diagnosticText)diagnosticText.value=diagnosticEntries.map(e=>e.at+' '+e.summary).join('\n');
  }
  if(gameday){
-  const details=document.createElement('details'),label=document.createElement('summary'),copy=document.createElement('button');
-  label.textContent='Update diagnostics';copy.type='button';copy.textContent='Copy diagnostics';
-  diagnosticText=document.createElement('textarea');diagnosticText.readOnly=true;
-  diagnosticText.rows=6;diagnosticText.style.width='100%';diagnosticText.setAttribute('aria-label','Update diagnostics log');
-  copy.addEventListener('click',async()=>{
-   try{await navigator.clipboard.writeText(diagnosticText.value);copy.textContent='Copied';}
-   catch{diagnosticText.focus();diagnosticText.select();}
-  });
-  details.append(label,copy,diagnosticText);$('race-summary').after(details);
   note('Gameday opened',snapshot,snapshot?'Restored tab snapshot':'No saved snapshot');
  }
  function acceptSnapshot(data){
@@ -550,8 +539,10 @@ function teamStatRows(team,week){
   const shown=displaySnapshot,notice=shown?.fetchedAt===snapshot?.fetchedAt?refreshNotice:'';
   const age=shown?Date.now()-Date.parse(shown.fetchedAt):Infinity,stale=watchActive()&&age>150000;
   $('status-dot').className='gm-dot '+(error||stale?'preliminary':shown?'live':'');$('status').textContent=error?(shown?'Could not load newer scores · showing last update':'Live feed unavailable'):busy?'Refreshing MFL lineups and scores…':notice?notice+(stale?' · Waiting for newer scores':''):shown?(stale?'Waiting for newer scores · ':'')+(isGameday?(stale?'Updated ':'Live '+String.fromCodePoint(183)+' Updated '):'Checked ')+stamp.format(new Date(shown.fetchedAt)):'Loading live scores…';$('status').setAttribute('aria-live','polite');
-  if(location.pathname.split('/').includes('gameday')&&$('status').textContent.startsWith('Live ')){
-    $('status-dot').classList.add('gameday-live');
+  const gamedayLive=location.pathname.split('/').includes('gameday')&&$('status').textContent.startsWith('Live ');
+  $('status-dot').parentElement.classList.toggle('gm-live-update',gamedayLive);
+  if(gamedayLive){
+    $('status-dot').classList.add('gm-live-update-dot');
     const label=document.createElement('span');
     label.className='gm-live-status-label';
     label.textContent='Live';

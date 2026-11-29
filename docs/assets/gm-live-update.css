@@ -1,0 +1,15 @@
+.gm-status.gm-live-update,.adl-status.gm-live-update,.fafl-status.gm-live-update {
+  display:inline-flex;align-items:center;gap:7px;
+  font:500 12px/1.4 Inter,system-ui,sans-serif;
+  border:1px solid #d8dfe8;border-color:light-dark(#d8dfe8,#35404f);
+  background:#fff;background:light-dark(#fff,#202833);
+  color:#263344;color:light-dark(#263344,#edf2f8);
+  border-radius:7px;padding:8px 11px;
+}
+.gm-live-update .gm-live-update-dot {
+  display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;
+  background:#2585e6;box-shadow:0 0 0 2px #2585e640,0 0 6px #2585e680;
+}
+.gm-live-update .gm-live-status-label {
+  font-size:inherit;font-weight:600;color:#1765ae;color:light-dark(#1765ae,#79baff);
+}
