@@ -8,19 +8,25 @@
 <link rel="stylesheet" href="../assets/weekly-matchups.css?v=20261115-footer-mins-edge">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
+<style>
+#bonus-design main[data-gameday]{padding-top:6px}
+#bonus-design #gameday-week-toolbar .wm-toolbar{margin:0 0 6px;row-gap:4px}
+#bonus-design main[data-gameday] .gm-controls{margin:0 0 4px}
+#bonus-design main[data-gameday] #race-summary > span:empty{display:none}
+</style>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2026" data-season-id="season"><h1>Gameday</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
 <main class="gm-main" data-gameday>
-<div class="gm-context"><div><div class="gm-muted" id="through"></div></div></div>
-<div class="gm-picture-controls-row gm-controls"><div class="gm-muted" id="race-caption"></div><div class="gm-report-status"><div class="gm-status"><span id="status-dot" class="gm-dot"></span><span id="status" role="status">Loading Gameday…</span></div></div></div>
+<div id="gameday-week-toolbar"></div>
+<div class="gm-picture-controls-row gm-controls"><div class="gm-report-status"><div class="gm-status"><span id="status-dot" class="gm-dot"></span><span id="status" role="status">Loading Gameday…</span></div></div></div>
 <div id="race-summary" class="gm-race-summary" hidden></div>
 <section id="weekly-matchups" aria-label="Matchups"></section>
 <footer class="gm-foot"><span id="footer"></span></footer>
 </main></div>
 <script src="../bonus-games/gameday-context.js?v=rank-refresh-1" defer></script>
 <script src="../assets/bonus-live-watch.js?v=matched-live-update-4" defer></script>
-<script src="../assets/weekly-matchups.js?v=matched-live-update-4" defer></script>
+<script src="../assets/weekly-matchups.js?v=compact-gameday-header-1" defer></script>
 <script src="../assets/team-strength-hover.js?v=gameday-1" defer></script>
 <script src="../assets/score-change-flash.js?v=20261108-mobile-metrics" defer></script>
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
