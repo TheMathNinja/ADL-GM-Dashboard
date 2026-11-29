@@ -898,3 +898,6 @@
     margin:0;
   }
 }
+
+#bonus-design[aria-label$="Bonus Games"] .gm-main:has(> #bonus-live-panels:not([hidden])) > #race-summary{padding-bottom:4px}
+#bonus-design[aria-label$="Bonus Games"] #bonus-live-panels > .gm-toolbar{padding-top:4px}
