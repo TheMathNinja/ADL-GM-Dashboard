@@ -245,7 +245,6 @@
 
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const sorts={quarter:{key:'rank',dir:1},season:{key:'rank',dir:1}};
- const isGameday=location.pathname.split('/').includes('gameday');
  const nf=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}),stamp=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
  const schedule='Updated Live during NFL games';
  function stalledKickoff(data){
@@ -538,17 +537,17 @@ function teamStatRows(team,week){
  function paintStatus(intro='Hover over a team for live scoring details',displaySnapshot=snapshot){
   const shown=displaySnapshot,notice=shown?.fetchedAt===snapshot?.fetchedAt?refreshNotice:'';
   const age=shown?Date.now()-Date.parse(shown.fetchedAt):Infinity,stale=watchActive()&&age>150000;
-  $('status-dot').className='gm-dot '+(error||stale?'preliminary':shown?'live':'');$('status').textContent=error?(shown?'Could not load newer scores · showing last update':'Live feed unavailable'):busy?'Refreshing MFL lineups and scores…':notice?notice+(stale?' · Waiting for newer scores':''):shown?(stale?'Waiting for newer scores · ':'')+(isGameday?(stale?'Updated ':'Live '+String.fromCodePoint(183)+' Updated '):'Checked ')+stamp.format(new Date(shown.fetchedAt)):'Loading live scores…';$('status').setAttribute('aria-live','polite');
-  const gamedayLive=location.pathname.split('/').includes('gameday')&&$('status').textContent.startsWith('Live ');
-  $('status-dot').parentElement.classList.toggle('gm-live-update',gamedayLive);
-  if(gamedayLive){
+  $('status-dot').className='gm-dot '+(error||stale?'preliminary':shown?'live':'');$('status').textContent=error?(shown?'Could not load newer scores · showing last update':'Live feed unavailable'):busy?'Refreshing MFL lineups and scores…':notice?notice+(stale?' · Waiting for newer scores':''):shown?(stale?'Waiting for newer scores · ':'')+(stale?'Updated ':'Live '+String.fromCodePoint(183)+' Updated ')+stamp.format(new Date(shown.fetchedAt)):'Loading live scores…';$('status').setAttribute('aria-live','polite');
+  const showLiveStatus=$('status').textContent.startsWith('Live ');
+  $('status-dot').parentElement.classList.toggle('gm-live-update',showLiveStatus);
+  if(showLiveStatus){
     $('status-dot').classList.add('gm-live-update-dot');
     const label=document.createElement('span');
     label.className='gm-live-status-label';
     label.textContent='Live';
     $('status').replaceChildren(label,$('status').textContent.slice(4));
   }
-  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?'Lineups and scores are fresh · model projections and odds await the next complete collector update.':watchActive()?'Scores re-scraped about once per minute during live hours.':'Use Refresh to check MFL between scheduled updates.'}</span><span class="gm-live-score-age">${shown&&!isGameday?'MFL lineups & scores checked: '+stamp.format(new Date(shown.fetchedAt))+' · '+(age<60000?Math.max(0,Math.floor(age/1000))+'s':Math.floor(age/60000)+'m')+' ago'+(stale?' · Waiting for newer scores.':''):''}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
+  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?'Lineups and scores are fresh · model projections and odds await the next complete collector update.':watchActive()?'Scores re-scraped about once per minute during live hours.':'Use Refresh to check MFL between scheduled updates.'}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
  }
  const activeLiveTab=()=>gameday?window.WeeklyMatchups?.isLiveWeek():state.race==='Live';
  const announce=()=>document.dispatchEvent(new CustomEvent('bonus-live-update'));
