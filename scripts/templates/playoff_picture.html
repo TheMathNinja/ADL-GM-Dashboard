@@ -124,7 +124,7 @@ function activateWeek12LiveOutlook(){
   const title=root.querySelector('.adl-context h2');
   const selector=root.querySelector('select[aria-label="Weekly outlook"]');
   if(!title||!selector||title.textContent.trim()!=='Week 12 Outlook'||!/\/(?:index\.html)?$/.test(location.pathname))return;
-  const live=new Option('Week 12 Outlook Live',location.pathname+'?live=1',true,true);
+  const live=new Option('Week 12 Outlook '+String.fromCodePoint(9679)+' Live',location.pathname+'?live=1',true,true);
   const pregame=new Option('Week 12 Outlook','week-12-pregame.html');
   const frozen=[...selector.options].find(o=>o.text==='Week 12 Outlook');
   if(frozen)frozen.remove();
