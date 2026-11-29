@@ -56,7 +56,6 @@ header:is(.gm-mast,.adl-mast,.fafl-mast,.mast) :is(.gm-overline,.adl-overline,.f
 
 /* Dashboard tool artwork and Beta label. */
 .gm-tool-illustration { display: grid; place-items: center; }
-.tool .tool-art.gm-tool-executive-desk { background: linear-gradient(90deg, #39251d, #261710 50%, #39251d); }
 .tool-group .tool-art.gm-tool-illustration--payouts { background: radial-gradient(ellipse at center, #fffcf4, #f1e6ce); }
 .gm-tool-illustration--payouts .gm-tool-symbol { display: flex; gap: 8px; align-items: end; padding: 0 7px 8px; border-bottom: 3px solid #805c25; }
 .gm-tool-illustration--payouts .gm-tool-symbol span { display: block; width: 36px; height: 37px; border: 2px solid #805c25; border-radius: 50% / 6px; background: repeating-linear-gradient(0deg, #e3ac52 0 8px, #a37122 8px 10px); box-shadow: 2px 3px 0 #805c2529; position: relative; }
