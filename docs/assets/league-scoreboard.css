@@ -851,3 +851,5 @@
   max-width:100%;
   text-align:right;
 }
+
+#bonus-design:has(#bonus-live-tab[aria-selected="true"]) #race-summary{padding-bottom:4px}
