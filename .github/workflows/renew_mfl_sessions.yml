@@ -1,29 +1,15 @@
-name: Verify current ADL MFL franchise contacts
+name: Verify hosted League Office GM sign-in
 on:
   workflow_dispatch:
-    inputs:
-      contact_action:
-        description: Private League Office contact intake action
-        type: choice
-        options:
-          - load
-          - clear
-        default: load
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v6
-      - name: Count ADL franchises with MFL email addresses
+      - name: Check the live GM picker and private roster gate
         env:
-          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
-          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
-          MFL_USER_AGENT: ${{ secrets.MFL_USER_AGENT }}
-          CHI_SITE_SERVICE_TOKEN: unused
-          ADL_LEAGUE_OFFICE_RENEWAL_KEY: ${{ secrets.ADL_LEAGUE_OFFICE_RENEWAL_KEY }}
           ADL_LEAGUE_OFFICE_SITES_SERVICE_TOKEN: ${{ secrets.ADL_LEAGUE_OFFICE_SITES_SERVICE_TOKEN }}
-          ADL_OFFICE_CONTACT_IMPORT_ACTION: ${{ inputs.contact_action }}
         run: python3 scripts/verify_adl_mfl_contact_coverage.py
