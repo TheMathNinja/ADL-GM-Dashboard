@@ -194,7 +194,11 @@ function activateWeek12LiveOutlook(){
       }
       status.replaceChildren(dot,'Live');
       status.title='Updated '+new Date(updated).toLocaleString();
-      liveOddsBadge=status.outerHTML;
+      const headingBadge=status.cloneNode(true);
+      headingBadge.style.fontSize='inherit';
+      headingBadge.style.fontFamily='inherit';
+      headingBadge.style.fontWeight='inherit';
+      liveOddsBadge=headingBadge.outerHTML;
       if(liveStatus){
         const time=document.createElement('time');
         time.dateTime=updated;
