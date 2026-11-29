@@ -79,15 +79,22 @@ def week12_playoff_odds(snapshot, samples):
         past_bonuses[order[:15]]+=1
         past_bonuses[order[15:17]]+=.5
     wins+=past_bonuses
+    bonus_means=[]
     q4_ap=past_ap[9:].sum(0)+live_ap
     q4_pf=scores[9:].sum(0)+current
     q4_pot=np.rint((potential[9:].sum(0)+live_pot)*10)
     for ap,pf,pot in [(q4_ap,q4_pf,q4_pot),(all_ap,all_pf,all_pot)]:
         order=orderkeys(-ap,-pf,-pot)
         draws=np.arange(len(current))[:,None]
-        wins[draws,order[:,:15]]+=1
-        wins[draws,order[:,15:17]]+=.5
+        bonus=np.zeros_like(wins)
+        bonus[draws,order[:,:15]]=1
+        bonus[draws,order[:,15:17]]=.5
+        wins+=bonus
+        bonus_means.append(bonus.mean(0))
     credits=np.concatenate((np.broadcast_to(past_credit,(len(current),11,32)),live_credit[:,None,:]),axis=1)
     qualified,division,seeds=rank_field(wins,all_ap,all_pf,all_pot,credits,opp,conf,div)
     return {fid:dict(playoff=float(qualified[:,i].mean()),division=float(division[:,i].mean()),
+        projectedWins=float(wins[:,i].mean()), currentWins=float(past_credit[:,i].sum()+past_bonuses[i]),
+        matchup=dict(probability=float(live_credit[:,i].mean()), projectedScore=float(current[:,i].mean()/10), opponentProjectedScore=float(live_opp[:,i].mean()/10)),
+        bonus=dict(q4=float(bonus_means[0][i]), rs=float(bonus_means[1][i])),
         seeds=(np.bincount(seeds[:,i],minlength=17)[1:17]/len(seeds)).tolist()) for i,fid in enumerate(ids)}
