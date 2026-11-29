@@ -146,7 +146,11 @@ function activateWeek12LiveOutlook(){
   selector.value=live.value;
   const status=document.createElement('span');
   status.setAttribute('role','status');
-  status.style.cssText='color:#235f9c;font-size:.55em;margin-left:.55em;white-space:nowrap';
+  status.className='wm-team-live';
+  status.style.cssText='display:inline-flex;align-items:center;gap:3px;margin-left:4px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--gm-live-blue-ink,light-dark(#1765ae,#79baff))';
+  const dot=document.createElement('span');
+  dot.setAttribute('aria-hidden','true');
+  dot.style.cssText='width:6px;height:6px;border-radius:50%;background:var(--gm-live-blue,#2585e6);display:inline-block';
   title.append(status);
   const teams=Object.values(data).flat();
   let updated='';
@@ -173,7 +177,7 @@ function activateWeek12LiveOutlook(){
         const values=teams.map(t=>Number.parseFloat(t[key]));
         teams.forEach((t,i)=>{if(t.ranks)t.ranks[key]={rank:1+values.filter(x=>x>values[i]).length,tied:values.filter(x=>x===values[i]).length>1};});
       }
-      status.textContent=String.fromCodePoint(9679)+' Live';
+      status.replaceChildren(dot,'Live');
       live.textContent='Week 12 Outlook '+String.fromCodePoint(9679)+' Live';
       status.title='Updated '+new Date(updated).toLocaleString();
       render();
