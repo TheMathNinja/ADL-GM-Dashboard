@@ -132,6 +132,12 @@ def run():
         raise RuntimeError('MFL did not return all 32 ADL franchise IDs.')
     pattern = re.compile(r'[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}', re.I)
     counts = [len({e.lower() for e in pattern.findall(team.get('email', ''))}) for team in teams]
+    for team, count in zip(teams, counts):
+        if count > 1:
+            name = team.get('name', '')
+            if not re.fullmatch(r"[A-Za-z0-9 .&'-]{1,80}", name):
+                name = 'Franchise ' + team['id']
+            print(f'ADL_MULTI_CONTACT={team["id"]} | {name} | {count}')
     with_email = sum(n > 0 for n in counts)
     print(f'ADL_CONTACT_COVERAGE={with_email}/32 ADDRESSES={sum(counts)}')
     if with_email != 32:
