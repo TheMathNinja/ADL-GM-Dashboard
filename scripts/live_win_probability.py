@@ -133,6 +133,12 @@ def add_probabilities(snapshot,model,draws=20000,include_bonus=True):
         except Exception as error:
             snapshot['liveBonusProbabilityUnavailable']=True
             print('Final Bonus probabilities unavailable:',type(error).__name__,str(error)[:180],flush=True)
+    if include_bonus and len(teams)==32 and snapshot.get("week")==12 and snapshot.get("season")==2026:
+        try:
+            from live_playoff_odds import week12_playoff_odds
+            snapshot['livePlayoffOdds'] = week12_playoff_odds(snapshot, samples)
+        except (ValueError, KeyError, TypeError, OSError) as error:
+            print('Live playoff odds unavailable:', str(error)[:180], flush=True)
     if include_bonus and len(teams)==32 and snapshot.get('week',0)>12:
         history={w['week']:w for w in snapshot['completed']}
         frozen=dict(league=snapshot['league'],season=snapshot['season'],week=12,
