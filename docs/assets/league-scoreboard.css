@@ -931,3 +931,59 @@
   #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-period-progress {grid-column:1;grid-row:2}
   #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-live-refresh-copy {grid-column:2;grid-row:2}
 }
+
+/* Keep phone portrait standings readable without squeezing columns. */
+#bonus-design .gm-portrait-sort{display:none}
+@media (orientation:portrait) and (max-width:640px){
+  #bonus-design[aria-label$="Bonus Games"] .gm-main{padding-inline:4px}
+  #bonus-design .gm-tabs[aria-label="Bonus Game race"] button{min-height:39px;font-size:12px}
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-toolbar{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;gap:7px;padding:8px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-toolbar > label:not(.gm-portrait-sort){
+    grid-column:1 / -1;grid-row:2;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-view #search{flex:1 1 130px;min-width:0}
+  #bonus-design[aria-label$="Bonus Games"] .gm-portrait-sort{display:block;min-width:0}
+  #bonus-design[aria-label$="Bonus Games"] .gm-portrait-sort select{
+    box-sizing:border-box;width:100%;min-height:34px;padding:4px 6px;
+    font:inherit;font-size:12px;color:var(--gm-text);background:var(--gm-paper);
+    border:1px solid var(--gm-line);border-radius:5px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-portrait-sort{margin-top:7px;max-width:240px}
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll > table > thead,
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings > thead{display:none}
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll,
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel > .gm-scroll{padding:0 6px}
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll > table > tbody > tr:not(.gm-outcome-divider),
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings > tbody > tr{
+    margin-block:0 8px;border-color:var(--gm-line);border-radius:7px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll > table > tbody > tr:not(.gm-outcome-divider) > td,
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings > tbody > tr > td{
+    min-width:0;padding:6px 5px !important;font-size:13px;line-height:1.25;text-align:center;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll > table > tbody > tr:not(.gm-outcome-divider) > td::before,
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings > tbody > tr > td:nth-child(n+3)::before{
+    font-size:11px;line-height:1.2;margin-bottom:3px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll > table .gm-team,
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings .gm-team{
+    font-size:14px;line-height:1.2;min-height:26px;text-align:left;
+  }
+  #bonus-design[aria-label$="Bonus Games"] :is(#race-view,.gm-live-standings) .gm-team .gm-logo{
+    width:24px;height:24px;flex-shrink:0;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-view table.overview .gm-progress{width:min(100%,112px)}
+  #bonus-design[aria-label$="Bonus Games"] #race-view table.overview :is(.gm-progress-values,.gm-progress-cutoffs){font-size:10px;gap:2px 4px}
+  #bonus-design[aria-label$="Bonus Games"] #race-view .gm-apw-needed{overflow-wrap:normal;line-height:1.15}
+  #bonus-design[aria-label$="Bonus Games"] #race-view .gm-proj-finish{font-size:11px}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings > tbody > tr > td:nth-child(n+3){grid-column:span 6}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings > tbody > tr > td:nth-child(n+5){border-top:1px solid var(--gm-line)}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings .gm-live-primary{height:auto;min-height:18px;font-size:13px}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings .gm-live-small{font-size:11px}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings .gm-live-bonus-prob{white-space:normal}
+  #bonus-design[aria-label$="Bonus Games"] .gm-conference-totals{margin-inline:6px}
+  #bonus-design[aria-label$="Bonus Games"] .gm-conference-totals tbody > tr > td::before{font-size:11px;line-height:1.2}
+}
