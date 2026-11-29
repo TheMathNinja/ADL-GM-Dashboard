@@ -901,3 +901,33 @@
 
 #bonus-design[aria-label$="Bonus Games"] .gm-main:has(> #bonus-live-panels:not([hidden])) > #race-summary{padding-bottom:4px}
 #bonus-design[aria-label$="Bonus Games"] #bonus-live-panels > .gm-toolbar{padding-top:4px}
+
+@media (pointer:coarse) and (max-width:1050px), (max-width:650px) {
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) {
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:baseline;
+    gap:6px;
+    padding-bottom:6px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > span {
+    font-size:10px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+}
+@media (max-width:620px) {
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    column-gap:7px;
+    row-gap:4px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > span {
+    font-size:clamp(8px,2.6vw,10px);
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-outcome-win {grid-column:1;grid-row:1}
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-outcome-tie {grid-column:2;grid-row:1}
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-period-progress {grid-column:1;grid-row:2}
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-live-refresh-copy {grid-column:2;grid-row:2}
+}
