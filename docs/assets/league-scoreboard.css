@@ -860,3 +860,41 @@
 
 #bonus-design[aria-label$="Bonus Games"]:has(#bonus-live-tab[aria-selected="true"]) .gm-tabs{margin-bottom:5px}
 #bonus-design[aria-label$="Bonus Games"]:has(#bonus-live-tab[aria-selected="true"]) .gm-controls{margin-bottom:4px}
+
+@media (max-width:650px), (pointer:coarse) and (max-width:1050px) {
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:baseline;
+    gap:4px 6px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-summary > .gm-period-progress,
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-live-refresh-copy {
+    grid-row:1;
+    font-size:clamp(9px,2.6vw,11px);
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-summary > .gm-period-progress {grid-column:1}
+  #bonus-design[aria-label$="Bonus Games"] #race-summary:has(> .gm-period-progress) > .gm-live-refresh-copy {grid-column:2}
+  #bonus-design[aria-label$="Bonus Games"] :is(#race-view,.gm-live-standings) .gm-team:has(.gm-conference-logo) {
+    width:100%;
+    box-sizing:border-box;
+  }
+  #bonus-design[aria-label$="Bonus Games"] :is(#race-view,.gm-live-standings) .gm-team .gm-conference-logo {
+    margin-inline-start:auto;
+    align-self:center;
+  }
+  #bonus-design[aria-label$="Bonus Games"] .gm-conference-totals .gm-conference-name {
+    display:inline-grid;
+    grid-template-columns:24px auto auto;
+    align-items:center;
+  }
+  #bonus-design[aria-label$="Bonus Games"] .gm-conference-totals .gm-conference-name > .gm-logo {
+    display:block;
+    width:24px;
+    height:24px;
+    object-fit:contain;
+    margin:0;
+  }
+}
