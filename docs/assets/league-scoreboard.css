@@ -857,3 +857,6 @@
 #bonus-design[aria-label$="Bonus Games"]:not(:has(#bonus-live-tab[aria-selected="true"])) .gm-tabs{margin-bottom:5px}
 #bonus-design[aria-label$="Bonus Games"]:not(:has(#bonus-live-tab[aria-selected="true"])) .gm-controls{margin-bottom:4px}
 #bonus-design[aria-label$="Bonus Games"]:not(:has(#bonus-live-tab[aria-selected="true"])) #race-summary{padding-bottom:4px}
+
+#bonus-design[aria-label$="Bonus Games"]:has(#bonus-live-tab[aria-selected="true"]) .gm-tabs{margin-bottom:5px}
+#bonus-design[aria-label$="Bonus Games"]:has(#bonus-live-tab[aria-selected="true"]) .gm-controls{margin-bottom:4px}
