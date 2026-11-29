@@ -1,6 +1,11 @@
 name: Renew private MFL owner sessions
 on:
   workflow_dispatch:
+    inputs:
+      verify_adl_test_league:
+        description: Verify read-only MFL access to ADL test league 18070
+        type: boolean
+        default: false
   schedule:
     - cron: '17 */2 * * *'
 permissions:
@@ -27,4 +32,7 @@ jobs:
           MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
           MFL_USER_AGENT: ${{ secrets.MFL_USER_AGENT }}
           CHI_SITE_SERVICE_TOKEN: ${{ secrets.CHI_SITE_SERVICE_TOKEN }}
+          ADL_OFFICE_RENEWAL_KEY: ${{ secrets.ADL_OFFICE_RENEWAL_KEY }}
+          ADL_OFFICE_SITES_SERVICE_TOKEN: ${{ secrets.ADL_OFFICE_SITES_SERVICE_TOKEN }}
+          ADL_OFFICE_VERIFY_TEST_LEAGUE: ${{ inputs.verify_adl_test_league }}
         run: python3 scripts/renew_mfl_owner_sessions.py

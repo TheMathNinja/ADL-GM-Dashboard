@@ -14,7 +14,28 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 SITE='https://chi-team-tools.fili-mikey.chatgpt.site'
+OFFICE_SITE='https://adl-league-office-review.fili-mikey.chatgpt.site'
 RETRY_DELAYS=(2,5)
+
+class NoOfficeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def publish_office_session(cookie, issued_at):
+    renewal_key=os.environ.get('ADL_OFFICE_RENEWAL_KEY')
+    site_token=os.environ.get('ADL_OFFICE_SITES_SERVICE_TOKEN')
+    if not renewal_key and not site_token:return
+    if not renewal_key or not site_token:raise RuntimeError('League Office renewal access is incomplete')
+    payload=json.dumps(dict(league='60206',session=cookie,issuedAt=issued_at))
+    request=urllib.request.Request(OFFICE_SITE+'/api/internal/mfl-session',data=payload.encode(),headers={
+        'Content-Type':'application/json','Authorization':'Bearer '+renewal_key,
+        'OAI-Sites-Authorization':'Bearer '+site_token,
+    },method='POST')
+    opener=urllib.request.build_opener(NoOfficeRedirect())
+    result=json.loads(read_with_retry(opener.open,request,30,'Private League Office renewal'))
+    if result.get('ok') is not True or not isinstance(result.get('expiresAt'),int):
+        raise RuntimeError('Private League Office did not confirm renewal')
+    print('ADL: private League Office commissioner session delivered.')
 
 def read_with_retry(open_fn,request,timeout,stage='HTTP request'):
     for attempt in range(len(RETRY_DELAYS)+1):
@@ -77,6 +98,8 @@ def run():
         if '<html' in lower or '<!doctype' in lower:raise RuntimeError('MFL returned an HTML login page instead of an API session')
         raise RuntimeError('MFL login response did not include a usable session token')
     cookie_header='MFL_USER_ID='+urllib.parse.quote(urllib.parse.unquote(cookie),safe='')
+    issued_at=int(time.time()*1000)
+    verified_cookies={}
     def get(kind,league):
         params={'TYPE':kind,'L':league,'JSON':'1'}
         if kind=='pendingTrades':params['FRANCHISE_ID']='0005'
@@ -97,7 +120,9 @@ def run():
             if 'api.myfantasyleague.com' in message:raise RuntimeError('MFL rejected the requested API route')
             flags=[word for word in ['franchise','commissioner','cookie','permission','invalid','expired','user agent','access'] if word in message]
             raise RuntimeError('MFL rejected '+kind+' owner access; diagnostic categories: '+','.join(flags))
-        if kind=='pendingTrades' and 'pendingTrades' not in result:raise RuntimeError('Unexpected MFL pending-trade response')
+        if kind=='pendingTrades':
+            if 'pendingTrades' not in result:raise RuntimeError('Unexpected MFL pending-trade response')
+            verified_cookies[league]=header.removeprefix('MFL_USER_ID=')
         return result
     for league,lid in [('ADL','60206'),('FAFL','22686')]:
         pending=get('pendingTrades',lid);raw=get('rosters',lid)
@@ -116,6 +141,11 @@ def run():
         result=json.loads(read_with_retry(urllib.request.urlopen,req,45,league+' private trade publication'))
         if not result.get('ok'):raise RuntimeError('Private Site rejected snapshot')
         print(league+': private CHI trade snapshot updated.')
+
+    if os.environ.get('ADL_OFFICE_VERIFY_TEST_LEAGUE') == 'true':
+        get('pendingTrades','18070')
+        print('ADL test league 18070: authenticated MFL access verified.')
+    publish_office_session(verified_cookies['60206'],issued_at)
 
 if __name__=='__main__':
     try:run()
