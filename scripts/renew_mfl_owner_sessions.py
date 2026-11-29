@@ -22,10 +22,10 @@ class NoOfficeRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 def publish_office_session(cookie, issued_at):
-    renewal_key=os.environ.get('ADL_OFFICE_RENEWAL_KEY')
-    site_token=os.environ.get('ADL_OFFICE_SITES_SERVICE_TOKEN')
-    if not renewal_key and not site_token:return
-    if not renewal_key or not site_token:raise RuntimeError('League Office renewal access is incomplete')
+    renewal_key=os.environ.get('ADL_LEAGUE_OFFICE_RENEWAL_KEY')
+    site_token=os.environ.get('ADL_LEAGUE_OFFICE_SITES_SERVICE_TOKEN')
+    if not renewal_key:return
+    if not site_token:raise RuntimeError('League Office renewal access is incomplete')
     payload=json.dumps(dict(league='60206',session=cookie,issuedAt=issued_at))
     request=urllib.request.Request(OFFICE_SITE+'/api/internal/mfl-session',data=payload.encode(),headers={
         'Content-Type':'application/json','Authorization':'Bearer '+renewal_key,
@@ -142,7 +142,7 @@ def run():
         if not result.get('ok'):raise RuntimeError('Private Site rejected snapshot')
         print(league+': private CHI trade snapshot updated.')
 
-    if os.environ.get('ADL_OFFICE_VERIFY_TEST_LEAGUE') == 'true':
+    if os.environ.get('ADL_LEAGUE_OFFICE_VERIFY_TEST_LEAGUE') == 'true':
         get('pendingTrades','18070')
         print('ADL test league 18070: authenticated MFL access verified.')
     publish_office_session(verified_cookies['60206'],issued_at)
