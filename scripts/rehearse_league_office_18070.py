@@ -155,12 +155,15 @@ def run():
                     return 'non-XML response'
                 if any(node.tag.lower()=='status' and (node.text or '').strip().upper()=='OK' for node in root.iter()):
                     return 'accepted'
-                diagnostic=' '.join((node.text or '').lower() for node in root.iter() if node.tag.lower()=='error')
+                diagnostic=' '.join((node.text or '').strip().lower() for node in root.iter())
+                diagnostic=re.sub(r'[^a-z0-9 !?.:,()\-]', ' ', diagnostic)
+                diagnostic=re.sub(r'[a-z0-9]{18,}', '[redacted]', diagnostic)
+                diagnostic=re.sub(r'\s+', ' ', diagnostic).strip()
                 flags=[name for name,match in (
                     ('locked',r'lock'),('permissions',r'permission|commiss|logged in|login'),('capacity',r'roster.*(?:full|max)|too many'),
                     ('timing',r'window|not currently|closed|invalid.*week|waiver'),('unit',r'leagueunit|conference|unit'),
                     ('unknown parameter',r'invalid.*parameter|required|invalid.*request')) if re.search(match,diagnostic)]
-                return 'MFL rejected ('+', '.join(flags or ['reason unclassified'])+')'
+                return 'MFL rejected ('+', '.join(flags or ['reason unclassified'])+'); report='+diagnostic[:140]
         except urllib.error.HTTPError as error:
             return 'HTTP '+str(error.code)
         except (TimeoutError, urllib.error.URLError, OSError) as error:
@@ -188,20 +191,6 @@ def run():
         return write('salaries',{'APPEND':'1','DATA':ET.tostring(root,encoding='unicode')})
 
 
-    pid='13742'
-    baseline=inspect(pid)
-    salary,years,_=baseline['CONFERENCE00']
-    desired=(salary+Decimal('.01'),min(6,years+1),'2026 iEXT')
-    result=replace_contract('00',pid,desired)
-    current=inspect(pid)
-    verified=current['CONFERENCE00']==desired and current['CONFERENCE01']==baseline['CONFERENCE01']
-    print('SANDBOX_APP_SALARY_UNIT: bare 00 response='+result+'; exact read-back='+str(verified))
-    for dirty in [u for u in baseline if current[u]!=baseline[u]]:
-        replace_contract(dirty,pid,baseline[dirty])
-    if inspect(pid)!=baseline:
-        raise RuntimeError('Sandbox contract restore requires manual review')
-    print('SANDBOX_APP_SALARY_BASELINE: restored exactly')
-    
     franchise,pid='0009','13753'
     unit='CONFERENCE00'
     def fresh(kind, extra=None, public=False):
@@ -269,7 +258,7 @@ def run():
             if not removed:
                 raise RuntimeError('Sandbox fixture cleanup requires manual review')
             print('SANDBOX_DROP_LEDGER: '+str(has_tx({'FREE_AGENT','WAIVER','BBID_WAIVER','IR'},since)))
-        if signed and free_agent()!=original_free:
+        if free_agent()!=original_free:
             root=ET.Element('salaries')
             section=ET.SubElement(root,'leagueUnit',{'unit':unit})
             ET.SubElement(section,'player',{'id':pid,'salary':original_free.get('salary',''),
