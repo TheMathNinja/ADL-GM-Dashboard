@@ -74,7 +74,7 @@ def normalize_trades(node):
 def run():
     username=os.environ['MFL_USERNAME'].strip();password=os.environ['MFL_PASSWORD']
     token=''
-    if not username or not password or not token:raise RuntimeError('Required GitHub secret is missing')
+    if not username or not password:raise RuntimeError('Required GitHub secret is missing')
     jar=http.cookiejar.CookieJar()
     opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     opener.addheaders=[('User-Agent',os.environ.get('MFL_USER_AGENT') or 'CHI-Team-Tools/1.0')]
