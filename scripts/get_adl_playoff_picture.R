@@ -1588,6 +1588,10 @@ run_adl_monte_carlo <- function(
         bye_pct     = as.numeric(!is.na(playoff_seed) & playoff_seed == 1L)
       )
     
+    seed_probabilities <- tibble::tibble(franchise_id = flagged$franchise_id)
+    for (seed in seq_len(16L)) {
+      seed_probabilities[[paste0("pred_seed_", seed, "_pct")]] <- as.numeric(flagged$seed == seed)
+    }
     # --- actuals as projections + probabilities -----------------------
     team_summary <- curr_teams %>%
       dplyr::mutate(
@@ -1605,6 +1609,7 @@ run_adl_monte_carlo <- function(
       team_summary  = team_summary,
       weekly_h2h    = weekly_h2h,
       bonus_expect  = bonus_expect,
+      seed_probabilities = seed_probabilities,
       mean_model_m3 = NULL,
       potential_mean_model = NULL
     ))
@@ -1701,6 +1706,7 @@ run_adl_monte_carlo <- function(
   # NEW: playoff/division/bye counts
   playoff_count <- numeric(n_teams)
   divwin_count  <- numeric(n_teams)
+  seed_counts <- matrix(0L, nrow = n_teams, ncol = 16L)
   bye_count     <- numeric(n_teams)
   swing_outcomes <- matrix(0L, nrow = nrow(swing_games), ncol = 2L)
   swing_playoffs <- array(0L, dim = c(nrow(swing_games), 2L, 2L))
@@ -1819,6 +1825,8 @@ run_adl_monte_carlo <- function(
       dplyr::rename(is_division_winner_sim=is_division_winner,
                     is_playoff_team_sim=is_playoff_team, playoff_seed_sim=playoff_seed)
 
+    seed_index <- cbind(match(sim_flagged$franchise_id, team_ids), sim_flagged$seed)
+    seed_counts[seed_index] <- seed_counts[seed_index] + 1L
     swing_started <- proc.time()[["elapsed"]]
     if (nrow(swing_games) > 0L) {
       playoff_now <- sim_flagged$is_playoff_team_sim[match(team_ids, sim_flagged$franchise_id)]
@@ -1981,6 +1989,14 @@ run_adl_monte_carlo <- function(
       pred_total_wins    = pred_h2h_wins + pred_total_bonus
     )
   
+  stopifnot(all(rowSums(seed_counts) == n_sims),
+            all(rowSums(seed_counts[, 1:7, drop = FALSE]) == playoff_count),
+            all(seed_counts[, 1] == bye_count))
+  seed_probabilities <- tibble::tibble(franchise_id = team_ids)
+  for (seed in seq_len(16L)) {
+    seed_probabilities[[paste0("pred_seed_", seed, "_pct")]] <- seed_counts[, seed] / n_sims
+  }
+
   list(
     team_summary  = team_summary,
     weekly_h2h    = weekly_h2h,
@@ -1992,6 +2008,7 @@ run_adl_monte_carlo <- function(
     ),
     mean_model_m3 = NULL,
     potential_mean_model = NULL,
+    seed_probabilities = seed_probabilities,
     weekly_points = weekly_points,
     scoring_model = shared_quarterly$metadata$model
   )
@@ -2421,6 +2438,7 @@ get_adl_playoff_picture <- function(
   snapshot_seeded <- snapshot_seeded %>%
     dplyr::left_join(bonus_expect, by = "franchise_id") %>%
     dplyr::left_join(weekly_h2h,   by = "franchise_id")
+  snapshot_seeded <- dplyr::left_join(snapshot_seeded, mc_res$seed_probabilities, by = "franchise_id")
   if (!is.null(mc_res$weekly_points)) {
     snapshot_seeded <- dplyr::left_join(snapshot_seeded, mc_res$weekly_points, by = "franchise_id")
   }

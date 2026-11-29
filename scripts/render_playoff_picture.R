@@ -98,6 +98,7 @@ render_adl_playoff_page <- function(snapshot, season, week, dropdown, full_file,
   if (!nrow(completed_bonus)) completed_bonus <- tibble::tibble(
     franchise_id=character(), ap=numeric(), points=numeric(), potential=numeric(),
     rank=integer(), credit=numeric(), label=character(), week=integer())
+  seed_columns <- paste0("pred_seed_", seq_len(16L), "_pct")
   win_details <- lapply(seq_len(nrow(teams)), function(i) {
     future <- schedule[schedule$franchise_id == teams$franchise_id[i] &
                          schedule$week > cutoff & schedule$week <= 12L, ]
@@ -178,6 +179,7 @@ render_adl_playoff_page <- function(snapshot, season, week, dropdown, full_file,
       pot=potential[i], off=off[i], deff=defense[i], wins=teams$pred_total_wins[i],
       predPct=teams$pred_ap_win_pct[i]*100, finish=teams$pred_finish[i],
       playoffSeed=if (is.na(teams$pred_playoff_seed[i])) "NA" else as.character(teams$pred_playoff_seed[i]),
+      seedProbabilities=if (all(seed_columns %in% names(teams))) as.numeric(unlist(teams[i, seed_columns], use.names = FALSE)) else NULL,
       odds=pct(teams$playoff_pct[i]), div=pct(teams$divwin_pct[i]), bye=pct(teams$bye_pct[i]),
       winDetails=win_details[[i]], actualDetails=actual_details[[i]],
       ranks=list(off=rank_of(off,i), deff=rank_of(defense,i), pot=rank_of(potential,i))))
