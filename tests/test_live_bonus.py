@@ -87,6 +87,9 @@ class LiveBonusTests(unittest.TestCase):
    self.assertEqual(game_clock(0,{**game,'state':'post','completed':True,'scores':[20,17]}),(0,'Final'))
    self.assertNotEqual(game_clock(0,{**game,'state':'post','completed':True})[1],'Final')
    self.assertEqual(game_clock(0,{**game,'period':5,'state':'post','completed':True}),(0,'Final'))
+   walkoff=dict(period=5,state='post',clock=270,completed=True,scores=[23,26])
+   self.assertEqual(game_clock(0,walkoff),(0,'Final'))
+   self.assertEqual(game_clock(0,{**walkoff,'state':'in','completed':False}),(270,'OT 4:30'))
    self.assertNotEqual(game_clock(0,dict(state='post',clock=0,completed=True))[1],'Final')
    self.assertEqual(game_clock(0,{**game,'period':5,'clock':600}),(600,'OT 10:00'))
 
