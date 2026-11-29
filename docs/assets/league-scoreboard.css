@@ -774,8 +774,8 @@
   #bonus-design #race-view > .gm-scroll > table > thead .gm-sort-heading { white-space: normal; line-height: 1.15; }
   #bonus-design #race-view > .gm-scroll > table > tbody > tr > td::before { display: none; }
   #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:first-child { width: 4% !important; }
-  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:nth-child(2) { width: 23% !important; }
-  #bonus-design #race-view > .gm-scroll > table.overview > thead th:first-child { width: 21% !important; }
+  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:nth-child(2) { width: 25% !important; }
+  #bonus-design #race-view > .gm-scroll > table.overview > thead th:first-child { width: 24% !important; }
   #bonus-design #race-view > .gm-scroll > table:not(.overview) > tbody > tr:not(.gm-outcome-divider) > td:nth-child(2) { text-align: left; padding-left: 1px !important; }
   #bonus-design #race-view .gm-team { min-width: 0; white-space: normal; text-align: left; font-size: 11px; }
   #bonus-design #race-view .gm-team .gm-logo { flex-shrink: 0; width: 21px; height: 21px; }
@@ -799,7 +799,7 @@
 
 @media (orientation:landscape) and (min-width:641px) and (max-width:1050px){
   #bonus-design[aria-label$="Bonus Games"] .gm-live-standings col:first-child{width:3.5%!important}
-  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings col:nth-child(2){width:36.5%!important}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings col:nth-child(2){width:38%!important}
   #bonus-design[aria-label$="Bonus Games"] .gm-live-standings > tbody > tr > td:nth-child(2){padding-left:1px}
 }
 
@@ -816,3 +816,8 @@
 
 .gm-dot.gameday-live{width:6px;height:6px;background:var(--gm-live-blue,#2585e6)}
 .gm-live-status-label{font-weight:600;color:var(--gm-live-blue-ink,light-dark(#1765ae,#79baff))}
+
+@media (orientation:landscape) and (max-width:1050px){
+  #bonus-design #race-view > .gm-scroll > table .gm-team{gap:3px}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings .gm-team{gap:3px}
+}
