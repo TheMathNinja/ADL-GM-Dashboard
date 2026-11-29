@@ -1073,6 +1073,66 @@ const state={view:'playoff',playoffPicture:'current',bracketPicture:'current',dr
 const mast=root.querySelector('.adl-mast');
 const rows=root.querySelector('#adl-rows'),head=root.querySelector('#adl-head');
 function initials(name){return name.split(' ').map(x=>x[0]).join('').slice(0,3)}
+let liveOddsBadge='';
+function activateWeek12LiveOutlook(){
+  const title=root.querySelector('.adl-context h2');
+  const selector=root.querySelector('select[aria-label="Weekly outlook"]');
+  if(!selector)return;
+  const onLivePage=title?.textContent.trim()==='Week 12 Outlook'&&/\/(?:index\.html)?$/.test(location.pathname);
+  const frozen=[...selector.options].find(o=>o.text==='Week 12 Outlook');
+
+  const live=new Option('Week 12 Outlook '+String.fromCodePoint(9679)+' Live','index.html?live=1',false,onLivePage);
+  const pregame=new Option('Week 12 Outlook','week-12-pregame.html',false,!onLivePage&&Boolean(frozen?.selected));
+  const selected=selector.value;
+  const onPregame=Boolean(frozen?.selected)||location.pathname.endsWith('/week-12-pregame.html');
+  if(frozen)frozen.remove();
+  selector.prepend(live,pregame);
+  selector.value=onLivePage?live.value:onPregame?pregame.value:selected;
+  if(!onLivePage)return;
+  const status=document.createElement('span');
+  status.setAttribute('role','status');
+  status.className='wm-team-live';
+  status.style.cssText='display:inline-flex;align-items:center;gap:3px;margin-left:4px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--gm-live-blue-ink,light-dark(#1765ae,#79baff))';
+  const dot=document.createElement('span');
+  dot.setAttribute('aria-hidden','true');
+  dot.style.cssText='width:6px;height:6px;border-radius:50%;background:var(--gm-live-blue,#2585e6);display:inline-block';
+
+  const teams=Object.values(data).flat();
+  let updated='';
+  async function refresh(){
+    try {
+      const response=await fetch('https://raw.githubusercontent.com/TheMathNinja/ADL-GM-Dashboard/live-bonus-watch/live.json',{cache:'no-store'});
+      if(!response.ok)return;
+      let feed=await response.json();
+      if(!feed.livePlayoffOdds){
+        const initial=await fetch('week-12-live.json',{cache:'no-store'});
+        if(initial.ok)feed=await initial.json();
+      }
+      if(feed.league!=='ADL'||feed.season!==2026||feed.week!==12||!feed.livePlayoffOdds)return;
+      const results=teams.map(t=>feed.livePlayoffOdds[t.franchise_id]);
+      if(results.length!==32||results.some(x=>!x||!Array.isArray(x.seeds)||x.seeds.length!==16||!Number.isFinite(x.playoff)||!Number.isFinite(x.division)||x.seeds.some(v=>!Number.isFinite(v))))return;
+      if(feed.fetchedAt===updated)return;
+      updated=feed.fetchedAt;
+      teams.forEach((t,i)=>{
+        const x=results[i];
+        const pct=v=>(100*v).toFixed(1).replace(/\.0$/,'')+'%';
+        Object.assign(t,{odds:pct(x.playoff),div:pct(x.division),bye:pct(x.seeds[0]),seedProbabilities:x.seeds,playoffProbability:x.playoff,divisionProbability:x.division,byeProbability:x.seeds[0]});
+      });
+      for(const key of ['odds','div','bye']){
+        const values=teams.map(t=>Number.parseFloat(t[key]));
+        teams.forEach((t,i)=>{if(t.ranks)t.ranks[key]={rank:1+values.filter(x=>x>values[i]).length,tied:values.filter(x=>x===values[i]).length>1};});
+      }
+      status.replaceChildren(dot,'Live');
+      status.title='Updated '+new Date(updated).toLocaleString();
+      liveOddsBadge=status.outerHTML;
+      render();
+    } catch {}
+  }
+
+  refresh();
+  setInterval(()=>{if(!document.hidden)refresh();},45000);
+}
+activateWeek12LiveOutlook();
 function render(){
  const pictureKey=state.view==='bracket'?'bracketPicture':'playoffPicture';
  root.querySelector('#adl-picture-controls').hidden=state.view==='draft';
@@ -1132,7 +1192,7 @@ function render(){
  }
  const projectedOrder=state.playoffPicture==='projected';
  const list=[...data[state.conference]].sort((a,b)=>Number(projectedOrder?a.finish:a.seed)-Number(projectedOrder?b.finish:b.seed)||Number(a.seed)-Number(b.seed));
- const playoffHeader='<tr class="adl-column-headings"><th>Seed</th><th>Team</th><th>Record</th><th>All-Play %</th><th>PPG</th><th>Proj. wins</th><th>Playoff odds</th></tr>';
+ const playoffHeader='<tr class="adl-column-headings"><th>Seed</th><th>Team</th><th>Record</th><th>All-Play %</th><th>PPG</th><th>Proj. wins</th><th>Playoff odds'+liveOddsBadge+'</th></tr>';
  head.innerHTML=playoffHeader;
  rows.innerHTML=list.map((t,i)=>{
 
