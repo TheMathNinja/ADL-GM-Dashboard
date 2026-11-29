@@ -1,0 +1,23 @@
+name: League Office Conditional Starts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: adl-league-office-conditional-starts
+  cancel-in-progress: false
+jobs:
+  check:
+    if: ${{ !github.event.repository.private && vars.ADL_OFFICE_CONDITIONAL_CRON_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check due NFL kickoff windows for ADL
+        env:
+          ADL_OFFICE_ORIGIN: https://adl-league-office-review.fili-mikey.chatgpt.site
+          ADL_OFFICE_CONDITIONAL_RUNNER_KEY: ${{ secrets.ADL_OFFICE_CONDITIONAL_RUNNER_KEY }}
+          ADL_LEAGUE_OFFICE_SITES_SERVICE_TOKEN: ${{ secrets.ADL_LEAGUE_OFFICE_SITES_SERVICE_TOKEN }}
+        run: node scripts/run-league-office-conditional-starts.mjs
