@@ -550,6 +550,13 @@ function teamStatRows(team,week){
   const shown=displaySnapshot,notice=shown?.fetchedAt===snapshot?.fetchedAt?refreshNotice:'';
   const age=shown?Date.now()-Date.parse(shown.fetchedAt):Infinity,stale=watchActive()&&age>150000;
   $('status-dot').className='gm-dot '+(error||stale?'preliminary':shown?'live':'');$('status').textContent=error?(shown?'Could not load newer scores · showing last update':'Live feed unavailable'):busy?'Refreshing MFL lineups and scores…':notice?notice+(stale?' · Waiting for newer scores':''):shown?(stale?'Waiting for newer scores · ':'')+(isGameday?(stale?'Updated ':'Live '+String.fromCodePoint(183)+' Updated '):'Checked ')+stamp.format(new Date(shown.fetchedAt)):'Loading live scores…';$('status').setAttribute('aria-live','polite');
+  if(location.pathname.split('/').includes('gameday')&&$('status').textContent.startsWith('Live ')){
+    $('status-dot').classList.add('gameday-live');
+    const label=document.createElement('span');
+    label.className='gm-live-status-label';
+    label.textContent='Live';
+    $('status').replaceChildren(label,$('status').textContent.slice(4));
+  }
   $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?'Lineups and scores are fresh · model projections and odds await the next complete collector update.':watchActive()?'Scores re-scraped about once per minute during live hours.':'Use Refresh to check MFL between scheduled updates.'}</span><span class="gm-live-score-age">${shown&&!isGameday?'MFL lineups & scores checked: '+stamp.format(new Date(shown.fetchedAt))+' · '+(age<60000?Math.max(0,Math.floor(age/1000))+'s':Math.floor(age/60000)+'m')+' ago'+(stale?' · Waiting for newer scores.':''):''}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
  }
  const activeLiveTab=()=>gameday?window.WeeklyMatchups?.isLiveWeek():state.race==='Live';

@@ -813,3 +813,6 @@
   background: var(--gm-paper);
   box-shadow: 0 1px 0 var(--gm-line);
 }
+
+.gm-dot.gameday-live{width:6px;height:6px;background:var(--gm-live-blue,#2585e6)}
+.gm-live-status-label{font-weight:600;color:var(--gm-live-blue-ink,light-dark(#1765ae,#79baff))}
