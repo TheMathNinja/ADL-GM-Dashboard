@@ -831,3 +831,14 @@
     line-height:1.2;
   }
 }
+
+@media (max-width:650px), (pointer:coarse) and (max-width:1050px){
+  #bonus-design .gm-conference-totals tbody > tr{margin-bottom:2px}
+  #bonus-design .gm-conference-totals tbody > tr > :is(th,td){padding-block:2px}
+  #bonus-design .gm-conference-totals tbody > tr > td::before{margin-bottom:1px}
+  #bonus-design .gm-conference-totals .gm-conference-record{
+    min-height:24px;
+    padding-block:0;
+    line-height:1.2;
+  }
+}
