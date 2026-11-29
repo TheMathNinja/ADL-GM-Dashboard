@@ -537,7 +537,7 @@ function teamStatRows(team,week){
  function paintStatus(intro='Hover over a team for live scoring details',displaySnapshot=snapshot){
   const shown=displaySnapshot,notice=shown?.fetchedAt===snapshot?.fetchedAt?refreshNotice:'';
   const age=shown?Date.now()-Date.parse(shown.fetchedAt):Infinity,stale=watchActive()&&age>150000;
-  $('status-dot').className='gm-dot '+(error||stale?'preliminary':shown?'live':'');$('status').textContent=error?(shown?'Could not load newer scores · showing last update':'Live feed unavailable'):busy?'Refreshing MFL lineups and scores…':notice?notice+(stale?' · Waiting for newer scores':''):shown?(stale?'Waiting for newer scores · ':'')+(stale?'Updated ':'Live '+String.fromCodePoint(183)+' Updated ')+stamp.format(new Date(shown.fetchedAt)):'Loading live scores…';$('status').setAttribute('aria-live','polite');
+  $('status-dot').className='gm-dot '+(error||stale?'preliminary':shown?'live':'');$('status').textContent=error?(shown?'Could not load newer scores · showing last update':'Live feed unavailable'):busy?'Refreshing MFL lineups and scores…':notice&&(!shown||stale)?notice+(stale?' · Waiting for newer scores':''):shown?(stale?'Waiting for newer scores · ':'')+(stale?'Updated ':'Live '+String.fromCodePoint(183)+' Updated ')+stamp.format(new Date(shown.fetchedAt)):'Loading live scores…';$('status').setAttribute('aria-live','polite');
   const showLiveStatus=$('status').textContent.startsWith('Live ');
   $('status-dot').parentElement.classList.toggle('gm-live-update',showLiveStatus);
   if(showLiveStatus){
