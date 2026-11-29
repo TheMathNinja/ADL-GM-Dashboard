@@ -133,7 +133,9 @@ function activateWeek12LiveOutlook(){
   const selected=selector.value;
   const onPregame=Boolean(frozen?.selected)||location.pathname.endsWith('/week-12-pregame.html');
   if(frozen)frozen.remove();
-  selector.prepend(live,pregame);
+  const week13=[...selector.options].find(o=>o.text==='Week 13 Outlook');
+  if(week13)week13.after(pregame);
+  else selector.prepend(live,pregame);
   selector.value=onLivePage?live.value:onPregame?pregame.value:selected;
   if(!onLivePage)return;
   const status=document.createElement('span');
