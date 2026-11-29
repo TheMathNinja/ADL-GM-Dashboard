@@ -125,23 +125,30 @@ def run():
             verified_cookies[league]=header.removeprefix('MFL_USER_ID=')
         return result
 
+
     import re
-    league = get('league', '60206').get('league', {})
-    teams = many(league.get('franchises', {}).get('franchise'))
-    if str(league.get('id')) != '60206' or len(teams) != 32 or len({f.get('id') for f in teams}) != 32:
-        raise RuntimeError('MFL did not return all 32 ADL franchise IDs.')
-    pattern = re.compile(r'[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}', re.I)
-    counts = [len({e.lower() for e in pattern.findall(team.get('email', ''))}) for team in teams]
-    for team, count in zip(teams, counts):
-        if count > 1:
-            name = team.get('name', '')
-            if not re.fullmatch(r"[A-Za-z0-9 .&'-]{1,80}", name):
-                name = 'Franchise ' + team['id']
-            print(f'ADL_MULTI_CONTACT={team["id"]} | {name} | {count}')
-    with_email = sum(n > 0 for n in counts)
-    print(f'ADL_CONTACT_COVERAGE={with_email}/32 ADDRESSES={sum(counts)}')
-    if with_email != 32:
-        raise RuntimeError('The API did not supply contacts for every team.')
+    sandbox_action=os.environ.get('ADL_OFFICE_CONTACT_IMPORT_ACTION','load')
+    league=get('league','60206').get('league',{})
+    teams=many(league.get('franchises',{}).get('franchise'))
+    if str(league.get('id'))!='60206' or len(teams)!=32 or len({team.get('id') for team in teams})!=32:
+        raise RuntimeError('The live MFL export did not confirm all 32 ADL franchises')
+    addresses=re.compile(r'[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}',re.I)
+    records=[dict(id=team['id'],addresses=sorted(set(x.lower() for x in addresses.findall(team.get('email') or ''))))
+             for team in teams]
+    if any(not row['addresses'] for row in records):
+        raise RuntimeError('A franchise has no MFL contact')
+    get('pendingTrades','60206')
+    renewal=os.environ['ADL_LEAGUE_OFFICE_RENEWAL_KEY']
+    access=os.environ['ADL_LEAGUE_OFFICE_SITES_SERVICE_TOKEN']
+    payload=dict(league='60206', session=verified_cookies['60206'], issuedAt=int(time.time()*1000),
+                 contactDirectory='clear' if sandbox_action=='clear' else records)
+    req=urllib.request.Request(OFFICE_SITE+'/api/internal/mfl-session',
+        data=json.dumps(payload).encode(),headers={'Content-Type':'application/json',
+            'Authorization':'Bearer '+renewal,'OAI-Sites-Authorization':'Bearer '+access},method='POST')
+    result=json.loads(read_with_retry(urllib.request.build_opener(NoOfficeRedirect()).open,req,30,'Private ADL contact transfer'))
+    if result.get('ok') is not True or result.get('contactDirectoryImported') is not (sandbox_action!='clear'):
+        raise RuntimeError('The Site did not confirm the authorized contact operation')
+    print('ADL_CONTACT_IMPORT: '+('cleared' if sandbox_action=='clear' else '32 franchises verified'))
 
 if __name__ == '__main__':
     try:
