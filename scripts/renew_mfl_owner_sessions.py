@@ -21,21 +21,58 @@ class NoOfficeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
-def publish_office_session(cookie, issued_at):
+def adl_contact_audit_summary(league, renewal_key):
+    import hashlib
+    import hmac
+    import re
+    franchises=many(league.get('franchises',{}).get('franchise'))
+    if str(league.get('id'))!='60206' or len(franchises)!=32:
+        raise ValueError('Unexpected ADL franchise coverage')
+    mailbox=re.compile(r'[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}', re.I)
+    contacts={}
+    for franchise in franchises:
+        ident=franchise.get('id','')
+        addresses=sorted({value.lower() for value in mailbox.findall(franchise.get('email') or '')})
+        if not re.fullmatch(r'\d{4}',ident) or not addresses or ident in contacts:
+            raise ValueError('Incomplete ADL franchise contact coverage')
+        contacts[ident]=addresses
+    canonical=json.dumps(contacts,sort_keys=True,separators=(',',':')).encode()
+    fingerprint=hmac.new(bytes.fromhex(renewal_key),
+        b'ADL League Office contact audit 60206\x00'+canonical,hashlib.sha256).hexdigest()
+    return dict(fingerprint=fingerprint,count=sum(map(len,contacts.values())))
+
+
+def publish_office_session(cookie, issued_at, get_export):
     renewal_key=os.environ.get('ADL_LEAGUE_OFFICE_RENEWAL_KEY')
     site_token=os.environ.get('ADL_LEAGUE_OFFICE_SITES_SERVICE_TOKEN')
     if not renewal_key:return
     if not site_token:raise RuntimeError('League Office renewal access is incomplete')
-    payload=json.dumps(dict(league='60206',session=cookie,issuedAt=issued_at))
-    request=urllib.request.Request(OFFICE_SITE+'/api/internal/mfl-session',data=payload.encode(),headers={
-        'Content-Type':'application/json','Authorization':'Bearer '+renewal_key,
-        'OAI-Sites-Authorization':'Bearer '+site_token,
-    },method='POST')
     opener=urllib.request.build_opener(NoOfficeRedirect())
-    result=json.loads(read_with_retry(opener.open,request,30,'Private League Office renewal'))
-    if result.get('ok') is not True or not isinstance(result.get('expiresAt'),int):
-        raise RuntimeError('Private League Office did not confirm renewal')
+    base=dict(league='60206',session=cookie,issuedAt=issued_at)
+
+    def deliver(payload):
+        request=urllib.request.Request(OFFICE_SITE+'/api/internal/mfl-session',
+            data=json.dumps(payload).encode(),headers={
+                'Content-Type':'application/json','Authorization':'Bearer '+renewal_key,
+                'OAI-Sites-Authorization':'Bearer '+site_token,
+            },method='POST')
+        response=json.loads(read_with_retry(opener.open,request,30,'Private League Office renewal'))
+        if response.get('ok') is not True or not isinstance(response.get('expiresAt'),int):
+            raise RuntimeError('Private League Office did not confirm renewal')
+        return response
+
+    result=deliver(base)
     print('ADL: private League Office commissioner session delivered.')
+    if result.get('contactAuditDue') is True:
+        try:
+            league=get_export('league','60206').get('league',{})
+            summary=adl_contact_audit_summary(league,renewal_key)
+            confirmation=deliver(dict(base,contactAudit=summary))
+            if confirmation.get('contactAuditDue') is True:
+                raise RuntimeError('Private contact audit was not confirmed')
+            print('ADL: daily MFL contact check complete for 32 franchises.')
+        except (ValueError, RuntimeError, KeyError, TypeError):
+            print('::warning::ADL daily MFL contact check incomplete. It will retry at the next renewal.')
 
 def read_with_retry(open_fn,request,timeout,stage='HTTP request'):
     for attempt in range(len(RETRY_DELAYS)+1):
@@ -145,7 +182,7 @@ def run():
     if os.environ.get('ADL_LEAGUE_OFFICE_VERIFY_TEST_LEAGUE') == 'true':
         get('pendingTrades','18070')
         print('ADL test league 18070: authenticated MFL access verified.')
-    publish_office_session(verified_cookies['60206'],issued_at)
+    publish_office_session(verified_cookies['60206'],issued_at,get)
 
 if __name__=='__main__':
     try:run()
