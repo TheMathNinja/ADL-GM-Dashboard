@@ -821,3 +821,13 @@
   #bonus-design #race-view > .gm-scroll > table .gm-team{gap:3px}
   #bonus-design[aria-label$="Bonus Games"] .gm-live-standings .gm-team{gap:3px}
 }
+
+@media (max-width: 1050px){
+  #bonus-design #race-view .gm-apw-needed{
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    margin-top:2px;
+    line-height:1.2;
+  }
+}
