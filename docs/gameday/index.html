@@ -11,25 +11,25 @@
 <style>
 #bonus-design main[data-gameday]{padding-top:6px}
 #bonus-design #gameday-week-toolbar .wm-toolbar{margin:0 0 6px;row-gap:4px}
-#bonus-design .gameday-live-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin-bottom:6px}
-#bonus-design .gameday-live-controls .gm-controls{grid-column:2;grid-row:1;margin:0;justify-content:flex-end;text-align:right}
-#bonus-design .gameday-live-controls #race-summary{grid-column:1;grid-row:1;min-width:0;margin:0}
-#bonus-design .gameday-live-controls #race-summary > span:empty{display:none}
-#bonus-design .gameday-live-controls .gm-live-refresh-controls{max-width:none;margin-left:0}
-#bonus-design .gameday-live-controls > details{grid-column:1 / -1}
-@media(max-width:540px){
-  #bonus-design .gameday-live-controls{grid-template-columns:minmax(0,1fr)}
-  #bonus-design .gameday-live-controls .gm-controls{grid-column:1;grid-row:2}
-  #bonus-design .gameday-live-controls > details{grid-row:3}
-}
+#bonus-design .gameday-top-controls{display:flex;align-items:flex-start;flex-wrap:wrap;gap:0 12px}
+#bonus-design .gameday-week-refresh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+#bonus-design #gameday-week-toolbar{min-width:0}
+#bonus-design #gameday-week-toolbar .wm-toolbar{margin:0}
+#bonus-design .gameday-week-refresh #race-summary{flex:1 1 320px;min-width:0;margin:0}
+#bonus-design .gameday-week-refresh > details{flex:0 0 100%}
+#bonus-design main[data-gameday] .gameday-top-controls .gm-controls{margin:0 0 4px auto;justify-content:flex-end;align-self:center}
+#bonus-design .gameday-top-controls .gm-status{text-align:right}
+#bonus-design main[data-gameday] #race-summary > span:empty{display:none}
 </style>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2026" data-season-id="season"><h1>Gameday</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
 <main class="gm-main" data-gameday>
-<div id="gameday-week-toolbar"></div>
-<div class="gameday-live-controls">
+<div class="gameday-top-controls">
 <div class="gm-picture-controls-row gm-controls"><div class="gm-report-status"><div class="gm-status"><span id="status-dot" class="gm-dot"></span><span id="status" role="status">Loading Gameday…</span></div></div></div>
+</div>
+<div class="gameday-week-refresh">
+<div id="gameday-week-toolbar"></div>
 <div id="race-summary" class="gm-race-summary" hidden></div>
 </div>
 <section id="weekly-matchups" aria-label="Matchups"></section>
