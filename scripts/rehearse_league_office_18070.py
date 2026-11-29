@@ -298,7 +298,23 @@ def run():
     for page in ['add_drop?L=18070&FRANCHISE=0001','csetup?L=18070']:
         address='https://www46.myfantasyleague.com/2026/'+page
         req=urllib.request.Request(address,headers={'Cookie':'MFL_USER_ID='+cookie})
-        html=read_with_retry(direct.open,req,10,'MFL 18070 setup page').decode(errors='replace')
+        try:
+            with direct.open(req,timeout=10) as result:
+                html=result.read().decode(errors='replace')
+        except urllib.error.HTTPError as error:
+            destination=urllib.parse.urljoin(address,error.headers.get('Location',''))
+            u=urllib.parse.urlsplit(destination)
+            safe=u.scheme=='https' and u.netloc=='www46.myfantasyleague.com'
+            print('SANDBOX_SCREEN_REDIRECT '+page+' HTTP '+str(error.code)+
+                  (' to '+u.path if safe else ''))
+            if error.code not in (301,302,303) or not safe or '18070' not in u.query or destination==address:
+                continue
+            try:
+                follow=urllib.request.Request(destination,headers={'Cookie':'MFL_USER_ID='+cookie})
+                with direct.open(follow,timeout=10) as result:
+                    html=result.read().decode(errors='replace')
+            except (OSError,urllib.error.HTTPError):
+                continue
         parser=Forms()
         parser.feed(html)
         print('SANDBOX_SCREEN '+page+
