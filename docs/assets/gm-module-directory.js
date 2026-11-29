@@ -71,8 +71,12 @@
     const art = element('div', 'tool-art gm-tool-illustration gm-tool-illustration--' + item.illustration);
     art.setAttribute('aria-hidden', 'true');
     const symbol = element('div', 'gm-tool-symbol');
-    const marks = item.illustration === 'payouts' ? 3 : 1;
-    for (let i = 0; i < marks; i++) symbol.append(element('span'));
+    if (item.illustration === 'office') {
+      symbol.append(element('span', 'gm-office-forms'), element('span', 'gm-office-tray'),
+        element('span', 'gm-office-counter'), element('span', 'gm-office-desk'));
+    } else {
+      for (let i = 0; i < 3; i++) symbol.append(element('span'));
+    }
     art.append(symbol);
     return art;
   }

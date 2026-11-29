@@ -56,10 +56,16 @@ header:is(.gm-mast,.adl-mast,.fafl-mast,.mast) :is(.gm-overline,.adl-overline,.f
 
 /* Dashboard tool artwork and Beta label. */
 .gm-tool-illustration { display: grid; place-items: center; }
-.gm-tool-illustration--office { color: #235789; background: radial-gradient(ellipse at center, #fff 0, #e8eff6 70%); }
-.gm-tool-illustration--office .gm-tool-symbol { width: 66px; height: 83px; position: relative; border: 3px solid currentColor; border-radius: 9px; background: #fff; box-shadow: 7px 7px 0 #cdddec; }
-.gm-tool-illustration--office .gm-tool-symbol::before { content: ""; position: absolute; width: 38px; height: 13px; inset: -7px 11px auto; border: 3px solid currentColor; border-radius: 5px; background: #e8eff6; }
-.gm-tool-illustration--office .gm-tool-symbol span { position: absolute; inset: 34px 13px auto; height: 18px; border-top: 3px solid currentColor; border-bottom: 3px solid currentColor; opacity: .55; }
+.tool .tool-art.gm-tool-illustration--office { background: radial-gradient(ellipse at 50% 40%, #fff 0%, #e9f0f6 72%); }
+.gm-tool-illustration--office .gm-tool-symbol { position: relative; width: min(230px, 76%); height: 114px; }
+.gm-tool-illustration--office .gm-tool-symbol::after { content: ""; position: absolute; inset: auto 2% 0; height: 13px; border-radius: 50%; background: #24456320; }
+.gm-office-forms { position: absolute; top: 9px; right: 20%; width: 34px; height: 43px; border: 2px solid #45627c; border-radius: 3px; background: #fff; box-shadow: 6px 3px 0 #c6d7e7; transform: rotate(8deg); }
+.gm-office-forms::before { content: ""; position: absolute; inset: 7px 5px 12px; background: linear-gradient(#b6474d 0 0) 0 0/13px 3px no-repeat, repeating-linear-gradient(to bottom, #9eb4c7 0 2px, transparent 2px 5px) 0 7px/100% 14px no-repeat; }
+.gm-office-tray { position: absolute; top: 41px; right: 13%; width: 56px; height: 11px; border: 2px solid #365571; border-radius: 2px 2px 5px 5px; background: linear-gradient(#8199ad, #5a7892); }
+.gm-office-counter { position: absolute; z-index: 2; inset: 50px 0 auto; height: 10px; border-radius: 4px; background: linear-gradient(#4c6c87 0 38%, #2e4a64 38%); }
+.gm-office-desk { position: absolute; z-index: 1; inset: 57px 8px 7px; border: 2px solid #2c4b66; border-radius: 0 0 6px 6px; background: linear-gradient(110deg, #557d9f, #385d7d 70%); box-shadow: inset 0 5px 0 #26425a47; }
+.gm-office-desk::before { content: ""; position: absolute; inset: 9px 11px 8px; border: 1px solid #bad2e766; border-radius: 3px; }
+.gm-office-desk::after { content: ""; position: absolute; top: 16px; left: 17%; width: 34px; height: 12px; border: 1px solid #e4cf9a; border-radius: 2px; background: linear-gradient(#ddc280, #ad9056); box-shadow: 0 1px 2px #1e354c66; }
 .tool-group .tool-art.gm-tool-illustration--payouts { background: radial-gradient(ellipse at center, #fffcf4, #f1e6ce); }
 .gm-tool-illustration--payouts .gm-tool-symbol { display: flex; gap: 8px; align-items: end; padding: 0 7px 8px; border-bottom: 3px solid #805c25; }
 .gm-tool-illustration--payouts .gm-tool-symbol span { display: block; width: 36px; height: 37px; border: 2px solid #805c25; border-radius: 50% / 6px; background: repeating-linear-gradient(0deg, #e3ac52 0 8px, #a37122 8px 10px); box-shadow: 2px 3px 0 #805c2529; position: relative; }
