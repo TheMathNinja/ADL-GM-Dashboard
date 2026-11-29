@@ -164,7 +164,6 @@ function activateWeek12LiveOutlook(){
         teams.forEach((t,i)=>{if(t.ranks)t.ranks[key]={rank:1+values.filter(x=>x>values[i]).length,tied:values.filter(x=>x===values[i]).length>1};});
       }
       status.replaceChildren(dot,'Live');
-      live.textContent='Week 12 Outlook '+String.fromCodePoint(9679)+' Live';
       status.title='Updated '+new Date(updated).toLocaleString();
       render();
     } catch {}
