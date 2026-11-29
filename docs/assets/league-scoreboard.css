@@ -187,12 +187,12 @@
 #bonus-design .gm-live-h2h-board{display:grid;gap:8px;align-items:center}
 #bonus-design .gm-live-h2h-card{min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:8px;align-items:center}
 #bonus-design .gm-live-h2h-card img{grid-column:1;grid-row:1/4;width:30px;height:30px;object-fit:contain}
-#bonus-design .gm-live-h2h-name{grid-column:2;font-size:11px;font-weight:600;line-height:1.3;white-space:normal;overflow-wrap:anywhere;color:var(--gm-text)}
+#bonus-design .gm-live-h2h-name,#bonus-design .gm-live-h2h-record{grid-column:2;font-size:11px;font-weight:600;line-height:1.3;white-space:normal;overflow-wrap:anywhere;color:var(--gm-text)}
 #bonus-design .gm-live-h2h-score{grid-column:2;font-size:22px;font-weight:750;line-height:1.25;color:var(--gm-text)}
 #bonus-design .gm-live-h2h-proj{grid-column:2;font-size:10px;font-style:italic;color:var(--gm-muted);margin-top:1px}
 #bonus-design .gm-live-h2h-card:last-child{grid-template-columns:minmax(0,1fr) 30px;text-align:right}
 #bonus-design .gm-live-h2h-card:last-child img{grid-column:2}
-#bonus-design .gm-live-h2h-card:last-child .gm-live-h2h-name,#bonus-design .gm-live-h2h-card:last-child .gm-live-h2h-score,#bonus-design .gm-live-h2h-card:last-child .gm-live-h2h-proj{grid-column:1}
+#bonus-design .gm-live-h2h-card:last-child .gm-live-h2h-name,#bonus-design .gm-live-h2h-card:last-child .gm-live-h2h-record,#bonus-design .gm-live-h2h-card:last-child .gm-live-h2h-score,#bonus-design .gm-live-h2h-card:last-child .gm-live-h2h-proj{grid-column:1}
 #bonus-design .gm-live-h2h-versus{font-size:10px;color:var(--gm-muted);text-align:center}
 #bonus-design .gm-live-lineup-context{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-bottom:7px;border-bottom:1px solid var(--gm-line);font-size:10px;color:var(--gm-muted)}
 #bonus-design .gm-live-live-key{color:var(--gm-muted)}
@@ -200,7 +200,7 @@
 #bonus-design .gm-live-lineup .gm-live-player-active td{background:light-dark(#e9f6f4,#193f3c);color:light-dark(#11685c,#9be0d3)}
 #bonus-design .gm-live-lineup .gm-live-player-active td:first-child{box-shadow:inset 2px 0 light-dark(#168777,#70c7ba)}
 #bonus-design .gm-live-lineup .gm-live-player-active .gm-live-game-clock{color:inherit}
-@media(max-width:700px){#bonus-design .gm-live-h2h-card{grid-template-columns:24px minmax(0,1fr);column-gap:5px}#bonus-design .gm-live-h2h-card img{width:24px;height:24px}#bonus-design .gm-live-h2h-card:last-child{grid-template-columns:minmax(0,1fr) 24px}#bonus-design .gm-live-h2h-name{font-size:10px}#bonus-design .gm-live-h2h-score{font-size:20px}}
+@media(max-width:700px){#bonus-design .gm-live-h2h-card{grid-template-columns:24px minmax(0,1fr);column-gap:5px}#bonus-design .gm-live-h2h-card img{width:24px;height:24px}#bonus-design .gm-live-h2h-card:last-child{grid-template-columns:minmax(0,1fr) 24px}#bonus-design .gm-live-h2h-name,#bonus-design .gm-live-h2h-record{font-size:10px}#bonus-design .gm-live-h2h-score{font-size:20px}}
 
 
 #bonus-design .gm-live-panel .gm-live-standings>tbody>tr>td,#bonus-design .gm-live-panel .gm-live-standings>tbody>tr>td:first-child{vertical-align:top;padding-top:7px;padding-bottom:4px}
@@ -783,3 +783,6 @@
   #bonus-design #race-view .gm-progress-track { max-width: 100%; }
   #bonus-design #race-view .gm-progress-credit { font-size: 10px; }
 }
+
+#bonus-design .gm-live-h2h-card .gm-live-h2h-record{font-weight:400;color:var(--gm-muted)}
+#bonus-design .gm-live-h2h-score > [data-score-key] + small{display:none}
