@@ -26,3 +26,13 @@ status,_=read('/api/roster')
 if status!=401:
     raise SystemExit('LIVE_GM_CHECK: private roster did not require a GM session')
 print('LIVE_GM_CHECK: all 32 franchises listed, roster requires franchise verification')
+
+request=urllib.request.Request(HOME+'/api/codes',data=b'{"franchise":"0005"}',
+    headers={'OAI-Sites-Authorization':'Bearer '+KEY,'Origin':HOME,'Content-Type':'application/json'},method='POST')
+try:
+    with urllib.request.build_opener(NoRedirect()).open(request,timeout=25) as response:
+        data=json.load(response)
+        print('MAIL_SMOKE: accepted='+str(response.status==200 and bool(data.get('challenge'))))
+except urllib.error.HTTPError as error:
+    print('MAIL_SMOKE: HTTP '+str(error.code))
+    raise SystemExit(1)
