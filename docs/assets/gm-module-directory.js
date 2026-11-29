@@ -23,7 +23,7 @@
   function moduleLink(item) {
     const link = document.createElement('a');
     link.href = item.href ?? (item.tab ? `https://analyticsff.shinyapps.io/adl-ext-calculator/?tool=${item.tab}` : new URL(item.slug + '/', dashboard).href);
-    link.textContent = item.beta ? item.label + ' Beta' : item.label;
+    link.textContent = item.beta ? item.label + ' (Beta)' : item.label;
     if (item.preview) link.title = 'Commissioner preview';
     return link;
   }
