@@ -5,7 +5,7 @@
       { label: 'Compensatory Picks Tracker', tab: 'comp', leagues: ['ADL'], art: 'picks.svg' },
       { label: 'EXT Calculator', tab: 'ext', leagues: ['ADL'], art: 'ext.svg' },
       { label: 'Salary Cap Manager', tab: 'cap', leagues: ['ADL'], art: 'cap.svg' },
-      { label: 'League Office', slug: 'league-office', leagues: ['ADL'], href: 'https://adl-league-office-review.fili-mikey.chatgpt.site', beta: true, art: 'league-office.svg' }
+      { label: 'League Office', slug: 'league-office', leagues: ['ADL'], href: 'https://adl-league-office.fili-mikey.workers.dev', beta: true, art: 'league-office.svg' }
     ] },
     { title: 'Team Tracking', modules: [
       { label: 'Bonus Games', slug: 'bonus-games', art: 'bonus.svg', description: 'Quarterly and All-Season races, projected cutoffs, and each team’s win, tie and loss probabilities.' },
