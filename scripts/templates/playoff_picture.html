@@ -138,6 +138,8 @@ function activateWeek12LiveOutlook(){
   if(!onLivePage)return;
   const status=document.createElement('span');
   status.setAttribute('role','status');
+  const liveStatus=root.querySelector('.adl-status');
+  if(liveStatus)liveStatus.textContent='Waiting for live odds';
   status.className='wm-team-live';
   status.style.cssText='display:inline-flex;align-items:center;gap:3px;margin-left:4px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--gm-live-blue-ink,light-dark(#1765ae,#79baff))';
   const dot=document.createElement('span');
@@ -179,6 +181,15 @@ function activateWeek12LiveOutlook(){
       status.replaceChildren(dot,'Live');
       status.title='Updated '+new Date(updated).toLocaleString();
       liveOddsBadge=status.outerHTML;
+      if(liveStatus){
+        const time=document.createElement('time');
+        time.dateTime=updated;
+        time.textContent='Updated '+new Intl.DateTimeFormat('en-US',{
+          timeZone:'America/New_York',month:'short',day:'numeric',
+          hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'
+        }).format(new Date(updated));
+        liveStatus.replaceChildren(status.cloneNode(true),' ',time);
+      }
       if(winsAvailable)liveWinsBadge=liveOddsBadge;
       const openHover=!popup.hidden&&['wins','odds'].includes(activeTrigger?.dataset.kind)?activeTrigger.dataset:null;
       const expanded=openHover&&popup.querySelector('.adl-detail-expand[aria-expanded="true"]');
