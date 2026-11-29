@@ -541,3 +541,14 @@
 
 #bonus-design .gm-weekly-results{margin-top:9px;padding-top:7px;border-top:1px solid var(--gm-line)}
 
+/* Keep the All-Play button on the same baseline as the other live values. */
+@media (pointer: coarse), (max-width: 600px) {
+  #bonus-design .gm-live-panel .gm-live-standings button[data-live-ap] {
+    min-height: 0;
+    margin: 0;
+  }
+  #bonus-design .gm-live-panel .gm-live-standings td > .gm-live-weekly-apw {
+    margin-top: 0;
+    row-gap: 0;
+  }
+}
