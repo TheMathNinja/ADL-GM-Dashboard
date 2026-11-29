@@ -121,8 +121,8 @@ def game_clock(seconds,game=None):
     period=int(game.get('period',0));state=game.get('state','')
     scores=game.get('scores',[])
     known=len(scores)==2 and all(x is not None for x in scores)
-    # Only an authoritative completed game may become final. Final OT ties are legal.
-    if game.get('completed') and state=='post' and float(game.get('clock',-1))==0 and known and (scores[0]!=scores[1] or period>4):return 0,'Final'
+    # A confirmed final may retain time on a walk-off OT clock. Final OT ties are legal.
+    if game.get('completed') and state=='post' and known and (scores[0]!=scores[1] or period>4):return 0,'Final'
     if period>4 and state=='in':
         remaining=max(0,int(float(game['clock'])))
         if remaining==0:return 0,'Awaiting final status'
@@ -145,7 +145,7 @@ def record_clock_observation(diagnostics, player, raw_seconds, game):
     nfl_game = player.get('nflGame') or player.get('nflTeam') or 'unknown'
     entry = diagnostics['games'].setdefault(nfl_game, dict(
         kickoff=player.get('kickoff'), nflCheckedAt=game.get('scoreboardCheckedAt'),
-        nflState=game.get('state'), nflPeriod=game.get('period'), nflClock=game.get('clock'),
+        nflState=game.get('state'), nflCompleted=game.get('completed'), nflPeriod=game.get('period'), nflClock=game.get('clock'),
         observations={}))
     raw = None if raw_seconds is None else int(raw_seconds)
     chosen = (player['seconds'], player['gameStatus'])
