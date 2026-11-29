@@ -53,3 +53,18 @@ header:is(.gm-mast,.adl-mast,.fafl-mast,.mast) :is(.gm-overline,.adl-overline,.f
  header:is(.gm-mast,.adl-mast,.fafl-mast,.mast):has([data-gm-menu]) > img{width:48px!important;height:59px!important}
  header:is(.gm-mast,.adl-mast,.fafl-mast,.mast):has([data-gm-menu]) h1{font-size:23px!important}
 }
+
+/* Dashboard tool artwork and Beta label. */
+.gm-tool-illustration { display: grid; place-items: center; }
+.gm-tool-illustration--office { color: #235789; background: radial-gradient(ellipse at center, #fff 0, #e8eff6 70%); }
+.gm-tool-illustration--office .gm-tool-symbol { width: 66px; height: 83px; position: relative; border: 3px solid currentColor; border-radius: 9px; background: #fff; box-shadow: 7px 7px 0 #cdddec; }
+.gm-tool-illustration--office .gm-tool-symbol::before { content: ""; position: absolute; width: 38px; height: 13px; inset: -7px 11px auto; border: 3px solid currentColor; border-radius: 5px; background: #e8eff6; }
+.gm-tool-illustration--office .gm-tool-symbol span { position: absolute; inset: 34px 13px auto; height: 18px; border-top: 3px solid currentColor; border-bottom: 3px solid currentColor; opacity: .55; }
+.tool-group .tool-art.gm-tool-illustration--payouts { background: radial-gradient(ellipse at center, #fffcf4, #f1e6ce); }
+.gm-tool-illustration--payouts .gm-tool-symbol { display: flex; gap: 8px; align-items: end; padding: 0 7px 8px; border-bottom: 3px solid #805c25; }
+.gm-tool-illustration--payouts .gm-tool-symbol span { display: block; width: 36px; height: 37px; border: 2px solid #805c25; border-radius: 50% / 6px; background: repeating-linear-gradient(0deg, #e3ac52 0 8px, #a37122 8px 10px); box-shadow: 2px 3px 0 #805c2529; position: relative; }
+.gm-tool-illustration--payouts .gm-tool-symbol span:nth-child(2) { height: 67px; }
+.gm-tool-illustration--payouts .gm-tool-symbol span:nth-child(3) { height: 47px; }
+.gm-tool-illustration--payouts .gm-tool-symbol span::before { content: ""; position: absolute; inset: -1px -2px auto; height: 12px; border: 2px solid #805c25; border-radius: 50%; background: #f8d58c; }
+.gm-tool-beta { display: inline-block; margin-inline-start: .28em; padding: .13em .42em; border-radius: .35rem; background: #fff0f0; color: #8c2026; font-size: .76em; vertical-align: .1em; }
+.gm-tool-preview { display: block; margin-top: .2rem; color: #536475; font-size: .875rem; }

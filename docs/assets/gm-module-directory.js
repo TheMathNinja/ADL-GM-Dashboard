@@ -4,12 +4,13 @@
     { title: 'Team Management', modules: [
       { label: 'Compensatory Picks Tracker', tab: 'comp', leagues: ['ADL'], art: 'picks.svg' },
       { label: 'EXT Calculator', tab: 'ext', leagues: ['ADL'], art: 'ext.svg' },
-      { label: 'Salary Cap Manager', tab: 'cap', leagues: ['ADL'], art: 'cap.svg' }
+      { label: 'Salary Cap Manager', tab: 'cap', leagues: ['ADL'], art: 'cap.svg' },
+      { label: 'League Office', slug: 'league-office', leagues: ['ADL'], href: 'https://adl-league-office-review.fili-mikey.chatgpt.site', beta: true, preview: true, illustration: 'office' }
     ] },
     { title: 'Team Tracking', modules: [
       { label: 'Bonus Games', slug: 'bonus-games', art: 'bonus.svg', description: 'Quarterly and All-Season races, projected cutoffs, and each team’s win, tie and loss probabilities.' },
       { label: 'Gameday', slug: 'gameday', art: 'gameday.svg?v=score-slate-1', description: 'Live scores, projections, and full lineups for every weekly matchup.' },
-      { label: 'Payouts', slug: 'payouts', description: 'Conference award winners, prize amounts and each team’s payout balance.' },
+      { label: 'Payouts', slug: 'payouts', illustration: 'payouts', description: 'Conference award winners, prize amounts and each team’s payout balance.' },
       { label: 'Playoff Picture', slug: 'playoff-picture', art: 'playoff.svg', description: 'Explore the current playoff field, projected wins and each team’s chances of reaching the playoffs, winning its division and earning the #1 seed.' },
       { label: 'Trophy Room', slug: 'trophy-room', art: 'trophy.svg', history: true, description: 'Celebrate FAFL champions, conference honors, prize earnings and all-time GM stats.' }
     ] }
@@ -21,8 +22,9 @@
 
   function moduleLink(item) {
     const link = document.createElement('a');
-    link.href = item.tab ? `https://analyticsff.shinyapps.io/adl-ext-calculator/?tool=${item.tab}` : new URL(item.slug + '/', dashboard).href;
-    link.textContent = item.label;
+    link.href = item.href ?? (item.tab ? `https://analyticsff.shinyapps.io/adl-ext-calculator/?tool=${item.tab}` : new URL(item.slug + '/', dashboard).href);
+    link.textContent = item.beta ? item.label + ' Beta' : item.label;
+    if (item.preview) link.title = 'Commissioner preview';
     return link;
   }
 
@@ -65,6 +67,16 @@
     return image;
   }
 
+  function illustration(item) {
+    const art = element('div', 'tool-art gm-tool-illustration gm-tool-illustration--' + item.illustration);
+    art.setAttribute('aria-hidden', 'true');
+    const symbol = element('div', 'gm-tool-symbol');
+    const marks = item.illustration === 'payouts' ? 3 : 1;
+    for (let i = 0; i < marks; i++) symbol.append(element('span'));
+    art.append(symbol);
+    return art;
+  }
+
   function moduleTile(item, layout, season) {
     const tile = moduleLink(item);
     tile.replaceChildren();
@@ -76,12 +88,15 @@
         tile.append(image);
       }
       tile.append(element('span', 'tag', item.history ? 'LEAGUE HISTORY' : season + ' SEASON'),
-        element('h2', '', item.label));
+        element('h2', '', item.beta ? item.label + ' Beta' : item.label));
+      if (item.preview) tile.append(element('p', '', 'Commissioner preview'));
       if (item.description) tile.append(element('p', '', item.description));
-      tile.append(element('span', 'button', 'Open ' + item.label + ' →'));
+      tile.append(element('span', 'button', 'Open ' + item.label + (item.beta ? ' Beta' : '') + ' →'));
     } else {
       tile.className = 'tool';
-      if (item.art) {
+      if (item.illustration) {
+        tile.append(illustration(item));
+      } else if (item.art) {
         const art = element('div', 'tool-art');
         art.append(artwork(item));
         tile.append(art);
@@ -89,7 +104,15 @@
       const label = element('div', 'tool-label');
       const arrow = element('span', '', '↗');
       arrow.setAttribute('aria-hidden', 'true');
-      label.append(element('h3', '', item.label), arrow);
+      const title = element('h3', '', item.label);
+      if (item.beta) title.append(document.createTextNode(' '), element('span', 'gm-tool-beta', 'Beta'));
+      if (item.preview) {
+        const copy = element('div');
+        copy.append(title, element('small', 'gm-tool-preview', 'Commissioner preview'));
+        label.append(copy, arrow);
+      } else {
+        label.append(title, arrow);
+      }
       tile.append(label);
     }
     return tile;

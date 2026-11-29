@@ -4,7 +4,7 @@
 // Load the directory shared with the hosted EXT Calculator.
 (() => {
   const directory = document.createElement('script');
-  directory.src = 'https://themathninja.github.io/ADL-GM-Dashboard/assets/gm-module-directory.js';
+  directory.src = 'https://themathninja.github.io/ADL-GM-Dashboard/assets/gm-module-directory.js?v=league-office-beta-1';
   directory.dataset.gmDirectoryLeague = 'ADL';
   document.head.append(directory);
 })();
