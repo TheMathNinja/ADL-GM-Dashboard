@@ -366,3 +366,18 @@
 /* Summary ends at the third player-table column (Mins Rem: 36%+12%+24%). */
 @media(min-width:601px){#bonus-design .wm-footer-pairs{width:72%;box-sizing:border-box;column-gap:12px}}
 @media(max-width:600px){#bonus-design .wm-footer-pairs{width:100%}}
+
+/* Both starter lineups share a bottom edge so the Bench headings line up. */
+@supports (grid-template-rows:subgrid){
+  @media(min-width:1051px){
+    #bonus-design .wm-lineups{row-gap:0}
+    #bonus-design .wm-lineups > .wm-lineup{
+      display:grid;
+      grid-row:span 7;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:subgrid;
+      align-items:start;
+    }
+    #bonus-design .wm-lineup > .wm-bench{grid-row:5}
+  }
+}
