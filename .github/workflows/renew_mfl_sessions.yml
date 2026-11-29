@@ -1,66 +1,18 @@
 name: Verify current ADL MFL franchise contacts
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Count franchises with contact emails in the ADL league export
+      - uses: actions/checkout@v6
+      - name: Count ADL franchises with MFL email addresses
         env:
           MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
           MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
           MFL_USER_AGENT: ${{ secrets.MFL_USER_AGENT }}
-        run: |
-          node --input-type=module <<'JS'
-          const endpoint = 'https://api.myfantasyleague.com/2026';
-          const headers = { 'User-Agent': process.env.MFL_USER_AGENT || 'ADL League Office/1.0' };
-          async function verify() {
-            const login = await fetch(endpoint + '/login', {
-              method: 'POST', headers, redirect: 'error', signal: AbortSignal.timeout(18000),
-              body: new URLSearchParams({
-                USERNAME: process.env.MFL_USERNAME.trim(), PASSWORD: process.env.MFL_PASSWORD, XML: '1'
-              })
-            });
-            const xml = await login.text();
-            const raw = xml.match(/MFL_USER_ID="([^"]+)"/)?.[1] ??
-              login.headers.getSetCookie().find(line => line.startsWith('MFL_USER_ID='))?.split(';')[0].slice(12);
-            if (!login.ok || !raw) return 'MFL login did not return a session.';
-            const decoded = decodeURIComponent(raw);
-            const url = endpoint + '/export?TYPE=league&L=60206&JSON=1';
-            let result;
-            for (const value of new Set([encodeURIComponent(decoded), decoded])) {
-              const response = await fetch(url, {
-                headers: { ...headers, Cookie: 'MFL_USER_ID=' + value },
-                redirect: 'error', signal: AbortSignal.timeout(18000), cache: 'no-store'
-              });
-              if (!response.ok) continue;
-              const data = await response.json();
-              if (String(data.league?.id) === '60206') result = data.league;
-              if (result?.franchises?.franchise?.some(f => f.email)) break;
-            }
-            const franchises = result?.franchises?.franchise;
-            if (!Array.isArray(franchises) || franchises.length !== 32 ||
-                new Set(franchises.map(f => f.id)).size !== 32) {
-              return 'MFL did not return all 32 ADL franchise IDs.';
-            }
-            let teams = 0, count = 0;
-            for (const franchise of franchises) {
-              if (!/^\d{4}$/.test(franchise.id)) return 'MFL supplied an unexpected franchise ID.';
-              const entries = [...new Set((franchise.email || '').toLowerCase().split(/[\s,;]+/)
-                .filter(email => email.length <= 254 && /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/i.test(email)))];
-              if (entries.length) teams++;
-              count += entries.length;
-            }
-            console.log('ADL_CONTACT_COVERAGE=' + teams + '/32 ADDRESSES=' + count);
-            return teams === 32 ? '' : 'The API did not supply contacts for every team.';
-          }
-          try {
-            const error = await verify();
-            if (error) { console.error(error); process.exitCode = 1; }
-          } catch {
-            console.error('The authenticated ADL contact verification could not complete.');
-            process.exitCode = 1;
-          }
-          JS
+          CHI_SITE_SERVICE_TOKEN: unused
+        run: python3 scripts/verify_adl_mfl_contact_coverage.py
