@@ -680,3 +680,106 @@
   #bonus-design .gm-live-panel .gm-live-standings .gm-live-weekly-apw { overflow-wrap: normal; }
   #bonus-design .gm-live-panel .gm-live-standings .gm-live-bonus-prob { flex-wrap: wrap; font-size: 11px; }
 }
+
+/* Phone portrait. Keep each team together and let the standings fit the viewport. */
+@media (orientation: portrait) and (max-width: 640px) {
+  #bonus-design[aria-label$="Bonus Games"] .gm-main { padding: 12px 6px; }
+  #bonus-design[aria-label$="Bonus Games"] .gm-context { margin-bottom: 10px; }
+  #bonus-design[aria-label$="Bonus Games"] .gm-controls { margin-bottom: 8px; }
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll,
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel > .gm-scroll {
+    min-width: 0;
+    overflow: visible;
+    padding: 0 5px;
+  }
+  #bonus-design[aria-label$="Bonus Games"] #race-view > .gm-scroll > table,
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-live-standings {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr:not(.gm-outcome-divider),
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr {
+    box-sizing: border-box;
+    margin-bottom: 6px;
+    border: 1px solid var(--gm-line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr > td { border: 0; }
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr:not(.gm-outcome-divider) > td,
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr > td {
+    padding: 5px 4px !important;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr:not(.gm-outcome-divider) > td:nth-child(-n+2),
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr > td:nth-child(-n+2) {
+    border-bottom: 1px solid var(--gm-line);
+  }
+  #bonus-design #race-view > .gm-scroll > table.overview > tbody > tr > td:first-child { grid-column: 1 / -1; }
+  #bonus-design #race-view > .gm-scroll > table.overview > tbody > tr > td:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / 4;
+    border-bottom: 1px solid var(--gm-line);
+  }
+  #bonus-design #race-view > .gm-scroll > table.overview > tbody > tr > td:last-child:not(:first-child) {
+    grid-column: 4 / 7;
+    grid-row: 2;
+    border-bottom: 1px solid var(--gm-line);
+  }
+  #bonus-design #race-view table.overview .gm-progress { width: min(100%, 104px); }
+  #bonus-design #race-view table.overview .gm-progress-track { max-width: 100%; }
+  #bonus-design #race-view .gm-progress-credit { font-size: 11px; }
+  #bonus-design #race-view table .gm-team { min-height: 26px; }
+  #bonus-design #race-view .gm-outcome-divider > td { padding: 3px 0 !important; }
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr {
+    grid-template-columns: repeat(12, minmax(0,1fr));
+  }
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr > td:first-child { grid-column: span 2; }
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr > td:nth-child(2) { grid-column: span 10; }
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr > td:nth-child(n+3) { grid-column: span 3; }
+  #bonus-design .gm-live-panel .gm-live-standings > tbody > tr > td:nth-child(3)::before { content: "All-Play"; }
+  #bonus-design .gm-live-panel .gm-live-standings .gm-live-primary { height: 18px; min-height: 0; }
+  #bonus-design .gm-live-panel .gm-live-standings .gm-live-bonus-prob {
+    font-size: clamp(9px, 2.5vw, 11px);
+    flex-wrap: nowrap;
+  }
+  #bonus-design .gm-live-panel .gm-live-standings .gm-live-small { font-size: 9px; }
+  #bonus-design .gm-live-panel .gm-live-standings .gm-live-meta { padding-left: 0; }
+  #bonus-design .gm-conference-totals table { table-layout: fixed; }
+  #bonus-design .gm-conference-totals tbody > tr { margin-bottom: 4px; }
+  #bonus-design .gm-conference-totals tbody > tr > td::before { margin-bottom: 1px; }
+}
+
+/* Phone landscape has room for a standings table. Live Watch keeps its current layout. */
+@media (orientation: landscape) and (max-width: 1050px) {
+  #bonus-design #race-view > .gm-scroll { overflow: visible; }
+  #bonus-design #race-view > .gm-scroll > table { display: table; table-layout: fixed; min-width: 0; }
+  #bonus-design #race-view > .gm-scroll > table > thead { display: table-header-group; }
+  #bonus-design #race-view > .gm-scroll > table > tbody { display: table-row-group; }
+  #bonus-design #race-view > .gm-scroll > table > thead > tr,
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr:not(.gm-outcome-divider),
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr.gm-outcome-divider { display: table-row; }
+  #bonus-design #race-view > .gm-scroll > table > thead > tr > th,
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr > td {
+    display: table-cell;
+    padding: 4px 3px !important;
+    vertical-align: middle;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+  #bonus-design #race-view > .gm-scroll > table > thead .gm-sort-heading { white-space: normal; line-height: 1.15; }
+  #bonus-design #race-view > .gm-scroll > table > tbody > tr > td::before { display: none; }
+  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:first-child { width: 6% !important; }
+  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:nth-child(2),
+  #bonus-design #race-view > .gm-scroll > table.overview > thead th:first-child { width: 21% !important; }
+  #bonus-design #race-view .gm-team { min-width: 0; white-space: normal; text-align: left; font-size: 11px; }
+  #bonus-design #race-view .gm-team .gm-logo { flex-shrink: 0; width: 21px; height: 21px; }
+  #bonus-design #race-view table .gm-proj-finish { width: auto; }
+  #bonus-design #race-view table.overview .gm-progress { width: 100%; }
+  #bonus-design #race-view .gm-progress-track { max-width: 100%; }
+  #bonus-design #race-view .gm-progress-credit { font-size: 10px; }
+}
