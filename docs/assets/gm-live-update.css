@@ -6,7 +6,7 @@
   color:#263344;color:light-dark(#263344,#edf2f8);
   border-radius:7px;padding:8px 11px;
 }
-.gm-live-update .gm-live-update-dot {
+.gm-live-update .gm-live-update-dot,.gm-live-update .gm-dot.gm-live-update-dot {
   display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;
   background:#2585e6;box-shadow:0 0 0 2px #2585e640,0 0 6px #2585e680;
 }
