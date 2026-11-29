@@ -135,7 +135,7 @@ def run():
     cookie=verified_cookies[sandbox]
     target='https://www46.myfantasyleague.com/2026/import'
     direct=urllib.request.build_opener(NoOfficeRedirect())
-    allowed={'salaries','fcfsWaiver','ir','lineup','tradeProposal','tradeResponse'}
+    allowed={'salaries','fcfsWaiver','ir','lineup','tradeProposal','tradeResponse','taxi_squad'}
     def write(kind, fields):
         if kind not in allowed or any(key in fields for key in ('L','TYPE')):
             raise RuntimeError('Unexpected sandbox mutation')
@@ -276,17 +276,54 @@ def run():
     future={t['id'] for g in many(kickoff) if int(g.get('kickoff','0'))>time.time()+30 for t in many(g.get('team'))}
     if not {'IND','NEP'}<=future:
         raise RuntimeError('One of the fixtures has kicked off')
+
+    from html.parser import HTMLParser
+    class Forms(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.forms=[]
+            self.current=None
+        def handle_starttag(self, tag, attributes):
+            a=dict(attributes)
+            if tag=='form':
+                self.current={'action':a.get('action',''),'method':a.get('method','GET'),'fields':set(),'fixture_choices':[]}
+                self.forms.append(self.current)
+            elif self.current is not None and tag in ('select','input','button','option'):
+                name=a.get('name')
+                if name: self.current['fields'].add(name)
+                if a.get('value') in swaps.values():
+                    self.current['fixture_choices'].append((a['value'],'disabled' in a))
+        def handle_endtag(self,tag):
+            if tag=='form': self.current=None
+    for page in ['add_drop?L=18070&FRANCHISE=0001','csetup?L=18070']:
+        address='https://www46.myfantasyleague.com/2026/'+page
+        req=urllib.request.Request(address,headers={'Cookie':'MFL_USER_ID='+cookie})
+        html=read_with_retry(direct.open,req,10,'MFL 18070 setup page').decode(errors='replace')
+        parser=Forms()
+        parser.feed(html)
+        print('SANDBOX_SCREEN '+page+
+              '; marked as commissioner='+str(bool(re.search(r'(?:Commish|Commissioner) Setup',html,re.I)))+
+              '; fixture choices='+str([entry for form in parser.forms for entry in form['fixture_choices']]))
+        for form in parser.forms:
+            if not re.fullmatch(r'[\w./?&=-]{0,125}',form['action']): continue
+            names=sorted(name for name in form['fields'] if re.fullmatch(r'[a-z0-9_]{1,35}',name,re.I))
+            if any(re.search(r'drop|add|franchise|keep|player',name,re.I) for name in names):
+                print(f"SANDBOX_SCREEN_FORM {form['method']} {form['action']} fields={','.join(names)}")
+        for href,label in re.findall(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',html,re.I|re.S):
+            label=re.sub(r'<[^>]*>',' ',label).strip()
+            if re.fullmatch(r'[\w./?&=-]{1,125}',href) and re.fullmatch(r'(?:Add[/ ]Drop(?:s| Players)?|Load Rosters|Taxi Squad)',label,re.I):
+                print('SANDBOX_SCREEN_LINK '+label+' '+href)
     for team,player in swaps.items():
         baseline=dict(snapshot[team])
         baseline.pop(player)
         original[team]=baseline
         before=int(time.time())
-        result=write('ir',{'FRANCHISE_ID':team,'DROP':player})
+        result=write('taxi_squad',{'FRANCHISE_ID':team,'DROP':player})
         current=all_rosters()[team]
         rows=many(fresh('transactions',{'TRANS_TYPE':'*','DAYS':'2'}).get('transaction'))
         exact=[row for row in rows if row.get('franchise')==team and int(row.get('timestamp') or 0)>=before
                and player in re.findall(r'\d+',str(row.get('dropped') or str(row.get('transaction') or '').partition('|')[2]))]
-        print(f'SANDBOX_EXACT_LOCKED_DROP {team}/{player}: response={result}; removed={player not in current}; drop records={len(exact)}; roster restored={current==baseline}')
+        print(f'SANDBOX_TAXI_LOCKED_DROP {team}/{player}: response={result}; removed={player not in current}; drop records={len(exact)}; roster restored={current==baseline}')
     clean=all_rosters()
     print('SANDBOX_ORIGINAL_ROSTERS_RESTORED: '+str(all(clean[team]==baseline for team,baseline in original.items())))
     print('SANDBOX TARGET ID VERIFIED: 18070')
