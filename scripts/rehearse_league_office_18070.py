@@ -223,54 +223,38 @@ def run():
                    and int(row.get('timestamp') or 0)>=since and pid in re.findall(r'\d+',row.get('transaction') or '')
                    for row in events)
 
+
     original_roster=roster()
-    original_free=free_agent()
-    schedule=fresh('nflSchedule',{'W':'12'},public=True)
-    kickoff=next((int(game['kickoff']) for game in many(schedule.get('matchup'))
-                  if any(team.get('id')=='JAC' for team in many(game.get('team')))),0)
-    injury=next((row.get('status') for row in many(fresh('injuries',public=True).get('injury')) if row.get('id')==pid),None)
-    home=read_with_retry(opener.open,'https://www46.myfantasyleague.com/2026/home/18070',12,'MFL sandbox home').decode(errors='replace')
-    locks=read_with_retry(opener.open,'https://www46.myfantasyleague.com/2026/locked_players?L=18070',12,'MFL sandbox locks').decode(errors='replace')
-    auction=re.search(r'<table[^>]+id="curr_auctions"[^>]*>(.*?)</table>',home,flags=re.S|re.I)
-    if (pid in original_roster or not original_free or len(original_roster)>=int(league['rosterSize'])
-            or not 0<kickoff-time.time()<=86400 or injury in ('O','I','IR','S','H')
-            or not auction or 'Locked Players' not in locks or re.search(r'\bP='+pid+r'\b',locks)
-            or re.search(r'\bP='+pid+r'\b',auction.group(1))):
-        raise RuntimeError('Sandbox Emergency Add could not verify a safe test fixture')
+    player=original_roster.get(pid)
+    if not player:
+        print('SANDBOX_CLEANUP: test player is already off the roster')
+        return
+    if len(original_roster)!=41 or Decimal(player.get('salary') or '0')!=Decimal('2.10') or player.get('contractYear')!='1' or player.get('contractInfo')!='2026 UFA':
+        raise RuntimeError('Sandbox roster no longer matches only the known test fixture')
+    if not has_tx({'FREE_AGENT','WAIVER','BBID_WAIVER'},int(time.time())-3600):
+        raise RuntimeError('Sandbox add transaction could not be verified')
     since=int(time.time())
-    signed=False
-    try:
-        result=write('fcfsWaiver',{'FRANCHISE_ID':franchise,'ADD':pid})
-        added=pid in roster()
-        print('SANDBOX_ADD: response='+result+'; roster read-back='+str(added))
-        if not added: return
-        print('SANDBOX_ADD_LEDGER: '+str(has_tx({'FREE_AGENT','WAIVER','BBID_WAIVER'},since)))
-        signed_request=replace_contract(unit,pid,(Decimal('2.10'),1,'2026 UFA'))
-        current=roster().get(pid,{})
-        signed=(Decimal(current.get('salary') or '0')==Decimal('2.10')
-                    and current.get('contractYear')=='1' and current.get('contractInfo')=='2026 UFA')
-        print('SANDBOX_EMERGENCY_CONTRACT: response='+signed_request+'; exact read-back='+str(signed))
-    finally:
-        if pid in roster():
-            drop=write('ir',{'FRANCHISE_ID':franchise,'DROP':pid})
-            removed=pid not in roster()
-            print('SANDBOX_DROP: response='+drop+'; roster read-back='+str(removed))
-            if not removed:
-                raise RuntimeError('Sandbox fixture cleanup requires manual review')
-            print('SANDBOX_DROP_LEDGER: '+str(has_tx({'FREE_AGENT','WAIVER','BBID_WAIVER','IR'},since)))
-        if free_agent()!=original_free:
-            root=ET.Element('salaries')
-            section=ET.SubElement(root,'leagueUnit',{'unit':unit})
-            ET.SubElement(section,'player',{'id':pid,'salary':original_free.get('salary',''),
-                                            'contractYear':original_free.get('contractYear',''),
-                                            'contractInfo':original_free.get('contractInfo','')})
-            restore=write('salaries',{'APPEND':'1','DATA':ET.tostring(root,encoding='unicode')})
-            print('SANDBOX_FREE_AGENT_VALUES_RESTORE: response='+restore)
-        print('SANDBOX_ROSTER_BASELINE: '+str(roster()==original_roster))
-        current_free=free_agent()
-        fields=('salary','contractYear','contractInfo')
-        print('SANDBOX_FREE_AGENT_BASELINE: '+str(bool(current_free) and
-              all(current_free.get(k,'')==original_free.get(k,'') for k in fields)))
+    result=write('fcfsWaiver',{'FRANCHISE_ID':franchise,'DROP':pid})
+    updated=roster()
+    original_roster.pop(pid)
+    print('SANDBOX_CLEANUP: response='+result+'; roster restored='+str(updated==original_roster))
+    if updated!=original_roster:
+        raise RuntimeError('Sandbox fixture cleanup requires manual review')
+    events=many(fresh('transactions',{'TRANS_TYPE':'*','DAYS':'2'}).get('transaction'))
+    drops=[row for row in events if row.get('franchise')==franchise and int(row.get('timestamp') or 0)>=since
+           and pid in re.findall(r'\d+',row.get('dropped') or str(row.get('transaction') or '').partition('|')[2])]
+    print('SANDBOX_CLEANUP_DROP_EVENT: '+str(len(drops)==1))
+    free=free_agent()
+    prior={'salary':'','contractYear':'1','contractInfo':'2025 UFA'}
+    def restored(row):
+        return bool(row) and all(row.get(key,'')==value for key,value in prior.items())
+    if free and not restored(free):
+        root=ET.Element('salaries')
+        section=ET.SubElement(root,'leagueUnit',{'unit':unit})
+        ET.SubElement(section,'player',{'id':pid,**prior})
+        reverted=write('salaries',{'APPEND':'1','DATA':ET.tostring(root,encoding='unicode')})
+        print('SANDBOX_FREE_AGENT_RESTORE: response='+reverted)
+    print('SANDBOX_FREE_AGENT_BASELINE: '+str(restored(free_agent())))
     print('SANDBOX TARGET ID VERIFIED: 18070')
 
 
