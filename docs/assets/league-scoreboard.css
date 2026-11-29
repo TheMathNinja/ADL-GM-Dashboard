@@ -773,9 +773,10 @@
   }
   #bonus-design #race-view > .gm-scroll > table > thead .gm-sort-heading { white-space: normal; line-height: 1.15; }
   #bonus-design #race-view > .gm-scroll > table > tbody > tr > td::before { display: none; }
-  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:first-child { width: 6% !important; }
-  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:nth-child(2),
+  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:first-child { width: 4% !important; }
+  #bonus-design #race-view > .gm-scroll > table:not(.overview) > thead th:nth-child(2) { width: 23% !important; }
   #bonus-design #race-view > .gm-scroll > table.overview > thead th:first-child { width: 21% !important; }
+  #bonus-design #race-view > .gm-scroll > table:not(.overview) > tbody > tr:not(.gm-outcome-divider) > td:nth-child(2) { text-align: left; padding-left: 1px !important; }
   #bonus-design #race-view .gm-team { min-width: 0; white-space: normal; text-align: left; font-size: 11px; }
   #bonus-design #race-view .gm-team .gm-logo { flex-shrink: 0; width: 21px; height: 21px; }
   #bonus-design #race-view table .gm-proj-finish { width: auto; }
@@ -794,4 +795,10 @@
 @media(max-width:700px){
   #bonus-design .gm-live-lineup .wm-lineup-status,
   #bonus-design .gm-live-lineup .wm-lineup-submitted{font-size:10px}
+}
+
+@media (orientation:landscape) and (min-width:641px) and (max-width:1050px){
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings col:first-child{width:3.5%!important}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings col:nth-child(2){width:36.5%!important}
+  #bonus-design[aria-label$="Bonus Games"] .gm-live-standings > tbody > tr > td:nth-child(2){padding-left:1px}
 }
