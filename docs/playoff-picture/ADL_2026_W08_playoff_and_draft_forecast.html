@@ -699,7 +699,7 @@ AABJRU5ErkJggg==" alt="ADL shield">  <div><div class="adl-overline">ADL GM Dashb
  return g[key]!=null&&Number.isFinite(Number(g[key]))?Number(g[key]):null;
 }
 function weeklyScoresMarkup(t){
- const keys=[['offensePoints','Off','Offensive points'],['defensePoints','Def','Defensive points'],['points','Tot','Total points'],['potentialPoints','Pot','Potential points'],['efficiency','Eff','Efficiency']];
+ const keys=[['offensePoints','Off','Offensive points'],['defensePoints','Def','Defensive points'],['points','Tot','Total points'],['potentialPoints','Pot*','Potential Points*'],['efficiency','Eff','Efficiency']];
  const cell=(g,key)=>{const value=weeklyScoreValue(g,key);if(value==null)return '<span class="adl-weekly-score">&mdash;</span>';
   const values=Object.values(data).flat().map(x=>weeklyScoreValue((x.actualDetails?.weeks||[]).find(w=>Number(w.week)===Number(g.week)),key)).filter(x=>x!=null).map(x=>Math.round(x*1e6)),v=Math.round(value*1e6),rank=1+values.filter(x=>x>v).length,tied=values.filter(x=>x===v).length>1,rankLabel=(tied?'T-':'')+ordinal(rank);
   return `<span class="adl-weekly-score" style="color:${rankInk(rank)}" title="${value.toFixed(1)}${key==='efficiency'?'%':''}; Rank ${rankLabel}"><strong>${value.toFixed(1)}${key==='efficiency'?'%':''}</strong><small>(${tied?'T-':''}${rank})</small></span>`;
