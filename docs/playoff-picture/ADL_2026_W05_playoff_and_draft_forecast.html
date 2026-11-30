@@ -909,7 +909,7 @@ AABJRU5ErkJggg==" alt="ADL shield">
     <div class="adl-scroll"><table aria-label="Conference playoff picture and draft forecast"><thead id="adl-head"></thead><tbody id="adl-rows"></tbody></table></div>
     <div class="adl-legend" style="padding:14px 18px;gap:16px"><span>Clinch status: b · #1 Seed</span><span>d · Division</span><span>p · Playoffs</span><span>e · Eliminated</span></div>
   </section>
-  <footer class="adl-foot"><span>12,000 simulations <span aria-hidden="true">·</span> 2021–2025 training data</span><span>Updated 2026-10-12 01:43:36 EDT</span></footer><div class="adl-foot"><a href="ADL_2026_W05_full_dataframe.html">Full weekly data</a></div>
+  <footer class="adl-foot"><span>12,000 simulations <span aria-hidden="true">·</span> 2021–2025 training data</span><span>Updated 2026-10-12 01:43:36 EDT</span><small style="color:inherit">* Potential Points and related figures may differ from MFL while its scoring issue remains unresolved.</small></footer><div class="adl-foot"><a href="ADL_2026_W05_full_dataframe.html">Full weekly data</a></div>
 </main>
 <div class="adl-popup" id="adl-ppg-popup" role="tooltip" hidden></div>
 <noscript>Enable JavaScript to view the interactive report, or use the full weekly data link below.</noscript>
@@ -951,7 +951,7 @@ function scoringModelMarkup(t){
  if(!forecast||remaining<=0)return '';
  const expected=x=>(Number(x.projectedPoints)-Number(x.currentPoints))/remaining;
  const value=expected(forecast),values=forecasts.map(expected),rank=1+values.filter(x=>x>value+1e-6).length,tied=values.filter(x=>Math.abs(x-value)<1e-6).length>1;
- const parts=[['Potential PPG',Number(t.pot),t.ranks.pot],['Proj. Remaining PPG',value,{rank,tied}]];
+ const parts=[['Potential PPG*',Number(t.pot),t.ranks.pot],['Proj. Remaining PPG',value,{rank,tied}]];
  return parts.map(([label,value,r])=>`<div class="adl-breakdown-row" style="--rank-ink:${rankInk(r.rank)}"><span class="adl-breakdown-name">${label}</span><strong>${value.toFixed(1)}</strong><span class="adl-rank">${r.tied?'T-':''}${ordinal(r.rank)}</span></div>`).join('');
 }
 function winDetailsMarkup(t){
@@ -1012,7 +1012,7 @@ function popupMarkup(t,kind='ppg'){
   const recordRank=key=>{const v=recordPct(t[key]);if(v===null)return null;const values=Object.values(data).flat().map(x=>recordPct(x[key])).filter(x=>x!==null);return {rank:1+values.filter(x=>x>v).length,tied:values.filter(x=>x===v).length>1};};
   const isRecord=kind==='record',headerRank=recordRank(isRecord?'record':'apRecord');
   const value=isRecord?String(t.record).replace(/^(\d+-\d+)-0$/, '$1'):(100*Number(t.apPct)).toFixed(1)+'%';
-  const parts=isRecord?[['H2H Record','h2hRecord'],['Bonus Games','bonusRecord']]:[['All-Play Record','apRecord'],['Potential All-Play Record','potentialApRecord']];
+  const parts=isRecord?[['H2H Record','h2hRecord'],['Bonus Games','bonusRecord']]:[['All-Play Record','apRecord'],['Potential All-Play Record*','potentialApRecord']];
   return `<div class="adl-popup-top">${featureMarkup(value,isRecord?'Record':'All-Play %',headerRank)}<img class="adl-popup-logo" src="${t.logo}" alt="${t.name}"></div><div class="adl-breakdown-label">Breakdown <span>Rank</span></div>`+parts.map(([label,key])=>{
    const r=recordRank(key);
    return `<div class="adl-breakdown-row" style="grid-template-columns:minmax(0,1fr) 65px 48px;--rank-ink:${r?rankInk(r.rank):'var(--adl-muted)'}"><span class="adl-breakdown-name">${label}</span><strong style="white-space:nowrap">${t[key]}</strong><span class="adl-rank">${r?(r.tied?'T-':'')+ordinal(r.rank):'—'}</span></div>`;
@@ -1024,7 +1024,7 @@ function popupMarkup(t,kind='ppg'){
  const headerRank=rankFor(t,kind==='ppg'?'ppg':kind==='odds'?'odds':'wins');
  const header=`<div class="adl-popup-top">${featureMarkup(value,label,headerRank)}<img class="adl-popup-logo" src="${t.logo}" alt="${t.name}"></div>${kind==='odds'?'<div class="adl-breakdown-label" style="display:grid;grid-template-columns:minmax(0,1fr) 42px 48px;gap:5px"><span>Season Finish</span><span style="text-align:right">Prob</span><span style="text-align:right">Rank</span></div>':'<div class="adl-breakdown-label">Breakdown <span>Rank</span></div>'}`;
  let parts;
- if(kind==='ppg')parts=[['off','Offensive PPG'],['deff','Defensive PPG'],['pot','Potential PPG'],['efficiency','Efficiency']];
+ if(kind==='ppg')parts=[['off','Offensive PPG'],['deff','Defensive PPG'],['pot','Potential PPG*'],['efficiency','Efficiency']];
  else if(kind==='odds')parts=[['div','Division Winner'],['bye','#1 Seed']];
  else parts=[['predPct','Proj. All-Play %'],['playoffSeed','Proj. Playoff Seed'],['remainingSos','Remaining SoS']];
  const breakdown=parts.map(([key,label])=>{if(key==='efficiency'){
@@ -1171,9 +1171,9 @@ function render(){
    const projected=state.draftPicture==='projected';
    if (false) {
      root.querySelector('#adl-draft-description').textContent=projected
-       ? 'Expected draft pick from 12,000 simulations of remaining playoff games. Potential PPG is fixed at Weeks 1–12. Playoff teams sort by elimination round, then All-Play through elimination. Decimal picks are averages, not a single predicted bracket.'
-       : 'Non-playoff picks use Weeks 1–12 Potential Points. Eliminated teams use their elimination round and All-Play through that week. Still-alive teams remain provisional, ordered by current seed; placement games cannot change locked picks.';
-     head.innerHTML='<tr><th>'+(projected?'Expected Pick':'Pick')+'</th><th>Team</th><th>Playoff finish</th><th>All-Play %</th><th>All-Play through</th><th>Regular-season Potential PPG</th></tr>';
+       ? 'Expected draft pick from 12,000 simulations of remaining playoff games. Potential PPG* is fixed at Weeks 1–12. Playoff teams sort by elimination round, then All-Play through elimination. Decimal picks are averages, not a single predicted bracket.'
+       : 'Non-playoff picks use Weeks 1–12 Potential Points*. Eliminated teams use their elimination round and All-Play through that week. Still-alive teams remain provisional, ordered by current seed; placement games cannot change locked picks.';
+     head.innerHTML='<tr><th>'+(projected?'Expected Pick':'Pick')+'</th><th>Team</th><th>Playoff finish</th><th>All-Play %</th><th>All-Play through</th><th>Regular-season Potential PPG*</th></tr>';
      const key=projected?'expectedPick':'currentPick';
      rows.innerHTML=[...draft[state.conference]].sort((a,b)=>a.postseason[key]-b.postseason[key]).map(r=>{
        const p=r.postseason;
@@ -1186,7 +1186,7 @@ function render(){
      ? 'Projected season-end picture using average results from 12,000 simulations.'
      : 'Draft order if the season ended today.';
    const prefix=projected?'projected':'current';
-   head.innerHTML=`<tr><th>Pick</th><th>Team</th><th title="Wins plus half of ties, including Bonus Games">Adj. Wins</th><th>All-Play %</th><th>Division Rank</th><th>Playoff seed</th><th>Potential PPG</th></tr>`;
+   head.innerHTML=`<tr><th>Pick</th><th>Team</th><th title="Wins plus half of ties, including Bonus Games">Adj. Wins</th><th>All-Play %</th><th>Division Rank</th><th>Playoff seed</th><th>Potential PPG*</th></tr>`;
    rows.innerHTML=[...draft[state.conference]].sort((a,b)=>Number(a[pickKey])-Number(b[pickKey])).map((r,i)=>(i===9?`<tr class="adl-cut"><td colspan="7">${projected?'Projected':'Current'} playoff teams</td></tr>`:i===0?`<tr class="adl-cut"><td colspan="7">${projected?'Projected':'Current'} non-playoff teams</td></tr>`:'')+`<tr><td><span class="adl-seed">${r[pickKey]}</span></td><td>${team(r)}</td><td>${forecastMetric(r,projected?'wins':'record',Number(r[prefix+'AdjWins']).toFixed(1))}</td><td>${(Number(r[prefix+'ApPct'])*100).toFixed(1)}%</td><td title="${state.conference} ${r.division}; points scored tiebreaker: ${Number(r[prefix+'Points']).toFixed(1)}">${r.division} #${r[prefix+'DivisionRank']}</td><td>${r[seedKey]==='NA'?'Out':'#'+r[seedKey]}</td><td>${Number(r[potKey]).toFixed(1)}</td></tr>`).join('');
    return;
  }

@@ -1,6 +1,6 @@
 /* Seasonlong views share the weekly source conventions and compact detail panel. */
 let slData=null,slPromise=null,slScoring='native',slMetric='record',slPosition='QB',slTeamPhase='combined',slPlayerPhase='combined';
-const slLabels={record:'Team Record',allplay:'All-Play Win%',total:'Total PPG',offense:'Offensive PPG',defense:'Defensive PPG',potential:'Potential PPG'};
+const slLabels={record:'Team Record',allplay:'All-Play Win%',total:'Total PPG',offense:'Offensive PPG',defense:'Defensive PPG',potential:'Potential PPG*'};
 const slPhases={regular:'Regular Season',playoffs:'Playoffs',combined:'All'};
 const slRecord=r=>`${r.wins}–${r.losses}${r.ties?`–${r.ties}`:''}`;
 const slPercent=n=>(n*100).toFixed(1)+'%';
