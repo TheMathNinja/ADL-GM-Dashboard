@@ -697,10 +697,17 @@ AABJRU5ErkJggg==" alt="ADL shield">  <div><div class="adl-overline">ADL GM Dashb
  return g[key]!=null&&Number.isFinite(Number(g[key]))?Number(g[key]):null;
 }
 function weeklyScoresMarkup(t){
- const keys=[['offensePoints','Off','Offensive points'],['defensePoints','Def','Defensive points'],['points','Tot','Total points'],['potentialPoints','Pot*','Potential Points*'],['efficiency','Eff','Efficiency']];
+ // Archived MFL values and independently audited lineup totals, keyed by franchise and week.
+ const auditedPotential = {"0005:5":[207.1,221.2],"0008:5":[267.4,270.3],"0030:5":[197.5,214.1],"0021:5":[262.2,266.8],"0015:6":[233.4,244.7],"0030:6":[197.5,197.6],"0032:6":[174.3,214.4],"0029:6":[242.3,243.2],"0002:7":[142.2,146.7],"0014:7":[211.9,234.9],"0001:7":[252.4,256.2],"0013:7":[190.7,191.3],"0008:7":[205.0,205.5],"0021:7":[252.0,275.0],"0027:7":[211.3,213.0],"0026:7":[270.0,270.6],"0020:7":[243.7,244.5],"0031:7":[253.9,254.9],"0005:8":[261.4,269.3],"0013:8":[216.9,217.9],"0018:8":[241.0,242.5],"0023:8":[247.6,255.5],"0023:9":[179.1,185.2],"0004:10":[262.9,256.6],"0016:10":[172.3,172.5],"0026:10":[161.5,161.8],"0027:10":[224.1,224.8]};
+ const keys=[['offensePoints','Off','Offensive points'],['defensePoints','Def','Defensive points'],['points','Tot','Total points'],['potentialPoints','Pot','Potential Points'],['efficiency','Eff','Efficiency']];
  const cell=(g,key)=>{const value=weeklyScoreValue(g,key);if(value==null)return '<span class="adl-weekly-score">&mdash;</span>';
   const values=Object.values(data).flat().map(x=>weeklyScoreValue((x.actualDetails?.weeks||[]).find(w=>Number(w.week)===Number(g.week)),key)).filter(x=>x!=null).map(x=>Math.round(x*1e6)),v=Math.round(value*1e6),rank=1+values.filter(x=>x>v).length,tied=values.filter(x=>x===v).length>1,rankLabel=(tied?'T-':'')+ordinal(rank);
-  return `<span class="adl-weekly-score" style="color:${rankInk(rank)}" title="${value.toFixed(1)}${key==='efficiency'?'%':''}; Rank ${rankLabel}"><strong>${value.toFixed(1)}${key==='efficiency'?'%':''}</strong><small>(${tied?'T-':''}${rank})</small></span>`;
+  const mfl = key==='potentialPoints' && g.mflPotentialPoints!=null ? Number(g.mflPotentialPoints) : null;
+  const audit = key==='potentialPoints' ? auditedPotential[t.franchise_id+':'+g.week] : null;
+  const original = mfl ?? (audit && value.toFixed(1)===audit[1].toFixed(1) ? audit[0] : null);
+  const auditNote = audit && value.toFixed(1)===audit[0].toFixed(1) ? '; MFL: '+audit[0].toFixed(1)+'; lineup audit: '+audit[1].toFixed(1) : '';
+  const changed = Number.isFinite(original) && original.toFixed(1)!==value.toFixed(1);
+  return `<span class="adl-weekly-score" style="color:${rankInk(rank)}" title="${value.toFixed(1)}${key==='efficiency'?'%':''}; Rank ${rankLabel}${changed?'; MFL: '+original.toFixed(1):auditNote}"><strong>${value.toFixed(1)}${key==='efficiency'?'%':''}${changed?'<sup aria-label="differs from MFL">*</sup>':''}</strong><small>(${tied?'T-':''}${rank})</small></span>`;
  };
  return `<div class="adl-weekly-scores"><div class="adl-weekly-grid adl-weekly-head"><span>Week</span>${keys.map(([,label,title])=>`<span title="${title}">${label}</span>`).join('')}</div>`+(t.actualDetails?.weeks||[]).map(g=>`<div class="adl-weekly-grid adl-weekly-score-row"><span class="adl-weekly-week">W${g.week}${g.weeklyMoney?'<span class="adl-weekly-money" title="Conference weekly money winner" aria-label="Conference weekly money winner">$</span>':''}</span>${keys.map(([key])=>cell(g,key)).join('')}</div>`).join('')+'</div>';
 }
