@@ -86,7 +86,7 @@
 #adl-playoff-design .adl-popup-top strong{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
 #adl-playoff-design .adl-popup-top>div>span{font-size:11px;color:var(--adl-muted)}
 #adl-playoff-design .adl-popup-top>.adl-popup-feature{display:grid;grid-template-columns:max-content max-content;column-gap:14px;row-gap:1px;align-items:baseline}
-#adl-playoff-design .adl-popup-feature>strong{color:var(--rank-ink)}
+#adl-playoff-design .adl-record-heading>[data-record-elo]{display:block}.adl-record-heading .adl-popup-feature{display:grid;grid-template-columns:max-content max-content;column-gap:6px;row-gap:1px;align-items:baseline}.adl-record-heading .adl-popup-feature>span{font-size:11px;color:var(--adl-muted)}.adl-record-heading .adl-popup-feature>strong{font-size:21px}.adl-popup-feature>strong{color:var(--rank-ink)}
 #adl-playoff-design .adl-popup-feature>b{color:var(--rank-ink);font-size:12px;font-weight:700;letter-spacing:0;white-space:nowrap}
 #adl-playoff-design .adl-popup-feature>small{justify-self:end;color:var(--adl-muted);font-size:11px;font-weight:400}
 #adl-playoff-design .adl-popup-logo{width:32px;height:32px;object-fit:contain;flex-shrink:0}
@@ -1020,7 +1020,7 @@ function popupMarkup(t,kind='ppg'){
   const isRecord=kind==='record',headerRank=recordRank(isRecord?'record':'apRecord');
   const value=isRecord?String(t.record).replace(/^(\d+-\d+)-0$/, '$1'):(100*Number(t.apPct)).toFixed(1)+'%';
   const parts=isRecord?[['H2H Record','h2hRecord'],['Bonus Games','bonusRecord']]:[['All-Play Record','apRecord'],['Potential All-Play Record*','potentialApRecord']];
-  return `<div class="adl-popup-top">${featureMarkup(value,isRecord?'Record':'All-Play %',headerRank)}<img class="adl-popup-logo" src="${t.logo}" alt="${t.name}"></div><div class="adl-breakdown-label">Breakdown <span>Rank</span></div>`+parts.map(([label,key])=>{
+  return `<div class="adl-popup-top${isRecord?' adl-record-heading':''}">${featureMarkup(value,isRecord?'Record':'All-Play %',headerRank)}${isRecord?window.GMPlayoffMetrics.recordElo({prefix:'adl',featureMarkup},t):''}<img class="adl-popup-logo" src="${t.logo}" alt="${t.name}"></div><div class="adl-breakdown-label">Breakdown <span>Rank</span></div>`+parts.map(([label,key])=>{
    const r=recordRank(key);
    return `<div class="adl-breakdown-row" style="grid-template-columns:minmax(0,1fr) 65px 48px;--rank-ink:${r?rankInk(r.rank):'var(--adl-muted)'}"><span class="adl-breakdown-name">${label}</span><strong style="white-space:nowrap">${t[key]}</strong><span class="adl-rank">${r?(r.tied?'T-':'')+ordinal(r.rank):'—'}</span></div>`;
   }).join('')+actualDetailsMarkup(t,kind);

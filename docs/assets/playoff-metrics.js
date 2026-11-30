@@ -28,6 +28,29 @@
   const teams=all(c),value=num(t.predPct),r=rank(teams.map(x=>num(x.predPct)),value),current=num(t.apPct),currentRank=rank(teams.map(x=>num(x.apPct)),current);
   return `<div class="${c.prefix}-popup-top">${c.featureMarkup(value===null?'&mdash;':fixed(value)+'%','Projected All-Play %',r)}<img class="${c.prefix}-popup-logo" src="${t.logo}" alt="${t.name}"></div><div class="${c.prefix}-breakdown-label">Breakdown <span>Rank</span></div>`+row(c,'Current All-Play %',current===null?'&mdash;':fixed(current*100)+'%',currentRank)+row(c,'Projected All-Play %',value===null?'&mdash;':fixed(value)+'%',r);
  }
- global.GMPlayoffMetrics=Object.freeze({version:'20261112-parity-v1',winsSummary,draftPotential,projectedAllPlay});
+ const eloSnapshots=new Map();
+ function recordElo(c,t){
+  const week=1+Math.max(0,...(t.actualDetails?.weeks||[]).map(g=>Number(g.week)));
+  const id=String(t.franchise_id??'');
+  if(!/^\d{4}$/.test(id)||!Number.isInteger(week)||week<1||week>13)return c.featureMarkup('—','Elo',null);
+  const key=c.prefix+'-'+week;
+  if(!eloSnapshots.has(key)){
+   const url='/'+c.prefix.toUpperCase()+'-GM-Dashboard/bonus-games/matchups/week-'+String(week).padStart(2,'0')+'.json';
+   eloSnapshots.set(key,fetch(url).then(r=>r.ok?r.json():null).then(snapshot=>{
+    if(Number(snapshot?.week)!==week||Number(snapshot.season)!==2026)return null;
+    const teams=(snapshot.teams||[]).filter(row=>row.elo!=null&&Number.isFinite(Number(row.elo)));
+    return teams.length===32&&new Set(teams.map(row=>row.id)).size===32?teams:null;
+   }).catch(()=>null));
+  }
+  const marker=key+'-'+id;
+  eloSnapshots.get(key).then(teams=>{
+   const team=teams?.find(row=>String(row.id)===id);
+   if(!team)return;
+   const elo=Number(team.elo),r=rank(teams.map(row=>Number(row.elo)),elo);
+   for(const node of document.querySelectorAll('[data-record-elo="'+marker+'"]'))node.innerHTML=c.featureMarkup(Math.round(elo),'Elo',r);
+  });
+  return '<div data-record-elo="'+marker+'">'+c.featureMarkup('—','Elo',null)+'</div>';
+ }
+ global.GMPlayoffMetrics=Object.freeze({version:'20261112-parity-v1',winsSummary,draftPotential,projectedAllPlay,recordElo});
 })(window);
 
