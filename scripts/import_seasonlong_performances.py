@@ -9,6 +9,7 @@ from pathlib import Path
 from import_top_performances import (arr,export,fetch_json,PlayerReport,POSITIONS,OFFENSE,
     optimize,tenths,scoring_signature,current_playoff_field,rank_ten)
 
+from nfl_teams import mfl_team
 from seasonlong_player_weeks import SeasonPlayerReport,StatusArchive,complete_player_weeks
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -100,7 +101,7 @@ def build(league,cache,history=False,overlay=None):
     status_archive=StatusArchive(cache)
     modes={m:blank() for m in ['native','current']};details={};sources=[];coverage=Counter();adjustments=[]
     season_complete=season_is_complete(season,through,status.get('process'))
-    years=sorted({r['season'] for r in careers if r['season']<season}) if history else [season] if season_complete else []
+    years=sorted({r['season'] for r in careers if r['season']<season}) if history else [season] if through and status.get('process') in ('official','corrections') else []
     for year in years:
         end=min(16 if year<2021 else 17,through if year==season else 99)
         lid=60206 if league=='ADL' else {2014:37677,2015:27312}.get(year,22686)
@@ -177,6 +178,7 @@ def build(league,cache,history=False,overlay=None):
             assert min(official_bonus[fid].values())>=0,(league,year,fid,'Invalid official bonus decomposition')
             modeled=record(e['result'] for e in (bonus['native'] or {}).get(fid,[]))
             if modeled!=official_bonus[fid]:adjustments.append(dict(year=year,franchise=franchise['name'],publishedBonus=official_bonus[fid],standardBonus=modeled))
+        range_data=dict(year=year,leagueId=lid,through=end,modes={m:dict(teams=[],players=[]) for m in modes})
         for mode in modes:
             for phase in PHASES:
                 for fid,franchise in franchises.items():
@@ -194,6 +196,9 @@ def build(league,cache,history=False,overlay=None):
                     adjustment={k:official_bonus[fid][k]-bonus_record[k] for k in bonus_record} if mode=='native' and phase!='playoffs' else dict(wins=0,losses=0,ties=0)
                     combined=add_records(add_records(h2h,bonus_record),adjustment)
                     ap_record={k:sum((r['allplay'] or {}).get(k,0) for r in week_rows) for k in ['wins','losses','ties']}
+                    if phase=='combined':
+                        range_data['modes'][mode]['teams'].append(dict(id=fid,conference=conf,franchise=franchise['name'],gm=franchise['gm'],weeks=week_rows,bonusEvents=bonus_events))
+                    if not history and not season_complete:continue
                     for metric in METRICS:
                         cover=f'{mode}:{phase}:{conf}:{metric}';coverage[cover+':eligible']+=1
                         if metric=='record':
@@ -215,6 +220,16 @@ def build(league,cache,history=False,overlay=None):
                     if pid not in players:continue
                     player=players[pid];pos={'K':'PK','P':'PN'}.get(player.get('position'),player.get('position'))
                     if pos not in POSITIONS or mode=='current' and pos not in supported:continue
+                    if phase=='combined':
+                        week_scores=[None]*end
+                        for w,native in recorded['weeks'].items():
+                            if 1<=w<=end:
+                                value=float(native) if mode=='native' or year==season else points.get((year,w,pid))
+                                week_scores[w-1]=False if value is None else tenths(value)
+                        if any(v is not None for v in week_scores):
+                            labels=report.weekly_labels.get(pid,{})
+                            range_data['modes'][mode]['players'].append([pid,player['name'],pos,mfl_team(player.get('team','')),week_scores,[w for w in range(1,end+1) if labels.get(w)=='B']])
+                    if not history and not season_complete:continue
                     scores=[];missing=False
                     for w,native in recorded['weeks'].items():
                         if w>end or not (w<=12 if phase=='regular' else w>12 if phase=='playoffs' else True):continue
@@ -226,6 +241,10 @@ def build(league,cache,history=False,overlay=None):
                     row=dict(key=f'{year}:{pid}',detail=key,year=year,name=player['name'],position=pos,nflTeam=player.get('team',''),score=value,average=value/len(scores),games=len(scores),partial=False,throughWeek=end)
                     modes[mode]['positions'][phase][pos].append(row)
                     details[key]=dict(kind='season-player',mode=mode,phase=phase,playerId=pid,leagueId=lid,**{k:v for k,v in row.items() if k not in ['key','detail']},weeks=scores,url=f'https://api.myfantasyleague.com/{year}/top?L={lid}&SEARCHTYPE=ADVANCED&START_WEEK={1 if phase!="playoffs" else 13}&END_WEEK={12 if phase=="regular" else end}&POSITION={pos}&COUNT=100&SORT=TOT')
+        path=ROOT/'docs/trophy-room/week-range'/f'{year}.json'
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(json.dumps(range_data,separators=(',',':')),encoding='utf8')
+        if not history and not season_complete:continue
         sources.append(dict(year=year,weekly=weekly_source,schedule=schedule_source,players=players_source,playerReport=dict(file=report_path.name,sha256=hashlib.sha256(report_path.read_bytes()).hexdigest())))
         compact(modes);keep=retained(modes);details={k:details[k] for k in keep}
         for detail in details.values():

@@ -2,6 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..'),dir=path.join(root,'docs/trophy-room');
 const context=vm.createContext({esc:s=>String(s),logo:()=>'',nflTeamCode:s=>s,teamEntry:s=>s,teams:{}});
 const trophy=fs.readFileSync(path.join(dir,'trophy.js'),'utf8');
+vm.runInContext(trophy.split('\n').find(line=>line.startsWith('function performancePlayerName(')),context);
 vm.runInContext(trophy.slice(trophy.indexOf('function rosterMarkup('),trophy.indexOf('function fetchRoster(')),context);
 vm.runInContext(fs.readFileSync(path.join(dir,'seasonlong.js'),'utf8'),context);
 const payload=JSON.parse(fs.readFileSync(path.join(dir,'seasonlong-performances.json')));
