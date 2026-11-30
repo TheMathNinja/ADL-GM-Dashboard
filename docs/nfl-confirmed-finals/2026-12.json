@@ -1,0 +1,23 @@
+{
+  "season": 2026,
+  "week": 12,
+  "games": [
+    {
+      "game": "CLE|LVR",
+      "kickoff": 1796001600,
+      "scoreboard": [
+        {
+          "team": "LVR",
+          "score": 16,
+          "possession": false
+        },
+        {
+          "team": "CLE",
+          "score": 13,
+          "possession": false
+        }
+      ],
+      "source": "https://www.clevelandbrowns.com/game-day/2026/reg-week12/browns-vs-raiders/box-score"
+    }
+  ]
+}
