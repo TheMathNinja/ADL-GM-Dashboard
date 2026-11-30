@@ -202,6 +202,10 @@ function activateWeek12LiveOutlook(){
       status.replaceChildren(dot,'Live');
       status.title='Updated '+new Date(updated).toLocaleString();
       const headingBadge=status.cloneNode(true);
+      headingBadge.style.display='inline';
+      headingBadge.style.lineHeight='inherit';
+      headingBadge.firstElementChild.style.verticalAlign='middle';
+      headingBadge.firstElementChild.style.marginInlineEnd='3px';
       headingBadge.style.fontSize='inherit';
       headingBadge.style.fontFamily='inherit';
       headingBadge.style.fontWeight='inherit';
