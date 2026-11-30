@@ -59,7 +59,14 @@ function seasonlongMarkup(key){
 }
 
 /* Team season details follow the Playoff module's chronological game/result layout. */
-const slFinalRosters=new Map(),slRosterErrors=new Set();
+const slFinalRosters=new Map(),slCurrentRosterScores=new Map(),slRosterErrors=new Set();
+const slRosterNeedsRescore=d=>d.mode==='current'&&d.year!==slData.meta.scoringYear;
+const slRosterRequestKey=d=>d.year+':'+d.mode;
+async function fetchCurrentRosterScores(year){
+ const response=await fetch('current-roster-scores/'+year+'.json',{cache:'no-cache'});
+ if(!response.ok)throw Error('Current roster scores unavailable');
+ return response.json();
+}
 const slOutcome=result=>`<span class="sl-game-result ${result==='W'?'sl-win':result==='L'?'sl-loss':'sl-tie'}">${esc(result||'—')}</span>`;
 const slTeamCode=name=>Object.entries(teams).find(([,value])=>value===teamEntry(name))?.[0]||name;
 const slGamePoints=game=>`${slOutcome(game.result)} <span class="sl-game-score">${game.score==null?'—':game.score.toFixed(1)}–${game.opponentScore==null?'—':game.opponentScore.toFixed(1)}</span>`;
@@ -84,14 +91,26 @@ function slTeamTimeline(d){
 function slFinalRoster(d){
  if(d.phase==='range'&&d.year>slData.meta.completedThroughSeason)return '';
  const season=slFinalRosters.get(d.year),title=d.metric==='offense'?'Final Offensive Roster':d.metric==='defense'?'Final Defensive Roster':'Final Roster';
- if(!season)return `<section class="sl-final-roster"><h3>${title}</h3><p class="performance-popup-context" role="status">${slRosterErrors.has(d.year)?'Final roster could not be loaded. Reopen this performance to try again.':'Loading final roster…'}</p></section>`;
- const markup=rosterMarkup(season,d.franchise,{positions:d.metric==='offense'?['QB','RB','WR','TE','PK','K','PN','P','KR']:d.metric==='defense'?['DT','DE','DL','LB','CB','S','DB']:null,starterStats:d.metric!=='potential'}),table=markup.slice(markup.indexOf('<div class="roster-table-scroll">'));
- return `<section class="sl-final-roster"><h3>${title}</h3>${d.mode==='current'&&d.year!==slData.meta.scoringYear?'<p class="performance-popup-context">Native season statistics</p>':''}${table}</section>`;
+ const current=slRosterNeedsRescore(d),scores=slCurrentRosterScores.get(d.year);
+ if(!season||(current&&!scores))return `<section class="sl-final-roster"><h3>${title}</h3><p class="performance-popup-context" role="status">${slRosterErrors.has(slRosterRequestKey(d))?'Final roster could not be loaded. Reopen this performance to try again.':'Loading final roster…'}</p></section>`;
+ const markup=rosterMarkup(season,d.franchise,{positions:d.metric==='offense'?['QB','RB','WR','TE','PK','K','PN','P','KR']:d.metric==='defense'?['DT','DE','DL','LB','CB','S','DB']:null,starterStats:d.metric!=='potential',scoringStats:current?scores:null}),table=markup.slice(markup.indexOf('<div class="roster-table-scroll">'));
+ return `<section class="sl-final-roster"><h3>${title}</h3><p class="performance-popup-context">Full-season player stats · ${d.mode==='current'?'Current Scoring':'Native Scoring'}${current?' · Reconstructed':''}</p>${table}</section>`;
 }
 async function loadSeasonlongRoster(trigger,key){
- const d=slRangeDetails.get(key)||slData?.details[key];if(!d||d.kind!=='season-team'||(d.phase==='range'&&d.year>slData.meta.completedThroughSeason)||slFinalRosters.has(d.year))return;
- try{slFinalRosters.set(d.year,await fetchRoster(String(d.year)));slRosterErrors.delete(d.year);}
- catch{slRosterErrors.add(d.year);}
+ const d=slRangeDetails.get(key)||slData?.details[key];
+ if(!d||d.kind!=='season-team'||(d.phase==='range'&&d.year>slData.meta.completedThroughSeason))return;
+ const current=slRosterNeedsRescore(d);
+ if(slFinalRosters.has(d.year)&&(!current||slCurrentRosterScores.has(d.year)))return;
+ const requestKey=slRosterRequestKey(d);
+ try{
+  const [roster,scores]=await Promise.all([
+   slFinalRosters.get(d.year)||fetchRoster(String(d.year)),
+   current?(slCurrentRosterScores.get(d.year)||fetchCurrentRosterScores(d.year)):null
+  ]);
+  slFinalRosters.set(d.year,roster);
+  if(scores)slCurrentRosterScores.set(d.year,scores);
+  slRosterErrors.delete(requestKey);
+ }catch{slRosterErrors.add(requestKey);}
  if(lineupTrigger===trigger&&!lineupPanel.hidden){const scroll=lineupPanel.scrollTop;lineupPanel.innerHTML=seasonlongMarkup(key);placeLineups();lineupPanel.scrollTop=scroll;}
 }
 function seasonlongTeamMarkup(d,scoring,value){

@@ -12,7 +12,8 @@ for(const mode of ['native','current'])for(const phase of ['regular','playoffs',
  const row=payload.modes[mode].teams[phase][conf][metric][0];if(!row)continue;
  const d=payload.details[row.detail],roster=JSON.parse(fs.readFileSync(path.join(dir,'rosters',d.year+'.json')));
  context.d=d;context.roster=roster;
- vm.runInContext('slFinalRosters.set(d.year,roster)',context);
+ context.currentScores=JSON.parse(fs.readFileSync(path.join(dir,'current-roster-scores',d.year+'.json')));
+ vm.runInContext('slFinalRosters.set(d.year,roster);slCurrentRosterScores.set(d.year,currentScores)',context);
  const html=vm.runInContext("seasonlongTeamMarkup(d,'test',d.score.toFixed(2))",context);
  const timeline=vm.runInContext('slTeamTimeline(d)',context);
  if(metric==='record'){
