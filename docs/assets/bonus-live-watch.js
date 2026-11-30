@@ -207,8 +207,8 @@
   const r=await fetcher('https://mfl-live-refresh.dreamytang7.chatgpt.site/live?'+new URLSearchParams({league:base.league,week:String(base.week),refresh:String(Date.now())}),{cache:'no-store',signal:AbortSignal.timeout(35000)}),fresh=await r.json();if(!r.ok)throw Error(fresh.error||'Fresh MFL scrape unavailable');return applyMflRefresh(base,fresh);
  }
 
- function applyConfirmedNflFinals(data,events,contract){
-  const verified=new Map(),teams=new Set(contract.teams);
+ function applyConfirmedNflFinals(data,events,contract,recorded=[]){
+  const verified=new Map(recorded.map(game=>[game.game,game])),teams=new Set(contract?.teams||[]);
   for(const event of events){
    if(Number(event.season?.year)!==data.season||Number(event.week?.number)!==data.week)continue;
    for(const competition of event.competitions||[]){
@@ -228,7 +228,7 @@
   }
   if(!verified.size)return data;
   const finish=player=>{
-   if(!player.gameStatus?.startsWith('Awaiting'))return player;
+   if(player.gameStatus==='Final'||player.gameStatus==='Bye')return player;
    const game=verified.get(player.nflGame);
    if(!game||!Number.isFinite(player.kickoff)||Math.abs(player.kickoff-game.kickoff)>3600)return player;
    return {...player,gameStatus:'Final',seconds:0,projectionSeconds:0,nflGamePhase:'final',unitOnField:false,nflScoreboard:game.scoreboard};
@@ -263,25 +263,29 @@
   note('Gameday opened',snapshot,snapshot?'Restored tab snapshot':'No saved snapshot');
  }
 
- let nflTeamContract, nflFinalFeed;
+ let nflTeamContract, nflFinalFeed, recordedNflFinals;
  async function reconcileNflFinals(data){
-  if(!data.teams?.some(t=>[...(t.starters||[]),...(t.bench||[])].some(p=>p.gameStatus?.startsWith('Awaiting')&&p.nflGame)))return data;
+  const now=Date.now(),stale=now-Date.parse(data.fetchedAt)>90000;
+  if(!data.teams?.some(t=>[...(t.starters||[]),...(t.bench||[])].some(p=>p.nflGame&&(p.gameStatus?.startsWith('Awaiting')||(stale&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&p.kickoff>0&&p.kickoff*1000<=now)))))return data;
   const get=async url=>{
    const response=await fetch(url,{signal:AbortSignal.timeout(4500)});
    if(!response.ok)throw Error('NFL final lookup unavailable');
    return response.json();
   };
-  const key=data.season+':'+data.week,now=Date.now();
+  const key=data.season+':'+data.week;
+  if(!recordedNflFinals||recordedNflFinals.key!==key){
+   const path='../nfl-confirmed-finals/'+data.season+'-'+data.week+'.json';
+   recordedNflFinals={key,request:get(path).then(report=>report.season===data.season&&report.week===data.week&&Array.isArray(report.games)?report.games:[]).catch(()=>[])};
+  }
   if(!nflFinalFeed||nflFinalFeed.key!==key||now-nflFinalFeed.at>=60000){
    nflFinalFeed={key,at:now,request:get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+data.season+'&week='+data.week+'&seasontype=2')};
   }
   nflTeamContract??=get('https://raw.githubusercontent.com/TheMathNinja/'+DATA.league+'-GM-Dashboard/main/config/nfl_teams.json').catch(error=>{
    nflTeamContract=null;throw error;
   });
-  try{
-   const [feed,contract]=await Promise.all([nflFinalFeed.request,nflTeamContract]);
-   return applyConfirmedNflFinals(data,feed.events||[],contract);
-  }catch(error){note('NFL final lookup failed',data,error.name);return data;}
+  const [feed,contract,recorded]=await Promise.allSettled([nflFinalFeed.request,nflTeamContract,recordedNflFinals.request]);
+  if(feed.status==='rejected'||contract.status==='rejected')note('NFL final lookup failed',data,'Retaining verified final records');
+  return applyConfirmedNflFinals(data,contract.value?feed.value?.events||[]:[],contract.value,recorded.value||[]);
  }
  async function acceptSnapshot(data){
   snapshot=await reconcileNflFinals(data);
@@ -619,7 +623,7 @@ function teamStatRows(team,week){
     // the public contents API only when that copy is stale or moves backward.
     note('Requesting alternate snapshot',data,stalledKickoff(data)?'Pregame clock after kickoff':'Snapshot timestamp');
     try{const latest=await fetch(`https://api.github.com/repos/TheMathNinja/${DATA.league}-GM-Dashboard/contents/live.json?ref=live-bonus-watch&check=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(15000)});if(!latest.ok){note('Alternate snapshot HTTP error',null,String(latest.status));throw Error('Newest score check unavailable');}let candidate=await latest.json();if(candidate.encoding==='base64'&&candidate.content)candidate=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(candidate.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));note('Alternate snapshot received',candidate);if(Date.parse(candidate.fetchedAt)>=Date.parse(data.fetchedAt))data=candidate;else note('Alternate snapshot skipped',candidate,'Older than published snapshot');}catch(e){note('Alternate check failed',null,e.name);error=String(e.message||e)}
-   }if(data.league!==DATA.league||data.season!==DATA.season){note('Snapshot rejected',data,'Wrong league or season');throw Error('Wrong scoring season');}const races=bonusView(data);if(!races){note('Snapshot rejected',data,'Completed Bonus standings unavailable');throw Error('Completed Bonus standings unavailable');}standings(races);standings(races,true);standings(races,false,true);standings(races,true,true);const unchanged=snapshot&&JSON.stringify(snapshot.teams)===JSON.stringify(data.teams)&&JSON.stringify(snapshot.completed)===JSON.stringify(data.completed);if(snapshot?.forecastsPending&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot skipped',data,'Keeping newer manual refresh');refreshNotice='Lineups and scores are fresh · waiting for updated model forecasts';return;}if(full&&snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))data=snapshot;if(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot rejected',data,'Older than latest accepted snapshot');throw Error('Older live snapshot received');}if(full){data=await readMflRefresh(data);error='';}await acceptSnapshot(data);if(full)refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(data.fetchedAt));else if(force)refreshNotice='Loaded published MFL snapshot from '+stamp.format(new Date(data.fetchedAt))}catch(e){note('Refresh failed',null,e.name);error=String(e.message||e)}finally{busy=false;draw();announce()}
+   }if(data.league!==DATA.league||data.season!==DATA.season){note('Snapshot rejected',data,'Wrong league or season');throw Error('Wrong scoring season');}const races=bonusView(data);if(!races){note('Snapshot rejected',data,'Completed Bonus standings unavailable');throw Error('Completed Bonus standings unavailable');}standings(races);standings(races,true);standings(races,false,true);standings(races,true,true);const unchanged=snapshot&&JSON.stringify(snapshot.teams)===JSON.stringify(data.teams)&&JSON.stringify(snapshot.completed)===JSON.stringify(data.completed);if(snapshot?.forecastsPending&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot skipped',data,'Keeping newer manual refresh');refreshNotice='Lineups and scores are fresh · waiting for updated model forecasts';return;}if(full&&snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))data=snapshot;if(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot rejected',data,'Older than latest accepted snapshot');throw Error('Older live snapshot received');}if(full){data=await readMflRefresh(data);error='';}await acceptSnapshot(data);if(full)refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(data.fetchedAt));else if(force)refreshNotice='Loaded published MFL snapshot from '+stamp.format(new Date(data.fetchedAt))}catch(e){note('Refresh failed',null,e.name);error=String(e.message||e);}finally{if(snapshot)snapshot=await reconcileNflFinals(snapshot).catch(()=>snapshot);busy=false;draw();announce()}
  }
  function renderLive(){draw();if(!snapshot)refresh(true);else refresh(false)}
  window.BonusLiveWatch={render:renderLive,leave,refresh,paintStatus,getSnapshot:()=>snapshot,getBusy:()=>busy,note,overlayIssue,inWindow:watchActive};
