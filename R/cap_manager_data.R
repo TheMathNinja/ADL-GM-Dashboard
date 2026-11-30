@@ -104,7 +104,7 @@ cap_fetch_data <- function(season, players, workbook=NULL) {
       match_row <- players[players$conference==conference & players$player_id==p$id,,drop=FALSE]
       data.frame(franchise=code, conference=conference, player_id=p$id,
         player=if(nrow(match_row)) match_row$player[[1]] else paste("MFL player",p$id),
-        prev_salary=as.numeric(p$salary), prev_years=as.numeric(p$contractYear),
+        prev_salary=suppressWarnings(as.numeric(p$salary %||% NA_character_)), prev_years=as.numeric(p$contractYear),
         contract=p$contractInfo %||% "", roster_status=p$status,
         injury=if (p$id %in% names(injury_names)) unname(injury_names[p$id]) else "")
     }))
@@ -112,6 +112,12 @@ cap_fetch_data <- function(season, players, workbook=NULL) {
   roster <- dplyr::bind_rows(rows)
   if (anyNA(roster$franchise) || !setequal(unique(roster$franchise), sheet$teams$franchise) ||
       anyDuplicated(roster[c("conference","player_id")])) stop("MFL roster coverage does not match Contract Admin.")
+  invalid <- roster[!is.finite(roster$prev_salary) | roster$prev_salary <= 0, , drop=FALSE]
+  if (nrow(invalid)) {
+    label <- paste(invalid$franchise, invalid$player)
+    stop(errorCondition(paste("MFL salary needs commissioner review:", paste(label, collapse="; ")),
+                        class="cap_roster_salary_pending"))
+  }
   sheet$teams$adjustment <- vapply(sheet$teams$franchise, function(code) {
     id <- names(franchise_names)[franchise_names==code]
     amounts <- vapply(Filter(function(x) x$franchise_id %in% id, adjustments),
