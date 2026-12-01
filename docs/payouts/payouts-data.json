@@ -1,7 +1,7 @@
 {
   "league": "ADL",
   "season": 2026,
-  "throughWeek": 11,
+  "throughWeek": 12,
   "awards": [
     {
       "period": "Week 1",
@@ -425,44 +425,92 @@
     },
     {
       "period": "Week 12",
-      "settled": false,
+      "settled": true,
       "winners": [
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        []
+        [
+          "ARI"
+        ],
+        [
+          "DET"
+        ],
+        [
+          "PHI"
+        ],
+        [
+          "ARI"
+        ],
+        [
+          "LVR"
+        ],
+        [
+          "LVR"
+        ],
+        [
+          "MIA"
+        ],
+        [
+          "LVR"
+        ]
       ]
     },
     {
       "period": "Q4 Cumulative",
-      "settled": false,
+      "settled": true,
       "winners": [
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        []
+        [
+          "CHI"
+        ],
+        [
+          "SFO"
+        ],
+        [
+          "CHI"
+        ],
+        [
+          "CHI"
+        ],
+        [
+          "LVR"
+        ],
+        [
+          "BUF"
+        ],
+        [
+          "JAC"
+        ],
+        [
+          "BUF"
+        ]
       ]
     },
     {
       "period": "Regular Season ($)",
-      "settled": false,
+      "settled": true,
       "winners": [
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        []
+        [
+          "CHI"
+        ],
+        [
+          "SFO"
+        ],
+        [
+          "CHI"
+        ],
+        [
+          "CHI"
+        ],
+        [
+          "LVR"
+        ],
+        [
+          "BUF"
+        ],
+        [
+          "BAL"
+        ],
+        [
+          "BUF"
+        ]
       ]
     },
     {
@@ -650,7 +698,7 @@
       "group": "Postseason",
       "recipients": {
         "NFC": [
-          "LAR"
+          "PHI"
         ],
         "AFC": [
           "BUF"
@@ -665,7 +713,7 @@
       "group": "Postseason",
       "recipients": {
         "NFC": [
-          "WAS"
+          "LAR"
         ],
         "AFC": [
           "BAL"
@@ -679,10 +727,14 @@
       "scope": "conference",
       "group": "Postseason",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "SFO"
+        ],
+        "AFC": [
+          "MIA"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Playoff Participant 5",
@@ -690,10 +742,14 @@
       "scope": "conference",
       "group": "Postseason",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "WAS"
+        ],
+        "AFC": [
+          "JAC"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Playoff Participant 6",
@@ -701,10 +757,14 @@
       "scope": "conference",
       "group": "Postseason",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "NOS"
+        ],
+        "AFC": [
+          "HOU"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Playoff Participant 7",
@@ -712,10 +772,14 @@
       "scope": "conference",
       "group": "Postseason",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "DAL"
+        ],
+        "AFC": [
+          "LAC"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Consolation Ladder Champ",
@@ -734,10 +798,14 @@
       "scope": "conference",
       "group": "Regular Season",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "CHI"
+        ],
+        "AFC": [
+          "LVR"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Offensive Coordinator of the Year",
@@ -745,10 +813,14 @@
       "scope": "conference",
       "group": "Regular Season",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "SFO"
+        ],
+        "AFC": [
+          "BUF"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Defensive Coordinator of the Year",
@@ -756,10 +828,14 @@
       "scope": "conference",
       "group": "Regular Season",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "CHI"
+        ],
+        "AFC": [
+          "BAL"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "General Manager of the Year",
@@ -767,10 +843,14 @@
       "scope": "conference",
       "group": "Regular Season",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "CHI"
+        ],
+        "AFC": [
+          "BUF"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Week 1 High Score",
@@ -943,10 +1023,14 @@
       "scope": "conference",
       "group": "Weekly",
       "recipients": {
-        "NFC": [],
-        "AFC": []
+        "NFC": [
+          "ARI"
+        ],
+        "AFC": [
+          "LVR"
+        ]
       },
-      "settled": false
+      "settled": true
     },
     {
       "label": "Week 13 High Score",
@@ -1010,9 +1094,9 @@
       "name": "Arizona Cardinals",
       "conference": "NFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
-      "earned": 0.0,
+      "earned": 20.0,
       "adjustment": 0.0,
-      "payout": 0.0,
+      "payout": 20.0,
       "adjustmentNote": null
     },
     {
@@ -1030,9 +1114,9 @@
       "name": "Baltimore Ravens",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
-      "earned": 165.0,
+      "earned": 205.0,
       "adjustment": 0.0,
-      "payout": 165.0,
+      "payout": 205.0,
       "adjustmentNote": null
     },
     {
@@ -1040,9 +1124,9 @@
       "name": "Buffalo Bills",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-      "earned": 165.0,
+      "earned": 245.0,
       "adjustment": 0.0,
-      "payout": 165.0,
+      "payout": 245.0,
       "adjustmentNote": null
     },
     {
@@ -1060,9 +1144,9 @@
       "name": "Chicago Bears",
       "conference": "NFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
-      "earned": 165.0,
+      "earned": 335.0,
       "adjustment": 440.0,
-      "payout": 605.0,
+      "payout": 775.0,
       "adjustmentNote": "MFL League Fee ($190)\nLVR Future League Fee ($125)\nSFO Future League Fee ($125)"
     },
     {
@@ -1090,9 +1174,9 @@
       "name": "Dallas Cowboys",
       "conference": "NFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
-      "earned": 0.0,
+      "earned": 105.0,
       "adjustment": 0.0,
-      "payout": 0.0,
+      "payout": 105.0,
       "adjustmentNote": null
     },
     {
@@ -1130,9 +1214,9 @@
       "name": "Houston Texans",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-      "earned": 0.0,
+      "earned": 105.0,
       "adjustment": 0.0,
-      "payout": 0.0,
+      "payout": 105.0,
       "adjustmentNote": null
     },
     {
@@ -1150,9 +1234,9 @@
       "name": "Jacksonville Jaguars",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
-      "earned": 20.0,
+      "earned": 125.0,
       "adjustment": 0.0,
-      "payout": 20.0,
+      "payout": 125.0,
       "adjustmentNote": null
     },
     {
@@ -1170,9 +1254,9 @@
       "name": "Las Vegas Raiders",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
-      "earned": 125.0,
+      "earned": 235.0,
       "adjustment": -125.0,
-      "payout": 0.0,
+      "payout": 110.0,
       "adjustmentNote": "Future league deposit withheld"
     },
     {
@@ -1180,9 +1264,9 @@
       "name": "Los Angeles Chargers",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
-      "earned": 0.0,
+      "earned": 105.0,
       "adjustment": 0.0,
-      "payout": 0.0,
+      "payout": 105.0,
       "adjustmentNote": null
     },
     {
@@ -1200,9 +1284,9 @@
       "name": "Miami Dolphins",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
-      "earned": 0.0,
+      "earned": 105.0,
       "adjustment": 0.0,
-      "payout": 0.0,
+      "payout": 105.0,
       "adjustmentNote": null
     },
     {
@@ -1230,9 +1314,9 @@
       "name": "New Orleans Saints",
       "conference": "NFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
-      "earned": 40.0,
+      "earned": 145.0,
       "adjustment": 0.0,
-      "payout": 40.0,
+      "payout": 145.0,
       "adjustmentNote": null
     },
     {
@@ -1260,9 +1344,9 @@
       "name": "Philadelphia Eagles",
       "conference": "NFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
-      "earned": 20.0,
+      "earned": 125.0,
       "adjustment": 0.0,
-      "payout": 20.0,
+      "payout": 125.0,
       "adjustmentNote": null
     },
     {
@@ -1280,9 +1364,9 @@
       "name": "San Francisco 49ers",
       "conference": "NFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png",
-      "earned": 20.0,
+      "earned": 165.0,
       "adjustment": -125.0,
-      "payout": -105.0,
+      "payout": 40.0,
       "adjustmentNote": "Future league deposit withheld\nRecorded in anticipation of playoff qualification."
     },
     {
@@ -1330,9 +1414,9 @@
     "payIn": 4000.0,
     "pool": 3810.0,
     "hostingFee": 190.0,
-    "earned": 1070.0,
+    "earned": 2370.0,
     "adjustments": 190.0,
-    "payout": 1260.0,
-    "remaining": 2740.0
+    "payout": 2560.0,
+    "remaining": 1440.0
   }
 }

@@ -1,11 +1,11 @@
 {
   "league": "ADL",
   "season": 2026,
-  "through_week": 11,
-  "run_id": "45792516337",
+  "through_week": 12,
+  "run_id": "46583043714",
   "status": "success",
-  "verified_at": "2026-11-26T09:39:05.790980+00:00",
-  "source_sha256": "ac28774c25269ecc6a01902c80b7eb9fe9b08851653b4b67fd9f2c0d7962bb1b",
+  "verified_at": "2026-12-01T05:35:19.376958+00:00",
+  "source_sha256": "f341b0298f8e1bf813f7e923982c9903b191e79a85d2540bbe39a51e481c1e17",
   "awards": {
     "Week 1": [
       "LAR",
@@ -118,14 +118,14 @@
       "JAC"
     ],
     "Week 12": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "ARI",
+      "DET",
+      "PHI",
+      "ARI",
+      "LVR",
+      "LVR",
+      "MIA",
+      "LVR"
     ],
     "Week 13": [
       "",
@@ -208,24 +208,24 @@
       "BUF"
     ],
     "Q4 Cumulative": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "CHI",
+      "SFO",
+      "CHI",
+      "CHI",
+      "LVR",
+      "BUF",
+      "JAC",
+      "BUF"
     ],
     "Regular Season ($)": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "CHI",
+      "SFO",
+      "CHI",
+      "CHI",
+      "LVR",
+      "BUF",
+      "BAL",
+      "BUF"
     ],
     "Postseason Cumulative": [
       "",

@@ -1,8 +1,8 @@
 {
   "league": "ADL",
   "season": 2026,
-  "currentWeek": 12,
-  "publishedThroughWeek": 11,
+  "currentWeek": 13,
+  "publishedThroughWeek": 12,
   "weeks": [
     1,
     2,
@@ -15,7 +15,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
-  "generatedAt": "2026-11-26T09:39:16.155938+00:00"
+  "generatedAt": "2026-12-01T05:33:14.152102+00:00"
 }

@@ -1,0 +1,6685 @@
+{
+  "method": "score-coupled-clinch-v1-real",
+  "solver": "Z3 4.15.4",
+  "input_hash": "f6fa02fc0645656b95a8d4ab3f10bcae4de994f6fd09b9dac8289d2e18ab1f43",
+  "season": 2026,
+  "week": 12,
+  "teams": {
+    "0005": {
+      "bye": true,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": false,
+      "clinch": "b"
+    },
+    "0003": {
+      "bye": false,
+      "division": false,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "p"
+    },
+    "0014": {
+      "bye": false,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": true,
+      "clinch": "d"
+    },
+    "0015": {
+      "bye": false,
+      "division": false,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "p"
+    },
+    "0004": {
+      "bye": false,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": true,
+      "clinch": "d"
+    },
+    "0011": {
+      "bye": false,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": true,
+      "clinch": "d"
+    },
+    "0001": {
+      "bye": false,
+      "division": false,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "p"
+    },
+    "0010": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0013": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0016": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0012": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0006": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0009": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0008": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0007": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0002": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0031": {
+      "bye": true,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": false,
+      "clinch": "b"
+    },
+    "0017": {
+      "bye": false,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": true,
+      "clinch": "d"
+    },
+    "0021": {
+      "bye": false,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": true,
+      "clinch": "d"
+    },
+    "0018": {
+      "bye": false,
+      "division": false,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "p"
+    },
+    "0027": {
+      "bye": false,
+      "division": true,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": false,
+      "eliminated_bye": true,
+      "clinch": "d"
+    },
+    "0025": {
+      "bye": false,
+      "division": false,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "p"
+    },
+    "0032": {
+      "bye": false,
+      "division": false,
+      "playoffs": true,
+      "eliminated": false,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "p"
+    },
+    "0020": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0029": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0028": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0026": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0030": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0019": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0022": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0023": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    },
+    "0024": {
+      "bye": false,
+      "division": false,
+      "playoffs": false,
+      "eliminated": true,
+      "eliminated_division": true,
+      "eliminated_bye": true,
+      "clinch": "e"
+    }
+  },
+  "queries": [
+    {
+      "team": "0005",
+      "claim": "bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 1.4631999988523603e-05
+    },
+    {
+      "team": "0003",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 1,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001541379999991932
+    },
+    {
+      "team": "0014",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 2,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014612289999718087
+    },
+    {
+      "team": "0015",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 3,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014543679999974302
+    },
+    {
+      "team": "0004",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 4,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001435580000020309
+    },
+    {
+      "team": "0011",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 5,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001436602000012499
+    },
+    {
+      "team": "0001",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 6,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014474790000349458
+    },
+    {
+      "team": "0010",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 7,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014351500000202577
+    },
+    {
+      "team": "0013",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 8,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001436441000009836
+    },
+    {
+      "team": "0016",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 9,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014422100000501814
+    },
+    {
+      "team": "0012",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 10,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014301520000117307
+    },
+    {
+      "team": "0006",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 11,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014529770000422104
+    },
+    {
+      "team": "0009",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 12,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001436120999983359
+    },
+    {
+      "team": "0008",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 13,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014455750000479384
+    },
+    {
+      "team": "0007",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 14,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001435450000030869
+    },
+    {
+      "team": "0002",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 15,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014428309999630073
+    },
+    {
+      "team": "0031",
+      "claim": "bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.508000015197467e-06
+    },
+    {
+      "team": "0017",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 17,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014297719999945002
+    },
+    {
+      "team": "0021",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 18,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014247739999859732
+    },
+    {
+      "team": "0018",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 19,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014377839999610842
+    },
+    {
+      "team": "0027",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 20,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014330060000133926
+    },
+    {
+      "team": "0025",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 21,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014367420000098718
+    },
+    {
+      "team": "0032",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 22,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014894809999645986
+    },
+    {
+      "team": "0020",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 23,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014584339999714757
+    },
+    {
+      "team": "0029",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 24,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014295610000090164
+    },
+    {
+      "team": "0028",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 25,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014310840000462122
+    },
+    {
+      "team": "0026",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 26,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014266759999941314
+    },
+    {
+      "team": "0030",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 27,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014408879999905366
+    },
+    {
+      "team": "0019",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 28,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014452350000055958
+    },
+    {
+      "team": "0022",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 29,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014396660000102202
+    },
+    {
+      "team": "0023",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 30,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001435450000030869
+    },
+    {
+      "team": "0024",
+      "claim": "bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 31,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014402879999693141
+    },
+    {
+      "team": "0005",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.7759999713671277e-06
+    },
+    {
+      "team": "0003",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 1,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014365220000058798
+    },
+    {
+      "team": "0014",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.6750000163010554e-06
+    },
+    {
+      "team": "0015",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 3,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014216189999842754
+    },
+    {
+      "team": "0004",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.274999983204907e-06
+    },
+    {
+      "team": "0011",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.904999973907252e-06
+    },
+    {
+      "team": "0001",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 6,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014313539999761815
+    },
+    {
+      "team": "0010",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 7,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014309930000422355
+    },
+    {
+      "team": "0013",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 8,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014208380000013676
+    },
+    {
+      "team": "0016",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 9,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014337079999791058
+    },
+    {
+      "team": "0012",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 10,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014347289999818713
+    },
+    {
+      "team": "0006",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 11,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014408380000077159
+    },
+    {
+      "team": "0009",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 12,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014262060000191923
+    },
+    {
+      "team": "0008",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 13,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001434328000016194
+    },
+    {
+      "team": "0007",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 14,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001422450999996272
+    },
+    {
+      "team": "0002",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 15,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014348890000519532
+    },
+    {
+      "team": "0031",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.936000041449006e-06
+    },
+    {
+      "team": "0017",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.2450000162498327e-06
+    },
+    {
+      "team": "0021",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.0949999541007855e-06
+    },
+    {
+      "team": "0018",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 19,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014303419999919242
+    },
+    {
+      "team": "0027",
+      "claim": "division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.494999987196934e-06
+    },
+    {
+      "team": "0025",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 21,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014427909999881194
+    },
+    {
+      "team": "0032",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 22,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014407780000169623
+    },
+    {
+      "team": "0020",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 23,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014302010000051268
+    },
+    {
+      "team": "0029",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 24,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014428409999709402
+    },
+    {
+      "team": "0028",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 25,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014223700000002282
+    },
+    {
+      "team": "0026",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 26,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001444002999960503
+    },
+    {
+      "team": "0030",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 27,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014299210000103812
+    },
+    {
+      "team": "0019",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 28,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014270869999677416
+    },
+    {
+      "team": "0022",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 29,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014317950000304336
+    },
+    {
+      "team": "0023",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 30,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014353999999912048
+    },
+    {
+      "team": "0024",
+      "claim": "division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 31,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001439365999999609
+    },
+    {
+      "team": "0003",
+      "claim": "playoffs",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 9.142999999767198e-06
+    },
+    {
+      "team": "0015",
+      "claim": "playoffs",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 7.93200001680816e-06
+    },
+    {
+      "team": "0001",
+      "claim": "playoffs",
+      "status": "proved",
+      "certified": true,
+      "reason": null,
+      "witness": null,
+      "seconds": 0.01635827799998424
+    },
+    {
+      "team": "0010",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 7,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0015266879999558114
+    },
+    {
+      "team": "0013",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 8,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001476190999994742
+    },
+    {
+      "team": "0016",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 9,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014868180000462417
+    },
+    {
+      "team": "0012",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 10,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014634629999932258
+    },
+    {
+      "team": "0006",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 11,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014648040000224682
+    },
+    {
+      "team": "0009",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 12,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014635020000355325
+    },
+    {
+      "team": "0008",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 13,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014829709999730767
+    },
+    {
+      "team": "0007",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 14,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014675989999659578
+    },
+    {
+      "team": "0002",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 15,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014964629999667522
+    },
+    {
+      "team": "0018",
+      "claim": "playoffs",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 9.153999997124629e-06
+    },
+    {
+      "team": "0025",
+      "claim": "playoffs",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.1172000003844005e-05
+    },
+    {
+      "team": "0032",
+      "claim": "playoffs",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 7.981999999628897e-06
+    },
+    {
+      "team": "0020",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 23,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001512837000007039
+    },
+    {
+      "team": "0029",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 24,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014865470000131609
+    },
+    {
+      "team": "0028",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 25,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014738880000209065
+    },
+    {
+      "team": "0026",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 26,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014629120000222429
+    },
+    {
+      "team": "0030",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 27,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014691709999965497
+    },
+    {
+      "team": "0019",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 28,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014727959999731866
+    },
+    {
+      "team": "0022",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 29,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001470463000032396
+    },
+    {
+      "team": "0023",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 30,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014592459999676066
+    },
+    {
+      "team": "0024",
+      "claim": "playoffs",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 31,
+        "high": false
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001475160000040887
+    },
+    {
+      "team": "0005",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 0,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014500720000114597
+    },
+    {
+      "team": "0003",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 1,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014646939999920505
+    },
+    {
+      "team": "0014",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 2,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014482390000125633
+    },
+    {
+      "team": "0015",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 3,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014577540000004774
+    },
+    {
+      "team": "0004",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 4,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014532470000290232
+    },
+    {
+      "team": "0011",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 5,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001461709000011524
+    },
+    {
+      "team": "0001",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 6,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014536570000132087
+    },
+    {
+      "team": "0010",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 6.329000029836607e-06
+    },
+    {
+      "team": "0013",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.918999988807627e-06
+    },
+    {
+      "team": "0016",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.1879999887205486e-06
+    },
+    {
+      "team": "0012",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.897999986042123e-06
+    },
+    {
+      "team": "0006",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.736999983379064e-06
+    },
+    {
+      "team": "0009",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.806999982065463e-06
+    },
+    {
+      "team": "0008",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.7670000071775576e-06
+    },
+    {
+      "team": "0007",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.697000008491159e-06
+    },
+    {
+      "team": "0002",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.466999996566301e-06
+    },
+    {
+      "team": "0031",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 16,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001453226000023733
+    },
+    {
+      "team": "0017",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 17,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014462959999832492
+    },
+    {
+      "team": "0021",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 18,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014416690000302879
+    },
+    {
+      "team": "0018",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 19,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014612090000127864
+    },
+    {
+      "team": "0027",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 20,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001437793999969017
+    },
+    {
+      "team": "0025",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 21,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014487600000165912
+    },
+    {
+      "team": "0032",
+      "claim": "eliminated",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 22,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014502429999652122
+    },
+    {
+      "team": "0020",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 6.820999999490596e-06
+    },
+    {
+      "team": "0029",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.908999980874796e-06
+    },
+    {
+      "team": "0028",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.358000009891839e-06
+    },
+    {
+      "team": "0026",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.457999975533312e-06
+    },
+    {
+      "team": "0030",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.908000050818373e-06
+    },
+    {
+      "team": "0019",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.977000003236753e-06
+    },
+    {
+      "team": "0022",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.046999945079733e-06
+    },
+    {
+      "team": "0023",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.967999984728522e-06
+    },
+    {
+      "team": "0024",
+      "claim": "eliminated",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.87800002701988e-06
+    },
+    {
+      "team": "0005",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 0,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014430510000238428
+    },
+    {
+      "team": "0003",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.3550000466675556e-06
+    },
+    {
+      "team": "0014",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 2,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001434177999954045
+    },
+    {
+      "team": "0015",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.274999983204907e-06
+    },
+    {
+      "team": "0004",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 4,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014386050000325667
+    },
+    {
+      "team": "0011",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 5,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014381839999941803
+    },
+    {
+      "team": "0001",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.175000017563434e-06
+    },
+    {
+      "team": "0010",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.9950000453027315e-06
+    },
+    {
+      "team": "0013",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.8040000188411796e-06
+    },
+    {
+      "team": "0016",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.7840000029755174e-06
+    },
+    {
+      "team": "0012",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.64400000560272e-06
+    },
+    {
+      "team": "0006",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.633999997669889e-06
+    },
+    {
+      "team": "0009",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.633999997669889e-06
+    },
+    {
+      "team": "0008",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.624000046580477e-06
+    },
+    {
+      "team": "0007",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.5840000148491526e-06
+    },
+    {
+      "team": "0002",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.6639999646249635e-06
+    },
+    {
+      "team": "0031",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 16,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014380640000126732
+    },
+    {
+      "team": "0017",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 17,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.001425906000008581
+    },
+    {
+      "team": "0021",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 18,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014234409999858144
+    },
+    {
+      "team": "0018",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.474999971331272e-06
+    },
+    {
+      "team": "0027",
+      "claim": "eliminated_division",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 20,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014307730000382435
+    },
+    {
+      "team": "0025",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.5660000321513508e-06
+    },
+    {
+      "team": "0032",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.2250000003841706e-06
+    },
+    {
+      "team": "0020",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.9440000162139768e-06
+    },
+    {
+      "team": "0029",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.0049999963921437e-06
+    },
+    {
+      "team": "0028",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.8449999831536843e-06
+    },
+    {
+      "team": "0026",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.9650000215042382e-06
+    },
+    {
+      "team": "0030",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.924999989772914e-06
+    },
+    {
+      "team": "0019",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.8840000254604092e-06
+    },
+    {
+      "team": "0022",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.833999985796254e-06
+    },
+    {
+      "team": "0023",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.934999997705745e-06
+    },
+    {
+      "team": "0024",
+      "claim": "eliminated_division",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 2.8850000148850086e-06
+    },
+    {
+      "team": "0005",
+      "claim": "eliminated_bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 0,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014428220000013425
+    },
+    {
+      "team": "0003",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 5.328000042936765e-06
+    },
+    {
+      "team": "0014",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.075999981978384e-06
+    },
+    {
+      "team": "0015",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.6360000308377494e-06
+    },
+    {
+      "team": "0004",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.275000040048326e-06
+    },
+    {
+      "team": "0011",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.285000047981157e-06
+    },
+    {
+      "team": "0001",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.165000009630603e-06
+    },
+    {
+      "team": "0010",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.1540000122731726e-06
+    },
+    {
+      "team": "0013",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.2250000003841706e-06
+    },
+    {
+      "team": "0016",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.1749999607200152e-06
+    },
+    {
+      "team": "0012",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.203999995093909e-06
+    },
+    {
+      "team": "0006",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.1150000268098665e-06
+    },
+    {
+      "team": "0009",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.285000047981157e-06
+    },
+    {
+      "team": "0008",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.1149999699664477e-06
+    },
+    {
+      "team": "0007",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.1450000506083597e-06
+    },
+    {
+      "team": "0002",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.0749999950785423e-06
+    },
+    {
+      "team": "0031",
+      "claim": "eliminated_bye",
+      "status": "counterexample",
+      "certified": false,
+      "completion": {
+        "mode": 0,
+        "target": 16,
+        "high": true
+      },
+      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
+      "seconds": 0.0014406469999812543
+    },
+    {
+      "team": "0017",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 4.436999972767808e-06
+    },
+    {
+      "team": "0021",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.845999970053526e-06
+    },
+    {
+      "team": "0018",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.634999984569731e-06
+    },
+    {
+      "team": "0027",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.614999968704069e-06
+    },
+    {
+      "team": "0025",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.5350000189282582e-06
+    },
+    {
+      "team": "0032",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.5349999620848394e-06
+    },
+    {
+      "team": "0020",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.395000021555461e-06
+    },
+    {
+      "team": "0029",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.5549999779505015e-06
+    },
+    {
+      "team": "0028",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.484999979264103e-06
+    },
+    {
+      "team": "0026",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.525000010995427e-06
+    },
+    {
+      "team": "0030",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.494999987196934e-06
+    },
+    {
+      "team": "0019",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.4750000281746907e-06
+    },
+    {
+      "team": "0022",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.474999971331272e-06
+    },
+    {
+      "team": "0023",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.5749999938161636e-06
+    },
+    {
+      "team": "0024",
+      "claim": "eliminated_bye",
+      "status": "proved",
+      "certified": true,
+      "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
+      "seconds": 3.4649999633984407e-06
+    }
+  ],
+  "complete": true,
+  "score_scale": 1000,
+  "unresolved_ties": "All choices permitted; no franchise-ID fallback",
+  "domain": "Unbounded rational score completions; future Potential >= PF; no roster-strength or NFL scoring ceiling",
+  "cache_key": "e459ccdf46477b71f09bd658bfd6ae851d855f656628505d68116288572d3bff",
+  "engine_hash": "9799c561cde55442248e36dd11317bc8587a591ded2574f0830384171dc75da9",
+  "input": {
+    "season": 2026,
+    "week": 12,
+    "max_week": 12,
+    "teams": [
+      {
+        "franchise_id": "0005",
+        "conference": "00",
+        "division": "01",
+        "wins2": 30
+      },
+      {
+        "franchise_id": "0003",
+        "conference": "00",
+        "division": "00",
+        "wins2": 26
+      },
+      {
+        "franchise_id": "0014",
+        "conference": "00",
+        "division": "03",
+        "wins2": 27
+      },
+      {
+        "franchise_id": "0015",
+        "conference": "00",
+        "division": "03",
+        "wins2": 22
+      },
+      {
+        "franchise_id": "0004",
+        "conference": "00",
+        "division": "00",
+        "wins2": 30
+      },
+      {
+        "franchise_id": "0011",
+        "conference": "00",
+        "division": "02",
+        "wins2": 24
+      },
+      {
+        "franchise_id": "0001",
+        "conference": "00",
+        "division": "00",
+        "wins2": 20
+      },
+      {
+        "franchise_id": "0010",
+        "conference": "00",
+        "division": "02",
+        "wins2": 18
+      },
+      {
+        "franchise_id": "0013",
+        "conference": "00",
+        "division": "03",
+        "wins2": 20
+      },
+      {
+        "franchise_id": "0016",
+        "conference": "00",
+        "division": "03",
+        "wins2": 12
+      },
+      {
+        "franchise_id": "0012",
+        "conference": "00",
+        "division": "02",
+        "wins2": 6
+      },
+      {
+        "franchise_id": "0006",
+        "conference": "00",
+        "division": "01",
+        "wins2": 11
+      },
+      {
+        "franchise_id": "0009",
+        "conference": "00",
+        "division": "02",
+        "wins2": 10
+      },
+      {
+        "franchise_id": "0008",
+        "conference": "00",
+        "division": "01",
+        "wins2": 8
+      },
+      {
+        "franchise_id": "0007",
+        "conference": "00",
+        "division": "01",
+        "wins2": 8
+      },
+      {
+        "franchise_id": "0002",
+        "conference": "00",
+        "division": "00",
+        "wins2": 4
+      },
+      {
+        "franchise_id": "0031",
+        "conference": "01",
+        "division": "07",
+        "wins2": 28
+      },
+      {
+        "franchise_id": "0017",
+        "conference": "01",
+        "division": "04",
+        "wins2": 22
+      },
+      {
+        "franchise_id": "0021",
+        "conference": "01",
+        "division": "05",
+        "wins2": 30
+      },
+      {
+        "franchise_id": "0018",
+        "conference": "01",
+        "division": "04",
+        "wins2": 21
+      },
+      {
+        "franchise_id": "0027",
+        "conference": "01",
+        "division": "06",
+        "wins2": 24
+      },
+      {
+        "franchise_id": "0025",
+        "conference": "01",
+        "division": "06",
+        "wins2": 21
+      },
+      {
+        "franchise_id": "0032",
+        "conference": "01",
+        "division": "07",
+        "wins2": 20
+      },
+      {
+        "franchise_id": "0020",
+        "conference": "01",
+        "division": "04",
+        "wins2": 18
+      },
+      {
+        "franchise_id": "0029",
+        "conference": "01",
+        "division": "07",
+        "wins2": 17
+      },
+      {
+        "franchise_id": "0028",
+        "conference": "01",
+        "division": "06",
+        "wins2": 14
+      },
+      {
+        "franchise_id": "0026",
+        "conference": "01",
+        "division": "06",
+        "wins2": 18
+      },
+      {
+        "franchise_id": "0030",
+        "conference": "01",
+        "division": "07",
+        "wins2": 4
+      },
+      {
+        "franchise_id": "0019",
+        "conference": "01",
+        "division": "04",
+        "wins2": 13
+      },
+      {
+        "franchise_id": "0022",
+        "conference": "01",
+        "division": "05",
+        "wins2": 10
+      },
+      {
+        "franchise_id": "0023",
+        "conference": "01",
+        "division": "05",
+        "wins2": 6
+      },
+      {
+        "franchise_id": "0024",
+        "conference": "01",
+        "division": "05",
+        "wins2": 2
+      }
+    ],
+    "observations": [
+      {
+        "week": 1,
+        "franchise_id": "0001",
+        "points_for_week": 209.3,
+        "potential_points_week": 289
+      },
+      {
+        "week": 2,
+        "franchise_id": "0001",
+        "points_for_week": 170.1,
+        "potential_points_week": 249.4
+      },
+      {
+        "week": 3,
+        "franchise_id": "0001",
+        "points_for_week": 170.7,
+        "potential_points_week": 212.1
+      },
+      {
+        "week": 4,
+        "franchise_id": "0001",
+        "points_for_week": 205.7,
+        "potential_points_week": 262
+      },
+      {
+        "week": 5,
+        "franchise_id": "0001",
+        "points_for_week": 198.3,
+        "potential_points_week": 242.3
+      },
+      {
+        "week": 6,
+        "franchise_id": "0001",
+        "points_for_week": 208.3,
+        "potential_points_week": 246.9
+      },
+      {
+        "week": 7,
+        "franchise_id": "0001",
+        "points_for_week": 232.5,
+        "potential_points_week": 252.4
+      },
+      {
+        "week": 8,
+        "franchise_id": "0001",
+        "points_for_week": 186.9,
+        "potential_points_week": 231.2
+      },
+      {
+        "week": 9,
+        "franchise_id": "0001",
+        "points_for_week": 220.8,
+        "potential_points_week": 263.1
+      },
+      {
+        "week": 10,
+        "franchise_id": "0001",
+        "points_for_week": 219.5,
+        "potential_points_week": 260.2
+      },
+      {
+        "week": 11,
+        "franchise_id": "0001",
+        "points_for_week": 225.9,
+        "potential_points_week": 261.5
+      },
+      {
+        "week": 12,
+        "franchise_id": "0001",
+        "points_for_week": 218.8,
+        "potential_points_week": 274.2
+      },
+      {
+        "week": 1,
+        "franchise_id": "0002",
+        "points_for_week": 218.5,
+        "potential_points_week": 257
+      },
+      {
+        "week": 2,
+        "franchise_id": "0002",
+        "points_for_week": 144.9,
+        "potential_points_week": 215.2
+      },
+      {
+        "week": 3,
+        "franchise_id": "0002",
+        "points_for_week": 189.3,
+        "potential_points_week": 222.8
+      },
+      {
+        "week": 4,
+        "franchise_id": "0002",
+        "points_for_week": 239,
+        "potential_points_week": 311.4
+      },
+      {
+        "week": 5,
+        "franchise_id": "0002",
+        "points_for_week": 133.1,
+        "potential_points_week": 204.4
+      },
+      {
+        "week": 6,
+        "franchise_id": "0002",
+        "points_for_week": 121.7,
+        "potential_points_week": 160.1
+      },
+      {
+        "week": 7,
+        "franchise_id": "0002",
+        "points_for_week": 126.1,
+        "potential_points_week": 142.2
+      },
+      {
+        "week": 8,
+        "franchise_id": "0002",
+        "points_for_week": 144.1,
+        "potential_points_week": 153.7
+      },
+      {
+        "week": 9,
+        "franchise_id": "0002",
+        "points_for_week": 157.3,
+        "potential_points_week": 162.2
+      },
+      {
+        "week": 10,
+        "franchise_id": "0002",
+        "points_for_week": 156.3,
+        "potential_points_week": 159.1
+      },
+      {
+        "week": 11,
+        "franchise_id": "0002",
+        "points_for_week": 160.9,
+        "potential_points_week": 161.4
+      },
+      {
+        "week": 12,
+        "franchise_id": "0002",
+        "points_for_week": 125.8,
+        "potential_points_week": 148
+      },
+      {
+        "week": 1,
+        "franchise_id": "0003",
+        "points_for_week": 212.7,
+        "potential_points_week": 282.9
+      },
+      {
+        "week": 2,
+        "franchise_id": "0003",
+        "points_for_week": 201.9,
+        "potential_points_week": 266.9
+      },
+      {
+        "week": 3,
+        "franchise_id": "0003",
+        "points_for_week": 220.2,
+        "potential_points_week": 288.4
+      },
+      {
+        "week": 4,
+        "franchise_id": "0003",
+        "points_for_week": 224.6,
+        "potential_points_week": 277.9
+      },
+      {
+        "week": 5,
+        "franchise_id": "0003",
+        "points_for_week": 243.7,
+        "potential_points_week": 320.9
+      },
+      {
+        "week": 6,
+        "franchise_id": "0003",
+        "points_for_week": 227.7,
+        "potential_points_week": 265.3
+      },
+      {
+        "week": 7,
+        "franchise_id": "0003",
+        "points_for_week": 217.6,
+        "potential_points_week": 250.8
+      },
+      {
+        "week": 8,
+        "franchise_id": "0003",
+        "points_for_week": 250.4,
+        "potential_points_week": 297.3
+      },
+      {
+        "week": 9,
+        "franchise_id": "0003",
+        "points_for_week": 161.9,
+        "potential_points_week": 226.2
+      },
+      {
+        "week": 10,
+        "franchise_id": "0003",
+        "points_for_week": 210,
+        "potential_points_week": 292.1
+      },
+      {
+        "week": 11,
+        "franchise_id": "0003",
+        "points_for_week": 165.5,
+        "potential_points_week": 239.5
+      },
+      {
+        "week": 12,
+        "franchise_id": "0003",
+        "points_for_week": 224.3,
+        "potential_points_week": 307.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0004",
+        "points_for_week": 218.5,
+        "potential_points_week": 300.3
+      },
+      {
+        "week": 2,
+        "franchise_id": "0004",
+        "points_for_week": 257.9,
+        "potential_points_week": 286.5
+      },
+      {
+        "week": 3,
+        "franchise_id": "0004",
+        "points_for_week": 247.3,
+        "potential_points_week": 329.4
+      },
+      {
+        "week": 4,
+        "franchise_id": "0004",
+        "points_for_week": 224.5,
+        "potential_points_week": 249.1
+      },
+      {
+        "week": 5,
+        "franchise_id": "0004",
+        "points_for_week": 236.4,
+        "potential_points_week": 356.6
+      },
+      {
+        "week": 6,
+        "franchise_id": "0004",
+        "points_for_week": 157.1,
+        "potential_points_week": 226.3
+      },
+      {
+        "week": 7,
+        "franchise_id": "0004",
+        "points_for_week": 174.3,
+        "potential_points_week": 218.7
+      },
+      {
+        "week": 8,
+        "franchise_id": "0004",
+        "points_for_week": 208.5,
+        "potential_points_week": 223.3
+      },
+      {
+        "week": 9,
+        "franchise_id": "0004",
+        "points_for_week": 227.7,
+        "potential_points_week": 305
+      },
+      {
+        "week": 10,
+        "franchise_id": "0004",
+        "points_for_week": 233.4,
+        "potential_points_week": 262.9
+      },
+      {
+        "week": 11,
+        "franchise_id": "0004",
+        "points_for_week": 174.6,
+        "potential_points_week": 238.9
+      },
+      {
+        "week": 12,
+        "franchise_id": "0004",
+        "points_for_week": 197.8,
+        "potential_points_week": 247.5
+      },
+      {
+        "week": 1,
+        "franchise_id": "0005",
+        "points_for_week": 226.9,
+        "potential_points_week": 322.8
+      },
+      {
+        "week": 2,
+        "franchise_id": "0005",
+        "points_for_week": 247.9,
+        "potential_points_week": 301.4
+      },
+      {
+        "week": 3,
+        "franchise_id": "0005",
+        "points_for_week": 235.7,
+        "potential_points_week": 283.4
+      },
+      {
+        "week": 4,
+        "franchise_id": "0005",
+        "points_for_week": 178.4,
+        "potential_points_week": 255.7
+      },
+      {
+        "week": 5,
+        "franchise_id": "0005",
+        "points_for_week": 170.6,
+        "potential_points_week": 207.1
+      },
+      {
+        "week": 6,
+        "franchise_id": "0005",
+        "points_for_week": 258.3,
+        "potential_points_week": 291.9
+      },
+      {
+        "week": 7,
+        "franchise_id": "0005",
+        "points_for_week": 237.8,
+        "potential_points_week": 319.9
+      },
+      {
+        "week": 8,
+        "franchise_id": "0005",
+        "points_for_week": 224.6,
+        "potential_points_week": 261.4
+      },
+      {
+        "week": 9,
+        "franchise_id": "0005",
+        "points_for_week": 215.2,
+        "potential_points_week": 282.8
+      },
+      {
+        "week": 10,
+        "franchise_id": "0005",
+        "points_for_week": 314.6,
+        "potential_points_week": 365
+      },
+      {
+        "week": 11,
+        "franchise_id": "0005",
+        "points_for_week": 283.1,
+        "potential_points_week": 313.7
+      },
+      {
+        "week": 12,
+        "franchise_id": "0005",
+        "points_for_week": 196.7,
+        "potential_points_week": 284.8
+      },
+      {
+        "week": 1,
+        "franchise_id": "0006",
+        "points_for_week": 187,
+        "potential_points_week": 205.3
+      },
+      {
+        "week": 2,
+        "franchise_id": "0006",
+        "points_for_week": 208.6,
+        "potential_points_week": 241.8
+      },
+      {
+        "week": 3,
+        "franchise_id": "0006",
+        "points_for_week": 172.6,
+        "potential_points_week": 340.7
+      },
+      {
+        "week": 4,
+        "franchise_id": "0006",
+        "points_for_week": 196.3,
+        "potential_points_week": 263.4
+      },
+      {
+        "week": 5,
+        "franchise_id": "0006",
+        "points_for_week": 164.2,
+        "potential_points_week": 233.5
+      },
+      {
+        "week": 6,
+        "franchise_id": "0006",
+        "points_for_week": 169.3,
+        "potential_points_week": 200.1
+      },
+      {
+        "week": 7,
+        "franchise_id": "0006",
+        "points_for_week": 124.1,
+        "potential_points_week": 149.2
+      },
+      {
+        "week": 8,
+        "franchise_id": "0006",
+        "points_for_week": 159.9,
+        "potential_points_week": 186.7
+      },
+      {
+        "week": 9,
+        "franchise_id": "0006",
+        "points_for_week": 153.5,
+        "potential_points_week": 192
+      },
+      {
+        "week": 10,
+        "franchise_id": "0006",
+        "points_for_week": 147.5,
+        "potential_points_week": 166.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0006",
+        "points_for_week": 196.2,
+        "potential_points_week": 210
+      },
+      {
+        "week": 12,
+        "franchise_id": "0006",
+        "points_for_week": 210.3,
+        "potential_points_week": 250.2
+      },
+      {
+        "week": 1,
+        "franchise_id": "0007",
+        "points_for_week": 175.1,
+        "potential_points_week": 286.4
+      },
+      {
+        "week": 2,
+        "franchise_id": "0007",
+        "points_for_week": 161.1,
+        "potential_points_week": 297.2
+      },
+      {
+        "week": 3,
+        "franchise_id": "0007",
+        "points_for_week": 166.7,
+        "potential_points_week": 244.9
+      },
+      {
+        "week": 4,
+        "franchise_id": "0007",
+        "points_for_week": 203.9,
+        "potential_points_week": 275.3
+      },
+      {
+        "week": 5,
+        "franchise_id": "0007",
+        "points_for_week": 160.8,
+        "potential_points_week": 223.4
+      },
+      {
+        "week": 6,
+        "franchise_id": "0007",
+        "points_for_week": 191.3,
+        "potential_points_week": 247
+      },
+      {
+        "week": 7,
+        "franchise_id": "0007",
+        "points_for_week": 127.3,
+        "potential_points_week": 172.1
+      },
+      {
+        "week": 8,
+        "franchise_id": "0007",
+        "points_for_week": 163.7,
+        "potential_points_week": 243.7
+      },
+      {
+        "week": 9,
+        "franchise_id": "0007",
+        "points_for_week": 196.9,
+        "potential_points_week": 223.7
+      },
+      {
+        "week": 10,
+        "franchise_id": "0007",
+        "points_for_week": 207,
+        "potential_points_week": 248.6
+      },
+      {
+        "week": 11,
+        "franchise_id": "0007",
+        "points_for_week": 115.5,
+        "potential_points_week": 156.7
+      },
+      {
+        "week": 12,
+        "franchise_id": "0007",
+        "points_for_week": 205.4,
+        "potential_points_week": 279.5
+      },
+      {
+        "week": 1,
+        "franchise_id": "0008",
+        "points_for_week": 180.5,
+        "potential_points_week": 223.5
+      },
+      {
+        "week": 2,
+        "franchise_id": "0008",
+        "points_for_week": 193.6,
+        "potential_points_week": 270.8
+      },
+      {
+        "week": 3,
+        "franchise_id": "0008",
+        "points_for_week": 220.7,
+        "potential_points_week": 251.5
+      },
+      {
+        "week": 4,
+        "franchise_id": "0008",
+        "points_for_week": 179.8,
+        "potential_points_week": 231.7
+      },
+      {
+        "week": 5,
+        "franchise_id": "0008",
+        "points_for_week": 218.8,
+        "potential_points_week": 267.4
+      },
+      {
+        "week": 6,
+        "franchise_id": "0008",
+        "points_for_week": 167.8,
+        "potential_points_week": 167.8
+      },
+      {
+        "week": 7,
+        "franchise_id": "0008",
+        "points_for_week": 166.4,
+        "potential_points_week": 205
+      },
+      {
+        "week": 8,
+        "franchise_id": "0008",
+        "points_for_week": 171,
+        "potential_points_week": 239.8
+      },
+      {
+        "week": 9,
+        "franchise_id": "0008",
+        "points_for_week": 179.6,
+        "potential_points_week": 273
+      },
+      {
+        "week": 10,
+        "franchise_id": "0008",
+        "points_for_week": 117.1,
+        "potential_points_week": 197.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0008",
+        "points_for_week": 135.3,
+        "potential_points_week": 160.9
+      },
+      {
+        "week": 12,
+        "franchise_id": "0008",
+        "points_for_week": 152.6,
+        "potential_points_week": 209.9
+      },
+      {
+        "week": 1,
+        "franchise_id": "0009",
+        "points_for_week": 144.7,
+        "potential_points_week": 231.7
+      },
+      {
+        "week": 2,
+        "franchise_id": "0009",
+        "points_for_week": 187.2,
+        "potential_points_week": 250.7
+      },
+      {
+        "week": 3,
+        "franchise_id": "0009",
+        "points_for_week": 193.6,
+        "potential_points_week": 245.6
+      },
+      {
+        "week": 4,
+        "franchise_id": "0009",
+        "points_for_week": 164.1,
+        "potential_points_week": 287.7
+      },
+      {
+        "week": 5,
+        "franchise_id": "0009",
+        "points_for_week": 141.7,
+        "potential_points_week": 212.7
+      },
+      {
+        "week": 6,
+        "franchise_id": "0009",
+        "points_for_week": 169,
+        "potential_points_week": 209.4
+      },
+      {
+        "week": 7,
+        "franchise_id": "0009",
+        "points_for_week": 189.4,
+        "potential_points_week": 235
+      },
+      {
+        "week": 8,
+        "franchise_id": "0009",
+        "points_for_week": 192,
+        "potential_points_week": 229.8
+      },
+      {
+        "week": 9,
+        "franchise_id": "0009",
+        "points_for_week": 139.2,
+        "potential_points_week": 192
+      },
+      {
+        "week": 10,
+        "franchise_id": "0009",
+        "points_for_week": 175.5,
+        "potential_points_week": 226.9
+      },
+      {
+        "week": 11,
+        "franchise_id": "0009",
+        "points_for_week": 190.5,
+        "potential_points_week": 233.8
+      },
+      {
+        "week": 12,
+        "franchise_id": "0009",
+        "points_for_week": 183.7,
+        "potential_points_week": 253.6
+      },
+      {
+        "week": 1,
+        "franchise_id": "0010",
+        "points_for_week": 211.4,
+        "potential_points_week": 292
+      },
+      {
+        "week": 2,
+        "franchise_id": "0010",
+        "points_for_week": 214.4,
+        "potential_points_week": 280.2
+      },
+      {
+        "week": 3,
+        "franchise_id": "0010",
+        "points_for_week": 175.5,
+        "potential_points_week": 247.2
+      },
+      {
+        "week": 4,
+        "franchise_id": "0010",
+        "points_for_week": 191.3,
+        "potential_points_week": 233.5
+      },
+      {
+        "week": 5,
+        "franchise_id": "0010",
+        "points_for_week": 281.5,
+        "potential_points_week": 362.6
+      },
+      {
+        "week": 6,
+        "franchise_id": "0010",
+        "points_for_week": 213.3,
+        "potential_points_week": 262.2
+      },
+      {
+        "week": 7,
+        "franchise_id": "0010",
+        "points_for_week": 198,
+        "potential_points_week": 271.3
+      },
+      {
+        "week": 8,
+        "franchise_id": "0010",
+        "points_for_week": 213.5,
+        "potential_points_week": 278.7
+      },
+      {
+        "week": 9,
+        "franchise_id": "0010",
+        "points_for_week": 189.8,
+        "potential_points_week": 279.4
+      },
+      {
+        "week": 10,
+        "franchise_id": "0010",
+        "points_for_week": 218.2,
+        "potential_points_week": 285.7
+      },
+      {
+        "week": 11,
+        "franchise_id": "0010",
+        "points_for_week": 142.4,
+        "potential_points_week": 146.9
+      },
+      {
+        "week": 12,
+        "franchise_id": "0010",
+        "points_for_week": 152.6,
+        "potential_points_week": 263.4
+      },
+      {
+        "week": 1,
+        "franchise_id": "0011",
+        "points_for_week": 177.5,
+        "potential_points_week": 239.8
+      },
+      {
+        "week": 2,
+        "franchise_id": "0011",
+        "points_for_week": 174.6,
+        "potential_points_week": 220.3
+      },
+      {
+        "week": 3,
+        "franchise_id": "0011",
+        "points_for_week": 204,
+        "potential_points_week": 274.7
+      },
+      {
+        "week": 4,
+        "franchise_id": "0011",
+        "points_for_week": 260.9,
+        "potential_points_week": 318.9
+      },
+      {
+        "week": 5,
+        "franchise_id": "0011",
+        "points_for_week": 240.4,
+        "potential_points_week": 261.7
+      },
+      {
+        "week": 6,
+        "franchise_id": "0011",
+        "points_for_week": 197.3,
+        "potential_points_week": 206
+      },
+      {
+        "week": 7,
+        "franchise_id": "0011",
+        "points_for_week": 239.4,
+        "potential_points_week": 290.7
+      },
+      {
+        "week": 8,
+        "franchise_id": "0011",
+        "points_for_week": 223.1,
+        "potential_points_week": 265.1
+      },
+      {
+        "week": 9,
+        "franchise_id": "0011",
+        "points_for_week": 211.7,
+        "potential_points_week": 276.5
+      },
+      {
+        "week": 10,
+        "franchise_id": "0011",
+        "points_for_week": 204.4,
+        "potential_points_week": 254.2
+      },
+      {
+        "week": 11,
+        "franchise_id": "0011",
+        "points_for_week": 140.3,
+        "potential_points_week": 161
+      },
+      {
+        "week": 12,
+        "franchise_id": "0011",
+        "points_for_week": 235.4,
+        "potential_points_week": 272.6
+      },
+      {
+        "week": 1,
+        "franchise_id": "0012",
+        "points_for_week": 229.8,
+        "potential_points_week": 253.5
+      },
+      {
+        "week": 2,
+        "franchise_id": "0012",
+        "points_for_week": 117.3,
+        "potential_points_week": 153.2
+      },
+      {
+        "week": 3,
+        "franchise_id": "0012",
+        "points_for_week": 226.7,
+        "potential_points_week": 266.6
+      },
+      {
+        "week": 4,
+        "franchise_id": "0012",
+        "points_for_week": 185.7,
+        "potential_points_week": 291.1
+      },
+      {
+        "week": 5,
+        "franchise_id": "0012",
+        "points_for_week": 185.9,
+        "potential_points_week": 231
+      },
+      {
+        "week": 6,
+        "franchise_id": "0012",
+        "points_for_week": 177.2,
+        "potential_points_week": 205.4
+      },
+      {
+        "week": 7,
+        "franchise_id": "0012",
+        "points_for_week": 193.2,
+        "potential_points_week": 206.6
+      },
+      {
+        "week": 8,
+        "franchise_id": "0012",
+        "points_for_week": 140.5,
+        "potential_points_week": 183.2
+      },
+      {
+        "week": 9,
+        "franchise_id": "0012",
+        "points_for_week": 147.3,
+        "potential_points_week": 187.3
+      },
+      {
+        "week": 10,
+        "franchise_id": "0012",
+        "points_for_week": 165.2,
+        "potential_points_week": 232.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0012",
+        "points_for_week": 192.7,
+        "potential_points_week": 208.4
+      },
+      {
+        "week": 12,
+        "franchise_id": "0012",
+        "points_for_week": 162,
+        "potential_points_week": 200
+      },
+      {
+        "week": 1,
+        "franchise_id": "0013",
+        "points_for_week": 191.1,
+        "potential_points_week": 243.3
+      },
+      {
+        "week": 2,
+        "franchise_id": "0013",
+        "points_for_week": 183,
+        "potential_points_week": 273.3
+      },
+      {
+        "week": 3,
+        "franchise_id": "0013",
+        "points_for_week": 240.9,
+        "potential_points_week": 288.1
+      },
+      {
+        "week": 4,
+        "franchise_id": "0013",
+        "points_for_week": 207.6,
+        "potential_points_week": 282.5
+      },
+      {
+        "week": 5,
+        "franchise_id": "0013",
+        "points_for_week": 178.9,
+        "potential_points_week": 236.4
+      },
+      {
+        "week": 6,
+        "franchise_id": "0013",
+        "points_for_week": 188.6,
+        "potential_points_week": 224.6
+      },
+      {
+        "week": 7,
+        "franchise_id": "0013",
+        "points_for_week": 160.3,
+        "potential_points_week": 190.7
+      },
+      {
+        "week": 8,
+        "franchise_id": "0013",
+        "points_for_week": 154.6,
+        "potential_points_week": 216.9
+      },
+      {
+        "week": 9,
+        "franchise_id": "0013",
+        "points_for_week": 197.9,
+        "potential_points_week": 238.8
+      },
+      {
+        "week": 10,
+        "franchise_id": "0013",
+        "points_for_week": 259,
+        "potential_points_week": 296.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0013",
+        "points_for_week": 176.6,
+        "potential_points_week": 227.3
+      },
+      {
+        "week": 12,
+        "franchise_id": "0013",
+        "points_for_week": 246.8,
+        "potential_points_week": 319
+      },
+      {
+        "week": 1,
+        "franchise_id": "0014",
+        "points_for_week": 241.8,
+        "potential_points_week": 313.4
+      },
+      {
+        "week": 2,
+        "franchise_id": "0014",
+        "points_for_week": 208.3,
+        "potential_points_week": 262
+      },
+      {
+        "week": 3,
+        "franchise_id": "0014",
+        "points_for_week": 191.6,
+        "potential_points_week": 253.1
+      },
+      {
+        "week": 4,
+        "franchise_id": "0014",
+        "points_for_week": 240.1,
+        "potential_points_week": 277.5
+      },
+      {
+        "week": 5,
+        "franchise_id": "0014",
+        "points_for_week": 194.1,
+        "potential_points_week": 256
+      },
+      {
+        "week": 6,
+        "franchise_id": "0014",
+        "points_for_week": 227.7,
+        "potential_points_week": 272.6
+      },
+      {
+        "week": 7,
+        "franchise_id": "0014",
+        "points_for_week": 187.6,
+        "potential_points_week": 211.9
+      },
+      {
+        "week": 8,
+        "franchise_id": "0014",
+        "points_for_week": 210.3,
+        "potential_points_week": 281.7
+      },
+      {
+        "week": 9,
+        "franchise_id": "0014",
+        "points_for_week": 212.2,
+        "potential_points_week": 250.1
+      },
+      {
+        "week": 10,
+        "franchise_id": "0014",
+        "points_for_week": 258.9,
+        "potential_points_week": 301.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0014",
+        "points_for_week": 213.4,
+        "potential_points_week": 247.9
+      },
+      {
+        "week": 12,
+        "franchise_id": "0014",
+        "points_for_week": 193.4,
+        "potential_points_week": 262.5
+      },
+      {
+        "week": 1,
+        "franchise_id": "0015",
+        "points_for_week": 210.3,
+        "potential_points_week": 262.5
+      },
+      {
+        "week": 2,
+        "franchise_id": "0015",
+        "points_for_week": 240.5,
+        "potential_points_week": 297.2
+      },
+      {
+        "week": 3,
+        "franchise_id": "0015",
+        "points_for_week": 196.6,
+        "potential_points_week": 270.2
+      },
+      {
+        "week": 4,
+        "franchise_id": "0015",
+        "points_for_week": 118.9,
+        "potential_points_week": 213.3
+      },
+      {
+        "week": 5,
+        "franchise_id": "0015",
+        "points_for_week": 200.9,
+        "potential_points_week": 281
+      },
+      {
+        "week": 6,
+        "franchise_id": "0015",
+        "points_for_week": 194.3,
+        "potential_points_week": 233.4
+      },
+      {
+        "week": 7,
+        "franchise_id": "0015",
+        "points_for_week": 220.9,
+        "potential_points_week": 271.2
+      },
+      {
+        "week": 8,
+        "franchise_id": "0015",
+        "points_for_week": 248.8,
+        "potential_points_week": 324.1
+      },
+      {
+        "week": 9,
+        "franchise_id": "0015",
+        "points_for_week": 257.4,
+        "potential_points_week": 278.3
+      },
+      {
+        "week": 10,
+        "franchise_id": "0015",
+        "points_for_week": 291.7,
+        "potential_points_week": 322
+      },
+      {
+        "week": 11,
+        "franchise_id": "0015",
+        "points_for_week": 178,
+        "potential_points_week": 227.8
+      },
+      {
+        "week": 12,
+        "franchise_id": "0015",
+        "points_for_week": 209.5,
+        "potential_points_week": 238.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0016",
+        "points_for_week": 167.4,
+        "potential_points_week": 233.6
+      },
+      {
+        "week": 2,
+        "franchise_id": "0016",
+        "points_for_week": 230.4,
+        "potential_points_week": 282.1
+      },
+      {
+        "week": 3,
+        "franchise_id": "0016",
+        "points_for_week": 159.1,
+        "potential_points_week": 213.3
+      },
+      {
+        "week": 4,
+        "franchise_id": "0016",
+        "points_for_week": 235.4,
+        "potential_points_week": 286.4
+      },
+      {
+        "week": 5,
+        "franchise_id": "0016",
+        "points_for_week": 242.7,
+        "potential_points_week": 273.6
+      },
+      {
+        "week": 6,
+        "franchise_id": "0016",
+        "points_for_week": 208.1,
+        "potential_points_week": 237.6
+      },
+      {
+        "week": 7,
+        "franchise_id": "0016",
+        "points_for_week": 188.5,
+        "potential_points_week": 245
+      },
+      {
+        "week": 8,
+        "franchise_id": "0016",
+        "points_for_week": 208,
+        "potential_points_week": 249.6
+      },
+      {
+        "week": 9,
+        "franchise_id": "0016",
+        "points_for_week": 193.6,
+        "potential_points_week": 300.6
+      },
+      {
+        "week": 10,
+        "franchise_id": "0016",
+        "points_for_week": 144.2,
+        "potential_points_week": 172.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0016",
+        "points_for_week": 161.7,
+        "potential_points_week": 187.7
+      },
+      {
+        "week": 12,
+        "franchise_id": "0016",
+        "points_for_week": 226.8,
+        "potential_points_week": 242.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0017",
+        "points_for_week": 179.8,
+        "potential_points_week": 277.9
+      },
+      {
+        "week": 2,
+        "franchise_id": "0017",
+        "points_for_week": 145.9,
+        "potential_points_week": 254.4
+      },
+      {
+        "week": 3,
+        "franchise_id": "0017",
+        "points_for_week": 282.1,
+        "potential_points_week": 326.6
+      },
+      {
+        "week": 4,
+        "franchise_id": "0017",
+        "points_for_week": 253.7,
+        "potential_points_week": 320.9
+      },
+      {
+        "week": 5,
+        "franchise_id": "0017",
+        "points_for_week": 292.6,
+        "potential_points_week": 381
+      },
+      {
+        "week": 6,
+        "franchise_id": "0017",
+        "points_for_week": 213.8,
+        "potential_points_week": 265.8
+      },
+      {
+        "week": 7,
+        "franchise_id": "0017",
+        "points_for_week": 212.8,
+        "potential_points_week": 262.4
+      },
+      {
+        "week": 8,
+        "franchise_id": "0017",
+        "points_for_week": 247.6,
+        "potential_points_week": 273.2
+      },
+      {
+        "week": 9,
+        "franchise_id": "0017",
+        "points_for_week": 243.9,
+        "potential_points_week": 288.6
+      },
+      {
+        "week": 10,
+        "franchise_id": "0017",
+        "points_for_week": 314.3,
+        "potential_points_week": 343.6
+      },
+      {
+        "week": 11,
+        "franchise_id": "0017",
+        "points_for_week": 223.4,
+        "potential_points_week": 272.9
+      },
+      {
+        "week": 12,
+        "franchise_id": "0017",
+        "points_for_week": 204,
+        "potential_points_week": 310.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0018",
+        "points_for_week": 236.4,
+        "potential_points_week": 280.9
+      },
+      {
+        "week": 2,
+        "franchise_id": "0018",
+        "points_for_week": 240.5,
+        "potential_points_week": 303.9
+      },
+      {
+        "week": 3,
+        "franchise_id": "0018",
+        "points_for_week": 192.3,
+        "potential_points_week": 263.4
+      },
+      {
+        "week": 4,
+        "franchise_id": "0018",
+        "points_for_week": 192.7,
+        "potential_points_week": 248.9
+      },
+      {
+        "week": 5,
+        "franchise_id": "0018",
+        "points_for_week": 200.6,
+        "potential_points_week": 309.6
+      },
+      {
+        "week": 6,
+        "franchise_id": "0018",
+        "points_for_week": 174.5,
+        "potential_points_week": 230.4
+      },
+      {
+        "week": 7,
+        "franchise_id": "0018",
+        "points_for_week": 226.1,
+        "potential_points_week": 285.2
+      },
+      {
+        "week": 8,
+        "franchise_id": "0018",
+        "points_for_week": 157.3,
+        "potential_points_week": 241
+      },
+      {
+        "week": 9,
+        "franchise_id": "0018",
+        "points_for_week": 229.2,
+        "potential_points_week": 253.3
+      },
+      {
+        "week": 10,
+        "franchise_id": "0018",
+        "points_for_week": 246.3,
+        "potential_points_week": 287.2
+      },
+      {
+        "week": 11,
+        "franchise_id": "0018",
+        "points_for_week": 120.3,
+        "potential_points_week": 143
+      },
+      {
+        "week": 12,
+        "franchise_id": "0018",
+        "points_for_week": 215.2,
+        "potential_points_week": 261.6
+      },
+      {
+        "week": 1,
+        "franchise_id": "0019",
+        "points_for_week": 203.2,
+        "potential_points_week": 269.7
+      },
+      {
+        "week": 2,
+        "franchise_id": "0019",
+        "points_for_week": 166.1,
+        "potential_points_week": 217.2
+      },
+      {
+        "week": 3,
+        "franchise_id": "0019",
+        "points_for_week": 181.6,
+        "potential_points_week": 284.5
+      },
+      {
+        "week": 4,
+        "franchise_id": "0019",
+        "points_for_week": 130.8,
+        "potential_points_week": 233.7
+      },
+      {
+        "week": 5,
+        "franchise_id": "0019",
+        "points_for_week": 220.7,
+        "potential_points_week": 289.7
+      },
+      {
+        "week": 6,
+        "franchise_id": "0019",
+        "points_for_week": 202.2,
+        "potential_points_week": 257.7
+      },
+      {
+        "week": 7,
+        "franchise_id": "0019",
+        "points_for_week": 101.4,
+        "potential_points_week": 136.7
+      },
+      {
+        "week": 8,
+        "franchise_id": "0019",
+        "points_for_week": 251.2,
+        "potential_points_week": 291.5
+      },
+      {
+        "week": 9,
+        "franchise_id": "0019",
+        "points_for_week": 240.9,
+        "potential_points_week": 271.4
+      },
+      {
+        "week": 10,
+        "franchise_id": "0019",
+        "points_for_week": 146,
+        "potential_points_week": 186.5
+      },
+      {
+        "week": 11,
+        "franchise_id": "0019",
+        "points_for_week": 142.4,
+        "potential_points_week": 169.1
+      },
+      {
+        "week": 12,
+        "franchise_id": "0019",
+        "points_for_week": 174.4,
+        "potential_points_week": 203.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0020",
+        "points_for_week": 155.5,
+        "potential_points_week": 198.2
+      },
+      {
+        "week": 2,
+        "franchise_id": "0020",
+        "points_for_week": 262.3,
+        "potential_points_week": 301.8
+      },
+      {
+        "week": 3,
+        "franchise_id": "0020",
+        "points_for_week": 200.6,
+        "potential_points_week": 251.5
+      },
+      {
+        "week": 4,
+        "franchise_id": "0020",
+        "points_for_week": 200.1,
+        "potential_points_week": 286.6
+      },
+      {
+        "week": 5,
+        "franchise_id": "0020",
+        "points_for_week": 179.8,
+        "potential_points_week": 217.5
+      },
+      {
+        "week": 6,
+        "franchise_id": "0020",
+        "points_for_week": 186.2,
+        "potential_points_week": 215.2
+      },
+      {
+        "week": 7,
+        "franchise_id": "0020",
+        "points_for_week": 228.4,
+        "potential_points_week": 243.7
+      },
+      {
+        "week": 8,
+        "franchise_id": "0020",
+        "points_for_week": 187.6,
+        "potential_points_week": 267.3
+      },
+      {
+        "week": 9,
+        "franchise_id": "0020",
+        "points_for_week": 228.5,
+        "potential_points_week": 251.4
+      },
+      {
+        "week": 10,
+        "franchise_id": "0020",
+        "points_for_week": 238.8,
+        "potential_points_week": 259
+      },
+      {
+        "week": 11,
+        "franchise_id": "0020",
+        "points_for_week": 199.3,
+        "potential_points_week": 227.3
+      },
+      {
+        "week": 12,
+        "franchise_id": "0020",
+        "points_for_week": 231.8,
+        "potential_points_week": 279.2
+      },
+      {
+        "week": 1,
+        "franchise_id": "0021",
+        "points_for_week": 265,
+        "potential_points_week": 336.6
+      },
+      {
+        "week": 2,
+        "franchise_id": "0021",
+        "points_for_week": 194.7,
+        "potential_points_week": 289.3
+      },
+      {
+        "week": 3,
+        "franchise_id": "0021",
+        "points_for_week": 224.7,
+        "potential_points_week": 285.5
+      },
+      {
+        "week": 4,
+        "franchise_id": "0021",
+        "points_for_week": 140.2,
+        "potential_points_week": 251.2
+      },
+      {
+        "week": 5,
+        "franchise_id": "0021",
+        "points_for_week": 205.1,
+        "potential_points_week": 262.2
+      },
+      {
+        "week": 6,
+        "franchise_id": "0021",
+        "points_for_week": 233.4,
+        "potential_points_week": 255.2
+      },
+      {
+        "week": 7,
+        "franchise_id": "0021",
+        "points_for_week": 243.8,
+        "potential_points_week": 252
+      },
+      {
+        "week": 8,
+        "franchise_id": "0021",
+        "points_for_week": 131.7,
+        "potential_points_week": 199.9
+      },
+      {
+        "week": 9,
+        "franchise_id": "0021",
+        "points_for_week": 247.8,
+        "potential_points_week": 289.1
+      },
+      {
+        "week": 10,
+        "franchise_id": "0021",
+        "points_for_week": 266.7,
+        "potential_points_week": 309.9
+      },
+      {
+        "week": 11,
+        "franchise_id": "0021",
+        "points_for_week": 190,
+        "potential_points_week": 224.9
+      },
+      {
+        "week": 12,
+        "franchise_id": "0021",
+        "points_for_week": 229.1,
+        "potential_points_week": 274.1
+      },
+      {
+        "week": 1,
+        "franchise_id": "0022",
+        "points_for_week": 208.6,
+        "potential_points_week": 280.4
+      },
+      {
+        "week": 2,
+        "franchise_id": "0022",
+        "points_for_week": 152.4,
+        "potential_points_week": 219.3
+      },
+      {
+        "week": 3,
+        "franchise_id": "0022",
+        "points_for_week": 183.5,
+        "potential_points_week": 255.7
+      },
+      {
+        "week": 4,
+        "franchise_id": "0022",
+        "points_for_week": 157.3,
+        "potential_points_week": 194.8
+      },
+      {
+        "week": 5,
+        "franchise_id": "0022",
+        "points_for_week": 185.1,
+        "potential_points_week": 197.2
+      },
+      {
+        "week": 6,
+        "franchise_id": "0022",
+        "points_for_week": 155.6,
+        "potential_points_week": 199.9
+      },
+      {
+        "week": 7,
+        "franchise_id": "0022",
+        "points_for_week": 183.9,
+        "potential_points_week": 207.2
+      },
+      {
+        "week": 8,
+        "franchise_id": "0022",
+        "points_for_week": 152.2,
+        "potential_points_week": 178.9
+      },
+      {
+        "week": 9,
+        "franchise_id": "0022",
+        "points_for_week": 163.7,
+        "potential_points_week": 195.6
+      },
+      {
+        "week": 10,
+        "franchise_id": "0022",
+        "points_for_week": 164.8,
+        "potential_points_week": 224.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0022",
+        "points_for_week": 184.8,
+        "potential_points_week": 209.7
+      },
+      {
+        "week": 12,
+        "franchise_id": "0022",
+        "points_for_week": 179.4,
+        "potential_points_week": 222.8
+      },
+      {
+        "week": 1,
+        "franchise_id": "0023",
+        "points_for_week": 194.6,
+        "potential_points_week": 242.2
+      },
+      {
+        "week": 2,
+        "franchise_id": "0023",
+        "points_for_week": 208.2,
+        "potential_points_week": 256
+      },
+      {
+        "week": 3,
+        "franchise_id": "0023",
+        "points_for_week": 157.3,
+        "potential_points_week": 235.2
+      },
+      {
+        "week": 4,
+        "franchise_id": "0023",
+        "points_for_week": 179.4,
+        "potential_points_week": 226.2
+      },
+      {
+        "week": 5,
+        "franchise_id": "0023",
+        "points_for_week": 188.1,
+        "potential_points_week": 254.1
+      },
+      {
+        "week": 6,
+        "franchise_id": "0023",
+        "points_for_week": 153,
+        "potential_points_week": 207.5
+      },
+      {
+        "week": 7,
+        "franchise_id": "0023",
+        "points_for_week": 119.4,
+        "potential_points_week": 191.5
+      },
+      {
+        "week": 8,
+        "franchise_id": "0023",
+        "points_for_week": 175,
+        "potential_points_week": 247.6
+      },
+      {
+        "week": 9,
+        "franchise_id": "0023",
+        "points_for_week": 130.1,
+        "potential_points_week": 179.1
+      },
+      {
+        "week": 10,
+        "franchise_id": "0023",
+        "points_for_week": 156.2,
+        "potential_points_week": 208.3
+      },
+      {
+        "week": 11,
+        "franchise_id": "0023",
+        "points_for_week": 131,
+        "potential_points_week": 148.8
+      },
+      {
+        "week": 12,
+        "franchise_id": "0023",
+        "points_for_week": 224.3,
+        "potential_points_week": 268.8
+      },
+      {
+        "week": 1,
+        "franchise_id": "0024",
+        "points_for_week": 169,
+        "potential_points_week": 209.5
+      },
+      {
+        "week": 2,
+        "franchise_id": "0024",
+        "points_for_week": 179.8,
+        "potential_points_week": 195.4
+      },
+      {
+        "week": 3,
+        "franchise_id": "0024",
+        "points_for_week": 162.1,
+        "potential_points_week": 216.2
+      },
+      {
+        "week": 4,
+        "franchise_id": "0024",
+        "points_for_week": 149.2,
+        "potential_points_week": 257.1
+      },
+      {
+        "week": 5,
+        "franchise_id": "0024",
+        "points_for_week": 165.9,
+        "potential_points_week": 211.2
+      },
+      {
+        "week": 6,
+        "franchise_id": "0024",
+        "points_for_week": 152,
+        "potential_points_week": 176.8
+      },
+      {
+        "week": 7,
+        "franchise_id": "0024",
+        "points_for_week": 170.5,
+        "potential_points_week": 189.6
+      },
+      {
+        "week": 8,
+        "franchise_id": "0024",
+        "points_for_week": 189.9,
+        "potential_points_week": 230.4
+      },
+      {
+        "week": 9,
+        "franchise_id": "0024",
+        "points_for_week": 113.7,
+        "potential_points_week": 168.7
+      },
+      {
+        "week": 10,
+        "franchise_id": "0024",
+        "points_for_week": 144.4,
+        "potential_points_week": 189.9
+      },
+      {
+        "week": 11,
+        "franchise_id": "0024",
+        "points_for_week": 163.9,
+        "potential_points_week": 193
+      },
+      {
+        "week": 12,
+        "franchise_id": "0024",
+        "points_for_week": 212.1,
+        "potential_points_week": 248.2
+      },
+      {
+        "week": 1,
+        "franchise_id": "0025",
+        "points_for_week": 222.2,
+        "potential_points_week": 237
+      },
+      {
+        "week": 2,
+        "franchise_id": "0025",
+        "points_for_week": 239,
+        "potential_points_week": 289
+      },
+      {
+        "week": 3,
+        "franchise_id": "0025",
+        "points_for_week": 232.4,
+        "potential_points_week": 290.3
+      },
+      {
+        "week": 4,
+        "franchise_id": "0025",
+        "points_for_week": 192.5,
+        "potential_points_week": 233.3
+      },
+      {
+        "week": 5,
+        "franchise_id": "0025",
+        "points_for_week": 152.6,
+        "potential_points_week": 218.9
+      },
+      {
+        "week": 6,
+        "franchise_id": "0025",
+        "points_for_week": 202.8,
+        "potential_points_week": 231.3
+      },
+      {
+        "week": 7,
+        "franchise_id": "0025",
+        "points_for_week": 162,
+        "potential_points_week": 263.6
+      },
+      {
+        "week": 8,
+        "franchise_id": "0025",
+        "points_for_week": 147.9,
+        "potential_points_week": 194
+      },
+      {
+        "week": 9,
+        "franchise_id": "0025",
+        "points_for_week": 164.1,
+        "potential_points_week": 206.6
+      },
+      {
+        "week": 10,
+        "franchise_id": "0025",
+        "points_for_week": 312.2,
+        "potential_points_week": 340.8
+      },
+      {
+        "week": 11,
+        "franchise_id": "0025",
+        "points_for_week": 173.1,
+        "potential_points_week": 208.1
+      },
+      {
+        "week": 12,
+        "franchise_id": "0025",
+        "points_for_week": 197.4,
+        "potential_points_week": 271.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0026",
+        "points_for_week": 204.8,
+        "potential_points_week": 281.5
+      },
+      {
+        "week": 2,
+        "franchise_id": "0026",
+        "points_for_week": 198.6,
+        "potential_points_week": 255.3
+      },
+      {
+        "week": 3,
+        "franchise_id": "0026",
+        "points_for_week": 187.1,
+        "potential_points_week": 242
+      },
+      {
+        "week": 4,
+        "franchise_id": "0026",
+        "points_for_week": 226.2,
+        "potential_points_week": 311.7
+      },
+      {
+        "week": 5,
+        "franchise_id": "0026",
+        "points_for_week": 180.5,
+        "potential_points_week": 208.9
+      },
+      {
+        "week": 6,
+        "franchise_id": "0026",
+        "points_for_week": 157.8,
+        "potential_points_week": 197.5
+      },
+      {
+        "week": 7,
+        "franchise_id": "0026",
+        "points_for_week": 242.2,
+        "potential_points_week": 270
+      },
+      {
+        "week": 8,
+        "franchise_id": "0026",
+        "points_for_week": 140.2,
+        "potential_points_week": 214.9
+      },
+      {
+        "week": 9,
+        "franchise_id": "0026",
+        "points_for_week": 236.4,
+        "potential_points_week": 266.6
+      },
+      {
+        "week": 10,
+        "franchise_id": "0026",
+        "points_for_week": 125.3,
+        "potential_points_week": 161.5
+      },
+      {
+        "week": 11,
+        "franchise_id": "0026",
+        "points_for_week": 179.3,
+        "potential_points_week": 212.1
+      },
+      {
+        "week": 12,
+        "franchise_id": "0026",
+        "points_for_week": 146.3,
+        "potential_points_week": 176.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0027",
+        "points_for_week": 204.8,
+        "potential_points_week": 257.1
+      },
+      {
+        "week": 2,
+        "franchise_id": "0027",
+        "points_for_week": 195.7,
+        "potential_points_week": 250.4
+      },
+      {
+        "week": 3,
+        "franchise_id": "0027",
+        "points_for_week": 197.8,
+        "potential_points_week": 254.1
+      },
+      {
+        "week": 4,
+        "franchise_id": "0027",
+        "points_for_week": 187.9,
+        "potential_points_week": 285.9
+      },
+      {
+        "week": 5,
+        "franchise_id": "0027",
+        "points_for_week": 253,
+        "potential_points_week": 286.8
+      },
+      {
+        "week": 6,
+        "franchise_id": "0027",
+        "points_for_week": 198.4,
+        "potential_points_week": 230.9
+      },
+      {
+        "week": 7,
+        "franchise_id": "0027",
+        "points_for_week": 182.4,
+        "potential_points_week": 211.3
+      },
+      {
+        "week": 8,
+        "franchise_id": "0027",
+        "points_for_week": 199.4,
+        "potential_points_week": 244.2
+      },
+      {
+        "week": 9,
+        "franchise_id": "0027",
+        "points_for_week": 220.8,
+        "potential_points_week": 278.1
+      },
+      {
+        "week": 10,
+        "franchise_id": "0027",
+        "points_for_week": 159.9,
+        "potential_points_week": 224.1
+      },
+      {
+        "week": 11,
+        "franchise_id": "0027",
+        "points_for_week": 256.2,
+        "potential_points_week": 325
+      },
+      {
+        "week": 12,
+        "franchise_id": "0027",
+        "points_for_week": 180.8,
+        "potential_points_week": 247.9
+      },
+      {
+        "week": 1,
+        "franchise_id": "0028",
+        "points_for_week": 167.3,
+        "potential_points_week": 235.7
+      },
+      {
+        "week": 2,
+        "franchise_id": "0028",
+        "points_for_week": 138.1,
+        "potential_points_week": 202.4
+      },
+      {
+        "week": 3,
+        "franchise_id": "0028",
+        "points_for_week": 162.1,
+        "potential_points_week": 223
+      },
+      {
+        "week": 4,
+        "franchise_id": "0028",
+        "points_for_week": 217.7,
+        "potential_points_week": 304.1
+      },
+      {
+        "week": 5,
+        "franchise_id": "0028",
+        "points_for_week": 233.6,
+        "potential_points_week": 276.8
+      },
+      {
+        "week": 6,
+        "franchise_id": "0028",
+        "points_for_week": 231.9,
+        "potential_points_week": 264.5
+      },
+      {
+        "week": 7,
+        "franchise_id": "0028",
+        "points_for_week": 195.5,
+        "potential_points_week": 233.5
+      },
+      {
+        "week": 8,
+        "franchise_id": "0028",
+        "points_for_week": 75,
+        "potential_points_week": 193.6
+      },
+      {
+        "week": 9,
+        "franchise_id": "0028",
+        "points_for_week": 316.2,
+        "potential_points_week": 362.5
+      },
+      {
+        "week": 10,
+        "franchise_id": "0028",
+        "points_for_week": 141.6,
+        "potential_points_week": 192.5
+      },
+      {
+        "week": 11,
+        "franchise_id": "0028",
+        "points_for_week": 197.6,
+        "potential_points_week": 277.9
+      },
+      {
+        "week": 12,
+        "franchise_id": "0028",
+        "points_for_week": 221.4,
+        "potential_points_week": 253.7
+      },
+      {
+        "week": 1,
+        "franchise_id": "0029",
+        "points_for_week": 216.6,
+        "potential_points_week": 242.1
+      },
+      {
+        "week": 2,
+        "franchise_id": "0029",
+        "points_for_week": 182.7,
+        "potential_points_week": 225.9
+      },
+      {
+        "week": 3,
+        "franchise_id": "0029",
+        "points_for_week": 186.7,
+        "potential_points_week": 228.9
+      },
+      {
+        "week": 4,
+        "franchise_id": "0029",
+        "points_for_week": 247.9,
+        "potential_points_week": 287.1
+      },
+      {
+        "week": 5,
+        "franchise_id": "0029",
+        "points_for_week": 225.6,
+        "potential_points_week": 269.2
+      },
+      {
+        "week": 6,
+        "franchise_id": "0029",
+        "points_for_week": 208.3,
+        "potential_points_week": 242.3
+      },
+      {
+        "week": 7,
+        "franchise_id": "0029",
+        "points_for_week": 153.5,
+        "potential_points_week": 181.8
+      },
+      {
+        "week": 8,
+        "franchise_id": "0029",
+        "points_for_week": 256.5,
+        "potential_points_week": 316.5
+      },
+      {
+        "week": 9,
+        "franchise_id": "0029",
+        "points_for_week": 166.9,
+        "potential_points_week": 251.3
+      },
+      {
+        "week": 10,
+        "franchise_id": "0029",
+        "points_for_week": 174.6,
+        "potential_points_week": 213.4
+      },
+      {
+        "week": 11,
+        "franchise_id": "0029",
+        "points_for_week": 184.7,
+        "potential_points_week": 210.7
+      },
+      {
+        "week": 12,
+        "franchise_id": "0029",
+        "points_for_week": 185.6,
+        "potential_points_week": 230.1
+      },
+      {
+        "week": 1,
+        "franchise_id": "0030",
+        "points_for_week": 212.4,
+        "potential_points_week": 301.8
+      },
+      {
+        "week": 2,
+        "franchise_id": "0030",
+        "points_for_week": 150.6,
+        "potential_points_week": 282.7
+      },
+      {
+        "week": 3,
+        "franchise_id": "0030",
+        "points_for_week": 191.8,
+        "potential_points_week": 246
+      },
+      {
+        "week": 4,
+        "franchise_id": "0030",
+        "points_for_week": 206,
+        "potential_points_week": 265.8
+      },
+      {
+        "week": 5,
+        "franchise_id": "0030",
+        "points_for_week": 129.1,
+        "potential_points_week": 197.5
+      },
+      {
+        "week": 6,
+        "franchise_id": "0030",
+        "points_for_week": 165.8,
+        "potential_points_week": 197.5
+      },
+      {
+        "week": 7,
+        "franchise_id": "0030",
+        "points_for_week": 208.2,
+        "potential_points_week": 239.5
+      },
+      {
+        "week": 8,
+        "franchise_id": "0030",
+        "points_for_week": 225.6,
+        "potential_points_week": 263.2
+      },
+      {
+        "week": 9,
+        "franchise_id": "0030",
+        "points_for_week": 175.5,
+        "potential_points_week": 236
+      },
+      {
+        "week": 10,
+        "franchise_id": "0030",
+        "points_for_week": 288.2,
+        "potential_points_week": 300.6
+      },
+      {
+        "week": 11,
+        "franchise_id": "0030",
+        "points_for_week": 166.7,
+        "potential_points_week": 174.5
+      },
+      {
+        "week": 12,
+        "franchise_id": "0030",
+        "points_for_week": 101.2,
+        "potential_points_week": 166.4
+      },
+      {
+        "week": 1,
+        "franchise_id": "0031",
+        "points_for_week": 253.7,
+        "potential_points_week": 288.7
+      },
+      {
+        "week": 2,
+        "franchise_id": "0031",
+        "points_for_week": 232.4,
+        "potential_points_week": 291.1
+      },
+      {
+        "week": 3,
+        "franchise_id": "0031",
+        "points_for_week": 247.1,
+        "potential_points_week": 288.5
+      },
+      {
+        "week": 4,
+        "franchise_id": "0031",
+        "points_for_week": 269.4,
+        "potential_points_week": 290.9
+      },
+      {
+        "week": 5,
+        "franchise_id": "0031",
+        "points_for_week": 232,
+        "potential_points_week": 313.7
+      },
+      {
+        "week": 6,
+        "franchise_id": "0031",
+        "points_for_week": 201,
+        "potential_points_week": 236.9
+      },
+      {
+        "week": 7,
+        "franchise_id": "0031",
+        "points_for_week": 234.3,
+        "potential_points_week": 253.9
+      },
+      {
+        "week": 8,
+        "franchise_id": "0031",
+        "points_for_week": 169,
+        "potential_points_week": 259.7
+      },
+      {
+        "week": 9,
+        "franchise_id": "0031",
+        "points_for_week": 228.2,
+        "potential_points_week": 288.4
+      },
+      {
+        "week": 10,
+        "franchise_id": "0031",
+        "points_for_week": 251.3,
+        "potential_points_week": 296.9
+      },
+      {
+        "week": 11,
+        "franchise_id": "0031",
+        "points_for_week": 200.3,
+        "potential_points_week": 215.3
+      },
+      {
+        "week": 12,
+        "franchise_id": "0031",
+        "points_for_week": 273.9,
+        "potential_points_week": 313.5
+      },
+      {
+        "week": 1,
+        "franchise_id": "0032",
+        "points_for_week": 126.4,
+        "potential_points_week": 225
+      },
+      {
+        "week": 2,
+        "franchise_id": "0032",
+        "points_for_week": 167.5,
+        "potential_points_week": 227.4
+      },
+      {
+        "week": 3,
+        "franchise_id": "0032",
+        "points_for_week": 226.4,
+        "potential_points_week": 280.1
+      },
+      {
+        "week": 4,
+        "franchise_id": "0032",
+        "points_for_week": 207.9,
+        "potential_points_week": 280.3
+      },
+      {
+        "week": 5,
+        "franchise_id": "0032",
+        "points_for_week": 193.1,
+        "potential_points_week": 211
+      },
+      {
+        "week": 6,
+        "franchise_id": "0032",
+        "points_for_week": 205.2,
+        "potential_points_week": 174.3
+      },
+      {
+        "week": 7,
+        "franchise_id": "0032",
+        "points_for_week": 161.5,
+        "potential_points_week": 166
+      },
+      {
+        "week": 8,
+        "franchise_id": "0032",
+        "points_for_week": 210.4,
+        "potential_points_week": 236.9
+      },
+      {
+        "week": 9,
+        "franchise_id": "0032",
+        "points_for_week": 91.7,
+        "potential_points_week": 153
+      },
+      {
+        "week": 10,
+        "franchise_id": "0032",
+        "points_for_week": 182.7,
+        "potential_points_week": 251.6
+      },
+      {
+        "week": 11,
+        "franchise_id": "0032",
+        "points_for_week": 137.5,
+        "potential_points_week": 179.4
+      },
+      {
+        "week": 12,
+        "franchise_id": "0032",
+        "points_for_week": 180.4,
+        "potential_points_week": 281
+      }
+    ],
+    "schedule": [
+      {
+        "week": 1,
+        "franchise_id": "0005",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0008",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0003",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0004",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0002",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0001",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0007",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0006",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0014",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0016",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0015",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0013",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0012",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0009",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0010",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0011",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0025",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0028",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0027",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0026",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0030",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0029",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0031",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0032",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0018",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0017",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0020",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0019",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0023",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0022",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0021",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 1,
+        "franchise_id": "0024",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0005",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0010",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0015",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0002",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0014",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0003",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0013",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0001",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0016",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0004",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0007",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0012",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0008",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0011",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0006",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0009",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0023",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0025",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0021",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0027",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0022",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0028",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0024",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0026",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0031",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0018",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0030",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0020",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0032",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0017",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0029",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 2,
+        "franchise_id": "0019",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0005",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0007",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0002",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0003",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0001",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0004",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0008",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0006",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0015",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0014",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0013",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0016",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0010",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0012",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0011",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0009",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0025",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0027",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0028",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0026",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0032",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0029",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0031",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0030",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0017",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0019",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0018",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0020",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0023",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0021",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0022",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 3,
+        "franchise_id": "0024",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0005",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0001",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0008",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0002",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0006",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0003",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0007",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0004",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0013",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0010",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0016",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0012",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0015",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0011",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0014",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0009",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0032",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0025",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0029",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0027",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0031",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0028",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0030",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0026",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0022",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0018",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0024",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0020",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0023",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0017",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0021",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 4,
+        "franchise_id": "0019",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0005",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0006",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0003",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0001",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0002",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0004",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0007",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0008",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0014",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0013",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0015",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0016",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0010",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0009",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0012",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0011",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0025",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0026",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0027",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0028",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0030",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0032",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0031",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0029",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0018",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0019",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0020",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0017",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0021",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0022",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0023",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 5,
+        "franchise_id": "0024",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0015",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0005",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0010",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0002",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0012",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0003",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0011",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0001",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0009",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0004",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0014",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0007",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0013",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0008",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0016",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0006",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0018",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0025",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0020",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0027",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0017",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0028",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0019",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0026",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0023",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0031",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0021",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0030",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0022",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0032",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0024",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 6,
+        "franchise_id": "0029",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0012",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0005",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0002",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0014",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0003",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0015",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0001",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0016",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0004",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0013",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0010",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0007",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0011",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0006",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0009",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0008",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0025",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0021",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0027",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0023",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0028",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0024",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0026",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0022",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0018",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0030",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0020",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0031",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0017",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0029",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0019",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 7,
+        "franchise_id": "0032",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0008",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0005",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0004",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0003",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0001",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0002",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0006",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0007",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0013",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0015",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0016",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0014",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0009",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0012",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0011",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0010",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0026",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0027",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0028",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0025",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0032",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0031",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0029",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0030",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0017",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0018",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0019",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0020",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0022",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0023",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0024",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 8,
+        "franchise_id": "0021",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0002",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0005",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0003",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0007",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0001",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0008",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0004",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0006",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0010",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0015",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0012",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0014",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0011",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0013",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0009",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0016",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0025",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0031",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0027",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0030",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0028",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0032",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0026",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0029",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0018",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0023",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0020",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0021",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0017",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0022",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0019",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 9,
+        "franchise_id": "0024",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0007",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0005",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0003",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0002",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0004",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0001",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0012",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0010",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0009",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0011",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0006",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0008",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0014",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0015",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0016",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0013",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0026",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0028",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0027",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0025",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0030",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0031",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0029",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0032",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0020",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0018",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0019",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0017",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0024",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0022",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0021",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 10,
+        "franchise_id": "0023",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0005",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0016",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0002",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0009",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0003",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0011",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0001",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0012",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0004",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0010",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0007",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0013",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0008",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0014",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0006",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0015",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0025",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0019",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0027",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0017",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0028",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0020",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0026",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0018",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0031",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0024",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0030",
+        "opponent_id": "0022"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0022",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0032",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0021",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0029",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 11,
+        "franchise_id": "0023",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0006",
+        "opponent_id": "0005"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0005",
+        "opponent_id": "0006"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0001",
+        "opponent_id": "0003"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0003",
+        "opponent_id": "0001"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0004",
+        "opponent_id": "0002"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0002",
+        "opponent_id": "0004"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0008",
+        "opponent_id": "0007"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0007",
+        "opponent_id": "0008"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0016",
+        "opponent_id": "0015"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0015",
+        "opponent_id": "0016"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0013",
+        "opponent_id": "0014"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0014",
+        "opponent_id": "0013"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0009",
+        "opponent_id": "0010"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0010",
+        "opponent_id": "0009"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0011",
+        "opponent_id": "0012"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0012",
+        "opponent_id": "0011"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0026",
+        "opponent_id": "0025"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0025",
+        "opponent_id": "0026"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0028",
+        "opponent_id": "0027"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0027",
+        "opponent_id": "0028"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0029",
+        "opponent_id": "0031"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0031",
+        "opponent_id": "0029"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0032",
+        "opponent_id": "0030"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0030",
+        "opponent_id": "0032"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0017",
+        "opponent_id": "0020"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0020",
+        "opponent_id": "0017"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0019",
+        "opponent_id": "0018"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0018",
+        "opponent_id": "0019"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0024",
+        "opponent_id": "0023"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0023",
+        "opponent_id": "0024"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0022",
+        "opponent_id": "0021"
+      },
+      {
+        "week": 12,
+        "franchise_id": "0021",
+        "opponent_id": "0022"
+      }
+    ]
+  }
+}
