@@ -14,6 +14,9 @@ def verify(page, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url, wait_until="domcontentloaded", timeout=30000)
+    picture = page.get_by_role("tab", name="Playoff Picture", exact=True)
+    picture.click()
+    expect(picture).to_have_attribute("aria-selected", "true")
     conference_teams = {}
     for conference in ("AFC", "NFC"):
         button = page.locator(f'button[data-conf="{conference}"]')

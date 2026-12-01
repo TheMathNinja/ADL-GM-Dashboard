@@ -41,4 +41,8 @@ final <- adl_postseason_draft(regular,scores,17,rep(200,32),40,100)
 stopifnot(identical(final$currentPick,final$expectedPick))
 bad <- scores; bad[1,13] <- NA
 stopifnot(inherits(try(adl_postseason_replay(regular,bad,13),silent=TRUE),'try-error'))
+postseason_only <- scores
+postseason_only[,1:12] <- NA_real_
+stopifnot(identical(adl_postseason_replay(regular,postseason_only,12),r12),
+          identical(adl_postseason_replay(regular,postseason_only,14),r14))
 cat('Postseason draft rules passed.\n')

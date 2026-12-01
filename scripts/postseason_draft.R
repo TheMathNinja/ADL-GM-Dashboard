@@ -4,7 +4,10 @@ adl_postseason_replay <- function(regular, scores, through_week) {
   n <- nrow(regular)
   stopifnot(n == 32L, nrow(scores) == n, ncol(scores) >= 17L,
             through_week >= 12L, through_week <= 17L)
-  if (any(!is.finite(scores[, seq_len(through_week)]))) stop("Incomplete postseason scores.")
+  if (any(!is.finite(regular$points_for)) ||
+      (through_week > 12L && any(!is.finite(scores[, 13:through_week, drop=FALSE])))) {
+    stop("Incomplete postseason scores.")
+  }
   ap <- regular$ap_wins_total
   pf <- regular$points_for
   frozen_ap <- ap; frozen_week <- rep(12L, n)
@@ -54,7 +57,9 @@ adl_postseason_replay <- function(regular, scores, through_week) {
     playoff <- ids[stage[ids] > 0L]
     # Same-round ties follow the seed hierarchy: AP, actual points, potential.
     # Actual points must also be frozen at the elimination week.
-    frozen_pf <- vapply(playoff, function(i) sum(scores[i,seq_len(frozen_week[i])]), numeric(1))
+    frozen_pf <- vapply(playoff, function(i) {
+      regular$points_for[i] + if (frozen_week[i] > 12L) sum(scores[i, 13:frozen_week[i]]) else 0
+    }, numeric(1))
     playoff <- playoff[order(stage[playoff], frozen_ap[playoff], frozen_pf, regular$potential_points[playoff])]
     pick[c(non, playoff)] <- seq_along(ids)
   }
@@ -84,12 +89,14 @@ adl_postseason_draft <- function(regular, scores, through_week, mean_points, sd_
 }
 
 adl_build_postseason_draft <- function(regular, season, through_week, history, n_sims) {
-  starters <- adl_fetch("starters", adl_connection(season), week=seq_len(through_week))
-  weekly <- starters %>% dplyr::filter(starter_status == "starter") %>%
-    dplyr::group_by(franchise_id, week) %>%
-    dplyr::summarise(points=round(sum(player_score), 6), .groups="drop")
   scores <- matrix(NA_real_, 32, 17)
-  scores[cbind(match(weekly$franchise_id, regular$franchise_id), weekly$week)] <- weekly$points
+  if (through_week > 12L) {
+    starters <- adl_fetch("starters", adl_connection(season), week=13:through_week)
+    weekly <- starters %>% dplyr::filter(starter_status == "starter") %>%
+      dplyr::group_by(franchise_id, week) %>%
+      dplyr::summarise(points=round(sum(player_score), 6), .groups="drop")
+    scores[cbind(match(weekly$franchise_id, regular$franchise_id), weekly$week)] <- weekly$points
+  }
   # Retain the regular forecast's potential-only scoring model. Its final
   # available historical fit uses Weeks 1-11 to predict Week 12; apply that
   # same fit to the full regular-season potential PPG for remaining games.
