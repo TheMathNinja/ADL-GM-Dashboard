@@ -30,6 +30,12 @@ refresh_playoff_from_score_cache <- function(
   if (is.null(swing)) swing <- tibble::tibble()
   if (is.null(runtime)) runtime <- list(simulation_seconds = NA_real_, playoff_swing_seconds = NA_real_)
   if (build_playoff_swing) {
+    if (week %in% 12:16) {
+      source("scripts/postseason_gotw_points.R", local=TRUE)
+      regular <- ADL_weekly_history[ADL_weekly_history$season == season &
+                                   ADL_weekly_history$week == 12L, ]
+      write_adl_postseason_gotw_points(regular, ADL_weekly_history, season, week)
+    }
     readr::write_csv(swing, file.path("data", "playoff_swing.csv"), na = "")
     readr::write_csv(
       tibble::tibble(
