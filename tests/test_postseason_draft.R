@@ -31,14 +31,13 @@ stopifnot(adl_postseason_replay(regular,tie,14)$status[7]=='Wild Card exit')
 close_seeds <- regular; close_seeds$ap_wins_total[1:7] <- 300:294
 reseed <- scores; reseed[2,13:14] <- c(0,600); reseed[7,13:14] <- c(600,0)
 stopifnot(adl_postseason_replay(close_seeds,reseed,14)$status[2]=='Wild Card exit')
-# All generated boards are permutations 1:16; expected picks conserve totals.
-set.seed(2026)
-mc <- adl_postseason_draft(regular,scores,14,rep(200,32),40,100)
-stopifnot(all(tapply(mc$expectedPick,regular$conference,sum)==136),
-          all(mc$expectedPick>=1 & mc$expectedPick<=16),
-          identical(mc$expectedPick[regular$seed>7],r12$currentPick[regular$seed>7]))
-final <- adl_postseason_draft(regular,scores,17,rep(200,32),40,100)
-stopifnot(identical(final$currentPick,final$expectedPick))
+# Each board uses whole pick slots, with picks locking as rounds finish.
+for (week in 12:17) {
+  board <- adl_postseason_replay(regular,scores,week)
+  for (picks in split(board$currentPick,regular$conference))
+    stopifnot(all(sort(picks) == 1:16))
+  stopifnot(all(tapply(board$final,regular$conference,sum) == c(9,9,12,14,16,16)[week-11]))
+}
 bad <- scores; bad[1,13] <- NA
 stopifnot(inherits(try(adl_postseason_replay(regular,bad,13),silent=TRUE),'try-error'))
 postseason_only <- scores

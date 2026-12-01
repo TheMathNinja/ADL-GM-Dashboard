@@ -15,14 +15,9 @@ seed hierarchy (points, then potential); still-alive teams' current positions
 are provisional. Wild Card games sum Weeks 13 and 14, followed by reseeded
 single-week games in Weeks 15 and 16. Exact game ties favor the higher seed.
 
-The projected table averages final pick numbers across 10,000 simulations of
-unplayed games, carrying any actual Week 13 scores into the Wild Card total.
-It retains the regular forecast's potential-only mean / normal-score framework,
-not the separate bracket mock-up's Elo model. The final available regular-season
-historical fit (Weeks 1–11 potential PPG predicting Week 12 scoring) is applied
-to current Weeks 1–12 potential PPG. Historical within-team weekly SD supplies
-score variation. This is an extrapolation to postseason weeks, not a newly
-validated postseason calibration. Completed rounds use actual results only.
+Both postseason views show one whole-number board based on completed rounds.
+Non-playoff and eliminated teams are marked Final. Teams still in title
+contention are marked Provisional and ordered by reverse current seed.
 
 Run `Rscript tests/test_postseason_draft.R`. Fixtures cover elimination freezes,
 fixed consolation order, first-leg deficits, higher-seed game ties, pick-total

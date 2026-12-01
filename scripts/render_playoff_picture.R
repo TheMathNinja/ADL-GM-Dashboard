@@ -16,7 +16,7 @@ render_adl_playoff_page <- function(snapshot, season, week, dropdown, full_file,
   postseason <- NULL
   if (week >= 12L) {
     source("scripts/postseason_draft.R", local=TRUE)
-    postseason <- adl_build_postseason_draft(teams, season, week, ADL_weekly_history, getOption("adl.n_sims",10000L))
+    postseason <- adl_build_postseason_draft(teams, season, week)
   }
   rosters <- read.csv("data/current_rosters.csv", stringsAsFactors = FALSE)
   abbr <- rosters$franchise[match(teams$franchise_name, rosters$franchise_name)]

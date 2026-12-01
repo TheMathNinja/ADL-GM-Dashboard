@@ -64,31 +64,12 @@ adl_postseason_replay <- function(regular, scores, through_week) {
     pick[c(non, playoff)] <- seq_along(ids)
   }
   data.frame(franchise_id=regular$franchise_id, currentPick=pick, status=status,
+             final=status != "Still alive",
              apPct=frozen_ap / (31 * frozen_week), apThrough=frozen_week,
              potentialPPG=regular$potential_points / 12)
 }
 
-adl_postseason_draft <- function(regular, scores, through_week, mean_points, sd_points, n_sims=10000L) {
-  current <- adl_postseason_replay(regular, scores, through_week)
-  stopifnot(length(mean_points)==32L, all(is.finite(mean_points)), is.finite(sd_points), sd_points>0)
-  # Conference-specific draft boards become final after Week 16. The Super
-  # Bowl and Bragging Rights do not re-order teams within either conference.
-  if (through_week >= 16L) {
-    current$expectedPick <- current$currentPick
-    return(current)
-  }
-  sums <- numeric(32)
-  for (trial in seq_len(n_sims)) {
-    simulated <- scores
-    for (w in (through_week+1L):16L) simulated[,w] <- pmax(0, rnorm(32, mean_points, sd_points))
-    result <- adl_postseason_replay(regular, simulated, 16L)
-    sums <- sums + result$currentPick
-  }
-  current$expectedPick <- sums/n_sims
-  current
-}
-
-adl_build_postseason_draft <- function(regular, season, through_week, history, n_sims) {
+adl_build_postseason_draft <- function(regular, season, through_week) {
   scores <- matrix(NA_real_, 32, 17)
   if (through_week > 12L) {
     starters <- adl_fetch("starters", adl_connection(season), week=13:through_week)
@@ -97,16 +78,5 @@ adl_build_postseason_draft <- function(regular, season, through_week, history, n
       dplyr::summarise(points=round(sum(player_score), 6), .groups="drop")
     scores[cbind(match(weekly$franchise_id, regular$franchise_id), weekly$week)] <- weekly$points
   }
-  # Retain the regular forecast's potential-only scoring model. Its final
-  # available historical fit uses Weeks 1-11 to predict Week 12; apply that
-  # same fit to the full regular-season potential PPG for remaining games.
-  past <- history[history$season < season,]
-  early <- past[past$week == 11L, c("season","franchise_id","potential_points")]
-  last <- past[past$week == 12L, c("season","franchise_id","points_for_week")]
-  training <- merge(early, last, by=c("season","franchise_id"))
-  training$avg_pot <- training$potential_points/11
-  model <- lm(points_for_week ~ avg_pot, training)
-  mu <- pmax(0, predict(model, data.frame(avg_pot=regular$potential_points/12)))
-  sigma <- mean(vapply(split(past$points_for_week, interaction(past$season,past$franchise_id,drop=TRUE)), sd, numeric(1)), na.rm=TRUE)
-  adl_postseason_draft(regular, scores, through_week, mu, sigma, n_sims)
+  adl_postseason_replay(regular, scores, through_week)
 }
