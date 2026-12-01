@@ -146,7 +146,18 @@ if(postseasonOutlook){
   const bracketTab=root.querySelector('[data-view="bracket"]');
   bracketTab.parentElement.prepend(bracketTab);
 }
-const state={view:postseasonOutlook?'bracket':'playoff',playoffPicture:'current',bracketPicture:'current',draftPicture:'current',conference:'NFC',selected:'Chicago Bears',header:'Silver',density:'Comfortable',bars:true};const mast=root.querySelector('.adl-mast');const rows=root.querySelector('#adl-rows'),head=root.querySelector('#adl-head');function initials(name){return name.split(' ').map(x=>x[0]).join('').slice(0,3)}
+const outlookURL=new URL(location.href);
+const requestedTab=outlookURL.searchParams.get('tab');
+const availableTab=[...root.querySelectorAll('[data-view]')].some(button=>button.dataset.view===requestedTab&&!button.hidden);
+const state={view:availableTab?requestedTab:(postseasonOutlook?'bracket':'playoff'),playoffPicture:'current',bracketPicture:'current',draftPicture:'current',conference:'NFC',selected:'Chicago Bears',header:'Silver',density:'Comfortable',bars:true};
+const weekMenu=root.querySelector('select[aria-label="Weekly outlook"]');
+if(weekMenu)weekMenu.onchange=()=>{
+  if(!weekMenu.value)return;
+  const next=new URL(weekMenu.value,location.href);
+  next.searchParams.set('tab',state.view);
+  location.assign(next.href);
+};
+const mast=root.querySelector('.adl-mast');const rows=root.querySelector('#adl-rows'),head=root.querySelector('#adl-head');function initials(name){return name.split(' ').map(x=>x[0]).join('').slice(0,3)}
 let liveOddsBadge='',liveWinsBadge='';
 function activateWeek12LiveOutlook(){
   const title=root.querySelector('.adl-context h2');
