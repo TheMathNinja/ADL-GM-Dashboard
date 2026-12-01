@@ -539,7 +539,7 @@ function teamStatRows(team,week){
   if(anchor.dataset.liveStats==='team-potential'){
    const host=anchor.closest('.wm-lineup,.gm-live-lineup')||lineup,cell=host.querySelector('.gm-live-player-name')||anchor,names=getComputedStyle(cell),points=getComputedStyle(cell.closest('tr')?.cells?.[1]||cell);
    statPopup.style.setProperty('--lineup-name-family',names.fontFamily);statPopup.style.setProperty('--lineup-name-size',names.fontSize);statPopup.style.setProperty('--lineup-name-height',names.lineHeight);statPopup.style.setProperty('--lineup-points-family',points.fontFamily);statPopup.style.setProperty('--lineup-points-size',points.fontSize);
-   statPopup.innerHTML=header+potentialLineupMarkup(club);
+   statPopup.innerHTML=header+potentialLineupMarkup(club)+'<p class="gm-muted">If MFL shows a different Potential Points total, the difference comes from how MFL selects lineup substitutions.</p>';
    positionStatsPopup(anchor);
    return;
   }
