@@ -2735,6 +2735,12 @@
       "team_a": "IND",
       "team_b": "HOU",
       "blurb": "Do we call it an AFC Play-In Game?"
+    },
+    {
+      "week": 13,
+      "team_a": "WAS",
+      "team_b": "SFO",
+      "blurb": "One started strong. One finished strong. Who will claim supremacy?"
     }
   ]
 }
