@@ -5,7 +5,8 @@
       { label: 'Compensatory Picks Tracker', tab: 'comp', leagues: ['ADL'], art: 'picks.svg' },
       { label: 'EXT Calculator', tab: 'ext', leagues: ['ADL'], art: 'ext.svg' },
       { label: 'Salary Cap Manager', tab: 'cap', leagues: ['ADL'], art: 'cap.svg' },
-      { label: 'League Office', slug: 'league-office', leagues: ['ADL'], href: 'https://adl-league-office.fili-mikey.workers.dev', beta: true, art: 'league-office.svg' }
+      { label: 'League Office', slug: 'league-office', leagues: ['ADL'], href: 'https://adl-league-office.fili-mikey.workers.dev', beta: true, art: 'league-office.svg' },
+      { label: 'Conditional Starts', slug: 'conditional-starts', leagues: ['FAFL'], href: 'https://adl-league-office.fili-mikey.workers.dev/fafl', art: 'https://themathninja.github.io/ADL-GM-Dashboard/assets/tools/league-office.svg', description: 'Rank substitutes or pair them with starters who may be inactive.' }
     ] },
     { title: 'Team Tracking', modules: [
       { label: 'Bonus Games', slug: 'bonus-games', art: 'bonus.svg', description: 'Quarterly and All-Season races, projected cutoffs, and each team’s win, tie and loss probabilities.' },
@@ -33,7 +34,7 @@
     nav.replaceChildren();
     if (overview) nav.append(overview);
     for (const group of groups) {
-      const modules = itemsFor(group).filter(item => !currentPath.includes(item.slug));
+      const modules = itemsFor(group).filter(item => !currentPath.includes(item.slug) && (!item.href || new URL(item.href).href !== location.origin + location.pathname));
       if (!modules.length) continue;
       const section = document.createElement('div');
       section.className = 'gm-menu-section';
@@ -62,7 +63,7 @@
 
   function artwork(item) {
     const image = element('img');
-    image.src = new URL('assets/tools/' + item.art, dashboard).href;
+    image.src = new URL(item.art, new URL('assets/tools/', dashboard)).href;
     image.alt = '';
     return image;
   }
