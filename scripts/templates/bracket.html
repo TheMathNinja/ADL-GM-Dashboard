@@ -58,7 +58,14 @@ function championship(){
  if(state.week===18){const g=games(17,'championship','__LEAGUE__')[0],win=g.teams.find(t=>t.name===best(g));bowl=`<div class="champion"><p>${D.season} ${D.league} Champion</p><img src="${win.logo}" alt=""><h3>${win.name}</h3><p>Super Bowl</p></div>`+bowl;}
  return `<div class="bracket-scroll"><div class="bracket unified">${side('NFC').join('')}${round('Super Bowl','Week 17',bowl)}${side('AFC').reverse().join('')}${state.week===18?`<div class="conference-award">${conferenceWinner()}</div>`:''}${placementRow()}</div></div>`;
 }
+let fullLadderBracket=false;
 function ladder(){
+ if(!fullLadderBracket){
+  const week=Math.min(state.week,17);
+  return '<div class="wild-card-overview">'+['NFC','AFC'].map(conference=>
+   round(conference,'Week '+week,games(week,'ladder',conference).map(g=>card(g)).join(''))
+  ).join('')+'</div>';
+ }
  const side=(c,weeks)=>`<section class="ladder-side"><h3 class="ladder-side-title">${c}</h3><div class="ladder-half">${weeks.map(w=>`<section class="round"><h4 class="ladder-week">Week ${w}</h4><div class="ladder-games">${w<=state.week?games(w,'ladder',c).map(g=>card(g)).join(''):Array.from({length:4},()=>placeholder('','')).join('')}</div></section>`).join('')}</div></section>`;
  return `<div class="bracket-scroll"><div class="mirrored-ladder">${side('NFC',[13,14,15,16,17])}${side('AFC',[17,16,15,14,13])}</div></div>`;
 }
@@ -90,7 +97,7 @@ function placementForWeek(w,conference){
 function render(){
 
  document.querySelectorAll('[data-week]').forEach(b=>b.setAttribute('aria-selected',Number(b.dataset.week)===state.week));document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===state.view));
- $('#content').innerHTML='<div class="bracket-toolbar"><h2 class="competition-heading">Playoffs</h2>'+(state.week<=14?`<button type="button" class="bracket-layout-toggle" data-bracket-layout aria-expanded="${fullWildCardBracket}">${fullWildCardBracket?'Collapse bracket':'Expand full bracket'}</button>`:'')+'</div>'+championship()+'<section style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)"><h2 class="competition-heading">Consolation Ladder</h2>'+ladder()+'</section>';
+ $('#content').innerHTML='<div class="bracket-toolbar"><h2 class="competition-heading">Playoffs</h2>'+(state.week<=14?`<button type="button" class="bracket-layout-toggle" data-bracket-layout aria-expanded="${fullWildCardBracket}">${fullWildCardBracket?'Collapse bracket':'Expand full bracket'}</button>`:'')+'</div>'+championship()+'<section style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)"><div class="bracket-toolbar"><h2 class="competition-heading">Consolation Ladder</h2><button type="button" class="bracket-layout-toggle" data-ladder-layout aria-expanded=+fullLadderBracket+>'+(fullLadderBracket?'Collapse bracket':'Expand full bracket')+'</button></div>'+ladder()+'</section>';
  requestAnimationFrame(drawConnectors);
 }
 function drawConnectors(){
@@ -141,7 +148,7 @@ document.addEventListener('pointerup',endPan);
 document.addEventListener('pointercancel',endPan);
 document.addEventListener('dragstart',e=>{if(e.target.closest('.bracket-scroll'))e.preventDefault();});
 
-document.addEventListener('click',e=>{if(e.target.closest('[data-bracket-layout]')){fullWildCardBracket=!fullWildCardBracket;render();$('[data-bracket-layout]')?.focus();return;}const w=e.target.closest('[data-week]'),c=e.target.closest('[data-conf]'),v=e.target.closest('[data-view]');if(w){state.week=Number(w.dataset.week);render();}if(c){state.conference=c.dataset.conf;render();}if(v){state.view=v.dataset.view;render();}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-ladder-layout]')){fullLadderBracket=!fullLadderBracket;render();$('[data-ladder-layout]')?.focus();return;}if(e.target.closest('[data-bracket-layout]')){fullWildCardBracket=!fullWildCardBracket;render();$('[data-bracket-layout]')?.focus();return;}const w=e.target.closest('[data-week]'),c=e.target.closest('[data-conf]'),v=e.target.closest('[data-view]');if(w){state.week=Number(w.dataset.week);render();}if(c){state.conference=c.dataset.conf;render();}if(v){state.view=v.dataset.view;render();}});
 render();
 new ResizeObserver(()=>parent.postMessage({type:'bracket-height',height:document.documentElement.scrollHeight},location.origin)).observe(document.body);
 </script></body></html>
