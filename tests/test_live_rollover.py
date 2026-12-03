@@ -15,6 +15,15 @@ import collect_live_bonus as c
 
 
 class RolloverTests(unittest.TestCase):
+    def test_playoff_bye_does_not_count_as_a_franchise(self):
+        teams = [{'id': fid, 'score': '0'} for fid in sorted(c.IDS)]
+        node = {'matchup': [{'franchise': [team, {'id': 'BYE'}]} for team in teams]}
+        self.assertEqual(set(c.franchises(node)), c.IDS)
+        self.assertTrue(all(not opponents for opponents in c.weekly_opponents(node).values()))
+        node['matchup'].pop()
+        with self.assertRaisesRegex(ValueError, 'all 32'):
+            c.franchises(node)
+
     def test_cold_mfl_read_recovers_before_publication_after_two_transient_failures(self):
         collector = c.Collector('ADL')
         timeout = c.urllib.error.URLError(TimeoutError('TLS handshake lost'))

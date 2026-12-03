@@ -77,6 +77,8 @@ def franchises(node):
     result={}
     for match in many(node.get('matchup')):
         for f in many(match.get('franchise')):
+            if f['id'] == 'BYE':
+                continue
             fid=str(f['id']).zfill(4)
             if fid in result and float(result[fid]['score'])!=float(f['score']):raise ValueError('Conflicting franchise scores')
             result[fid]=f
