@@ -71,6 +71,11 @@ def request(url, payload=None, token=None):
     data = None if payload is None else json.dumps(payload).encode()
     if data is not None: headers['Content-Type'] = 'application/json'
     attempts = 3 if payload is None else 1
+    parsed = urllib.parse.urlsplit(url)
+    query = urllib.parse.parse_qs(parsed.query)
+    can_use_league_host = (payload is None and token is None and parsed.netloc == 'api.myfantasyleague.com'
+                           and parsed.scheme == 'https' and parsed.path.endswith('/export')
+                           and query.get('TYPE') == ['playerScores'] and query.get('L') == ['60206'])
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=20 if payload is None else 45) as response:
@@ -80,6 +85,8 @@ def request(url, payload=None, token=None):
             code = getattr(error, 'code', None)
             transient = code in (429,500,502,503,504) if code is not None else not isinstance(getattr(error,'reason',error),ssl.SSLCertVerificationError)
             if not transient or attempt == attempts-1:raise
+            if can_use_league_host and attempt == attempts-2 and code != 429:
+                url = parsed._replace(netloc='www46.myfantasyleague.com').geturl()
             print('Read-only feed connection interrupted; retrying (' + str(attempt+1) + '/2)')
             time.sleep(2**attempt)
 
