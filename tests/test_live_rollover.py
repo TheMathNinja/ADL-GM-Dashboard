@@ -34,6 +34,15 @@ class RolloverTests(unittest.TestCase):
         self.assertEqual([call.kwargs['timeout'] for call in request.call_args_list], [8, 12, 25])
         self.assertEqual([call.args[0] for call in sleep.call_args_list], [1, 2])
 
+    def test_adl_weekly_results_uses_league_host_for_final_transient_retry(self):
+        collector = c.Collector('ADL')
+        with patch.object(c.urllib.request, 'urlopen', side_effect=[
+            TimeoutError(), TimeoutError(), io.BytesIO(b'{"weeklyResults":{"week":"12"}}')
+        ]) as read, patch.object(c.time, 'sleep'):
+            self.assertEqual(collector.get('weeklyResults', '&W=12', ttl=1200)['week'], '12')
+        self.assertEqual(read.call_count, 3)
+        self.assertIn('https://www46.myfantasyleague.com/', read.call_args.args[0].full_url)
+
     def test_exhausted_and_permanent_mfl_reads_do_not_cache_false_success(self):
         http = c.urllib.error.HTTPError
         for error, kind, attempts in (

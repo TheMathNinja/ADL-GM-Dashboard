@@ -261,6 +261,11 @@ class Collector:
                 delay=max(self.request_spacing,public_read_delay(error,attempt))
                 if attempt==len(self.read_timeouts)-1 or delay>self.max_retry_delay:
                     raise MFLReadExhausted('MFL public read retry exhausted: '+kind) from error
+                if (kind == 'weeklyResults' and self.league == 'ADL' and attempt == len(self.read_timeouts)-2
+                        and getattr(error, 'code', None) != 429):
+                    alternate = url.replace('https://api.myfantasyleague.com/', 'https://www46.myfantasyleague.com/', 1)
+                    req = urllib.request.Request(alternate, headers=req.headers)
+                    print('Retrying public ADL weekly results on the league server.', flush=True)
                 print('Retrying public MFL read:',kind,'attempt',attempt+2,flush=True)
                 time.sleep(delay)
         if not isinstance(data,dict) or data.get('error') or not isinstance(data.get(kind),dict):
