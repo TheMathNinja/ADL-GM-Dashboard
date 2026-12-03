@@ -15,7 +15,7 @@
           "seed": 1,
           "record": "15-2-0",
           "allPlayPct": 73.38709677419355,
-          "elo": 1674.4825791937114,
+          "elo": 1672.3189702477114,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
@@ -184,11 +184,11 @@
           "seed": 10,
           "record": "6-11-0",
           "allPlayPct": 50.806451612903224,
-          "elo": 1461.8199009381926,
+          "elo": 1463.9835098841927,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 52.7092873545832
+          "odds": 53.0196327710878
         },
         {
           "name": "Tampa Bay Buccaneers",
@@ -200,7 +200,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 47.2907126454168
+          "odds": 46.98036722891219
         }
       ],
       "remainingWeeks": 1,
@@ -228,7 +228,7 @@
           "name": "Atlanta Falcons",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
           "seed": 13,
-          "record": "5-12-0",
+          "record": "5-11-1",
           "allPlayPct": 33.87096774193548,
           "elo": 1381.6912853370472,
           "points": null,
@@ -358,7 +358,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 65.69469906581999
+          "odds": 66.07189700506495
         },
         {
           "name": "Houston Texans",
@@ -366,11 +366,11 @@
           "seed": 6,
           "record": "10-6-1",
           "allPlayPct": 51.075268817204304,
-          "elo": 1509.106423961756,
+          "elo": 1506.9428150157562,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 34.30530093418005
+          "odds": 33.928102994935166
         }
       ],
       "remainingWeeks": 2,
@@ -386,8 +386,8 @@
           "name": "Miami Dolphins",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
           "seed": 4,
-          "record": "10-6-1",
-          "allPlayPct": 56.85483870967742,
+          "record": "10-7-0",
+          "allPlayPct": 56.58602150537635,
           "elo": 1559.0174033538356,
           "points": null,
           "aggregate": null,
@@ -539,7 +539,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 33.19727475740863
+          "odds": 33.08026832381966
         },
         {
           "name": "Cleveland Browns",
@@ -551,19 +551,19 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 38.580000867230105
+          "odds": 38.444022587617674
         },
         {
           "name": "Pittsburgh Steelers",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
           "seed": 16,
           "record": "1-16-0",
-          "allPlayPct": 24.059139784946236,
-          "elo": 1354.2921447181932,
+          "allPlayPct": 24.327956989247312,
+          "elo": 1356.4557536641933,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 28.22272437536127
+          "odds": 28.475709088562667
         }
       ],
       "remainingWeeks": 1,
@@ -583,7 +583,7 @@
           "seed": 1,
           "record": "15-2-0",
           "allPlayPct": 73.38709677419355,
-          "elo": 1674.4825791937114,
+          "elo": 1672.3189702477114,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
@@ -752,11 +752,11 @@
           "seed": 10,
           "record": "6-11-0",
           "allPlayPct": 50.806451612903224,
-          "elo": 1461.8199009381926,
+          "elo": 1463.9835098841927,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 52.7092873545832
+          "odds": 53.0196327710878
         },
         {
           "name": "Tampa Bay Buccaneers",
@@ -768,7 +768,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 47.2907126454168
+          "odds": 46.98036722891219
         }
       ],
       "remainingWeeks": 1,
@@ -796,7 +796,7 @@
           "name": "Atlanta Falcons",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
           "seed": 13,
-          "record": "5-12-0",
+          "record": "5-11-1",
           "allPlayPct": 33.87096774193548,
           "elo": 1381.6912853370472,
           "points": null,
@@ -926,7 +926,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 65.69469906581999
+          "odds": 66.07189700506495
         },
         {
           "name": "Houston Texans",
@@ -934,11 +934,11 @@
           "seed": 6,
           "record": "10-6-1",
           "allPlayPct": 51.075268817204304,
-          "elo": 1509.106423961756,
+          "elo": 1506.9428150157562,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 34.30530093418005
+          "odds": 33.928102994935166
         }
       ],
       "remainingWeeks": 2,
@@ -954,8 +954,8 @@
           "name": "Miami Dolphins",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
           "seed": 4,
-          "record": "10-6-1",
-          "allPlayPct": 56.85483870967742,
+          "record": "10-7-0",
+          "allPlayPct": 56.58602150537635,
           "elo": 1559.0174033538356,
           "points": null,
           "aggregate": null,
@@ -1107,7 +1107,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 33.19727475740863
+          "odds": 33.08026832381966
         },
         {
           "name": "Cleveland Browns",
@@ -1119,19 +1119,19 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 38.580000867230105
+          "odds": 38.444022587617674
         },
         {
           "name": "Pittsburgh Steelers",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
           "seed": 16,
           "record": "1-16-0",
-          "allPlayPct": 24.059139784946236,
-          "elo": 1354.2921447181932,
+          "allPlayPct": 24.327956989247312,
+          "elo": 1356.4557536641933,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 28.22272437536127
+          "odds": 28.475709088562667
         }
       ],
       "remainingWeeks": 1,

@@ -1070,18 +1070,7 @@ popup.addEventListener('mouseenter',()=>clearTimeout(hideTimer));
 popup.addEventListener('mouseleave',()=>{if(!popup.querySelector('.adl-detail-expand[aria-expanded="true"]'))closePopup();});
 popup.addEventListener('click',e=>{const toggle=e.target.closest('.adl-detail-expand');if(!toggle)return;clearTimeout(hideTimer);const details=popup.querySelector('.adl-win-details'),expanded=details.hidden;details.hidden=!expanded;toggle.setAttribute('aria-expanded',String(expanded));toggle.querySelector('span:first-child').textContent=expanded?'Hide Weekly Details':'Show Weekly Details';toggle.querySelector('.adl-detail-arrow').textContent=String.fromCodePoint(expanded?8598:8600);if(!expanded)suppressCloseUntil=Date.now()+500;if(activeTrigger)positionPopup(activeTrigger,false);});
 root.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup(true);});
-const outlookURL=new URL(location.href);
-const requestedTab=outlookURL.searchParams.get('tab');
-const availableTab=[...root.querySelectorAll('[data-view]')].some(button=>button.dataset.view===requestedTab&&!button.hidden);
-const state={view:availableTab?requestedTab:('playoff'),playoffPicture:'current',bracketPicture:'current',draftPicture:'current',conference:'NFC',selected:'Chicago Bears',header:'Silver',density:'Comfortable',bars:true};
-const weekMenu=root.querySelector('select[aria-label="Weekly outlook"]');
-if(weekMenu)weekMenu.onchange=()=>{
-  if(!weekMenu.value)return;
-  const next=new URL(weekMenu.value,location.href);
-  next.searchParams.set('tab',state.view);
-  location.assign(next.href);
-};
-
+const state={view:'playoff',playoffPicture:'current',bracketPicture:'current',draftPicture:'current',conference:'NFC',selected:'Chicago Bears',header:'Silver',density:'Comfortable',bars:true};
 const mast=root.querySelector('.adl-mast');
 const rows=root.querySelector('#adl-rows'),head=root.querySelector('#adl-head');
 function initials(name){return name.split(' ').map(x=>x[0]).join('').slice(0,3)}

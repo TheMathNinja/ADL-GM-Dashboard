@@ -2,10 +2,10 @@
   "league": "ADL",
   "season": 2026,
   "through_week": 12,
-  "run_id": "46583043714",
+  "run_id": "47108677450",
   "status": "success",
-  "verified_at": "2026-12-01T05:35:19.376958+00:00",
-  "source_sha256": "f341b0298f8e1bf813f7e923982c9903b191e79a85d2540bbe39a51e481c1e17",
+  "verified_at": "2026-12-03T12:55:20.912362+00:00",
+  "source_sha256": "4c9006cc444bfe8f3113b84e8cc8170e195e8ee7cac61064e626492ed2a3a0c5",
   "awards": {
     "Week 1": [
       "LAR",

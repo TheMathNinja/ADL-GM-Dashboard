@@ -1,7 +1,7 @@
 {
   "method": "score-coupled-clinch-v1-real",
   "solver": "Z3 4.15.4",
-  "input_hash": "f6fa02fc0645656b95a8d4ab3f10bcae4de994f6fd09b9dac8289d2e18ab1f43",
+  "input_hash": "56608a2ce6fe8fa6feb2699f225f40ed4456858f222ba17257241f0a64214d10",
   "season": 2026,
   "week": 12,
   "teams": {
@@ -301,7 +301,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 1.4631999988523603e-05
+      "seconds": 1.9356999985120638e-05
     },
     {
       "team": "0003",
@@ -313,8 +313,8 @@
         "target": 1,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001541379999991932
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0018405220000090594
     },
     {
       "team": "0014",
@@ -326,8 +326,8 @@
         "target": 2,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014612289999718087
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001713303000030919
     },
     {
       "team": "0015",
@@ -339,8 +339,8 @@
         "target": 3,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014543679999974302
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001705011000012746
     },
     {
       "team": "0004",
@@ -352,8 +352,8 @@
         "target": 4,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001435580000020309
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017243010000242975
     },
     {
       "team": "0011",
@@ -365,8 +365,8 @@
         "target": 5,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001436602000012499
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016780410000478696
     },
     {
       "team": "0001",
@@ -378,8 +378,8 @@
         "target": 6,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014474790000349458
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001688273000013396
     },
     {
       "team": "0010",
@@ -391,8 +391,8 @@
         "target": 7,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014351500000202577
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001726144999963708
     },
     {
       "team": "0013",
@@ -404,8 +404,8 @@
         "target": 8,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001436441000009836
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001684549000003699
     },
     {
       "team": "0016",
@@ -417,8 +417,8 @@
         "target": 9,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014422100000501814
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017096699999683551
     },
     {
       "team": "0012",
@@ -430,8 +430,8 @@
         "target": 10,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014301520000117307
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016749289999893335
     },
     {
       "team": "0006",
@@ -443,8 +443,8 @@
         "target": 11,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014529770000422104
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016773940000121002
     },
     {
       "team": "0009",
@@ -456,8 +456,8 @@
         "target": 12,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001436120999983359
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016810800000257586
     },
     {
       "team": "0008",
@@ -469,8 +469,8 @@
         "target": 13,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014455750000479384
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016978070000277512
     },
     {
       "team": "0007",
@@ -482,8 +482,8 @@
         "target": 14,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001435450000030869
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016871159999709562
     },
     {
       "team": "0002",
@@ -495,8 +495,8 @@
         "target": 15,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014428309999630073
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016670609999778208
     },
     {
       "team": "0031",
@@ -504,7 +504,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.508000015197467e-06
+      "seconds": 7.286000027306727e-06
     },
     {
       "team": "0017",
@@ -516,8 +516,8 @@
         "target": 17,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014297719999945002
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001709919000006721
     },
     {
       "team": "0021",
@@ -529,8 +529,8 @@
         "target": 18,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014247739999859732
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017077980000408388
     },
     {
       "team": "0018",
@@ -542,8 +542,8 @@
         "target": 19,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014377839999610842
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017057160000035765
     },
     {
       "team": "0027",
@@ -555,8 +555,8 @@
         "target": 20,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014330060000133926
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016694259999781025
     },
     {
       "team": "0025",
@@ -568,8 +568,8 @@
         "target": 21,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014367420000098718
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016646099999775288
     },
     {
       "team": "0032",
@@ -581,8 +581,8 @@
         "target": 22,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014894809999645986
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001716550000026018
     },
     {
       "team": "0020",
@@ -594,8 +594,8 @@
         "target": 23,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014584339999714757
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016841880000129095
     },
     {
       "team": "0029",
@@ -607,8 +607,8 @@
         "target": 24,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014295610000090164
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016984060000027057
     },
     {
       "team": "0028",
@@ -620,8 +620,8 @@
         "target": 25,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014310840000462122
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016514650000090114
     },
     {
       "team": "0026",
@@ -633,8 +633,8 @@
         "target": 26,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014266759999941314
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016865709999933642
     },
     {
       "team": "0030",
@@ -646,8 +646,8 @@
         "target": 27,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014408879999905366
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016973290000237284
     },
     {
       "team": "0019",
@@ -659,8 +659,8 @@
         "target": 28,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014452350000055958
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017202550000092742
     },
     {
       "team": "0022",
@@ -672,8 +672,8 @@
         "target": 29,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014396660000102202
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001695638000001054
     },
     {
       "team": "0023",
@@ -685,8 +685,8 @@
         "target": 30,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001435450000030869
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016878219999512112
     },
     {
       "team": "0024",
@@ -698,8 +698,8 @@
         "target": 31,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014402879999693141
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017031540000402856
     },
     {
       "team": "0005",
@@ -707,7 +707,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.7759999713671277e-06
+      "seconds": 5.3269999966687465e-06
     },
     {
       "team": "0003",
@@ -719,8 +719,8 @@
         "target": 1,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014365220000058798
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016702880000138975
     },
     {
       "team": "0014",
@@ -728,7 +728,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.6750000163010554e-06
+      "seconds": 5.349999980808207e-06
     },
     {
       "team": "0015",
@@ -740,8 +740,8 @@
         "target": 3,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014216189999842754
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016873049999617251
     },
     {
       "team": "0004",
@@ -749,7 +749,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.274999983204907e-06
+      "seconds": 5.099000020436506e-06
     },
     {
       "team": "0011",
@@ -757,7 +757,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.904999973907252e-06
+      "seconds": 3.5639999964587332e-06
     },
     {
       "team": "0001",
@@ -769,8 +769,8 @@
         "target": 6,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014313539999761815
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016671220000148423
     },
     {
       "team": "0010",
@@ -782,8 +782,8 @@
         "target": 7,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014309930000422355
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016737180000063745
     },
     {
       "team": "0013",
@@ -795,8 +795,8 @@
         "target": 8,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014208380000013676
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0022867350000410624
     },
     {
       "team": "0016",
@@ -808,8 +808,8 @@
         "target": 9,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014337079999791058
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017131449999965298
     },
     {
       "team": "0012",
@@ -821,8 +821,8 @@
         "target": 10,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014347289999818713
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001701304999983222
     },
     {
       "team": "0006",
@@ -834,8 +834,8 @@
         "target": 11,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014408380000077159
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001736555999968914
     },
     {
       "team": "0009",
@@ -847,8 +847,8 @@
         "target": 12,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014262060000191923
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016928679999637097
     },
     {
       "team": "0008",
@@ -860,8 +860,8 @@
         "target": 13,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001434328000016194
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001670737999972971
     },
     {
       "team": "0007",
@@ -873,8 +873,8 @@
         "target": 14,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001422450999996272
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016812929999900916
     },
     {
       "team": "0002",
@@ -886,8 +886,8 @@
         "target": 15,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014348890000519532
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016627210000024206
     },
     {
       "team": "0031",
@@ -895,7 +895,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.936000041449006e-06
+      "seconds": 6.190000021888409e-06
     },
     {
       "team": "0017",
@@ -903,7 +903,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.2450000162498327e-06
+      "seconds": 4.128999989916338e-06
     },
     {
       "team": "0021",
@@ -911,7 +911,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.0949999541007855e-06
+      "seconds": 3.805999995165621e-06
     },
     {
       "team": "0018",
@@ -923,8 +923,8 @@
         "target": 19,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014303419999919242
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016773250000028384
     },
     {
       "team": "0027",
@@ -932,7 +932,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.494999987196934e-06
+      "seconds": 5.530000009912328e-06
     },
     {
       "team": "0025",
@@ -944,8 +944,8 @@
         "target": 21,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014427909999881194
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016939239999942401
     },
     {
       "team": "0032",
@@ -957,8 +957,8 @@
         "target": 22,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014407780000169623
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001716635999969185
     },
     {
       "team": "0020",
@@ -970,8 +970,8 @@
         "target": 23,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014302010000051268
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016833249999876898
     },
     {
       "team": "0029",
@@ -983,8 +983,8 @@
         "target": 24,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014428409999709402
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016736139999693478
     },
     {
       "team": "0028",
@@ -996,8 +996,8 @@
         "target": 25,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014223700000002282
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016618999999877815
     },
     {
       "team": "0026",
@@ -1009,8 +1009,8 @@
         "target": 26,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001444002999960503
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017059930000300483
     },
     {
       "team": "0030",
@@ -1022,8 +1022,8 @@
         "target": 27,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014299210000103812
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001671924999982366
     },
     {
       "team": "0019",
@@ -1035,8 +1035,8 @@
         "target": 28,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014270869999677416
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017206349999696613
     },
     {
       "team": "0022",
@@ -1048,8 +1048,8 @@
         "target": 29,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014317950000304336
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016903210000123181
     },
     {
       "team": "0023",
@@ -1061,8 +1061,8 @@
         "target": 30,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014353999999912048
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001694122999992942
     },
     {
       "team": "0024",
@@ -1074,8 +1074,8 @@
         "target": 31,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001439365999999609
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017005070000095657
     },
     {
       "team": "0003",
@@ -1083,7 +1083,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 9.142999999767198e-06
+      "seconds": 1.3496999997641979e-05
     },
     {
       "team": "0015",
@@ -1091,7 +1091,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 7.93200001680816e-06
+      "seconds": 9.920000024976616e-06
     },
     {
       "team": "0001",
@@ -1100,7 +1100,7 @@
       "certified": true,
       "reason": null,
       "witness": null,
-      "seconds": 0.01635827799998424
+      "seconds": 0.022315671999990627
     },
     {
       "team": "0010",
@@ -1112,8 +1112,8 @@
         "target": 7,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0015266879999558114
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017839409999851341
     },
     {
       "team": "0013",
@@ -1125,8 +1125,8 @@
         "target": 8,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001476190999994742
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017119990000082907
     },
     {
       "team": "0016",
@@ -1138,8 +1138,8 @@
         "target": 9,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014868180000462417
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017168640000022606
     },
     {
       "team": "0012",
@@ -1151,8 +1151,8 @@
         "target": 10,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014634629999932258
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016759349999801998
     },
     {
       "team": "0006",
@@ -1164,8 +1164,8 @@
         "target": 11,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014648040000224682
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017136980000032054
     },
     {
       "team": "0009",
@@ -1177,8 +1177,8 @@
         "target": 12,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014635020000355325
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016853139999852829
     },
     {
       "team": "0008",
@@ -1190,8 +1190,8 @@
         "target": 13,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014829709999730767
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016889320000359476
     },
     {
       "team": "0007",
@@ -1203,8 +1203,8 @@
         "target": 14,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014675989999659578
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016953370000010182
     },
     {
       "team": "0002",
@@ -1216,8 +1216,8 @@
         "target": 15,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014964629999667522
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016779759999963062
     },
     {
       "team": "0018",
@@ -1225,7 +1225,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 9.153999997124629e-06
+      "seconds": 1.2147999996159342e-05
     },
     {
       "team": "0025",
@@ -1233,7 +1233,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.1172000003844005e-05
+      "seconds": 9.157999954823026e-06
     },
     {
       "team": "0032",
@@ -1241,7 +1241,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 7.981999999628897e-06
+      "seconds": 8.749000016905484e-06
     },
     {
       "team": "0020",
@@ -1253,8 +1253,8 @@
         "target": 23,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001512837000007039
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017268610000087392
     },
     {
       "team": "0029",
@@ -1266,8 +1266,8 @@
         "target": 24,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014865470000131609
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017153419999544894
     },
     {
       "team": "0028",
@@ -1279,8 +1279,8 @@
         "target": 25,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014738880000209065
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017181009999944763
     },
     {
       "team": "0026",
@@ -1292,8 +1292,8 @@
         "target": 26,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014629120000222429
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001691031000007115
     },
     {
       "team": "0030",
@@ -1305,8 +1305,8 @@
         "target": 27,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014691709999965497
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016914919999635458
     },
     {
       "team": "0019",
@@ -1318,8 +1318,8 @@
         "target": 28,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014727959999731866
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016787799999633535
     },
     {
       "team": "0022",
@@ -1331,8 +1331,8 @@
         "target": 29,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001470463000032396
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016897399999606932
     },
     {
       "team": "0023",
@@ -1344,8 +1344,8 @@
         "target": 30,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014592459999676066
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001684825000040746
     },
     {
       "team": "0024",
@@ -1357,8 +1357,8 @@
         "target": 31,
         "high": false
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001475160000040887
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001688200999979017
     },
     {
       "team": "0005",
@@ -1370,8 +1370,8 @@
         "target": 0,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014500720000114597
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017361800000230687
     },
     {
       "team": "0003",
@@ -1383,8 +1383,8 @@
         "target": 1,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014646939999920505
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017072470000130124
     },
     {
       "team": "0014",
@@ -1396,8 +1396,8 @@
         "target": 2,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014482390000125633
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016673579999633148
     },
     {
       "team": "0015",
@@ -1409,8 +1409,8 @@
         "target": 3,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014577540000004774
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017074120000302173
     },
     {
       "team": "0004",
@@ -1422,8 +1422,8 @@
         "target": 4,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014532470000290232
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016687890000071093
     },
     {
       "team": "0011",
@@ -1435,8 +1435,8 @@
         "target": 5,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001461709000011524
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001685285999997177
     },
     {
       "team": "0001",
@@ -1448,8 +1448,8 @@
         "target": 6,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014536570000132087
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016929559999994126
     },
     {
       "team": "0010",
@@ -1457,7 +1457,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 6.329000029836607e-06
+      "seconds": 8.444000002327812e-06
     },
     {
       "team": "0013",
@@ -1465,7 +1465,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.918999988807627e-06
+      "seconds": 6.514999995488324e-06
     },
     {
       "team": "0016",
@@ -1473,7 +1473,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.1879999887205486e-06
+      "seconds": 5.708000003323832e-06
     },
     {
       "team": "0012",
@@ -1481,7 +1481,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.897999986042123e-06
+      "seconds": 5.9460000443323224e-06
     },
     {
       "team": "0006",
@@ -1489,7 +1489,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.736999983379064e-06
+      "seconds": 5.842999996730214e-06
     },
     {
       "team": "0009",
@@ -1497,7 +1497,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.806999982065463e-06
+      "seconds": 5.88199998219352e-06
     },
     {
       "team": "0008",
@@ -1505,7 +1505,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.7670000071775576e-06
+      "seconds": 5.6480000125702645e-06
     },
     {
       "team": "0007",
@@ -1513,7 +1513,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.697000008491159e-06
+      "seconds": 5.400000020472362e-06
     },
     {
       "team": "0002",
@@ -1521,7 +1521,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.466999996566301e-06
+      "seconds": 5.497000017840037e-06
     },
     {
       "team": "0031",
@@ -1533,8 +1533,8 @@
         "target": 16,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001453226000023733
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016813810000257945
     },
     {
       "team": "0017",
@@ -1546,8 +1546,8 @@
         "target": 17,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014462959999832492
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016746929999840177
     },
     {
       "team": "0021",
@@ -1559,8 +1559,8 @@
         "target": 18,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014416690000302879
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016744090000315737
     },
     {
       "team": "0018",
@@ -1572,8 +1572,8 @@
         "target": 19,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014612090000127864
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016779869999936636
     },
     {
       "team": "0027",
@@ -1585,8 +1585,8 @@
         "target": 20,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001437793999969017
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016756080000277507
     },
     {
       "team": "0025",
@@ -1598,8 +1598,8 @@
         "target": 21,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014487600000165912
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016931779999822538
     },
     {
       "team": "0032",
@@ -1611,8 +1611,8 @@
         "target": 22,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014502429999652122
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.001692129999980807
     },
     {
       "team": "0020",
@@ -1620,7 +1620,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 6.820999999490596e-06
+      "seconds": 9.44800001434487e-06
     },
     {
       "team": "0029",
@@ -1628,7 +1628,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.908999980874796e-06
+      "seconds": 6.791000032535521e-06
     },
     {
       "team": "0028",
@@ -1636,7 +1636,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.358000009891839e-06
+      "seconds": 6.390000010014774e-06
     },
     {
       "team": "0026",
@@ -1644,7 +1644,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.457999975533312e-06
+      "seconds": 6.344999974317034e-06
     },
     {
       "team": "0030",
@@ -1652,7 +1652,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.908000050818373e-06
+      "seconds": 5.96099999938815e-06
     },
     {
       "team": "0019",
@@ -1660,7 +1660,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.977000003236753e-06
+      "seconds": 5.670999996709725e-06
     },
     {
       "team": "0022",
@@ -1668,7 +1668,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.046999945079733e-06
+      "seconds": 5.9719999967455806e-06
     },
     {
       "team": "0023",
@@ -1676,7 +1676,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.967999984728522e-06
+      "seconds": 5.74400002051334e-06
     },
     {
       "team": "0024",
@@ -1684,7 +1684,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.87800002701988e-06
+      "seconds": 5.735000002005108e-06
     },
     {
       "team": "0005",
@@ -1696,8 +1696,8 @@
         "target": 0,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014430510000238428
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017077030000223203
     },
     {
       "team": "0003",
@@ -1705,7 +1705,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.3550000466675556e-06
+      "seconds": 5.042999987381336e-06
     },
     {
       "team": "0014",
@@ -1717,8 +1717,8 @@
         "target": 2,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001434177999954045
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016754820000528525
     },
     {
       "team": "0015",
@@ -1726,7 +1726,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.274999983204907e-06
+      "seconds": 5.20899999401081e-06
     },
     {
       "team": "0004",
@@ -1738,8 +1738,8 @@
         "target": 4,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014386050000325667
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016849570000090353
     },
     {
       "team": "0011",
@@ -1751,8 +1751,8 @@
         "target": 5,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014381839999941803
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016667999999526728
     },
     {
       "team": "0001",
@@ -1760,7 +1760,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.175000017563434e-06
+      "seconds": 5.103000034978322e-06
     },
     {
       "team": "0010",
@@ -1768,7 +1768,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.9950000453027315e-06
+      "seconds": 3.563000007034134e-06
     },
     {
       "team": "0013",
@@ -1776,7 +1776,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.8040000188411796e-06
+      "seconds": 3.434000007018767e-06
     },
     {
       "team": "0016",
@@ -1784,7 +1784,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.7840000029755174e-06
+      "seconds": 3.235999997741601e-06
     },
     {
       "team": "0012",
@@ -1792,7 +1792,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.64400000560272e-06
+      "seconds": 3.0690000016875274e-06
     },
     {
       "team": "0006",
@@ -1800,7 +1800,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.633999997669889e-06
+      "seconds": 3.079999999044958e-06
     },
     {
       "team": "0009",
@@ -1808,7 +1808,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.633999997669889e-06
+      "seconds": 3.0570000149054977e-06
     },
     {
       "team": "0008",
@@ -1816,7 +1816,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.624000046580477e-06
+      "seconds": 2.971000014895253e-06
     },
     {
       "team": "0007",
@@ -1824,7 +1824,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.5840000148491526e-06
+      "seconds": 3.014999947481556e-06
     },
     {
       "team": "0002",
@@ -1832,7 +1832,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.6639999646249635e-06
+      "seconds": 2.9729999937444518e-06
     },
     {
       "team": "0031",
@@ -1844,8 +1844,8 @@
         "target": 16,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014380640000126732
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016735450000169294
     },
     {
       "team": "0017",
@@ -1857,8 +1857,8 @@
         "target": 17,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.001425906000008581
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017035590000205048
     },
     {
       "team": "0021",
@@ -1870,8 +1870,8 @@
         "target": 18,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014234409999858144
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016670070000373016
     },
     {
       "team": "0018",
@@ -1879,7 +1879,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.474999971331272e-06
+      "seconds": 5.126000019117782e-06
     },
     {
       "team": "0027",
@@ -1891,8 +1891,8 @@
         "target": 20,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014307730000382435
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0016913610000415247
     },
     {
       "team": "0025",
@@ -1900,7 +1900,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.5660000321513508e-06
+      "seconds": 5.514000008588482e-06
     },
     {
       "team": "0032",
@@ -1908,7 +1908,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.2250000003841706e-06
+      "seconds": 4.104000026927679e-06
     },
     {
       "team": "0020",
@@ -1916,7 +1916,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.9440000162139768e-06
+      "seconds": 3.6420000242287642e-06
     },
     {
       "team": "0029",
@@ -1924,7 +1924,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.0049999963921437e-06
+      "seconds": 3.4739999819066725e-06
     },
     {
       "team": "0028",
@@ -1932,7 +1932,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.8449999831536843e-06
+      "seconds": 3.5169999819117947e-06
     },
     {
       "team": "0026",
@@ -1940,7 +1940,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.9650000215042382e-06
+      "seconds": 3.3700000017233833e-06
     },
     {
       "team": "0030",
@@ -1948,7 +1948,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.924999989772914e-06
+      "seconds": 3.5420000017438724e-06
     },
     {
       "team": "0019",
@@ -1956,7 +1956,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.8840000254604092e-06
+      "seconds": 3.5420000017438724e-06
     },
     {
       "team": "0022",
@@ -1964,7 +1964,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.833999985796254e-06
+      "seconds": 3.4200000413875387e-06
     },
     {
       "team": "0023",
@@ -1972,7 +1972,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.934999997705745e-06
+      "seconds": 3.327000001718261e-06
     },
     {
       "team": "0024",
@@ -1980,7 +1980,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 2.8850000148850086e-06
+      "seconds": 3.404999972644873e-06
     },
     {
       "team": "0005",
@@ -1992,8 +1992,8 @@
         "target": 0,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014428220000013425
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.0017421630000171717
     },
     {
       "team": "0003",
@@ -2001,7 +2001,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 5.328000042936765e-06
+      "seconds": 7.262000053742668e-06
     },
     {
       "team": "0014",
@@ -2009,7 +2009,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.075999981978384e-06
+      "seconds": 4.636000028312992e-06
     },
     {
       "team": "0015",
@@ -2017,7 +2017,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.6360000308377494e-06
+      "seconds": 4.0150000018002174e-06
     },
     {
       "team": "0004",
@@ -2025,7 +2025,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.275000040048326e-06
+      "seconds": 3.559999981916917e-06
     },
     {
       "team": "0011",
@@ -2033,7 +2033,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.285000047981157e-06
+      "seconds": 3.5620000176095346e-06
     },
     {
       "team": "0001",
@@ -2041,7 +2041,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.165000009630603e-06
+      "seconds": 3.6389999991115474e-06
     },
     {
       "team": "0010",
@@ -2049,7 +2049,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.1540000122731726e-06
+      "seconds": 3.612000000430271e-06
     },
     {
       "team": "0013",
@@ -2057,7 +2057,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.2250000003841706e-06
+      "seconds": 3.617999993821286e-06
     },
     {
       "team": "0016",
@@ -2065,7 +2065,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.1749999607200152e-06
+      "seconds": 3.820000017640268e-06
     },
     {
       "team": "0012",
@@ -2073,7 +2073,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.203999995093909e-06
+      "seconds": 3.6519999753181764e-06
     },
     {
       "team": "0006",
@@ -2081,7 +2081,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.1150000268098665e-06
+      "seconds": 3.7069999621053284e-06
     },
     {
       "team": "0009",
@@ -2089,7 +2089,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.285000047981157e-06
+      "seconds": 3.7359999964792223e-06
     },
     {
       "team": "0008",
@@ -2097,7 +2097,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.1149999699664477e-06
+      "seconds": 3.6579999687091913e-06
     },
     {
       "team": "0007",
@@ -2105,7 +2105,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.1450000506083597e-06
+      "seconds": 3.7070000189487473e-06
     },
     {
       "team": "0002",
@@ -2113,7 +2113,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.0749999950785423e-06
+      "seconds": 3.5459999594422698e-06
     },
     {
       "team": "0031",
@@ -2125,8 +2125,8 @@
         "target": 16,
         "high": true
       },
-      "witness_hash": "65cd9e7e9450c443e7cce73f7813ed6063bc105e07a152d43b5ed94940d95bbb",
-      "seconds": 0.0014406469999812543
+      "witness_hash": "5d240920aa8bd4508ac8987e7f6737daa76b5c7d4739fa50e55636e385ec290f",
+      "seconds": 0.00170789000003424
     },
     {
       "team": "0017",
@@ -2134,7 +2134,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 4.436999972767808e-06
+      "seconds": 6.365999979607295e-06
     },
     {
       "team": "0021",
@@ -2142,7 +2142,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.845999970053526e-06
+      "seconds": 4.573000012442208e-06
     },
     {
       "team": "0018",
@@ -2150,7 +2150,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.634999984569731e-06
+      "seconds": 4.094000018994848e-06
     },
     {
       "team": "0027",
@@ -2158,7 +2158,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.614999968704069e-06
+      "seconds": 4.063000005771755e-06
     },
     {
       "team": "0025",
@@ -2166,7 +2166,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.5350000189282582e-06
+      "seconds": 4.085999989911215e-06
     },
     {
       "team": "0032",
@@ -2174,7 +2174,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.5349999620848394e-06
+      "seconds": 3.9889999925435404e-06
     },
     {
       "team": "0020",
@@ -2182,7 +2182,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.395000021555461e-06
+      "seconds": 3.85200002028796e-06
     },
     {
       "team": "0029",
@@ -2190,7 +2190,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.5549999779505015e-06
+      "seconds": 4.053000054682343e-06
     },
     {
       "team": "0028",
@@ -2198,7 +2198,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.484999979264103e-06
+      "seconds": 3.917000015007943e-06
     },
     {
       "team": "0026",
@@ -2206,7 +2206,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.525000010995427e-06
+      "seconds": 4.048999983297108e-06
     },
     {
       "team": "0030",
@@ -2214,7 +2214,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.494999987196934e-06
+      "seconds": 4.171000000496861e-06
     },
     {
       "team": "0019",
@@ -2222,7 +2222,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.4750000281746907e-06
+      "seconds": 3.859000003103574e-06
     },
     {
       "team": "0022",
@@ -2230,7 +2230,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.474999971331272e-06
+      "seconds": 6.033000033767166e-06
     },
     {
       "team": "0023",
@@ -2238,7 +2238,7 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.5749999938161636e-06
+      "seconds": 4.340999964824732e-06
     },
     {
       "team": "0024",
@@ -2246,14 +2246,14 @@
       "status": "proved",
       "certified": true,
       "proof": "Conservative bonus, adjusted-win and tiebreak bounds by division",
-      "seconds": 3.4649999633984407e-06
+      "seconds": 4.074000003129186e-06
     }
   ],
   "complete": true,
   "score_scale": 1000,
   "unresolved_ties": "All choices permitted; no franchise-ID fallback",
   "domain": "Unbounded rational score completions; future Potential >= PF; no roster-strength or NFL scoring ceiling",
-  "cache_key": "e459ccdf46477b71f09bd658bfd6ae851d855f656628505d68116288572d3bff",
+  "cache_key": "6c64e86023890bf7613c5d461013e8ef55ab49bb5c73cbe392ddc7a99fe66db1",
   "engine_hash": "9799c561cde55442248e36dd11317bc8587a591ded2574f0830384171dc75da9",
   "input": {
     "season": 2026,
@@ -2336,7 +2336,7 @@
         "franchise_id": "0009",
         "conference": "00",
         "division": "02",
-        "wins2": 10
+        "wins2": 11
       },
       {
         "franchise_id": "0008",
@@ -2378,7 +2378,7 @@
         "franchise_id": "0018",
         "conference": "01",
         "division": "04",
-        "wins2": 21
+        "wins2": 20
       },
       {
         "franchise_id": "0027",
@@ -2524,7 +2524,7 @@
         "week": 12,
         "franchise_id": "0001",
         "points_for_week": 218.8,
-        "potential_points_week": 274.2
+        "potential_points_week": 275.7
       },
       {
         "week": 1,
@@ -3028,7 +3028,7 @@
         "week": 12,
         "franchise_id": "0008",
         "points_for_week": 152.6,
-        "potential_points_week": 209.9
+        "potential_points_week": 209.4
       },
       {
         "week": 1,
@@ -3315,8 +3315,8 @@
       {
         "week": 12,
         "franchise_id": "0012",
-        "points_for_week": 162,
-        "potential_points_week": 200
+        "points_for_week": 161,
+        "potential_points_week": 199
       },
       {
         "week": 1,
@@ -3387,8 +3387,8 @@
       {
         "week": 12,
         "franchise_id": "0013",
-        "points_for_week": 246.8,
-        "potential_points_week": 319
+        "points_for_week": 249.8,
+        "potential_points_week": 322
       },
       {
         "week": 1,
@@ -3603,8 +3603,8 @@
       {
         "week": 12,
         "franchise_id": "0016",
-        "points_for_week": 226.8,
-        "potential_points_week": 242.7
+        "points_for_week": 228.3,
+        "potential_points_week": 244.2
       },
       {
         "week": 1,
@@ -3819,8 +3819,8 @@
       {
         "week": 12,
         "franchise_id": "0019",
-        "points_for_week": 174.4,
-        "potential_points_week": 203.7
+        "points_for_week": 174.9,
+        "potential_points_week": 204.2
       },
       {
         "week": 1,
@@ -3892,7 +3892,7 @@
         "week": 12,
         "franchise_id": "0020",
         "points_for_week": 231.8,
-        "potential_points_week": 279.2
+        "potential_points_week": 280.2
       },
       {
         "week": 1,
@@ -4036,7 +4036,7 @@
         "week": 12,
         "franchise_id": "0022",
         "points_for_week": 179.4,
-        "potential_points_week": 222.8
+        "potential_points_week": 221.8
       },
       {
         "week": 1,
@@ -4179,8 +4179,8 @@
       {
         "week": 12,
         "franchise_id": "0024",
-        "points_for_week": 212.1,
-        "potential_points_week": 248.2
+        "points_for_week": 217.6,
+        "potential_points_week": 253.7
       },
       {
         "week": 1,
