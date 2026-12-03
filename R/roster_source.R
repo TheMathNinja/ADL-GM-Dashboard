@@ -140,11 +140,16 @@ retry_roster_read <- function(read, sleep = Sys.sleep) {
   for (attempt in seq_len(3L)) {
     result <- tryCatch(read(), error = identity)
     if (!inherits(result, "error")) return(result)
-    transient <- inherits(result, c("http_408", "http_429", "http_500", "http_502", "http_503", "http_504")) ||
+    # ffscrapr can surface an empty login response as an indexing error.
+    call <- paste(deparse(conditionCall(result)), collapse = "")
+    missing_cookie <- identical(conditionMessage(result), "subscript out of bounds") &&
+      call %in% c("m_cookie[[1]]", "m_cookie[[1L]]")
+    transient <- missing_cookie || inherits(result, c("http_408", "http_429", "http_500", "http_502", "http_503", "http_504")) ||
       grepl("\\((408|429|500|502|503|504)\\)|timed? out|timeout|connection reset|could not resolve host|couldn't connect",
             conditionMessage(result), ignore.case = TRUE)
     if (!transient || attempt == 3L) stop(result)
-    message("Temporary MFL roster read failure; retry ", attempt + 1L, "/3: ", conditionMessage(result))
+    message("Temporary MFL roster read failure; retry ", attempt + 1L, "/3: ",
+            if (missing_cookie) "MFL did not return a session cookie." else conditionMessage(result))
     sleep(c(10, 30)[attempt])
   }
 }

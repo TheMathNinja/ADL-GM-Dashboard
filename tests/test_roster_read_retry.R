@@ -22,6 +22,10 @@ for (message in c("Unauthorized (401)", "Forbidden (403)", "Not found (404)", "i
   stopifnot(result$calls == 1L, inherits(result$result, "error"), !length(result$delays))
 }
 stopifnot(exercise(list(simpleError("Connection timed out"), "ok"))$result == "ok")
+cookie_failure <- simpleError("subscript out of bounds", quote(m_cookie[[1]]))
+stopifnot(exercise(list(cookie_failure, "ok"))$result == "ok",
+          exercise(rep(list(cookie_failure), 3))$calls == 3L,
+          exercise(list(simpleError("subscript out of bounds", quote(rosters[[1]]))))$calls == 1L)
 
 # Forced-live failure must not touch a stale snapshot or rewrite existing output.
 fetch_live_rosters <- function(...) stop(outage)
