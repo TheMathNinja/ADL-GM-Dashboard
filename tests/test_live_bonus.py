@@ -20,7 +20,8 @@ class LiveBonusTests(unittest.TestCase):
    self.assertTrue(window(kickoff+200*minute))
    status.update(state='post',name='STATUS_FINAL',completed=True)
    self.assertTrue(window(kickoff+201*minute))
-   self.assertFalse(window(kickoff+203*minute))
+   self.assertTrue(window(kickoff+212*minute))
+   self.assertFalse(window(kickoff+213*minute))
 
  def test_verified_drive_clock_overrides_stuck_mfl_clocks(self):
   live=dict(state='in',period=2,clock=312)

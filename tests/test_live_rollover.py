@@ -15,6 +15,20 @@ import collect_live_bonus as c
 
 
 class RolloverTests(unittest.TestCase):
+    def test_final_grace_tracks_all_live_games_and_allows_collection_retry(self):
+        import nfl_live_calendar as calendar
+        now = dt.datetime(2026, 12, 4, 4, 5, tzinfo=dt.timezone.utc)
+        kickoff = (now - dt.timedelta(hours=3)).isoformat()
+        def event(game_id, state, completed=False):
+            return dict(id=game_id, date=kickoff,
+                        status=dict(type=dict(state=state, completed=completed)))
+        with patch.dict(calendar._recently_live, clear=True):
+            self.assertTrue(calendar.coverage_due([event('one', 'in'), event('two', 'in')], now))
+            finals = [event('two', 'post', True)]
+            self.assertTrue(calendar.coverage_due(finals, now + dt.timedelta(minutes=8)))
+            self.assertFalse(calendar.coverage_due(finals, now + dt.timedelta(minutes=13)))
+            self.assertFalse(calendar.coverage_due([event('unseen', 'post', True)], now))
+
     def test_playoff_bye_does_not_count_as_a_franchise(self):
         teams = [{'id': fid, 'score': '0'} for fid in sorted(c.IDS)]
         node = {'matchup': [{'franchise': [team, {'id': 'BYE'}]} for team in teams]}

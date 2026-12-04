@@ -6,6 +6,7 @@ import urllib.request
 
 SCOREBOARD = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'
 FRESH_SECONDS = 45
+FINAL_GRACE = dt.timedelta(minutes=12)
 _cached = {}
 _recently_live = {}
 
@@ -29,6 +30,7 @@ def games(season):
 
 
 def coverage_due(events, now, lead_minutes=5):
+    due = False
     for game in events:
         kickoff = dt.datetime.fromisoformat(game['date'].replace('Z', '+00:00'))
         status = game['status']['type']
@@ -36,13 +38,14 @@ def coverage_due(events, now, lead_minutes=5):
         game_id = game['id']
         if state == 'in' and not status.get('completed'):
             _recently_live[game_id] = now
-            return True
-        if state == 'post' and now - _recently_live.get(game_id, kickoff) <= dt.timedelta(minutes=2):
-            return True
+            due = True
+        if (state == 'post' and status.get('completed') is True
+                and game_id in _recently_live and now - _recently_live[game_id] <= FINAL_GRACE):
+            due = True
         if state == 'pre' and status['name'] not in {'STATUS_POSTPONED', 'STATUS_CANCELED', 'STATUS_CANCELLED'}:
             if -dt.timedelta(minutes=75) <= kickoff - now <= dt.timedelta(minutes=lead_minutes):
-                return True
-    return False
+                due = True
+    return due
 
 
 def active(now, season, lead_minutes=5):
