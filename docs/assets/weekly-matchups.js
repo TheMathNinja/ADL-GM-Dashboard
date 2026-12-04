@@ -85,10 +85,25 @@
   const featured=featuredMatchup(a,b);if(!featured)return '';
   return `<span class="wm-gotw"${blurbAttributes(featured)}><svg width="15" height="15" viewBox="0 0 24 24" role="img" aria-label="Game of the Week"><path d="m12 2 3 6.3 7 .9-5.1 4.9 1.3 6.9-6.2-3.3L5.8 21l1.3-6.9L2 9.2l7-.9Z" fill="#c7911e"/></svg> Game of the Week</span>`;
  }
- let refreshedStandings=null;
+ let refreshedStandings=null, postseasonBracket=null;
+ const postseasonGameday=()=>week>12&&location.pathname.split('/').includes('gameday');
  function seasonRank(t){
   const rows=(standingsForWeek(refreshedStandings,week)||standingsForWeek(DATA,week)||[]).map(t=>({id:t.id,e:(t.events||[]).find(e=>e.event==='All-Season')})).filter(t=>t.e&&t.e.elapsed>0);
   rows.sort((a,b)=>b.e.ap-a.e.ap||b.e.points-a.e.points||b.e.potential_points-a.e.potential_points);
+  if(postseasonGameday()){
+   const conference=CONFERENCES[t.id];
+   const games=(postseasonBracket?.games||[]).filter(g=>g.week===13&&g.conference===conference&&g.category==='championship');
+   const playoffNames=new Set(games.flatMap(g=>g.teams.map(club=>club.name)));
+   const members=(data?.teams||[]).filter(team=>CONFERENCES[team.id]===conference);
+   const playoff=new Set(members.filter(team=>playoffNames.has(team.name)).map(team=>team.id));
+   const peers=rows.filter(row=>CONFERENCES[row.id]===conference);
+   if(playoffNames.size!==7||playoff.size!==7||peers.length!==16)return '';
+   const qualified=playoff.has(t.id);
+   const group=peers.filter(row=>playoff.has(row.id)===qualified);
+   const index=group.findIndex(row=>row.id===t.id);
+   if(index<0)return '';
+   return `<span class="wm-rank" title="${conference} ${qualified?'playoff':'consolation'} All-Play rank; final regular-season results, not bracket seed">${index+(qualified?1:8)}</span>`;
+  }
   const ix=rows.findIndex(r=>r.id===t.id);if(ix<0)return '';
   const e=rows[ix].e,rank=1+rows.filter(r=>r.e.ap>e.ap||(r.e.ap===e.ap&&(r.e.points>e.points||(r.e.points===e.points&&r.e.potential_points>e.potential_points)))).length;
   return `<span class="wm-rank" title="${week>12?'Final regular-season':'Seasonlong'} All-Play rank${week>12?'':' entering Week '+week}; PF, then Potential Points break ties">${rank}</span>`;
@@ -197,6 +212,13 @@
    try{stakes=await getJSON(matchupUrl('stakes.json?v='+Date.now()))}catch{/* Unarchived stakes remain explicitly unavailable. */}
    if(seq!==request)return;
    const chosen=week;let d=!force&&cache.get(chosen);if(!d)d=await getJSON(matchupUrl(`week-${String(chosen).padStart(2,'0')}.json?v=${Date.now()}`));
+   if(postseasonGameday()&&(!postseasonBracket||force)){
+    try{
+     const bracket=await getJSON(new URL('../playoff-picture/bracket-data.json?v='+Date.now(),location.href));
+     if(seq!==request)return;
+     if(bracket.league===DATA.league&&bracket.season===DATA.season)postseasonBracket=bracket;
+    }catch{/* Do not show league-wide rank in place of unverified postseason membership. */}
+   }
    if(seq!==request)return;if(d.week!==chosen||d.league!==DATA.league||d.season!==DATA.season)throw Error('Wrong matchup week');if(chosen===manifest.currentWeek&&Date.parse(d.generatedAt)<Date.parse(manifest.generatedAt))throw Error('The corrected matchup publication is still updating; keeping the previous results.');
    if(d.final&&d.season===2026&&chosen<=7&&d.teams.some(t=>!t.optimalLineup)){
     archivedOptimal??=getJSON(matchupUrl('optimal-2026.json')).catch(()=>{archivedOptimal=null;return null;});
