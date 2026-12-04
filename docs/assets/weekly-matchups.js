@@ -161,9 +161,24 @@
   const benchRows=bench.map(p=>shared().playerRowMarkup(p,fmt,t)).join('');
   return `<section class="wm-lineup" data-lineup-team="${t.id}"><h3><button type="button" class="wm-team-strength" style="display:inline-flex;align-items:center;gap:8px;font:inherit" data-wm-strength="${escape(t.id)}" data-wm-strength-name="${escape(t.name)}" aria-describedby="wm-strength-popup" aria-expanded="false">${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}${escape(t.name)}</button></h3>${shared().lineupInfo(t)}<table class="gm-live-players" aria-label="${escape(t.name)} starting lineup">${lineupColumns}<thead><tr><th>Starter</th><th>Points</th><th>Mins Rem</th><th>FS Pregame Proj.</th><th>Proj. Pts.</th></tr></thead><tbody>${rows||'<tr><td colspan="5">MFL has not supplied a starting lineup yet.</td></tr>'}${Math.abs(t.scoreAdjustment||0)>.05?`<tr><td>Team scoring adjustment</td><td data-player-label="Points">${fmt(t.scoreAdjustment)}</td><td></td><td></td><td></td></tr>`:''}</tbody><tfoot><tr><th><button type="button" class="gm-live-points" data-live-stats="team-total" aria-haspopup="dialog" aria-expanded="false" aria-controls="bonus-live-stat-popup">Total Points</button></th><td data-player-label="Points" data-score-key="total:${t.id}" data-score-value="${teamScore(t)}"><button type="button" class="gm-live-points" data-live-stats="team-total" aria-haspopup="dialog" aria-expanded="false" aria-controls="bonus-live-stat-popup">${final?'<strong>':''}${teamScore(t)}${final?'</strong>':''}</button></td><td data-player-label="Mins Rem">${shared().clock(players.reduce((n,p)=>n+(p.seconds||0),0))}</td><td data-player-label="FS Pregame Proj.">${fmt(players.reduce((n,p)=>n+(p.pregameProjection||0),0))}</td><td data-player-label="Proj. Pts."><em>${fmt(t.projectedScore)}</em></td></tr>${summary}</tfoot></table><details class="wm-bench" data-bench-key="${week}:${t.id}" ${collapsedBenches.has(week+':'+t.id)?'':'open'}><summary><span class="wm-bench-arrow" aria-hidden="true">▸</span> Bench <small style="margin-left:4px;font-size:.8em;font-weight:400;color:var(--gm-muted)">${bench.length} ${bench.length===1?'player':'players'}</small></summary><table class="gm-live-players" aria-label="${escape(t.name)} bench">${lineupColumns}<thead><tr><th>Bench</th><th>Points</th><th>Mins Rem</th><th>FS Pregame Proj.</th><th>Proj. Pts.</th></tr></thead><tbody>${benchRows||'<tr><td colspan="5">No bench players supplied for this week.</td></tr>'}</tbody>${shared().benchTotal(bench)}</table></details>${shared().projectionNotes(players.concat(bench))}</section>`;
  }
+ function gamedayPairs(){
+  const games=pairs(data.teams);
+  if(!postseasonGameday()||!postseasonBracket)return games;
+  const seeds=new Map();
+  for(const game of postseasonBracket.games||[]){
+   if(game.week!==13)continue;
+   for(const team of game.teams){
+    if(Number.isInteger(team.seed))seeds.set(game.conference+':'+team.name,team.seed);
+   }
+  }
+  const conference=([team])=>CONFERENCES[team.id];
+  const order=game=>conference(game)==='NFC'?0:conference(game)==='AFC'?1:2;
+  const best=game=>Math.min(...game.map(team=>seeds.get(CONFERENCES[team.id]+':'+team.name)??17));
+  return games.sort((a,b)=>order(a)-order(b)||best(a)-best(b));
+ }
  function miniMatchups(){
   if(!data)return '';
-  const games=pairs(data.teams),entries=games.map(clubs=>({clubs}));
+  const games=gamedayPairs(),entries=games.map(clubs=>({clubs}));
   if(location.pathname.split('/').includes('gameday')&&Number(data.week??week)>12){
    const scheduled=new Set(games.flat().map(t=>t.id));
    for(const conference of ['NFC','AFC']){
@@ -197,7 +212,7 @@
   }
   const controls=`<div class="wm-toolbar"><label><select id="matchup-week" aria-label="Matchup week">${(manifest?.weeks||[]).map(w=>`<option value="${w}" ${w===week?'selected':''}>Week ${w}${w===manifest.currentWeek?' · Current':''}</option>`).reverse().join('')}</select></label><span class="wm-muted">Click a matchup to see full lineups.</span><button class="gm-live-refresh" type="button" data-wm-refresh ${busy||liveService()?.getBusy()?'disabled':''}>${busy?'Loading…':'Refresh'}</button></div>`;
   if(toolbar!==panel)toolbar.innerHTML=controls;
-  panel.innerHTML=`${toolbar===panel?controls:''}${error?`<p role="alert">${escape(error)}</p>`:''}${miniMatchups()}<div class="wm-grid">${data?pairs(data.teams).map(([a,b])=>{const key=[a.id,b.id].sort().join('-'),caption=data.final?'Final scores':shared().matchupCaption([a,b],data),liveIndicator=caption.match(/<span class="gm-live-live-key">.*<\/span>$/)?.[0]||'',statusCaption=caption.replace(liveIndicator,'').trim();return `<details class="wm-card" data-wm-match="${key}" data-wm-started="${data.final||shared().weekStarted(data)}" ${expanded.has(week+':'+key)?'open':''}><summary><div class="wm-caption"><span>Week ${week} · ${statusCaption}</span><span class="wm-caption-center">${goldStar(a,b)}<span data-wm-kickoff="${key}">${kickoffMarkup(a,b)}</span></span><span class="wm-caption-actions">${liveIndicator}</span></div><div class="wm-preview">${cardTeam(a,b)}<span class="wm-vs">vs.</span>${cardTeam(b,a)}</div>${matchupStakes(a,b)}</summary><div class="wm-lineups">${lineup(a)}${lineup(b)}</div></details>`}).join(''):busy?'<p>Loading matchups…</p>':'<p>Matchups are unavailable. Use Refresh to try again.</p>'}</div>`;
+  panel.innerHTML=`${toolbar===panel?controls:''}${error?`<p role="alert">${escape(error)}</p>`:''}${miniMatchups()}<div class="wm-grid">${data?gamedayPairs().map(([a,b])=>{const key=[a.id,b.id].sort().join('-'),caption=data.final?'Final scores':shared().matchupCaption([a,b],data),liveIndicator=caption.match(/<span class="gm-live-live-key">.*<\/span>$/)?.[0]||'',statusCaption=caption.replace(liveIndicator,'').trim();return `<details class="wm-card" data-wm-match="${key}" data-wm-started="${data.final||shared().weekStarted(data)}" ${expanded.has(week+':'+key)?'open':''}><summary><div class="wm-caption"><span>Week ${week} · ${statusCaption}</span><span class="wm-caption-center">${goldStar(a,b)}<span data-wm-kickoff="${key}">${kickoffMarkup(a,b)}</span></span><span class="wm-caption-actions">${liveIndicator}</span></div><div class="wm-preview">${cardTeam(a,b)}<span class="wm-vs">vs.</span>${cardTeam(b,a)}</div>${matchupStakes(a,b)}</summary><div class="wm-lineups">${lineup(a)}${lineup(b)}</div></details>`}).join(''):busy?'<p>Loading matchups…</p>':'<p>Matchups are unavailable. Use Refresh to try again.</p>'}</div>`;
   $('footer').textContent=data?.final?'Pregame estimates use the current calibration and historical starting lineups. Record and Elo are entering the selected week.':'Projections and probabilities use the same player model as Live Bonus Game Watch. MFL starting lineups can change before kickoff.';
   if(data&&isLiveWeek()){
    const live=liveService().getSnapshot();
