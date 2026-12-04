@@ -103,7 +103,7 @@
    const index=group.findIndex(row=>row.id===t.id);
    if(index<0)return '';
    const rank=index+(qualified?1:8),title=`${conference} ${qualified?'playoff':'consolation'} All-Play rank; final regular-season results, not bracket seed`;
-   return compact?`<span class="wm-mini-rank" title="${title}">#${rank}</span>`:`<span class="wm-rank" title="${title}">${rank}</span>`;
+   return compact?`<span class="wm-mini-rank" title="${title}">${rank}</span>`:`<span class="wm-rank" title="${title}">${rank}</span>`;
   }
   if(compact)return '';
   const ix=rows.findIndex(r=>r.id===t.id);if(ix<0)return '';
