@@ -166,6 +166,9 @@
 #bonus-design .wm-mini-heading img{width:20px;height:20px;object-fit:contain;flex-shrink:0}
 #bonus-design .wm-mini-identity{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
 #bonus-design .wm-mini-rank{color:var(--gm-muted,#687386);font-size:10px;font-weight:700}
+#bonus-design .wm-bye-label{color:light-dark(#000,#fff)}
+#bonus-design .wm-bye-card .wm-preview>.wm-team+.wm-team{border-inline-start:1px solid var(--gm-line)}
+#bonus-design .wm-bye-card .wm-bye-single{grid-template-columns:minmax(0,1fr)}
 #bonus-design .wm-mini-score{margin-left:auto;font-variant-numeric:tabular-nums}
 #bonus-design .wm-mini-progress,#bonus-design .wm-mini-projection,#bonus-design .wm-mini-win{display:block;font-size:10px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:normal}
 #bonus-design .wm-mini-progress{color:var(--gm-muted,#687386);margin:2px 0}
