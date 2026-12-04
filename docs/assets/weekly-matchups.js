@@ -132,8 +132,8 @@
   const rank=shared().projectedPointsMarkup(t,data?.teams||[],CONFERENCES,!!data?.final,inheritFont,'none');
   return rank+(inheritFont||!actualMoneyLeader(t)?'':` <span style="color:light-dark(#218447,#71d991);font-size:11px;font-weight:800" role="img" aria-label="${CONFERENCES[t.id]} highest actual weekly score" title="${CONFERENCES[t.id]} highest actual weekly score">$</span>`);
  };
- function progressMarkup(t,other){
-  if(!data.final&&!shared().weekStarted(data))return '';const p=shared().teamProgress(t),live=shared().matchupLive([t,other]);
+ function progressMarkup(t){
+  if(!data.final&&!shared().weekStarted(data))return '';
   return `<div class="wm-team-progress" data-wm-progress="${escape(t.id)}">${data.final?'<strong style="font:inherit;font-weight:700">FINAL</strong>':shared().activityMarkup(t,[t])}</div>`;
  }
  function cardTeam(t,other,bye=false){

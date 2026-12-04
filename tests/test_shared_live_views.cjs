@@ -17,4 +17,10 @@ assert(!c.matchupDone([{starters:[]}]));assert(!c.matchupDone([{starters:[{gameS
 assert(c.matchupDone([{starters:[{gameStatus:'Final',seconds:0},{gameStatus:'Bye',seconds:0}]}]));
 assert.equal(c.activeLineup([{position:'QB',gameStatus:'Bye'}]).active,0);
 assert.equal(c.activeLineup([{position:'QB',gameStatus:'Final'}]).active,1);
+const matchups=fs.readFileSync(path.join(__dirname,'../docs/assets/weekly-matchups.js'),'utf8');
+const progressCode=matchups.slice(matchups.indexOf(' function progressMarkup('),matchups.indexOf(' function cardTeam('));
+const byeProgress=vm.runInNewContext(progressCode+'progressMarkup({id:"0001"},null)',{
+ data:{final:false},escape:String,shared:()=>({weekStarted:()=>true,activityMarkup:(_,clubs)=>clubs.map(t=>t.id).join()})
+});
+assert(byeProgress.includes('data-wm-progress="0001">0001'));
 console.log('Shared snapshot, probability, bye, overtime, acronym and Bonus-horizon contracts passed');
