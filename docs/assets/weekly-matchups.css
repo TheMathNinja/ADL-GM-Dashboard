@@ -23,7 +23,7 @@
 #bonus-design .wm-numbers{display:flex;flex-direction:column;gap:4px;font-size:11px;margin-top:10px}
 #bonus-design .wm-score{font-size:23px;font-variant-numeric:tabular-nums}
 #bonus-design .wm-score small{display:block;font-size:10px;font-weight:400;color:var(--gm-muted,#687386)}
-#bonus-design .wm-win{font-size:12px}
+#bonus-design .wm-win,#bonus-design .wm-numbers>.wm-bye-label{font-size:12px}
 #bonus-design .wm-lineups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:16px;border-top:1px solid var(--gm-line)}
 #bonus-design .wm-lineup{min-width:0}
 #bonus-design .wm-lineup h3{display:flex;gap:8px;align-items:center;font-size:15px;margin:0 0 4px}
