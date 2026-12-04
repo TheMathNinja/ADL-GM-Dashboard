@@ -87,7 +87,7 @@
  }
  let refreshedStandings=null, postseasonBracket=null;
  const postseasonGameday=()=>week>12&&location.pathname.split('/').includes('gameday');
- function seasonRank(t){
+ function seasonRank(t,compact=false){
   const rows=(standingsForWeek(refreshedStandings,week)||standingsForWeek(DATA,week)||[]).map(t=>({id:t.id,e:(t.events||[]).find(e=>e.event==='All-Season')})).filter(t=>t.e&&t.e.elapsed>0);
   rows.sort((a,b)=>b.e.ap-a.e.ap||b.e.points-a.e.points||b.e.potential_points-a.e.potential_points);
   if(postseasonGameday()){
@@ -102,8 +102,10 @@
    const group=peers.filter(row=>playoff.has(row.id)===qualified);
    const index=group.findIndex(row=>row.id===t.id);
    if(index<0)return '';
-   return `<span class="wm-rank" title="${conference} ${qualified?'playoff':'consolation'} All-Play rank; final regular-season results, not bracket seed">${index+(qualified?1:8)}</span>`;
+   const rank=index+(qualified?1:8),title=`${conference} ${qualified?'playoff':'consolation'} All-Play rank; final regular-season results, not bracket seed`;
+   return compact?`<small class="wm-muted" title="${title}">#${rank}</small> `:`<span class="wm-rank" title="${title}">${rank}</span>`;
   }
+  if(compact)return '';
   const ix=rows.findIndex(r=>r.id===t.id);if(ix<0)return '';
   const e=rows[ix].e,rank=1+rows.filter(r=>r.e.ap>e.ap||(r.e.ap===e.ap&&(r.e.points>e.points||(r.e.points===e.points&&r.e.potential_points>e.potential_points)))).length;
   return `<span class="wm-rank" title="${week>12?'Final regular-season':'Seasonlong'} All-Play rank${week>12?'':' entering Week '+week}; PF, then Potential Points break ties">${rank}</span>`;
@@ -173,7 +175,7 @@
    }
   }
   return `<nav class="wm-mini-grid" aria-label="All weekly matchups and playoff byes">${entries.map(({clubs:[a,b],bye})=>{
-   const team=(t,o)=>{const p=shared().teamProgress(t),prob=(data.final?t.pregameMatchups:t.liveMatchups)?.[o?.id],projection=data.final?t.pregameProjectedScore:t.projectedScore,hue=120*Math.max(0,Math.min(1,prob?.win??.5));return `<span class="wm-mini-team${actualMoneyLeader(t)?' wm-money-leader':''}"${actualMoneyLeader(t)?' title="Actual conference weekly-money leader"':''}><span class="wm-mini-heading">${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}<strong>${escape(teamAbbr(t))}${teamLiveBadge(t)}</strong><strong class="wm-mini-score" data-score-key="mini:${t.id}" data-score-value="${teamScore(t)}" aria-label="Points ${teamScore(t)}">${teamScore(t)}</strong></span><span class="wm-mini-progress">${data.final||shared().matchupDone([t])||(p.completed>0&&p.playing===0&&p.yet===0)?'<strong style="font:inherit;font-weight:700">FINAL</strong>':`${teamLive(t)?p.playing+' Live':p.completed+' comp'} · ${p.yet} to Play`}</span><span class="wm-mini-forecast" title="${bye?'Projected points; playoff bye':data.final?'Pregame projection and win probability':'Projected points and win probability'}"><span class="wm-mini-projection">Proj. <b>${fmt(projection)} ${projectionRank(t,true)}</b></span> · <span class="wm-mini-win" style="color:light-dark(hsl(${hue} 65% 28%),hsl(${hue} 68% 72%))"><b>${bye?'BYE':shared().probabilityText(prob?.win,!data.final&&shared().matchupDone([t,o]))}</b></span></span></span>`};
+   const team=(t,o)=>{const p=shared().teamProgress(t),prob=(data.final?t.pregameMatchups:t.liveMatchups)?.[o?.id],projection=data.final?t.pregameProjectedScore:t.projectedScore,hue=120*Math.max(0,Math.min(1,prob?.win??.5));return `<span class="wm-mini-team${actualMoneyLeader(t)?' wm-money-leader':''}"${actualMoneyLeader(t)?' title="Actual conference weekly-money leader"':''}><span class="wm-mini-heading">${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}<strong>${seasonRank(t,true)}${escape(teamAbbr(t))}${teamLiveBadge(t)}</strong><strong class="wm-mini-score" data-score-key="mini:${t.id}" data-score-value="${teamScore(t)}" aria-label="Points ${teamScore(t)}">${teamScore(t)}</strong></span><span class="wm-mini-progress">${data.final||shared().matchupDone([t])||(p.completed>0&&p.playing===0&&p.yet===0)?'<strong style="font:inherit;font-weight:700">FINAL</strong>':`${teamLive(t)?p.playing+' Live':p.completed+' comp'} · ${p.yet} to Play`}</span><span class="wm-mini-forecast" title="${bye?'Projected points; playoff bye':data.final?'Pregame projection and win probability':'Projected points and win probability'}"><span class="wm-mini-projection">Proj. <b>${fmt(projection)} ${projectionRank(t,true)}</b></span> · <span class="wm-mini-win" style="color:light-dark(hsl(${hue} 65% 28%),hsl(${hue} 68% 72%))"><b>${bye?'BYE':shared().probabilityText(prob?.win,!data.final&&shared().matchupDone([t,o]))}</b></span></span></span>`};
    if(bye)return `<div class="wm-mini-card" role="group" aria-label="${CONFERENCES[a.id]} playoff byes">${[a,b].filter(Boolean).map(t=>team(t)).join('')}</div>`;
    const key=[a.id,b.id].sort().join('-');
    const featured=featuredMatchup(a,b);
