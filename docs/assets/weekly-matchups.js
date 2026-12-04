@@ -110,13 +110,13 @@
   const e=rows[ix].e,rank=1+rows.filter(r=>r.e.ap>e.ap||(r.e.ap===e.ap&&(r.e.points>e.points||(r.e.points===e.points&&r.e.potential_points>e.potential_points)))).length;
   return `<span class="wm-rank" title="${week>12?'Final regular-season':'Seasonlong'} All-Play rank${week>12?'':' entering Week '+week}; PF, then Potential Points break ties">${rank}</span>`;
  }
- function kickoffMarkup(a,b){
-  if(data?.final)return '';const next=nextKickoff([a,b]);if(!next)return '';
+ function kickoffMarkup(...clubs){
+  if(data?.final)return '';const next=nextKickoff(clubs);if(!next)return '';
   const hue=140-100*Math.max(0,Math.min(1,next.seconds/21600)),color=next.seconds>86400?'var(--gm-muted,#687386)':`light-dark(hsl(${hue} 80% 33%),hsl(${hue} 85% 72%))`;
   const when=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(next.at*1000));
-  return `<span class="wm-kickoff" style="--wm-kickoff-color:${color}" title="Scheduled NFL kickoff: ${escape(when)}. Counts include available starters, not bench players."><span>Next Kickoff: <strong>${kickoffClock(next.seconds)}</strong></span><small>${escape(teamAbbr(a))} ${next.counts[0]} · ${escape(teamAbbr(b))} ${next.counts[1]} starters kicking off</small></span>`;
+  return `<span class="wm-kickoff" style="--wm-kickoff-color:${color}" title="Scheduled NFL kickoff: ${escape(when)}. Counts include available starters, not bench players."><span>Next Kickoff: <strong>${kickoffClock(next.seconds)}</strong></span><small>${clubs.map((team,i)=>escape(teamAbbr(team))+' '+next.counts[i]).join(' · ')} starters kicking off</small></span>`;
  }
- function updateKickoffs(){if(!data)return;for(const [a,b] of pairs(data.teams)){const key=[a.id,b.id].sort().join('-'),node=panel.querySelector(`[data-wm-kickoff="${key}"]`);if(node)node.innerHTML=kickoffMarkup(a,b);const card=panel.querySelector(`[data-wm-match="${key}"]`);if(card&&card.dataset.wmStarted!==String(data.final||shared().weekStarted(data))){draw();return;}}}
+ function updateKickoffs(){if(!data)return;for(const {clubs,bye} of gamedayEntries()){const key=bye?byeKey(clubs):clubs.map(t=>t.id).sort().join('-'),node=panel.querySelector(`[data-wm-kickoff="${key}"]`);if(node)node.innerHTML=kickoffMarkup(...clubs);const card=panel.querySelector(`[data-wm-match="${key}"]`);if(card&&card.dataset.wmStarted!==String(data.final||shared().weekStarted(data))){draw();return;}}}
  function teamLive(t){return !data?.final&&shared().teamProgress(t).playing>0;}
  function teamLiveBadge(t){return teamLive(t)?'<span class="wm-team-live" style="display:inline-flex;align-items:center;gap:3px;margin-left:4px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--gm-live-blue-ink,light-dark(#1765ae,#79baff))"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--gm-live-blue,#2585e6);display:inline-block"></span>Live</span>':'';}
  const lineupDot=t=>shared().lineupDot(t);
@@ -192,8 +192,9 @@
  }
  const byeKey=clubs=>'bye-'+clubs.map(team=>team.id).join('-');
  function byeCard(clubs){
-  const key=byeKey(clubs),conference=CONFERENCES[clubs[0].id];
-  return `<details class="wm-card wm-bye-card" data-wm-match="${key}" ${expanded.has(week+':'+key)?'open':''}><summary><div class="wm-caption">Week ${week} · ${conference} byes</div><div class="wm-preview${clubs.length===1?' wm-bye-single':''}">${clubs.map(team=>cardTeam(team,null,true)).join('')}</div></summary><div class="wm-lineups">${clubs.map(lineup).join('')}</div></details>`;
+  const key=byeKey(clubs),caption=data.final?'Final scores':shared().matchupCaption(clubs,data);
+  const live=caption.match(/<span class="gm-live-live-key">.*<\/span>$/)?.[0]||'';
+  return `<details class="wm-card wm-bye-card" data-wm-match="${key}" data-wm-started="${data.final||shared().weekStarted(data)}" ${expanded.has(week+':'+key)?'open':''}><summary><div class="wm-caption"><span>Week ${week} · ${caption.replace(live,'').trim()}</span><span class="wm-caption-center" data-wm-kickoff="${key}">${kickoffMarkup(...clubs)}</span><span class="wm-caption-actions">${live.replace('Game live','Teams live')}</span></div><div class="wm-preview${clubs.length===1?' wm-bye-single':''}">${clubs.map(team=>cardTeam(team,null,true)).join('')}</div></summary><div class="wm-lineups">${clubs.map(lineup).join('')}</div></details>`;
  }
  function miniMatchups(){
   if(!data)return '';
