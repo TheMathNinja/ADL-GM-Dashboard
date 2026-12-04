@@ -165,7 +165,7 @@
 #bonus-design .wm-mini-heading{display:flex;align-items:center;gap:4px;font-size:12px;line-height:1.4}
 #bonus-design .wm-mini-heading img{width:20px;height:20px;object-fit:contain;flex-shrink:0}
 #bonus-design .wm-mini-identity{display:inline-flex;align-items:baseline;gap:0;white-space:nowrap}
-#bonus-design .wm-mini-rank{color:var(--gm-muted,#687386);font-size:9px;font-weight:700;margin-inline-end:2px}
+#bonus-design .wm-mini-rank{color:var(--gm-muted,#687386);font-size:9px;font-weight:700;margin-inline-end:1.5px}
 #bonus-design .wm-bye-label{color:light-dark(#000,#fff)}
 #bonus-design .wm-bye-card .wm-preview>.wm-team+.wm-team{border-inline-start:1px solid var(--gm-line)}
 #bonus-design .wm-bye-card .wm-bye-single{grid-template-columns:minmax(0,1fr)}
