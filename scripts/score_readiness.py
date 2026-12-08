@@ -101,7 +101,9 @@ def mfl(kind, season, league, week):
 def publication_digest(results, players, standings=None):
     import hashlib
     teams = rows(results.get('franchise')) + [f for m in rows(results.get('matchup')) for f in rows(m.get('franchise'))]
-    inputs = [sorted((t['id'], number(t['score']), sorted(str(t.get('starters','')).split(',')), number(t['opt_pts'])) for t in teams),
+    # MFL playoff matchup placeholders are not franchises and have no potential points.
+    inputs = [sorted((t['id'], number(t['score']), sorted(str(t.get('starters','')).split(',')), number(t['opt_pts']))
+                     for t in teams if t.get('id') != 'BYE'),
               sorted((f['id'],str(f['all_play_wlt']),int(f['h2hw']),int(f['h2hl']),int(f['h2ht'])) for f in rows((standings or {}).get('franchise'))),
               sorted((p['id'], number(p['score'])) for p in rows(players.get('playerScore')) if 'score' in p)]
     return hashlib.sha256(json.dumps(inputs).encode()).hexdigest()
@@ -158,8 +160,8 @@ def main():
     except (KeyError,ValueError,TypeError) as exc:
         ready,reason=False,f'Incomplete MFL response: {exc}'
     print(json.dumps(dict(league=league,season=season,week=week,ready=ready,reason=reason,dry_run=args.dry_run)))
+    digest=publication_digest(feeds[1],feeds[2],feeds[0]) if ready else None
     if ready and not args.dry_run:
-        digest=publication_digest(feeds[1],feeds[2],feeds[0])
         title=f'Preliminary ADL weekly update · Week {week} · {digest}'
         from score_corrections import recent_failed_revision
         if recent_failed_revision([r for r in runs if r.get('display_title')==title],digest,now):

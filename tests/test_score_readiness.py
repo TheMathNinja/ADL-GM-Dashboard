@@ -19,6 +19,11 @@ class ReadinessTest(unittest.TestCase):
   self.assertEqual(before,m.publication_digest(self.r,self.p))
   self.p['playerScore'][0]['score']='21'
   self.assertNotEqual(before,m.publication_digest(self.r,self.p))
+ def test_postseason_bye_placeholder_does_not_change_publication_digest(self):
+  before=m.publication_digest(self.r,self.p,self.s)
+  self.r['matchup']=[{'franchise':{'id':'BYE','score':'0'}}]
+  self.assertTrue(self.valid())
+  self.assertEqual(before,m.publication_digest(self.r,self.p,self.s))
  def test_bonus_games_in_mfl_do_not_block_next_poll(self):
   for i,f in enumerate(self.s['franchise']):
    key='h2hw' if i<15 else 'h2ht' if i<17 else 'h2hl'
