@@ -30,8 +30,22 @@ build_adl_team_week_data <- function(season, through_week) {
   franchises <- adl_fetch("franchises", conn) |>
     dplyr::select(franchise_id, dplyr::any_of(c("franchise_name", "name", "division", "conference")))
   schedule <- adl_fetch("schedule", conn) |>
-    dplyr::filter(.data$week <= through_week) |>
+    dplyr::filter(.data$week <= min(12L, through_week)) |>
     dplyr::select(.data$week, .data$franchise_id, .data$franchise_score)
+  if (through_week > 12L) {
+    postseason <- purrr::map_dfr(seq.int(13L, through_week), function(week) {
+      result <- ffscrapr::mfl_getendpoint(conn, "weeklyResults", W = week)$content$weeklyResults
+      as_list <- function(rows, key) if (!is.null(rows[[key]])) list(rows) else rows
+      games <- as_list(result$matchup, "franchise")
+      teams <- c(as_list(result$franchise, "id"), unlist(
+        lapply(games, function(game) as_list(game$franchise, "id")), recursive = FALSE))
+      purrr::map_dfr(teams, function(team) {
+        tibble::tibble(week = week, franchise_id = team$id,
+                       franchise_score = as.numeric(team$score %||% NA_character_))
+      }) |> dplyr::filter(.data$franchise_id != "BYE") |> dplyr::distinct()
+    })
+    schedule <- dplyr::bind_rows(schedule, postseason)
+  }
   starters <- adl_fetch("starters", conn, week = seq_len(through_week)) |>
     dplyr::filter(.data$week <= through_week)
 
@@ -62,6 +76,8 @@ build_adl_team_week_data <- function(season, through_week) {
   bad_weeks <- counts$week[counts$teams != 32L]
   required <- c("franchise_score", "offense_points", "defense_points", "potential_points", "total_points")
   if (nrow(result) != 32L * through_week || length(bad_weeks) ||
+      anyDuplicated(result[c("week", "franchise_id")]) ||
+      !all(result$franchise_id %in% franchises$franchise_id) ||
       any(!is.finite(as.matrix(result[required])))) {
     stop("Shared MFL team-week data is incomplete through Week ", through_week,
          if (length(bad_weeks)) paste0("; incomplete weeks: ", paste(bad_weeks, collapse = ", ")) else "")

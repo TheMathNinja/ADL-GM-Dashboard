@@ -25,7 +25,7 @@ def download_urls(url):
     parsed=urlsplit(url)
     if parsed.hostname in ('azure.archive.ubuntu.com','archive.ubuntu.com','security.ubuntu.com') and parsed.path.startswith('/ubuntu/'):
         suffix=parsed.path[len('/ubuntu/'):]
-        return ['https://mirror.math.princeton.edu/pub/ubuntu/'+suffix,'https://archive.ubuntu.com/ubuntu/'+suffix]
+        return ['https://archive.ubuntu.com/ubuntu/'+suffix,'https://mirror.math.princeton.edu/pub/ubuntu/'+suffix]
     return [url]
 
 def main():
