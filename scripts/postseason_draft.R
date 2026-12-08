@@ -72,11 +72,15 @@ adl_postseason_replay <- function(regular, scores, through_week) {
 adl_build_postseason_draft <- function(regular, season, through_week) {
   scores <- matrix(NA_real_, 32, 17)
   if (through_week > 12L) {
-    starters <- adl_fetch("starters", adl_connection(season), week=13:through_week)
-    weekly <- starters %>% dplyr::filter(starter_status == "starter") %>%
-      dplyr::group_by(franchise_id, week) %>%
-      dplyr::summarise(points=round(sum(player_score), 6), .groups="drop")
-    scores[cbind(match(weekly$franchise_id, regular$franchise_id), weekly$week)] <- weekly$points
+    weekly <- readr::read_csv("data/weekly_team_metrics.csv",
+                              col_types = readr::cols(franchise_id = readr::col_character()),
+                              show_col_types = FALSE)
+    weekly <- weekly[weekly$season == season & weekly$week %in% 13:through_week, ]
+    team <- match(weekly$franchise_id, sprintf("%04d", as.integer(regular$franchise_id)))
+    if (anyNA(team) || anyDuplicated(weekly[c("franchise_id", "week")])) {
+      stop("Invalid team or duplicate postseason score in the shared weekly source.")
+    }
+    scores[cbind(team, weekly$week)] <- weekly$franchise_score
   }
   adl_postseason_replay(regular, scores, through_week)
 }
