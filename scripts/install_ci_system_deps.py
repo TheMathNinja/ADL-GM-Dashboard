@@ -1,49 +1,133 @@
-"""Fetch signed-index APT packages concurrently with curl, then let APT verify/install."""
-import concurrent.futures,os,shlex,subprocess,sys
+"""Install missing CI system packages using Ubuntu's signed indexes."""
+
+import concurrent.futures
+import os
+import shlex
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
-PACKAGES=['r-base','r-base-dev','libcurl4-openssl-dev','libfontconfig1-dev','libfreetype6-dev','libfribidi-dev','libharfbuzz-dev','libjpeg-dev','libpng-dev','libssl-dev','libtiff5-dev','libxml2-dev','libuv1-dev','libnode-dev','pkg-config']
+
+PACKAGES = [
+    'r-base', 'r-base-dev', 'libcurl4-openssl-dev', 'libfontconfig1-dev',
+    'libfreetype-dev', 'libfribidi-dev', 'libharfbuzz-dev', 'libjpeg-dev',
+    'libpng-dev', 'libssl-dev', 'libtiff5-dev', 'libxml2-dev', 'libuv1-dev',
+    'libnode-dev', 'pkg-config',
+]
+ARCHIVE = 'https://archive.ubuntu.com/ubuntu'
+SECURITY = 'https://security.ubuntu.com/ubuntu'
+FALLBACK = 'https://mirrors.edge.kernel.org/ubuntu'
+INDEX_TIMEOUT = 45
+
+
+def missing_packages():
+    result = subprocess.run(
+        ['dpkg-query', '-W', '-f=${Package}\t${db:Status-Status}\n', *PACKAGES],
+        capture_output=True, text=True,
+    )
+    installed = {
+        line.split('\t', 1)[0] for line in result.stdout.splitlines()
+        if line.endswith('\tinstalled')
+    }
+    return [package for package in PACKAGES if package not in installed]
+
 
 def parse_plan(text):
-    entries=[]
+    entries = []
     for line in text.splitlines():
-        if not line.startswith("'"):continue
-        fields=shlex.split(line)
-        if len(fields)<3:raise ValueError('Incomplete APT download plan')
-        url,name,size=fields[:3]
-        # GitHub's Ubuntu image uses a signed-index mirror-list URI. Resolve
-        # only its known Ubuntu pool to the measured HTTPS mirror.
-        for prefix in ('mirror+file:/etc/apt/apt-mirrors.txt/','mirror+file:/etc/apt/apt-mirrors-security.txt/'):
-            if url.startswith(prefix) and url[len(prefix):].startswith('pool/'):
-                url='https://archive.ubuntu.com/ubuntu/'+url[len(prefix):]
-                break
-        if not url.startswith(('http://','https://')) or Path(name).name!=name or not name.endswith('.deb') or int(size)<0:raise ValueError('Unsafe APT download target: '+repr(fields[:3]))
-        entries.append((url,name,int(size)))
+        if not line.startswith("'"):
+            continue
+        fields = shlex.split(line)
+        if len(fields) < 3:
+            raise ValueError('Incomplete APT download plan')
+        url, name, size = fields[:3]
+        if not url.startswith('https://') or Path(name).name != name or not name.endswith('.deb') or int(size) <= 0:
+            raise ValueError('Unsafe APT download target: ' + repr(fields[:3]))
+        entries.append((url, name, int(size)))
     return entries
 
+
 def download_urls(url):
-    parsed=urlsplit(url)
-    if parsed.hostname in ('azure.archive.ubuntu.com','archive.ubuntu.com','security.ubuntu.com') and parsed.path.startswith('/ubuntu/'):
-        suffix=parsed.path[len('/ubuntu/'):]
-        return ['https://archive.ubuntu.com/ubuntu/'+suffix,'https://mirror.math.princeton.edu/pub/ubuntu/'+suffix]
-    return [url]
+    parsed = urlsplit(url)
+    if parsed.hostname not in {urlsplit(base).hostname for base in (ARCHIVE, SECURITY, FALLBACK)} or not parsed.path.startswith('/ubuntu/pool/'):
+        raise ValueError('Unexpected Ubuntu package URL: ' + url)
+    suffix = parsed.path.removeprefix('/ubuntu')
+    bases = (url.removesuffix(suffix), ARCHIVE, FALLBACK)
+    return list(dict.fromkeys(base + suffix for base in bases))
+
+
+def apt_indexes(source):
+    apt = [
+        'sudo', 'apt-get', '-o', f'Dir::Etc::sourcelist={source}',
+        '-o', 'Dir::Etc::sourceparts=-', '-o', 'Acquire::Retries=0',
+        '-o', 'Acquire::https::Timeout=10', '-o', 'Acquire::Languages=none',
+        '-o', 'DPkg::Lock::Timeout=15',
+    ]
+    for archive, security in ((ARCHIVE, SECURITY), (FALLBACK, FALLBACK)):
+        source.write_text(
+            f'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] {archive} noble main restricted universe multiverse\n'
+            f'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] {archive} noble-updates main restricted universe multiverse\n'
+            f'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] {security} noble-security main restricted universe multiverse\n',
+            encoding='ascii',
+        )
+        try:
+            subprocess.run(
+                [*apt, '-o', 'APT::Update::Error-Mode=any', 'update', '-qq'],
+                check=True, timeout=INDEX_TIMEOUT,
+            )
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            print(f'Ubuntu index refresh failed via {archive}', flush=True)
+        else:
+            return apt
+    raise RuntimeError('Could not refresh signed Ubuntu indexes from either mirror')
+
+
+def fetch_package(entry, staging):
+    url, name, size = entry
+    target = staging / name
+    for address in download_urls(url):
+        result = subprocess.run([
+            'curl', '--fail', '--location', '--silent', '--show-error',
+            '--connect-timeout', '4', '--max-time', '20',
+            '--output', str(target), address,
+        ])
+        if result.returncode == 0 and target.stat().st_size == size:
+            subprocess.run([
+                'sudo', 'install', '-m', '644', str(target),
+                f'/var/cache/apt/archives/{name}',
+            ], check=True)
+            return
+    raise RuntimeError(f'No mirror provided a complete download for {name}')
+
 
 def main():
-    if sys.platform!='linux':raise RuntimeError('This installer is only for the Ubuntu CI runner')
-    subprocess.run(['sudo','apt-get','-o','Acquire::Retries=3','-o','DPkg::Lock::Timeout=120','update'],check=True)
-    args=['apt-get','-o','DPkg::Lock::Timeout=120','--no-install-recommends']
-    plan=subprocess.run(['sudo',*args,'--print-uris','--download-only','--yes','install',*PACKAGES],check=True,capture_output=True,text=True).stdout
-    entries=parse_plan(plan);cache=Path('/var/cache/apt/archives');subprocess.run(['sudo','mkdir','-p',str(cache)],check=True)
-    staging=Path(os.environ.get('RUNNER_TEMP','/tmp'))/'adl-apt-downloads';staging.mkdir(exist_ok=True)
-    def fetch(entry):
-        url,name,size=entry;target=staging/name
-        for address in download_urls(url):
-            result=subprocess.run(['curl','--fail','--location','--silent','--show-error','--retry','1','--connect-timeout','15','--max-time','90','--output',str(target),address])
-            if result.returncode==0:break
-        else:raise RuntimeError('All mirrors failed for '+name)
-        if target.stat().st_size!=size:raise ValueError('Incomplete package download: '+name)
-        subprocess.run(['sudo','install','-m','644',str(target),str(cache/name)],check=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:list(ex.map(fetch,entries))
-    print('Downloaded',len(entries),'packages through curl; APT will verify their signed-index hashes.',flush=True)
-    subprocess.run(['sudo',*args,'--no-download','--yes','install',*PACKAGES],check=True)
-if __name__=='__main__':main()
+    if sys.platform != 'linux':
+        raise RuntimeError('This installer is only for the Ubuntu CI runner')
+    missing = missing_packages()
+    if not missing:
+        print('Required system packages are already installed. Skipping APT.', flush=True)
+        return
+    print('Installing missing system packages: ' + ', '.join(missing), flush=True)
+    with tempfile.TemporaryDirectory(dir=os.environ.get('RUNNER_TEMP')) as temp:
+        staging = Path(temp)
+        # The APT sandbox must be able to read the temporary source list.
+        staging.chmod(0o755)
+        apt = apt_indexes(staging / 'ubuntu.list')
+        install = ['--yes', '--no-install-recommends', 'install', *missing]
+        plan = subprocess.run(
+            [*apt, '--print-uris', '--download-only', *install],
+            check=True, capture_output=True, text=True,
+        ).stdout
+        entries = parse_plan(plan)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(lambda entry: fetch_package(entry, staging), entries))
+        print(f'Downloaded {len(entries)} packages. Installing from local archives.', flush=True)
+        subprocess.run([*apt, '--no-download', *install], check=True)
+    remaining = missing_packages()
+    if remaining:
+        raise RuntimeError('System packages still missing: ' + ', '.join(remaining))
+
+
+if __name__ == '__main__':
+    main()
