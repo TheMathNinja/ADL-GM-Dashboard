@@ -25,6 +25,7 @@ player_id,pos,preseason_ppg,source,fit_year
 14056,QB,20.545078754203956,calibrated_week1_FS,2026
 14057,QB,10.248434197775907,calibrated_week1_FS,2026
 14059,QB,31.09596144782776,calibrated_week1_FS,2026
+14063,QB,10.248434197775907,calibrated_week1_FS,2026
 14067,QB,10.248434197775907,calibrated_week1_FS,2026
 14777,QB,33.193426079692735,calibrated_week1_FS,2026
 14778,QB,8.401329028114713,missing_or_unavailable_week1_fallback,2026
@@ -37,6 +38,7 @@ player_id,pos,preseason_ppg,source,fit_year
 15241,QB,11.96454162384725,calibrated_week1_FS,2026
 15252,QB,12.218779761043002,calibrated_week1_FS,2026
 15692,QB,11.900982089548311,calibrated_week1_FS,2026
+15693,QB,10.756910472167416,calibrated_week1_FS,2026
 15694,QB,23.97729360634664,calibrated_week1_FS,2026
 15698,QB,30.905282844930944,calibrated_week1_FS,2026
 15702,QB,2.9632662518474473,missing_or_unavailable_week1_fallback,2026
@@ -131,6 +133,7 @@ player_id,pos,preseason_ppg,source,fit_year
 15710,RB,11.636634840925755,calibrated_week1_FS,2026
 15711,RB,9.054888525350329,calibrated_week1_FS,2026
 15712,RB,5.140627982381133,calibrated_week1_FS,2026
+15713,RB,1.446102512933716,missing_or_unavailable_week1_fallback,2026
 15714,RB,1.2967894302084935,missing_or_unavailable_week1_fallback,2026
 15715,RB,12.969149068319522,calibrated_week1_FS,2026
 15716,RB,4.64093514710847,calibrated_week1_FS,2026
@@ -223,6 +226,7 @@ player_id,pos,preseason_ppg,source,fit_year
 17069,RB,1.146706692417677,missing_or_unavailable_week1_fallback,2026
 17256,RB,8.222067133229222,calibrated_week1_FS,2026
 17267,RB,1.2967894302084935,missing_or_unavailable_week1_fallback,2026
+17272,RB,1.2167453033867246,missing_or_unavailable_week1_fallback,2026
 17274,RB,3.9746780334115854,calibrated_week1_FS,2026
 17337,RB,1.5419245686001604,missing_or_unavailable_week1_fallback,2026
 17348,RB,3.0585745020783692,calibrated_week1_FS,2026
@@ -256,6 +260,7 @@ player_id,pos,preseason_ppg,source,fit_year
 11675,WR,8.627971556990332,calibrated_week1_FS,2026
 11679,WR,2.489672004382654,calibrated_week1_FS,2026
 12186,WR,8.706667705100685,calibrated_week1_FS,2026
+12188,WR,1.034267273905184,missing_or_unavailable_week1_fallback,2026
 12394,WR,1.034267273905184,missing_or_unavailable_week1_fallback,2026
 12645,WR,2.489672004382654,calibrated_week1_FS,2026
 12658,WR,2.353370651339848,missing_or_unavailable_week1_fallback,2026
@@ -502,6 +507,8 @@ player_id,pos,preseason_ppg,source,fit_year
 17830,WR,1.034267273905184,missing_or_unavailable_week1_fallback,2026
 17833,WR,1.034267273905184,missing_or_unavailable_week1_fallback,2026
 17834,WR,1.034267273905184,missing_or_unavailable_week1_fallback,2026
+17840,WR,1.034267273905184,missing_or_unavailable_week1_fallback,2026
+17841,WR,1.034267273905184,missing_or_unavailable_week1_fallback,2026
 11244,TE,6.249791339611232,calibrated_week1_FS,2026
 11247,TE,2.6408370391844582,missing_or_unavailable_week1_fallback,2026
 12263,TE,3.339926262630517,calibrated_week1_FS,2026
@@ -570,6 +577,7 @@ player_id,pos,preseason_ppg,source,fit_year
 15905,TE,0.266175110742295,missing_or_unavailable_week1_fallback,2026
 15909,TE,0.25702961968326726,missing_or_unavailable_week1_fallback,2026
 15916,TE,2.857437770562425,calibrated_week1_FS,2026
+15925,TE,0.3341947004938138,missing_or_unavailable_week1_fallback,2026
 15929,TE,0.6685767173395154,missing_or_unavailable_week1_fallback,2026
 15937,TE,0.25702961968326726,missing_or_unavailable_week1_fallback,2026
 16036,TE,3.9069480754174,calibrated_week1_FS,2026
@@ -644,6 +652,8 @@ player_id,pos,preseason_ppg,source,fit_year
 17774,TE,0.25702961968326726,missing_or_unavailable_week1_fallback,2026
 17795,TE,0.25702961968326726,missing_or_unavailable_week1_fallback,2026
 17802,TE,0.25702961968326726,missing_or_unavailable_week1_fallback,2026
+17839,TE,0.25702961968326726,missing_or_unavailable_week1_fallback,2026
+10976,PK,3.7452203002257836,missing_or_unavailable_week1_fallback,2026
 11936,PK,5.087011059725554,calibrated_week1_FS,2026
 11945,PK,5.138029558661549,calibrated_week1_FS,2026
 11947,PK,4.370961665419183,missing_or_unavailable_week1_fallback,2026
@@ -1334,6 +1344,7 @@ player_id,pos,preseason_ppg,source,fit_year
 17815,LB,1.0902048964770317,missing_or_unavailable_week1_fallback,2026
 17819,LB,1.0902048964770317,missing_or_unavailable_week1_fallback,2026
 17826,LB,1.0902048964770317,missing_or_unavailable_week1_fallback,2026
+17842,LB,1.0902048964770317,missing_or_unavailable_week1_fallback,2026
 12711,CB,7.1829320718634575,calibrated_week1_FS,2026
 12988,CB,5.860317124171596,calibrated_week1_FS,2026
 13223,CB,9.332181361862732,calibrated_week1_FS,2026
@@ -1516,6 +1527,7 @@ player_id,pos,preseason_ppg,source,fit_year
 17404,CB,2.260230485985656,missing_or_unavailable_week1_fallback,2026
 17427,CB,2.328209985204435,missing_or_unavailable_week1_fallback,2026
 17430,CB,2.5548083159336983,missing_or_unavailable_week1_fallback,2026
+17447,CB,2.2149108198398033,missing_or_unavailable_week1_fallback,2026
 17561,CB,4.541310784556767,missing_or_unavailable_week1_fallback,2026
 17562,CB,8.712205605132173,calibrated_week1_FS,2026
 17572,CB,4.541310784556767,missing_or_unavailable_week1_fallback,2026
@@ -1696,6 +1708,7 @@ player_id,pos,preseason_ppg,source,fit_year
 17239,S,2.833404801557072,missing_or_unavailable_week1_fallback,2026
 17246,S,5.811600273093408,calibrated_week1_FS,2026
 17250,S,5.839296435142568,calibrated_week1_FS,2026
+17317,S,1.6017953585108975,missing_or_unavailable_week1_fallback,2026
 17319,S,5.922384921290049,calibrated_week1_FS,2026
 17343,S,5.479246328503485,calibrated_week1_FS,2026
 17365,S,1.8001444448441766,missing_or_unavailable_week1_fallback,2026

@@ -3,7 +3,7 @@
   "season": 2026,
   "through_week": 12,
   "status": "unofficial",
-  "updated_at": "2026-12-08T17:06:26.610106+00:00",
+  "updated_at": "2026-12-08T17:38:22.620420+00:00",
   "simulations": 12000,
   "weeks": {
     "1": [
@@ -64514,7 +64514,7 @@
     },
     "12": {
       "kind": "published",
-      "published_at": "2026-12-08T17:06:26.610106+00:00",
+      "published_at": "2026-12-08T17:38:22.620420+00:00",
       "status": "unofficial"
     }
   }

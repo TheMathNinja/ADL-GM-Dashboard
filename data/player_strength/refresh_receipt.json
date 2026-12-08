@@ -1,8 +1,8 @@
 {
   "season": 2026,
   "through_week": 13,
-  "current_rosters_fetched_at": "2026-12-08 17:12:49 UTC",
-  "roster_sha256": "a4b45d0b61e7448227aabe7ae4fa2afb9a5139b8b7de6b0c12baa37769b9de69",
+  "current_rosters_fetched_at": "2026-12-08 17:38:03 UTC",
+  "roster_sha256": "28d6ea55430ee2832382aceb16c4ad33682d3b12c55384d4cb6dbcfe9c896a65",
   "sources": "same shared score inputs; public Week 1 and as-of weekly Sharks; NFL weekly roster IDs; current fantasy ownership",
   "players": 1740,
   "unresolved_nonzero": 0,
