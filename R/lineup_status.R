@@ -1,6 +1,10 @@
 # Production-only availability predictor. Official potential points never change.
 prepare_lineup_status <- function(metadata) {
-  season <- as.integer(metadata$season); week <- min(as.integer(metadata$week), 12L)
+  season <- as.integer(metadata$season)
+  # Keep the public regular-season fit capped, while publishing verified
+  # player inputs through the completed NFL week for downstream consumers.
+  week <- min(as.integer(metadata$week), 17L)
+  regular_week <- min(week, 12L)
   if (season < 2026L) return(invisible(NULL))
   source("R/roster_source.R")
   conn <- connect_adl_mfl(season)
@@ -68,7 +72,7 @@ prepare_lineup_status <- function(metadata) {
   result <- run_python(c("scripts/adjusted_actual.py", "--input", shQuote(path),
                             "--output", "data/adjusted_actual_weekly.csv"))
   if (result != 0L) stop("Adjusted actual lineup calculation failed")
-  result <- run_python(c("scripts/player_team_strength.py", "--season", season, "--week", week))
+  result <- run_python(c("scripts/player_team_strength.py", "--season", season, "--week", regular_week))
   if (result != 0L) stop("Player-based Starter/Roster forecasts failed")
   invisible(dest)
 }
