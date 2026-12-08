@@ -4,6 +4,7 @@ import http.cookiejar
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -11,7 +12,16 @@ import xml.etree.ElementTree as ET
 HOSTS = {'ADL': ('www46', '60206'), 'FAFL': ('www43', '22686')}
 
 
-def sync(plan):
+def schedule_rows(plan):
+    rows = [(g['away'], g['home']) for g in plan['games']]
+    rows += [(team, 'BYE') for team in plan['byes']]
+    rows += [(g['third'], 'BYE') for g in plan['games'] if g['third']]
+    if sorted(t for row in rows for t in row if t != 'BYE') != [f'{n:04}' for n in range(1, 33)]:
+        raise ValueError('Slate must account for each franchise once')
+    return rows
+
+
+def sync(plan, previous_plan=None):
     host, league_id = HOSTS[plan['league']]
     if str(plan['leagueId']) != league_id or plan['season'] != 2026:
         raise ValueError('Wrong league or season')
@@ -62,18 +72,23 @@ def sync(plan):
                 pairs.append(tuple(side['id'] for side in sorted(sides, key=lambda s: s['isHome'])))
         return collections.Counter(pairs)
 
-    rows = [(g['away'], g['home']) for g in plan['games']]
-    rows += [(team, 'BYE') for team in plan['byes']]
-    rows += [(g['third'], 'BYE') for g in plan['games'] if g['third']]
-    if sorted(t for row in rows for t in row if t != 'BYE') != [f'{n:04}' for n in range(1, 33)]:
-        raise ValueError('Slate must account for each franchise once')
+    rows = schedule_rows(plan)
     expected = collections.Counter(rows)
     existing = snapshot()
     if existing == expected:
         print(f'Week {week} already matches and was verified')
         return
-    if existing:
-        raise RuntimeError(f'MFL Week {week} already contains a different slate')
+    if existing and (previous_plan is None or existing != collections.Counter(schedule_rows(previous_plan))):
+        raise RuntimeError(f'MFL Week {week} differs from the previously published slate; review required')
+
+    with urllib.request.urlopen(
+        f'https://api.myfantasyleague.com/2026/export?TYPE=nflSchedule&W={week}&JSON=1',
+        timeout=30,
+    ) as response:
+        nfl = json.load(response)['nflSchedule']
+    kickoffs = [int(game['kickoff']) for game in nfl['matchup']]
+    if int(nfl['week']) != week or not kickoffs or min(kickoffs) <= time.time():
+        raise RuntimeError(f'MFL Week {week} kickoff has passed or could not be verified')
 
     document = get(f'csetup?L={league_id}&C=WEEKSCHED&W={week}')
     match = re.search(r'<form action="csetup" method="post" name="sched">(.*?)</form>', document, re.S)
@@ -88,8 +103,8 @@ def sync(plan):
     for i, (away, home) in enumerate(rows + [('BYE', 'BYE')] * (row_count - len(rows))):
         fields[f'AWAY_{i}'] = away
         fields[f'HOME_{i}'] = home
-    if snapshot():
-        raise RuntimeError('MFL slate populated during preparation')
+    if snapshot() != existing or min(kickoffs) <= time.time():
+        raise RuntimeError('MFL slate or kickoff state changed during preparation')
     response = get('csetup', fields)
     if f'Week {week} Schedule Saved' not in response or snapshot() != expected:
         raise RuntimeError(f'MFL Week {week} save/readback was not verified')
@@ -104,6 +119,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--league', required=True, choices=HOSTS)
     parser.add_argument('--official-week', required=True, type=int)
+    parser.add_argument('--previous-bracket', type=Path)
     args = parser.parse_args()
     host, league_id = HOSTS[args.league]
     bracket = json.loads(Path('docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
@@ -114,4 +130,11 @@ if __name__ == '__main__':
         timeout=30,
     ) as response:
         directory = json.load(response)
-    sync(build_plan(bracket, directory, args.official_week))
+    previous = None
+    if args.previous_bracket:
+        raw_previous = json.loads(args.previous_bracket.read_text(encoding='utf-8'))
+        if (raw_previous.get('league'), raw_previous.get('season')) != (bracket['league'], bracket['season']):
+            raise ValueError('Previous bracket belongs to a different league or season')
+        if raw_previous.get('completedWeek') == args.official_week:
+            previous = build_plan(raw_previous, directory, args.official_week)
+    sync(build_plan(bracket, directory, args.official_week), previous_plan=previous)

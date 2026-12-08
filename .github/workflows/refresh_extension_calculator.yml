@@ -426,7 +426,13 @@ jobs:
           if [ "${{ steps.schedule.outputs.score_status }}" = official ]; then
             test "${{ steps.bonus_mfl.outcome }}" = success
           fi
-          python scripts/write_mfl.py --league ADL --official-week "$OFFICIAL_WEEK"
+          args=(--league ADL --official-week "$OFFICIAL_WEEK")
+          if [ "${{ steps.schedule.outputs.score_status }}" = official ]; then
+            previous_bracket="$(mktemp)"
+            git show HEAD:docs/playoff-picture/bracket-data.json > "$previous_bracket"
+            args+=(--previous-bracket "$previous_bracket")
+          fi
+          python scripts/write_mfl.py "${args[@]}"
 
       - name: Build and reconcile dashboard Payouts
         id: payouts_postseason
