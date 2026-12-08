@@ -1,11 +1,11 @@
 {
   "league": "ADL",
   "season": 2026,
-  "through_week": 12,
-  "run_id": "47108677450",
+  "through_week": 13,
+  "run_id": "48112785822",
   "status": "success",
-  "verified_at": "2026-12-03T12:55:20.912362+00:00",
-  "source_sha256": "4c9006cc444bfe8f3113b84e8cc8170e195e8ee7cac61064e626492ed2a3a0c5",
+  "verified_at": "2026-12-08T17:08:46.204290+00:00",
+  "source_sha256": "9bb6caa7b141bf7cb735fa45325b162835c0ba391b763cc9a8e63e714760130e",
   "awards": {
     "Week 1": [
       "LAR",
@@ -128,14 +128,14 @@
       "LVR"
     ],
     "Week 13": [
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
+      "WAS",
+      "WAS",
+      "SFO",
+      "ARI",
+      "KCC",
+      "KCC",
+      "HOU",
+      "HOU"
     ],
     "Week 14": [
       "",
