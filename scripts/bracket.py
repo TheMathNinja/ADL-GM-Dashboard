@@ -136,7 +136,16 @@ def main():
         available=sum(isinstance(v,(int,float)) for v in next(book[str(year)].iter_rows(min_row=37,max_row=37,min_col=2,max_col=18,values_only=True)))
         if available<completed:raise ValueError(f'Elo workbook is only current through Week {available}; refusing future calculated ratings for Week {completed}')
     scoreweeks={};lid='60206' if league=='ADL' else '22686'
-    if completed>12:
+    if completed>12 and league=='ADL':
+        rows=list(csv.DictReader((ROOT/'data/weekly_team_metrics.csv').open(encoding='utf-8-sig')))
+        names={str(t['franchise_id']).zfill(4):html.unescape(t['name']) for teams in field.values() for t in teams}
+        for w in range(13,completed+1):
+            weekly=[r for r in rows if int(r['season'])==year and int(r['week'])==w]
+            if len(weekly)!=32 or {r['franchise_id'].zfill(4) for r in weekly}!=set(names):
+                raise ValueError(f'Incomplete shared Week {w} scores')
+            scoreweeks[w]={names[r['franchise_id'].zfill(4)]:{
+                'points':float(r['franchise_score']),'potential':float(r['potential_points'])} for r in weekly}
+    elif completed>12:
         meta=json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=league&L={lid}&JSON=1'))['league']['franchises']['franchise'];names={f['id']:f['name'] for f in meta}
         for w in range(13,completed+1):
             data=json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=weeklyResults&L={lid}&W={w}&JSON=1'))['weeklyResults'];fs=[f for m in data['matchup'] for f in m['franchise']];fs+=data.get('franchise',[])
