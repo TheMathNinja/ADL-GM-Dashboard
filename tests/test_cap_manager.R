@@ -214,6 +214,9 @@ stopifnot(cap_projection(car_history,262.99,244,303)$projected_average>262.99)
 near(cap_projection(rep(NA_real_,17),250,244,240)$effective,10)
 stopifnot(is.na(cap_projection(rep(230,17),250,244,240)$effective))
 # A $1 weekly spending increase removes $1 of additional weekly headroom.
+half_cent <- c(rep(250, 14), 249.99, NA_real_, NA_real_)
+near(cap_projection(half_cent,250,244,229.37)$effective,20.64)
+near(cap_projection(half_cent,250,244,230.37)$effective,19.64)
 for(i in seq_len(nrow(cache$teams))) {
  t <- cache$teams[i,]
  spend <- cap_spending(cache$roster[cache$roster$franchise==t$franchise,],t$adjustment,1.1)$spending
