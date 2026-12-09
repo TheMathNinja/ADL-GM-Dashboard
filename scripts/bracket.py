@@ -49,8 +49,40 @@ def internal_ratings(path, year, first_week, last_week):
         result[week]=values
     return result
 
+def all_play_records(field, completed, scoreweeks):
+    records = {}
+    for team in (team for conference in field.values() for team in conference):
+        name = html.unescape(team['name'])
+        if 'actualDetails' not in team:
+            continue
+        wins = losses = ties = 0
+        records[name] = {}
+        for row in team['actualDetails']['weeks']:
+            if row['week'] > min(completed, 12):
+                continue
+            counts = [int(value) for value in row['allPlayRecord'].split('-')]
+            wins += counts[0]
+            losses += counts[1]
+            ties += counts[2] if len(counts) == 3 else 0
+        records[name][min(completed, 12)] = record_text(wins, losses, ties)
+        for week in range(13, completed+1):
+            scores = scoreweeks[week]
+            score = scores[name]['points']
+            others = [row['points'] for opponent, row in scores.items() if opponent != name]
+            wins += sum(score > other for other in others)
+            losses += sum(score < other for other in others)
+            ties += sum(score == other for other in others)
+            records[name][week] = record_text(wins, losses, ties)
+    return records
+
+
+def record_text(wins, losses, ties):
+    return f'{wins}-{losses}-{ties}' if ties else f'{wins}-{losses}'
+
+
 def make_games(field,completed,scoreweeks,elo,scale):
     prob.scale=scale
+    ap_records=all_play_records(field,completed,scoreweeks)
     teams={html.unescape(t['name']):dict(t,name=html.unescape(t['name'])) for ts in field.values() for t in ts}
     if len(teams)!=32:raise ValueError('Expected 32 distinct teams')
     reg=min(completed,12);ap={n:round(float(t['apPct'])*31*reg*2)/2 for n,t in teams.items()};pf={n:float(t.get('pointsTotal',float(t['ppg'])*reg)) for n,t in teams.items()};pot={n:float(t['pot'])*reg for n,t in teams.items()}
@@ -67,7 +99,7 @@ def make_games(field,completed,scoreweeks,elo,scale):
         for n in ns:
             t=teams[n];bank=points(n,first) if first and first<w else 0
             now=points(n,w) if w<=completed else None
-            ts.append(dict(name=n,logo=t['logo'],seed=ranks[n],record=t['record'],allPlayPct=ap[n]/(31*min(completed,w-1))*100,elo=es[n],points=now,aggregate=now+bank if now is not None else None,bankedPoints=bank))
+            ts.append(dict(name=n,logo=t['logo'],seed=ranks[n],record=t['record'],allPlayRecord=ap_records.get(n, {}).get(min(completed,w-1)),allPlayPct=ap[n]/(31*min(completed,w-1))*100,elo=es[n],points=now,aggregate=now+bank if now is not None else None,bankedPoints=bank))
         legs=2 if first==w else 1
         odds=prob.two_leg(ts) if legs==2 and len(ts)>1 else prob.softmax([prob.c*t['elo']+t['bankedPoints']/scale for t in ts])
         g=dict(week=w,conference=conf,category=cat,title=title,teams=ts,remainingWeeks=legs,probabilityLabel='win prob')
