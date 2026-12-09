@@ -355,7 +355,12 @@ const clubStyles={"Arizona Cardinals":{"abbr":"ARI","color":"#a40227"},"Atlanta 
   return 'Pregame';
  }
  function lineupDot(t){const info=activeLineup(t.starters||[]),label=info.complete?'Complete Lineup':'Incomplete Lineup',detail=info.needs.length?' · Needs: '+info.needs.join(', '):'';return `<span class="wm-lineup-dot ${info.complete?'wm-complete':'wm-incomplete'}" role="img" aria-label="${escape(label+detail)}" title="${escape(label+detail)}"></span>`;}
- function lineupInfo(t){const info=activeLineup(t.starters||[]);return `<div class="wm-lineup-status"><span class="wm-muted">${info.active} active starters</span><span class="wm-lineup-flag ${info.complete?'wm-complete':'wm-incomplete'}">${lineupDot(t)} ${info.complete?'Complete Lineup':'Incomplete Lineup'}</span>${info.needs.length?`<span class="wm-lineup-needs">Needs: ${escape(info.needs.join(', '))}</span>`:''}${info.corrections.length?`<span class="wm-lineup-needs">${escape(info.corrections.join('; '))}</span>`:''}</div><div class="wm-muted wm-lineup-submitted">${submissionMarkup(t)}</div>`}
+ function lineupInfo(t,gameday=false){
+  const players=t.starters||[],info=activeLineup(players),inactive=players.length-info.active;
+  const status=gameday?(players.length!==LINEUP_RULES.count?'Incomplete Lineup':inactive?'Semi-Active Lineup':'Full Active Lineup'):(info.complete?'Complete Lineup':'Incomplete Lineup');
+  const count=info.active+' active starters'+(gameday&&inactive?' ('+inactive+' inactive)':'');
+  return `<div class="wm-lineup-status"><span class="wm-muted">${count}</span><span class="wm-lineup-flag ${info.complete?'wm-complete':'wm-incomplete'}">${lineupDot(t)} ${status}</span>${info.needs.length?`<span class="wm-lineup-needs">Needs: ${escape(info.needs.join(', '))}</span>`:''}${info.corrections.length?`<span class="wm-lineup-needs">${escape(info.corrections.join('; '))}</span>`:''}</div><div class="wm-muted wm-lineup-submitted">${submissionMarkup(t)}</div>`;
+ }
  const matchupIdentityCache=new Map();
  function matchupIdentity(id){
   const team=matchupIdentityCache.get(snapshot?.week)?.teams?.find(t=>t.id===id);

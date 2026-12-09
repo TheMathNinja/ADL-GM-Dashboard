@@ -18,6 +18,15 @@ assert(c.matchupDone([{starters:[{gameStatus:'Final',seconds:0},{gameStatus:'Bye
 assert.equal(c.activeLineup([{position:'QB',gameStatus:'Bye'}]).active,0);
 assert.equal(c.activeLineup([{position:'QB',gameStatus:'Final'}]).active,1);
 const matchups=fs.readFileSync(path.join(__dirname,'../docs/assets/weekly-matchups.js'),'utf8');
+const lineupMarkup=sourcePolicy().match(/ function lineupInfo\([\s\S]*?\n }/)[0];
+const lineupInfo=vm.runInNewContext(lineupMarkup+'\nlineupInfo',{
+ activeLineup:c.activeLineup,LINEUP_RULES:{count:21},escape:String,lineupDot:()=>'',submissionMarkup:()=>''
+});
+const submitted=Array.from({length:21},(_,i)=>({position:'LB',gameStatus:'Final',injuryStatus:i<2?'O':''}));
+assert.match(lineupInfo({starters:submitted},true),/19 active starters \(2 inactive\).*Semi-Active Lineup/);
+assert.match(lineupInfo({starters:submitted.slice(2)},true),/19 active starters<\/span>.*Incomplete Lineup/);
+assert.match(lineupInfo({starters:submitted.map(p=>({...p,injuryStatus:''}))},true),/21 active starters.*Full Active Lineup/);
+assert(matchups.includes('shared().lineupInfo(t,true)'));
 const progressCode=matchups.slice(matchups.indexOf(' function progressMarkup('),matchups.indexOf(' function cardTeam('));
 const byeProgress=vm.runInNewContext(progressCode+'progressMarkup({id:"0001"},null)',{
  data:{final:false},escape:String,shared:()=>({weekStarted:()=>true,activityMarkup:(_,clubs)=>clubs.map(t=>t.id).join()})
