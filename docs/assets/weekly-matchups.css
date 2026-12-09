@@ -266,7 +266,7 @@
 /* Compact live indicators in the Bonus Games standings tables. */
 #bonus-design .gm-live-standings .gm-live-status-dot{width:6px;height:6px;flex:0 0 6px;box-shadow:0 0 0 1.5px color-mix(in srgb,currentColor 15%,transparent)}
 /* Highlight only the projected weekly-money leader's compact team panel. */
-#bonus-design .wm-mini-team.wm-money-leader{background:light-dark(#e7f5ea,#254330);border-radius:4px;box-shadow:0 0 0 3px light-dark(#e7f5ea,#254330)}
+#bonus-design :is(.wm-mini-team,.wm-final-money-score).wm-money-leader{background:light-dark(#e7f5ea,#254330);border-radius:4px;box-shadow:0 0 0 3px light-dark(#e7f5ea,#254330)}
 
 /* Equal peer metrics: never inherit the mobile player-name spanning rule. */
 #bonus-design .wm-lineup .gm-live-players .wm-metric-pair th{font-size:10px;font-weight:400;text-align:left;line-height:1.4;white-space:normal}
