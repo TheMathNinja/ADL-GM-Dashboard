@@ -195,7 +195,7 @@
   const games=pairs(data.teams);
   if(!postseasonGameday()||!postseasonBracket)return games;
   for(const game of postseasonBracket.games||[]){
-   if(game.week!==week||game.teams.length!==3||game.category!=='placement')continue;
+   if(game.week!==week||game.teams.length!==3||!['placement','ladder'].includes(game.category))continue;
    const clubs=game.teams.map(p=>data.teams.find(t=>t.name===p.name&&CONFERENCES[t.id]===game.conference));
    if(!clubs.every(Boolean))continue;
    for(let i=games.length-1;i>=0;i--)if(games[i].some(t=>clubs.includes(t)))games.splice(i,1);
