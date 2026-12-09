@@ -135,8 +135,14 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
         if int(nfl['week']) != week or not kickoffs or min(kickoffs) <= time.time():
             raise RuntimeError(f'MFL Week {week} kickoff has passed or could not be verified')
 
-    document = get(f'csetup?L={league_id}&C=WEEKSCHED&W={week}')
-    match = re.search(r'<form action="csetup" method="post" name="sched">(.*?)</form>', document, re.S)
+    match = None
+    for attempt in range(3 if completed else 1):
+        if attempt:
+            time.sleep(5)
+        document = get(f'csetup?L={league_id}&C=WEEKSCHED&W={week}')
+        match = re.search(r'<form action="csetup" method="post" name="sched">(.*?)</form>', document, re.S)
+        if match:
+            break
     if not match:
         raise RuntimeError('MFL commissioner schedule editor unavailable')
     form = match[1]
@@ -151,8 +157,18 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
     if snapshot() != existing or (kickoffs and min(kickoffs) <= time.time()):
         raise RuntimeError('MFL slate or kickoff state changed during preparation')
     response = get('csetup', fields)
-    if f'Week {week} Schedule Saved' not in response or snapshot() != expected:
-        raise RuntimeError(f'MFL Week {week} save/readback was not verified')
+    saved = snapshot() == expected
+    if completed and not saved:
+        for _ in range(4):
+            time.sleep(5)
+            if snapshot() == expected:
+                saved = True
+                break
+    if not saved or (not completed and f'Week {week} Schedule Saved' not in response):
+        headings = [re.sub(r'<[^>]+>', '', heading).strip()
+                    for heading in re.findall(r'<h[1-3][^>]*>(.*?)</h[1-3]>', response, re.S | re.I)]
+        status = ' / '.join(headings[:3])
+        raise RuntimeError(f'MFL Week {week} save/readback was not verified: {status}')
     if completed:
         verify_results()
     print(f'Verified Week {week} schedule in MFL: {len(rows)} rows')
