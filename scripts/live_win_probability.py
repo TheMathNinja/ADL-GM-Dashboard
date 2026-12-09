@@ -117,8 +117,37 @@ def attach_h2h_probabilities(teams,model,draws=20000):
     return samples,seed
 
 
+def attach_postseason_probabilities(snapshot,samples):
+    week=snapshot.get('week',0)
+    if week<=13:
+        return
+    root=Path(__file__).resolve().parents[1]
+    try:
+        bracket=json.loads((root/'docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
+        matchups=json.loads((root/f'docs/bonus-games/matchups/week-{week:02}.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError):
+        return
+    if any(source.get('season')!=snapshot.get('season') or source.get('league')!=snapshot.get('league') for source in (bracket,matchups)):
+        return
+    ids={team['name']:team['id'] for team in matchups['teams']}
+    teams={team['id']:team for team in snapshot['teams']}
+    for game in bracket['games']:
+        if game['week']!=week or game['category']!='championship' or len(game['teams'])!=2:
+            continue
+        first,second=game['teams']
+        a,b=ids.get(first['name']),ids.get(second['name'])
+        bank_a,bank_b=first.get('bankedPoints'),second.get('bankedPoints')
+        if a not in samples or b not in samples or not all(isinstance(x,(int,float)) and np.isfinite(x) for x in (bank_a,bank_b)):
+            continue
+        diff=np.rint((samples[a]+bank_a)*10)-np.rint((samples[b]+bank_b)*10)
+        win,tie,loss=(float(np.mean(diff>0)),float(np.mean(diff==0)),float(np.mean(diff<0)))
+        teams[a].setdefault('postseasonMatchups',{})[b]=dict(win=win,tie=tie,loss=loss)
+        teams[b].setdefault('postseasonMatchups',{})[a]=dict(win=loss,tie=tie,loss=win)
+
+
 def add_probabilities(snapshot,model,draws=20000,include_bonus=True):
     samples,seed=attach_h2h_probabilities(snapshot["teams"],model,draws)
+    attach_postseason_probabilities(snapshot,samples)
     teams={t["id"]:t for t in snapshot["teams"]}
     snapshot['liveProbabilityModel']=dict(id=model['id'],draws=draws,trainingYears=model['trainingYears'],method=('Game-state mean and matched variance; continuous fitted-rate NIG with shared NFL-game copula and player identity' if model['shape']=='ContinuousNIG' else 'Player '+model['shape']+' increments with shared NFL-game effects'),inGameValidation=model.get('inGameValidation',False),pregameCalibration=model.get('pregameCalibration',{}),seed=str(seed),numpyVersion=np.__version__,parameters=model)
     # Archive the candidate next to the exact odds it will later be calibrated
