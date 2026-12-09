@@ -120,6 +120,7 @@ if __name__ == '__main__':
     parser.add_argument('--league', required=True, choices=HOSTS)
     parser.add_argument('--official-week', required=True, type=int)
     parser.add_argument('--previous-bracket', type=Path)
+    parser.add_argument('--verified-plan', type=Path)
     args = parser.parse_args()
     host, league_id = HOSTS[args.league]
     bracket = json.loads(Path('docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
@@ -137,4 +138,7 @@ if __name__ == '__main__':
             raise ValueError('Previous bracket belongs to a different league or season')
         if raw_previous.get('completedWeek') == args.official_week:
             previous = build_plan(raw_previous, directory, args.official_week)
-    sync(build_plan(bracket, directory, args.official_week), previous_plan=previous)
+    current = build_plan(bracket, directory, args.official_week)
+    sync(current, previous_plan=previous)
+    if args.verified_plan:
+        args.verified_plan.write_text(json.dumps(current), encoding='utf-8')

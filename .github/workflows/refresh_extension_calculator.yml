@@ -399,15 +399,6 @@ jobs:
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && inputs.ready_week != '' && fromJSON(inputs.ready_week) < 12 && steps.elo.outcome == 'success' && steps.playoffs.outcome == 'success'
         run: python scripts/build_payouts.py --league ADL
 
-      - name: Build selected Bonus Games dashboard
-        id: bonus_dashboard
-        continue-on-error: true
-        timeout-minutes: 10
-        if: steps.schedule.outputs.should_run == 'true' && steps.playoffs.outcome == 'success'
-        run: |
-          python scripts/bonus_module.py --league ADL --root . --out docs/bonus-games --simulations 12000
-          python scripts/verify_quarterly_sync.py --league ADL --root .
-
       - name: Build playoff bracket from official workbook Elo
         id: bracket
         continue-on-error: true
@@ -432,7 +423,19 @@ jobs:
             git show HEAD:docs/playoff-picture/bracket-data.json > "$previous_bracket"
             args+=(--previous-bracket "$previous_bracket")
           fi
-          python scripts/write_mfl.py "${args[@]}"
+          python scripts/write_mfl.py "${args[@]}" --verified-plan "$RUNNER_TEMP/verified-postseason-plan.json"
+
+      - name: Build selected Bonus Games dashboard
+        id: bonus_dashboard
+        continue-on-error: true
+        timeout-minutes: 10
+        if: steps.schedule.outputs.should_run == 'true' && steps.playoffs.outcome == 'success'
+        run: |
+          python scripts/bonus_module.py --league ADL --root . --out docs/bonus-games --simulations 12000
+          python scripts/verify_quarterly_sync.py --league ADL --root .
+          if [ -f "$RUNNER_TEMP/verified-postseason-plan.json" ]; then
+            python scripts/verify_gameday_schedule.py "$RUNNER_TEMP/verified-postseason-plan.json"
+          fi
 
       - name: Build and reconcile dashboard Payouts
         id: payouts_postseason
