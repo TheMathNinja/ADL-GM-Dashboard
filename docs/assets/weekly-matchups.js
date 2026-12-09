@@ -120,23 +120,15 @@
  let refreshedStandings=null, postseasonBracket=null;
  const postseasonGameday=()=>week>12&&location.pathname.split('/').includes('gameday');
  function seasonRank(t,compact=false){
-  const rows=(standingsForWeek(refreshedStandings,week)||standingsForWeek(DATA,week)||[]).map(t=>({id:t.id,e:(t.events||[]).find(e=>e.event==='All-Season')})).filter(t=>t.e&&t.e.elapsed>0);
-  rows.sort((a,b)=>b.e.ap-a.e.ap||b.e.points-a.e.points||b.e.potential_points-a.e.potential_points);
   if(postseasonGameday()){
    const conference=CONFERENCES[t.id];
-   const games=(postseasonBracket?.games||[]).filter(g=>g.week===13&&g.conference===conference&&g.category==='championship');
-   const playoffNames=new Set(games.flatMap(g=>g.teams.map(club=>club.name)));
-   const members=(data?.teams||[]).filter(team=>CONFERENCES[team.id]===conference);
-   const playoff=new Set(members.filter(team=>playoffNames.has(team.name)).map(team=>team.id));
-   const peers=rows.filter(row=>CONFERENCES[row.id]===conference);
-   if(playoffNames.size!==7||playoff.size!==7||peers.length!==16)return '';
-   const qualified=playoff.has(t.id);
-   const group=peers.filter(row=>playoff.has(row.id)===qualified);
-   const index=group.findIndex(row=>row.id===t.id);
-   if(index<0)return '';
-   const rank=index+(qualified?1:8),title=`${conference} ${qualified?'playoff':'consolation'} All-Play rank; final regular-season results, not bracket seed`;
-   return compact?`<span class="wm-mini-rank" title="${title}">${rank}</span>`:`<span class="wm-rank" title="${title}">${rank}</span>`;
+   const entry=(postseasonBracket?.games||[]).filter(g=>g.week===13&&g.conference===conference)
+    .flatMap(g=>g.teams).find(team=>team.name===t.name);
+   if(!Number.isInteger(entry?.seed))return '';
+   return `<span class="${compact?'wm-mini-rank':'wm-rank'}" title="${escape(conference)} bracket seed">${entry.seed}</span>`;
   }
+  const rows=(standingsForWeek(refreshedStandings,week)||standingsForWeek(DATA,week)||[]).map(t=>({id:t.id,e:(t.events||[]).find(e=>e.event==='All-Season')})).filter(t=>t.e&&t.e.elapsed>0);
+  rows.sort((a,b)=>b.e.ap-a.e.ap||b.e.points-a.e.points||b.e.potential_points-a.e.potential_points);
   if(compact)return '';
   const ix=rows.findIndex(r=>r.id===t.id);if(ix<0)return '';
   const e=rows[ix].e,rank=1+rows.filter(r=>r.e.ap>e.ap||(r.e.ap===e.ap&&(r.e.points>e.points||(r.e.points===e.points&&r.e.potential_points>e.potential_points)))).length;
