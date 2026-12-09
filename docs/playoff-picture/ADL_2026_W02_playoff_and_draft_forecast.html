@@ -140,15 +140,36 @@ function activateWeek12LiveOutlook(){
   if(!selector)return;
   const onLivePage=title?.textContent.trim()==='Week 12 Outlook'&&/\/(?:index\.html)?$/.test(location.pathname);
   const frozen=[...selector.options].find(o=>o.text==='Week 12 Outlook');
-
-  const live=new Option('Week 12 Outlook '+String.fromCodePoint(9679)+' Live','index.html?live=1',false,onLivePage);
-  const pregame=new Option('Week 12 Outlook','week-12-pregame.html',false,!onLivePage&&Boolean(frozen?.selected));
-  const selected=selector.value;
-  const onPregame=Boolean(frozen?.selected)||location.pathname.endsWith('/week-12-pregame.html');
+  if(!onLivePage){
+    if(!/\/(?:index\.html)?$/.test(location.pathname)){
+      const selected=selector.value;
+      fetch('index.html',{cache:'no-cache'}).then(response=>{
+        if(!response.ok)throw new Error('Outlook menu unavailable');
+        return response.text();
+      }).then(markup=>{
+        const latest=new DOMParser().parseFromString(markup,'text/html')
+          .querySelector('select[aria-label="Weekly outlook"]');
+        if(!latest || ![...latest.options].some(o=>o.value===selected))return;
+        const options=[...latest.options].map(o=>new Option(o.text,o.value));
+        const active=latest.selectedOptions[0];
+        const liveAvailable=active?.text==='Week 12 Outlook';
+        if(liveAvailable){
+          options.shift();
+          options.unshift(new Option('Week 12 Outlook ● Live','index.html?live=1'),
+            new Option('Week 12 Outlook','week-12-pregame.html'));
+        }
+        selector.replaceChildren(...options);
+        selector.value=liveAvailable&&selected===active.value?'week-12-pregame.html':selected;
+      }).catch(()=>{ /* Keep the published menu if the refresh fails. */ });
+    }
+    return;
+  }
+  if(!root.querySelector('[data-season="2026"]'))return;
+  const live=new Option('Week 12 Outlook '+String.fromCodePoint(9679)+' Live','index.html?live=1',false,true);
+  const pregame=new Option('Week 12 Outlook','week-12-pregame.html');
   if(frozen)frozen.remove();
   selector.prepend(live,pregame);
-  selector.value=onLivePage?live.value:onPregame?pregame.value:selected;
-  if(!onLivePage)return;
+  selector.value=live.value;
   const status=document.createElement('span');
   status.setAttribute('role','status');
   status.className='wm-team-live';

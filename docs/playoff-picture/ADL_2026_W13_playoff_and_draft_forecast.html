@@ -21,7 +21,8 @@
 #adl-playoff-design .adl-weekly-week{font-size:10px;white-space:nowrap;display:flex;align-items:center;gap:1px}
 </style><header class="adl-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2026"><h1>Playoff Picture</h1></header><script src="../assets/gm-module-header.js?v=1"></script><main class="adl-main">  <div class="adl-context"><div><h2 id="adl-outlook">Postseason</h2><div class="adl-muted" id="adl-through">Results through Week 12</div><div class="adl-outlook-nav">
   <select id="week-select" class="adl-outlook-select" aria-label="Weekly outlook" onchange="if (this.value) window.location.href=this.value;">
-    <option value="ADL_2026_W13_playoff_and_draft_forecast.html" selected="selected">FINAL</option>
+    <option value="ADL_2026_W14_playoff_and_draft_forecast.html">Week 14 Outlook</option>
+    <option value="ADL_2026_W13_playoff_and_draft_forecast.html" selected>FINAL</option>
     <option value="ADL_2026_W12_playoff_and_draft_forecast.html">Week 12 Outlook</option>
     <option value="ADL_2026_W11_playoff_and_draft_forecast.html">Week 11 Outlook</option>
     <option value="ADL_2026_W10_playoff_and_draft_forecast.html">Week 10 Outlook</option>
@@ -165,17 +166,36 @@ function activateWeek12LiveOutlook(){
   if(!selector)return;
   const onLivePage=title?.textContent.trim()==='Week 12 Outlook'&&/\/(?:index\.html)?$/.test(location.pathname);
   const frozen=[...selector.options].find(o=>o.text==='Week 12 Outlook');
+  if(!onLivePage){
+    if(!/\/(?:index\.html)?$/.test(location.pathname)){
+      const selected=selector.value;
+      fetch('index.html',{cache:'no-cache'}).then(response=>{
+        if(!response.ok)throw new Error('Outlook menu unavailable');
+        return response.text();
+      }).then(markup=>{
+        const latest=new DOMParser().parseFromString(markup,'text/html')
+          .querySelector('select[aria-label="Weekly outlook"]');
+        if(!latest || ![...latest.options].some(o=>o.value===selected))return;
+        const options=[...latest.options].map(o=>new Option(o.text,o.value));
+        const active=latest.selectedOptions[0];
+        const liveAvailable=active?.text==='Week 12 Outlook';
+        if(liveAvailable){
+          options.shift();
+          options.unshift(new Option('Week 12 Outlook ● Live','index.html?live=1'),
+            new Option('Week 12 Outlook','week-12-pregame.html'));
+        }
+        selector.replaceChildren(...options);
+        selector.value=liveAvailable&&selected===active.value?'week-12-pregame.html':selected;
+      }).catch(()=>{ /* Keep the published menu if the refresh fails. */ });
+    }
+    return;
+  }
   if(!root.querySelector('[data-season="2026"]'))return;
-  const live=new Option('Week 12 Outlook '+String.fromCodePoint(9679)+' Live','index.html?live=1',false,onLivePage);
-  const pregame=new Option('Week 12 Outlook','week-12-pregame.html',false,!onLivePage&&Boolean(frozen?.selected));
-  const selected=selector.value;
-  const onPregame=Boolean(frozen?.selected)||location.pathname.endsWith('/week-12-pregame.html');
+  const live=new Option('Week 12 Outlook '+String.fromCodePoint(9679)+' Live','index.html?live=1',false,true);
+  const pregame=new Option('Week 12 Outlook','week-12-pregame.html');
   if(frozen)frozen.remove();
-  const week13=[...selector.options].find(o=>/(?:^|\/)ADL_\d{4}_W13_playoff_and_draft_forecast\.html$/.test(o.value));
-  if(week13)week13.after(pregame);
-  else selector.prepend(live,pregame);
-  selector.value=onLivePage?live.value:onPregame?pregame.value:selected;
-  if(!onLivePage)return;
+  selector.prepend(live,pregame);
+  selector.value=live.value;
   const status=document.createElement('span');
   status.setAttribute('role','status');
   const liveStatus=root.querySelector('.adl-status');
