@@ -359,7 +359,8 @@ const clubStyles={"Arizona Cardinals":{"abbr":"ARI","color":"#a40227"},"Atlanta 
   const players=t.starters||[],info=activeLineup(players),inactive=players.length-info.active;
   const status=gameday?(players.length!==LINEUP_RULES.count?'Incomplete Lineup':inactive?'Semi-Active Lineup':'Full Active Lineup'):(info.complete?'Complete Lineup':'Incomplete Lineup');
   const count=info.active+' active starters'+(gameday&&inactive?' ('+inactive+' inactive)':'');
-  return `<div class="wm-lineup-status"><span class="wm-muted">${count}</span><span class="wm-lineup-flag ${info.complete?'wm-complete':'wm-incomplete'}">${lineupDot(t)} ${status}</span>${info.needs.length?`<span class="wm-lineup-needs">Needs: ${escape(info.needs.join(', '))}</span>`:''}${info.corrections.length?`<span class="wm-lineup-needs">${escape(info.corrections.join('; '))}</span>`:''}</div><div class="wm-muted wm-lineup-submitted">${submissionMarkup(t)}</div>`;
+  const needs=gameday&&status==='Semi-Active Lineup'?info.needs.map(need=>need.replace(/^(\d+) /,'$1 Active ')):info.needs;
+  return `<div class="wm-lineup-status"><span class="wm-muted">${count}</span><span class="wm-lineup-flag ${info.complete?'wm-complete':'wm-incomplete'}">${lineupDot(t)} ${status}</span>${info.needs.length?`<span class="wm-lineup-needs">Needs${gameday?' ':': '}${escape(needs.join(', '))}</span>`:''}${info.corrections.length?`<span class="wm-lineup-needs">${escape(info.corrections.join('; '))}</span>`:''}</div><div class="wm-muted wm-lineup-submitted">${submissionMarkup(t)}</div>`;
  }
  const matchupIdentityCache=new Map();
  function matchupIdentity(id){

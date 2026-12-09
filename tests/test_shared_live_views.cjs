@@ -24,7 +24,9 @@ const lineupInfo=vm.runInNewContext(lineupMarkup+'\nlineupInfo',{
 });
 const submitted=Array.from({length:21},(_,i)=>({position:'LB',gameStatus:'Final',injuryStatus:i<2?'O':''}));
 assert.match(lineupInfo({starters:submitted},true),/19 active starters \(2 inactive\).*Semi-Active Lineup/);
+assert.match(lineupInfo({starters:submitted},true),/Needs 1 Active QB, 1 Active RB/);
 assert.match(lineupInfo({starters:submitted.slice(2)},true),/19 active starters<\/span>.*Incomplete Lineup/);
+assert.match(lineupInfo({starters:submitted.slice(2)},true),/Needs 1 QB, 1 RB/);
 assert.match(lineupInfo({starters:submitted.map(p=>({...p,injuryStatus:''}))},true),/21 active starters.*Full Active Lineup/);
 assert(matchups.includes('shared().lineupInfo(t,true)'));
 const progressCode=matchups.slice(matchups.indexOf(' function progressMarkup('),matchups.indexOf(' function cardTeam('));
