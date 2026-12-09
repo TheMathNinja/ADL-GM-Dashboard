@@ -21,7 +21,7 @@
 #adl-playoff-design .adl-weekly-week{font-size:10px;white-space:nowrap;display:flex;align-items:center;gap:1px}
 </style><header class="adl-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2026"><h1>Playoff Picture</h1></header><script src="../assets/gm-module-header.js?v=1"></script><main class="adl-main">  <div class="adl-context"><div><h2 id="adl-outlook">Postseason</h2><div class="adl-muted" id="adl-through">Results through Week 12</div><div class="adl-outlook-nav">
   <select id="week-select" class="adl-outlook-select" aria-label="Weekly outlook" onchange="if (this.value) window.location.href=this.value;">
-    <option value="ADL_2026_W13_playoff_and_draft_forecast.html" selected="selected">Week 13 Outlook</option>
+    <option value="ADL_2026_W13_playoff_and_draft_forecast.html" selected="selected">FINAL</option>
     <option value="ADL_2026_W12_playoff_and_draft_forecast.html">Week 12 Outlook</option>
     <option value="ADL_2026_W11_playoff_and_draft_forecast.html">Week 11 Outlook</option>
     <option value="ADL_2026_W10_playoff_and_draft_forecast.html">Week 10 Outlook</option>
@@ -171,7 +171,7 @@ function activateWeek12LiveOutlook(){
   const selected=selector.value;
   const onPregame=Boolean(frozen?.selected)||location.pathname.endsWith('/week-12-pregame.html');
   if(frozen)frozen.remove();
-  const week13=[...selector.options].find(o=>o.text==='Week 13 Outlook');
+  const week13=[...selector.options].find(o=>/(?:^|\/)ADL_\d{4}_W13_playoff_and_draft_forecast\.html$/.test(o.value));
   if(week13)week13.after(pregame);
   else selector.prepend(live,pregame);
   selector.value=onLivePage?live.value:onPregame?pregame.value:selected;

@@ -2608,7 +2608,7 @@ build_adl_week_dropdown <- function(season,
     htmltools::tags$option(
       value = file_name,
       selected = if (wk == current_week) "selected" else NULL,
-      if (display_week == 18L) "Final" else paste0("Week ", display_week, " Outlook")
+      if (display_week == 13L) "FINAL" else if (display_week == 18L) "Final" else paste0("Week ", display_week, " Outlook")
     )
   })
   
