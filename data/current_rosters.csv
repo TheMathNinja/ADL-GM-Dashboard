@@ -76,7 +76,6 @@ NFC,NYG,New York Giants,14109,"McLaurin, Terry WAS WR","McLaurin, Terry",WAS,WR,
 NFC,NYG,New York Giants,17553,"Faulk, Keldric TEN DE","Faulk, Keldric",TEN,DE,Active,1.2,4,2026 3.16,,faulk
 NFC,NYG,New York Giants,13723,"Payne, Da'Ron WAS DT","Payne, Da'Ron",WAS,DT,Active,1.1,1,2026 UFA,,payne
 NFC,NYG,New York Giants,15668,"Waitman, Corliss SFO PN","Waitman, Corliss",SFO,PN,Active,1.1,1,2026 UFA,,waitman
-NFC,NYG,New York Giants,14328,"Wingard, Andrew ARI S","Wingard, Andrew",ARI,S,Active,1.1,1,2026 UFA,,wingard
 NFC,NYG,New York Giants,15375,"Newsome, Greg NYG CB","Newsome, Greg",NYG,CB,Active,1.1,1,2026 UFA,,newsome
 NFC,NYG,New York Giants,12752,"Byard, Kevin NEP S","Byard, Kevin",NEP,S,Active,1.1,1,2026 UFA,,byard
 NFC,NYG,New York Giants,14472,"Dodson, Tyrel CAR LB","Dodson, Tyrel",CAR,LB,Active,1.2,1,2026 UFA,,dodson
@@ -87,9 +86,10 @@ NFC,NYG,New York Giants,15749,"Pacheco, Isiah DET RB","Pacheco, Isiah",DET,RB,Ac
 NFC,NYG,New York Giants,12221,"Hunter, Danielle HOU DE","Hunter, Danielle",HOU,DE,Active,2,1,2026 UFA,,hunter
 NFC,NYG,New York Giants,14221,"Williams, Quincy CLE LB","Williams, Quincy",CLE,LB,Active,2.6,1,2026 UFA,,williams
 NFC,NYG,New York Giants,15345,"Paye, Kwity LVR DE","Paye, Kwity",LVR,DE,Active,1.1,1,2026 UFA,,paye
-NFC,NYG,New York Giants,15288,"Moore, Elijah PHI WR","Moore, Elijah",PHI,WR,Taxi,1.1,1,2026 UFA,,moore
-NFC,NYG,New York Giants,16898,"Yankoff, Colson WAS TE","Yankoff, Colson",WAS,TE,Taxi,1.1,1,2026 UFA,,yankoff
-NFC,NYG,New York Giants,15461,"Lopez, Roy ARI DT","Lopez, Roy",ARI,DT,Taxi,1.1,1,2026 UFA,,lopez
+NFC,NYG,New York Giants,13192,"Njoku, David LAC TE","Njoku, David",LAC,TE,Active,1.1,1,2026 UFA,,njoku
+NFC,NYG,New York Giants,17526,"Virgil, Reggie ARI WR","Virgil, Reggie",ARI,WR,Active,1.1,1,2026 UFA,,virgil
+NFC,NYG,New York Giants,16207,"Iosivas, Andrei CIN WR","Iosivas, Andrei",CIN,WR,Active,1.1,1,2026 UFA,,iosivas
+NFC,NYG,New York Giants,13742,"Hill, B.J. CIN DT","Hill, B.J.",CIN,DT,Active,1.1,1,2026 UFA,,hill
 NFC,NYG,New York Giants,17620,"Wetjen, Kaden PIT WR","Wetjen, Kaden",PIT,WR,Taxi,1.1,1,2026 UFA,,wetjen
 NFC,PHI,Philadelphia Eagles,15708,"Hall, Breece NYJ RB","Hall, Breece",NYJ,RB,Active,11.3,3,2025 iEXT,,hall
 NFC,PHI,Philadelphia Eagles,16579,"Williams, Caleb CHI QB","Williams, Caleb",CHI,QB,Active,8.15,2,2024 1.02,,williams
@@ -223,6 +223,8 @@ NFC,CHI,Chicago Bears,17182,"Sorrell, Barryn GBP DE","Sorrell, Barryn",GBP,DE,Ac
 NFC,CHI,Chicago Bears,15510,"Washington, Ar'Darius NYG S","Washington, Ar'Darius",NYG,S,Active,1.1,1,2026 UFA,,washington
 NFC,CHI,Chicago Bears,15394,"Adebo, Paulson NYG CB","Adebo, Paulson",NYG,CB,Active,1.1,1,2026 UFA,,adebo
 NFC,CHI,Chicago Bears,12155,"Abdullah, Ameer JAC RB","Abdullah, Ameer",JAC,RB,Active,2,1,2026 UFA,,abdullah
+NFC,CHI,Chicago Bears,13832,"Sanders, Jason NYJ PK","Sanders, Jason",NYJ,PK,Active,1.1,1,2026 UFA,,sanders
+NFC,CHI,Chicago Bears,16532,"Nowaske, Trevor DET DE","Nowaske, Trevor",DET,DE,Active,1.1,1,2026 UFA,,nowaske
 NFC,CHI,Chicago Bears,13697,"Edmunds, Tremaine NYG LB","Edmunds, Tremaine",NYG,LB,INJURED_RESERVE,3.4,1,2023 UFA,,edmunds
 NFC,CHI,Chicago Bears,14104,"Brown, A.J. NEP WR","Brown, A.J.",NEP,WR,INJURED_RESERVE,5.7,1,2026 UFA,,brown
 NFC,CHI,Chicago Bears,15757,"Robinson, Wan'Dale TEN WR","Robinson, Wan'Dale",TEN,WR,INJURED_RESERVE,2,1,2026 UFA,,robinson
@@ -270,6 +272,7 @@ NFC,DET,Detroit Lions,17538,"Wallace, Harrison ARI WR","Wallace, Harrison",ARI,W
 NFC,DET,Detroit Lions,16586,"Rattler, Spencer NOS QB","Rattler, Spencer",NOS,QB,Active,2,1,2026 UFA,,rattler
 NFC,DET,Detroit Lions,16726,"Tampa, T.J. BAL CB","Tampa, T.J.",BAL,CB,Active,1.1,1,2026 UFA,,tampa
 NFC,DET,Detroit Lions,14918,"Terrell, A.J. ATL CB","Terrell, A.J.",ATL,CB,Active,1.1,1,2026 UFA,,terrell
+NFC,DET,Detroit Lions,14322,"Edwards, T.J. CHI LB","Edwards, T.J.",CHI,LB,Active,2,1,2026 UFA,,edwards
 NFC,DET,Detroit Lions,16654,"Elliss, Jonah DEN DE","Elliss, Jonah",DEN,DE,INJURED_RESERVE,1.1,2,2024 4.23,,elliss
 NFC,DET,Detroit Lions,14783,"Hurts, Jalen PHI QB","Hurts, Jalen",PHI,QB,INJURED_RESERVE,25.87,4,2024 iEXT,,hurts
 NFC,DET,Detroit Lions,17107,"Ferguson, Terrance LAR TE","Ferguson, Terrance",LAR,TE,INJURED_RESERVE,1.76,3,2025 2.11,,ferguson
@@ -469,7 +472,6 @@ NFC,NOS,New Orleans Saints,17053,"Marks, Woody HOU RB","Marks, Woody",HOU,RB,Act
 NFC,NOS,New Orleans Saints,16723,"Barner, AJ SEA TE","Barner, AJ",SEA,TE,Active,6.51,3,2026 oEXT,,barner
 NFC,NOS,New Orleans Saints,16269,"Strange, Brenton JAC TE","Strange, Brenton",JAC,TE,Active,4.6,3,2025 iEXT,,strange
 NFC,NOS,New Orleans Saints,17044,"Hampton, Omarion LAC RB","Hampton, Omarion",LAC,RB,Active,9.05,3,2025 1.02,,hampton
-NFC,NOS,New Orleans Saints,16583,"Penix Jr., Michael ATL QB","Penix Jr., Michael",ATL,QB,Active,2.86,2,2024 1.13,,penix jr.
 NFC,NOS,New Orleans Saints,13284,"Hendrickson, Trey BAL DE","Hendrickson, Trey",BAL,DE,Active,6,2,2024 oEXT,,hendrickson
 NFC,NOS,New Orleans Saints,16235,"Hall, Derick SEA DE","Hall, Derick",SEA,DE,Active,3.11,4,2025 iEXT,,hall
 NFC,NOS,New Orleans Saints,16174,"Rodriguez, Chris JAC RB","Rodriguez, Chris",JAC,RB,Active,1.1,1,2026 ERFA,,rodriguez
@@ -508,6 +510,7 @@ NFC,NOS,New Orleans Saints,17514,"Stribling, De'Zhaun SFO WR","Stribling, De'Zha
 NFC,NOS,New Orleans Saints,17032,"Dart, Jaxson NYG QB","Dart, Jaxson",NYG,QB,INJURED_RESERVE,2.35,3,2025 2.02,,dart
 NFC,NOS,New Orleans Saints,15351,"Owusu-Koramoah, Jeremiah CLE LB","Owusu-Koramoah, Jeremiah",CLE,LB,INJURED_RESERVE,6.55,3,2025 B/R,,owusu-koramoah
 NFC,NOS,New Orleans Saints,16671,"Arnold, Terrion SEA CB","Arnold, Terrion",SEA,CB,Taxi,1.1,1,2026 UFA,,arnold
+NFC,NOS,New Orleans Saints,16583,"Penix Jr., Michael ATL QB","Penix Jr., Michael",ATL,QB,Taxi,2.86,2,2024 1.13,,penix jr.
 NFC,TBB,Tampa Bay Buccaneers,14167,"Hines-Allen, Josh JAC DE","Hines-Allen, Josh",JAC,DE,Active,16.45,1,2022 iEXT,,hines-allen
 NFC,TBB,Tampa Bay Buccaneers,14164,"Jones, Dre'Mont NEP DE","Jones, Dre'Mont",NEP,DE,Active,3.72,1,2023 oEXT,,jones
 NFC,TBB,Tampa Bay Buccaneers,16245,"Battle, Jordan CIN S","Battle, Jordan",CIN,S,Active,5.81,1,2023 3.14^,,battle
@@ -546,11 +549,9 @@ NFC,TBB,Tampa Bay Buccaneers,13066,"Raymond, Kalif CHI WR","Raymond, Kalif",CHI,
 NFC,TBB,Tampa Bay Buccaneers,13289,"Hollins, Mack NEP WR","Hollins, Mack",NEP,WR,Active,2,1,2026 UFA,,hollins
 NFC,TBB,Tampa Bay Buccaneers,12140,"Winston, Jameis NYG QB","Winston, Jameis",NYG,QB,Active,1.1,1,2026 UFA,,winston
 NFC,TBB,Tampa Bay Buccaneers,16595,"Estime, Audric NOS RB","Estime, Audric",NOS,RB,Active,1.1,1,2026 UFA,,estime
-NFC,TBB,Tampa Bay Buccaneers,15398,"Jones, Patrick CAR DE","Jones, Patrick",CAR,DE,Active,1.1,1,2026 UFA,,jones
 NFC,TBB,Tampa Bay Buccaneers,16441,"DeVito, Tommy NEP QB","DeVito, Tommy",NEP,QB,Active,3,1,2026 UFA,,devito
 NFC,TBB,Tampa Bay Buccaneers,14252,"Jackson, Michael CAR CB","Jackson, Michael",CAR,CB,Active,1.1,1,2026 UFA,,jackson
 NFC,TBB,Tampa Bay Buccaneers,15081,"Wharton, Tershawn CAR DT","Wharton, Tershawn",CAR,DT,Active,1.1,1,2026 UFA,,wharton
-NFC,TBB,Tampa Bay Buccaneers,12305,"Jarrett, Grady CHI DT","Jarrett, Grady",CHI,DT,Active,1.1,1,2026 UFA,,jarrett
 NFC,TBB,Tampa Bay Buccaneers,16703,"Phillips, Andru NYG CB","Phillips, Andru",NYG,CB,Active,1.1,1,2026 UFA,,phillips
 NFC,TBB,Tampa Bay Buccaneers,17068,"Harvey, RJ DEN RB","Harvey, RJ",DEN,RB,Active,2.7,3,2025 1.15,,harvey
 NFC,TBB,Tampa Bay Buccaneers,15787,"Thornton, Tyquan KCC WR","Thornton, Tyquan",KCC,WR,INJURED_RESERVE,2.1,1,2026 UFA,,thornton
@@ -754,6 +755,7 @@ NFC,SEA,Seattle Seahawks,16460,"Hickman, Ronnie CLE S","Hickman, Ronnie",CLE,S,A
 NFC,SEA,Seattle Seahawks,17746,"Bailey, Wesley LAR LB","Bailey, Wesley",LAR,LB,Active,1.1,1,2026 UFA,,bailey
 NFC,SEA,Seattle Seahawks,17768,"Burke, Ethan BAL DE","Burke, Ethan",BAL,DE,Active,1.1,1,2026 UFA,,burke
 NFC,SEA,Seattle Seahawks,16164,"Bigsby, Tank PHI RB","Bigsby, Tank",PHI,RB,Active,3.67,1,2026 ORFA3,,bigsby
+NFC,SEA,Seattle Seahawks,16682,"Slovis, Kedon ARI QB","Slovis, Kedon",ARI,QB,Active,1.2,1,2026 UFA,,slovis
 NFC,SEA,Seattle Seahawks,16298,"Robinson, Tavius BAL DE","Robinson, Tavius",BAL,DE,INJURED_RESERVE,2.1,1,2026 UFA,,robinson
 NFC,SEA,Seattle Seahawks,15716,"Robinson, Brian ATL RB","Robinson, Brian",ATL,RB,INJURED_RESERVE,5.88,3,2025 SRFA,,robinson
 NFC,SEA,Seattle Seahawks,16195,"Wicks, Dontayvion PHI WR","Wicks, Dontayvion",PHI,WR,INJURED_RESERVE,3.74,4,2024 oEXT,,wicks
@@ -1179,7 +1181,6 @@ AFC,HOU,Houston Texans,15849,"McCreary, Roger DET CB","McCreary, Roger",DET,CB,A
 AFC,HOU,Houston Texans,13802,"Martin, Jake TEN DE","Martin, Jake",TEN,DE,Active,1.1,1,2026 UFA,,martin
 AFC,HOU,Houston Texans,11706,"Clowney, Jadeveon HOU DE","Clowney, Jadeveon",HOU,DE,Active,1.1,1,2026 UFA,,clowney
 AFC,HOU,Houston Texans,12802,"Reader, D.J. NYG DT","Reader, D.J.",NYG,DT,Active,1.1,1,2026 UFA,,reader
-AFC,HOU,Houston Texans,16419,"Szmyt, Andre CLE PK","Szmyt, Andre",CLE,PK,Active,1.1,1,2026 UFA,,szmyt
 AFC,HOU,Houston Texans,14244,"Gay, Matt LVR PK","Gay, Matt",LVR,PK,Active,2,1,2026 UFA,,gay
 AFC,HOU,Houston Texans,16664,"Trotter Jr., Jeremiah PHI LB","Trotter Jr., Jeremiah",PHI,LB,Active,3.4,1,2026 UFA,,trotter jr.
 AFC,HOU,Houston Texans,16207,"Iosivas, Andrei CIN WR","Iosivas, Andrei",CIN,WR,Active,1.17,1,2023 5.09,,iosivas
@@ -1193,6 +1194,7 @@ AFC,HOU,Houston Texans,15768,"Pierce, Alec IND WR","Pierce, Alec",IND,WR,INJURED
 AFC,HOU,Houston Texans,17617,"Rolder, Jimmy DET LB","Rolder, Jimmy",DET,LB,INJURED_RESERVE,1.02,4,2026 4.20,,rolder
 AFC,HOU,Houston Texans,15805,"Hutchinson, Aidan DET DE","Hutchinson, Aidan",DET,DE,INJURED_RESERVE,10.26,5,2025 iEXT,,hutchinson
 AFC,HOU,Houston Texans,14104,"Brown, A.J. NEP WR","Brown, A.J.",NEP,WR,INJURED_RESERVE,23.12,1,2022 iEXT,,brown
+AFC,HOU,Houston Texans,16419,"Szmyt, Andre CLE PK","Szmyt, Andre",CLE,PK,Taxi,1.1,1,2026 UFA,,szmyt
 AFC,IND,Indianapolis Colts,15846,"Walker, Quay LVR LB","Walker, Quay",LVR,LB,Active,5.52,3,2025 iEXT,,walker
 AFC,IND,Indianapolis Colts,15761,"Shakir, Khalil BUF WR","Shakir, Khalil",BUF,WR,Active,7.11,1,2025 iEXT,,shakir
 AFC,IND,Indianapolis Colts,14149,"Gary, Rashan DAL DE","Gary, Rashan",DAL,DE,Active,7.43,2,2025 iEXT,,gary
@@ -1430,13 +1432,13 @@ AFC,KCC,Kansas City Chiefs,17574,"Hood, Colton NYG CB","Hood, Colton",NYG,CB,Act
 AFC,KCC,Kansas City Chiefs,14227,"Wishnowsky, Mitch NEP PN","Wishnowsky, Mitch",NEP,PN,Active,1.1,1,2026 UFA,,wishnowsky
 AFC,KCC,Kansas City Chiefs,15394,"Adebo, Paulson NYG CB","Adebo, Paulson",NYG,CB,Active,1.1,1,2026 UFA,,adebo
 AFC,KCC,Kansas City Chiefs,17068,"Harvey, RJ DEN RB","Harvey, RJ",DEN,RB,Active,2.56,3,2025 1.16,,harvey
+AFC,KCC,Kansas City Chiefs,15081,"Wharton, Tershawn CAR DT","Wharton, Tershawn",CAR,DT,Active,1.1,1,2026 UFA,,wharton
+AFC,KCC,Kansas City Chiefs,16595,"Estime, Audric NOS RB","Estime, Audric",NOS,RB,Active,2,1,2026 UFA,,estime
+AFC,KCC,Kansas City Chiefs,16293,"Phillips, Clark CHI CB","Phillips, Clark",CHI,CB,Active,1.1,1,2026 UFA,,phillips
 AFC,KCC,Kansas City Chiefs,17032,"Dart, Jaxson NYG QB","Dart, Jaxson",NYG,QB,INJURED_RESERVE,2.35,3,2025 2.02,,dart
 AFC,KCC,Kansas City Chiefs,17672,"Gill-Howard, Skyler DET DT","Gill-Howard, Skyler",DET,DT,INJURED_RESERVE,1.1,1,2026 UFA,,gill-howard
 AFC,KCC,Kansas City Chiefs,17119,"Scourton, Nic CAR DE","Scourton, Nic",CAR,DE,INJURED_RESERVE,1.09,3,2025 4.11,,scourton
 AFC,KCC,Kansas City Chiefs,17594,"Clark, Bud SEA S","Clark, Bud",SEA,S,INJURED_RESERVE,1,4,2026 5.02,,clark
-AFC,KCC,Kansas City Chiefs,17603,"Orange, Domonique MIN DT","Orange, Domonique",MIN,DT,Taxi,1.1,1,2026 UFA,,orange
-AFC,KCC,Kansas City Chiefs,15888,"Durant, Decobie DAL CB","Durant, Decobie",DAL,CB,Taxi,1.1,1,2026 UFA,,durant
-AFC,KCC,Kansas City Chiefs,15885,"Williams, Joshua TEN CB","Williams, Joshua",TEN,CB,Taxi,1.1,1,2026 UFA,,williams
 AFC,LVR,Las Vegas Raiders,12611,"Goff, Jared DET QB","Goff, Jared",DET,QB,Active,26.98,2,2024 oEXT,,goff
 AFC,LVR,Las Vegas Raiders,14797,"Swift, D'Andre CHI RB","Swift, D'Andre",CHI,RB,Active,6.56,1,2024 oEXT,,swift
 AFC,LVR,Las Vegas Raiders,16161,"Robinson, Bijan ATL RB","Robinson, Bijan",ATL,RB,Active,10.93,1,2023 1.01,,robinson
@@ -1524,6 +1526,7 @@ AFC,LAC,Los Angeles Chargers,14907,"Delpit, Grant CLE S","Delpit, Grant",CLE,S,A
 AFC,LAC,Los Angeles Chargers,10775,"Wagner, Bobby DET LB","Wagner, Bobby",DET,LB,Active,1.1,1,2026 UFA,,wagner
 AFC,LAC,Los Angeles Chargers,14256,"Bailey, Jake ATL PN","Bailey, Jake",ATL,PN,Active,1.1,1,2026 UFA,,bailey
 AFC,LAC,Los Angeles Chargers,16726,"Tampa, T.J. BAL CB","Tampa, T.J.",BAL,CB,Active,1.1,1,2026 UFA,,tampa
+AFC,LAC,Los Angeles Chargers,17834,"Hurleman, Max PIT WR","Hurleman, Max",PIT,WR,Active,1.1,1,2026 UFA,,hurleman
 AFC,LAC,Los Angeles Chargers,17083,"Higgins, Jayden HOU WR","Higgins, Jayden",HOU,WR,INJURED_RESERVE,2.84,3,2025 1.14,,higgins
 AFC,LAC,Los Angeles Chargers,16167,"Achane, De'Von MIA RB","Achane, De'Von",MIA,RB,INJURED_RESERVE,17.85,4,2026 iEXT,,achane
 AFC,LAC,Los Angeles Chargers,16184,"Reed, Jayden GBP WR","Reed, Jayden",GBP,WR,INJURED_RESERVE,2.05,1,2023 2.07,,reed
@@ -1532,6 +1535,3 @@ AFC,LAC,Los Angeles Chargers,17481,"Claiborne, Demond MIN RB","Claiborne, Demond
 AFC,LAC,Los Angeles Chargers,16239,"Campbell, Jack DET LB","Campbell, Jack",DET,LB,INJURED_RESERVE,3.1,1,2023 1.13+,,campbell
 AFC,LAC,Los Angeles Chargers,17137,"Harmon, Derrick PIT DT","Harmon, Derrick",PIT,DT,INJURED_RESERVE,1.64,3,2025 2.14,,harmon
 AFC,LAC,Los Angeles Chargers,17573,"Johnson, Chris MIA CB","Johnson, Chris",MIA,CB,INJURED_RESERVE,1.1,4,2026 4.06,,johnson
-AFC,LAC,Los Angeles Chargers,9064,"Flacco, Joe CIN QB","Flacco, Joe",CIN,QB,Taxi,1.1,1,2026 UFA,,flacco
-AFC,LAC,Los Angeles Chargers,16949,"Tremayne, Brycen CAR WR","Tremayne, Brycen",CAR,WR,Taxi,1.1,1,2026 UFA,,tremayne
-AFC,LAC,Los Angeles Chargers,14905,"Henderson, CJ ATL CB","Henderson, CJ",ATL,CB,Taxi,1.1,1,2026 UFA,,henderson
