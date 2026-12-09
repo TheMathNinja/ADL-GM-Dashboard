@@ -7,7 +7,7 @@ from player_availability import weekly_metadata
 from lineup_submissions import get_submissions
 from fs_pregame_calibration import load_calibration
 from pooled_start_counts import with_start_counts
-from live_win_probability import load_model,attach_h2h_probabilities
+from live_win_probability import load_model,attach_h2h_probabilities,attach_postseason_probabilities
 
 class MatchupCollector(Collector):
     """Use one spaced retry budget for the batch, not nested retry loops."""
@@ -101,9 +101,11 @@ def build(league,root,payload=None):
                     p.update(score=0,seconds=0 if bye else 3600,projectionSeconds=0 if bye else 3600,gameStatus='Bye' if bye else 'Pregame',nflScoreboard=[])
                 from live_continuous_nig import projected_points
                 t['projectedScore']=sum(projected_points(p,model) for p in t['starters'])
-            attach_probabilities(pre,model,week)
+            samples,_=attach_probabilities(pre,model,week)
+            attach_postseason_probabilities(pre,samples,league,season,week)
             for t,p in zip(teams,pre):
                 t['pregameProjectedScore']=p['projectedScore'];t['pregameMatchups']=p['liveMatchups']
+                if 'postseasonWin' in p:t['postseasonWin']=p['postseasonWin']
         data=dict(**manifest,lineupSchema=4,week=week,final=final,teams=teams,modelId=model['id'],estimateBasis='Rebuilt pregame estimates use the current calibration and historical submitted starters; these are not archived pregame forecasts.' if final else 'Current MFL starting lineups and the shared live scoring model.',fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat())
         (out/f'week-{week:02}.json').write_text(json.dumps(data,separators=(',',':'),allow_nan=False),encoding='utf8')
         # Only earlier games contribute to fallback PPG for the next week.

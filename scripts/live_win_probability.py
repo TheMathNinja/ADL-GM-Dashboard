@@ -1,5 +1,5 @@
 """Shared H2H simulation and Bonus probabilities. Continuous NIG uses fitted game-state means, variance and shared NFL-game dependence; legacy shapes remain supported."""
-import hashlib,json
+import hashlib,html,json
 from pathlib import Path
 import numpy as np
 
@@ -117,37 +117,45 @@ def attach_h2h_probabilities(teams,model,draws=20000):
     return samples,seed
 
 
-def attach_postseason_probabilities(snapshot,samples):
-    week=snapshot.get('week',0)
-    if week<=13:
+def attach_postseason_probabilities(teams, samples, league, season, week):
+    """Use the existing score draws and banked points for a deciding leg."""
+    if week not in (14, 16):
         return
-    root=Path(__file__).resolve().parents[1]
-    try:
-        bracket=json.loads((root/'docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
-        matchups=json.loads((root/f'docs/bonus-games/matchups/week-{week:02}.json').read_text(encoding='utf-8'))
-    except (OSError,ValueError):
+    docs = Path(__file__).resolve().parents[1] / 'docs'
+    bracket = json.loads((docs / 'playoff-picture/bracket-data.json').read_text(encoding='utf8'))
+    directory = json.loads((docs / 'bonus-games/snapshots.json').read_text(encoding='utf8'))
+    if (bracket['league'], bracket['season']) != (league, season) or directory['season'] != season:
         return
-    if any(source.get('season')!=snapshot.get('season') or source.get('league')!=snapshot.get('league') for source in (bracket,matchups)):
-        return
-    ids={team['name']:team['id'] for team in matchups['teams']}
-    teams={team['id']:team for team in snapshot['teams']}
+    ids = {html.unescape(team['name']): team['id']
+           for team in directory['weeks'][str(directory['through_week'])]}
+    current = {team['id']: team for team in teams}
+    title = 'Wild Card Round' if week == 14 else '5th Place Game'
     for game in bracket['games']:
-        if game['week']!=week or game['category']!='championship' or len(game['teams'])!=2:
+        if game['week'] != week or game['title'] != title:
             continue
-        first,second=game['teams']
-        a,b=ids.get(first['name']),ids.get(second['name'])
-        bank_a,bank_b=first.get('bankedPoints'),second.get('bankedPoints')
-        if a not in samples or b not in samples or not all(isinstance(x,(int,float)) and np.isfinite(x) for x in (bank_a,bank_b)):
+        entrants = sorted(game['teams'], key=lambda team: team['seed'])
+        game_ids = [ids[team['name']] for team in entrants]
+        if not all(fid in samples for fid in game_ids):
             continue
-        diff=np.rint((samples[a]+bank_a)*10)-np.rint((samples[b]+bank_b)*10)
-        win,tie,loss=(float(np.mean(diff>0)),float(np.mean(diff==0)),float(np.mean(diff<0)))
-        teams[a].setdefault('postseasonMatchups',{})[b]=dict(win=win,tie=tie,loss=loss)
-        teams[b].setdefault('postseasonMatchups',{})[a]=dict(win=loss,tie=tie,loss=win)
+        banked = [int(round(team['bankedPoints'] * 10)) for team in entrants]
+        totals = [np.rint(samples[fid] * 10) + bank for fid, bank in zip(game_ids, banked)]
+        winners = np.argmax(totals, axis=0)
+        for i, fid in enumerate(game_ids):
+            current[fid]['postseasonWin'] = {
+                'week': week,
+                'banked': dict(zip(game_ids, banked)),
+                'win': float(np.mean(winners == i)),
+            }
 
 
 def add_probabilities(snapshot,model,draws=20000,include_bonus=True):
     samples,seed=attach_h2h_probabilities(snapshot["teams"],model,draws)
-    attach_postseason_probabilities(snapshot,samples)
+    if snapshot.get('week') in (14, 16):
+        try:
+            attach_postseason_probabilities(snapshot["teams"], samples, snapshot['league'],
+                                            snapshot['season'], snapshot['week'])
+        except (OSError, ValueError, KeyError) as error:
+            print(f'Cumulative Gameday odds unavailable: {error}', flush=True)
     teams={t["id"]:t for t in snapshot["teams"]}
     snapshot['liveProbabilityModel']=dict(id=model['id'],draws=draws,trainingYears=model['trainingYears'],method=('Game-state mean and matched variance; continuous fitted-rate NIG with shared NFL-game copula and player identity' if model['shape']=='ContinuousNIG' else 'Player '+model['shape']+' increments with shared NFL-game effects'),inGameValidation=model.get('inGameValidation',False),pregameCalibration=model.get('pregameCalibration',{}),seed=str(seed),numpyVersion=np.__version__,parameters=model)
     # Archive the candidate next to the exact odds it will later be calibrated
