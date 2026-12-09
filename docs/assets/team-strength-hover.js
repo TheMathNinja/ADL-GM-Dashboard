@@ -18,14 +18,15 @@
  const lead=stats.get(order[0]?.franchise_id);if(!lead)return null;
  return {rows:order.map((team,i)=>({...team,divisionPosition:i+1,divisionGB:Math.max(0,((lead.w-stats.get(team.franchise_id).w)+(stats.get(team.franchise_id).l-lead.l))/2)}))};
 }
- function markup(t,rows,through,context,profiles={}){
+ function markup(t,rows,through,context,profiles={},scoring=null){
   const matchup=context.teams.find(r=>r.id===t.franchise_id);
   const bracketTeam=context.bracketTeams.find(r=>r.name===t.name);
   const elo=bracketTeam?.elo??matchup?.elo;
   const eloRank=bracketTeam?rank(context.bracketTeams,bracketTeam,'elo'):matchup?rank(context.teams,matchup,'elo'):null;
   const record=String(bracketTeam?.record??t.record??'—').replace(/^(\d+)-(\d+)-0$/, '$1-$2');
   const num=v=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(1);
-  const metric=(label,key,value)=>{const r=t.ranks?.[key]||rank(rows,t,key);return `<div class="wm-strength-row" style="--rank-ink:${r?rankInk(r.rank,rows.length):'var(--gm-muted)'}"><span>${label}</span><strong>${value}</strong><span class="wm-strength-rank">${r?(r.tied?'T-':'')+ordinal(r.rank):'—'}</span></div>`};
+  const scoringTeam=scoring?.find(row=>row.franchise_id===t.franchise_id)??t;
+  const metric=(label,key)=>{const value=num(scoringTeam[key]);const r=scoring?rank(scoring,scoringTeam,key):t.ranks?.[key]||rank(rows,t,key);return `<div class="wm-strength-row" style="--rank-ink:${r?rankInk(r.rank,rows.length):'var(--gm-muted)'}"><span>${label}</span><strong>${value}</strong><span class="wm-strength-rank">${r?(r.tied?'T-':'')+ordinal(r.rank):'—'}</span></div>`};
   const ahead=r=>Number(r.apPct)>Number(t.apPct)+1e-8||(Math.abs(Number(r.apPct)-Number(t.apPct))<1e-8&&(Number(r.pointsTotal)>Number(t.pointsTotal)+1e-8||(Math.abs(Number(r.pointsTotal)-Number(t.pointsTotal))<1e-8&&Number(r.pot)>Number(t.pot)+1e-8)));
   const teamRank=1+rows.filter(ahead).length,ink=rankInk(teamRank,rows.length);
   const divisionRow=divisionStandings(t,rows)?.rows.find(r=>r.franchise_id===t.franchise_id);
@@ -37,8 +38,8 @@
   const apPct=bracketTeam?.allPlayPct;
   const apRank=bracketTeam?rank(context.bracketTeams,bracketTeam,'allPlayPct'):null;
   const apLabel=apPct==null?(t.apPct==null?'—':(100*Number(t.apPct)).toFixed(1)+'%'):Number(apPct).toFixed(1)+'%';
-  const source=postseason?`Entering Week ${context.week} · scoring through Week ${through}`:`Week ${context.week} Outlook · through Week ${through}`;
-  return `<header class="wm-strength-identity"><div><strong>${escape(t.name)}</strong>${profiles[t.name]?.gm?`<span class="wm-strength-owner">${escape(profiles[t.name].gm)}</span>`:''}<span class="wm-strength-record"><b>${escape(record)}</b> record</span></div>${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}</header><div class="wm-strength-note">${source}</div><div class="wm-strength-highlights"><div class="wm-strength-highlight" style="--rank-ink:${apRank?rankInk(apRank.rank):ink}"><div><strong>${apLabel}</strong><b>${apRank?(apRank.tied?'T-':'')+ordinal(apRank.rank):ordinal(teamRank)}</b></div><span>All-Play Win%</span></div><div class="wm-strength-highlight wm-strength-elo" style="--rank-ink:${eloRank?rankInk(eloRank.rank,context.teams.length):'var(--gm-muted)'}"><div><strong>${elo==null?'—':Math.round(elo)}</strong><b>${eloRank?(eloRank.tied?'T-':'')+ordinal(eloRank.rank):'—'}</b></div><span>Elo</span></div></div><div class="wm-strength-label"><span>Scoring</span><span>League rank</span></div>${metric('PPG','ppg',num(t.ppg))}${metric('Offensive PPG','off',num(t.off))}${metric('Defensive PPG','deff',num(t.deff))}${metric('Potential PPG*','pot',num(t.pot))}<div class="wm-strength-label"><span>Postseason</span></div>${post('Division rank',divisionLabel,rankInk(Number(divisionRank),4))}${post(bracketTeam?'Bracket seed':'Seed',bracketTeam?'#'+bracketTeam.seed:Number.isFinite(seed)?'#'+String(seed):'—',rankInk(bracketTeam?.seed??seed,16))}${post(postseason?'Final qualification':'Playoff odds',Number.isFinite(odds)?Math.round(odds)+'%':'—',Number.isFinite(odds)?`light-dark(hsl(${1.2*odds} 65% 28%),hsl(${1.2*odds} 68% 72%))`:'var(--gm-muted)')}`;
+  const source=postseason?`Entering Week ${context.week} · scoring through Week ${scoring?context.week-1:through}`:`Week ${context.week} Outlook · through Week ${through}`;
+  return `<header class="wm-strength-identity"><div><strong>${escape(t.name)}</strong>${profiles[t.name]?.gm?`<span class="wm-strength-owner">${escape(profiles[t.name].gm)}</span>`:''}<span class="wm-strength-record"><b>${escape(record)}</b> record</span></div>${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}</header><div class="wm-strength-note">${source}</div><div class="wm-strength-highlights"><div class="wm-strength-highlight" style="--rank-ink:${apRank?rankInk(apRank.rank):ink}"><div><strong>${apLabel}</strong><b>${apRank?(apRank.tied?'T-':'')+ordinal(apRank.rank):ordinal(teamRank)}</b></div><span>All-Play Win%</span></div><div class="wm-strength-highlight wm-strength-elo" style="--rank-ink:${eloRank?rankInk(eloRank.rank,context.teams.length):'var(--gm-muted)'}"><div><strong>${elo==null?'—':Math.round(elo)}</strong><b>${eloRank?(eloRank.tied?'T-':'')+ordinal(eloRank.rank):'—'}</b></div><span>Elo</span></div></div><div class="wm-strength-label"><span>Scoring</span><span>League rank</span></div>${metric('PPG','ppg')}${metric('Offensive PPG','off')}${metric('Defensive PPG','deff')}${metric('Potential PPG*','pot')}<div class="wm-strength-label"><span>Postseason</span></div>${post('Division rank',divisionLabel,rankInk(Number(divisionRank),4))}${post(bracketTeam?'Bracket seed':'Seed',bracketTeam?'#'+bracketTeam.seed:Number.isFinite(seed)?'#'+String(seed):'—',rankInk(bracketTeam?.seed??seed,16))}${post(postseason?'Final qualification':'Playoff odds',Number.isFinite(odds)?Math.round(odds)+'%':'—',Number.isFinite(odds)?`light-dark(hsl(${1.2*odds} 65% 28%),hsl(${1.2*odds} 68% 72%))`:'var(--gm-muted)')}`;
  }
  async function show(el){
   clearTimeout(timer);if(anchor===el&&!popup.hidden)return;close();anchor=el;el.setAttribute('aria-expanded','true');const seq=++sequence;
@@ -71,10 +72,27 @@
     saved={at:Date.now(),rows,profiles:gm?JSON.parse(gm[1]):{}};
     cache.set(url,saved);
    }
+   let scoring=null;
+   if(week>13){
+    const scoringUrl='../bonus-games/matchups/postseason-scoring.json';
+    try{
+     let archive=cache.get(scoringUrl);
+     if(!archive||Date.now()-archive.at>300000){
+      const response=await fetch(scoringUrl,{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw Error('Postseason scoring unavailable');
+      const data=await response.json();
+      if(data.season!==DATA.season||data.league!==DATA.league)throw Error('Wrong postseason scoring archive');
+      archive={at:Date.now(),data};cache.set(scoringUrl,archive);
+     }
+     const rows=archive.data.weeks[String(week-1)];
+     if(rows?.length===32&&new Set(rows.map(row=>row.franchise_id)).size===32&&
+        rows.every(row=>saved.rows.some(t=>t.franchise_id===row.franchise_id)))scoring=rows;
+    }catch{/* Keep the labeled regular-season averages while postseason data is unavailable. */}
+   }
    if(seq!==sequence||anchor!==el)return;
    const t=saved.rows.find(t=>t.franchise_id===el.dataset.wmStrength);
    if(!t)throw Error('Team unavailable');
-   popup.innerHTML=markup(t,saved.rows,through,context,saved.profiles);position();
+   popup.innerHTML=markup(t,saved.rows,through,context,saved.profiles,scoring);position();
   }catch{if(seq===sequence){popup.innerHTML='<span class="wm-strength-note">Team strength metrics are unavailable for this outlook.</span>';position()}}
  }
  function later(){clearTimeout(timer);timer=setTimeout(close,140)}

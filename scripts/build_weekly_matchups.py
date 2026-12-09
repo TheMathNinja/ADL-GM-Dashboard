@@ -19,6 +19,56 @@ def attach_probabilities(teams,model,week):
     return attach_h2h_probabilities(teams,model)
 
 
+def write_postseason_scoring(league, root, out, season, published_through):
+    """Publish each postseason outlook's scoring averages from completed weeks."""
+    if published_through < 12:
+        return
+    if league == 'ADL':
+        filename = 'weekly_team_metrics.csv'
+        final_report = f'ADL_{season}_W13_playoff_and_draft_forecast.html'
+        columns = ('franchise_score', 'offense_points', 'defense_points', 'potential_points')
+    else:
+        filename = 'current_weekly.csv'
+        final_report = 'week-13.html'
+        columns = ('points', 'off', 'deff', 'potential')
+    expected_ids = {f'{i:04}' for i in range(1, 33)}
+    end = min(published_through, 16)
+    weekly = {week: {} for week in range(13, end + 1)}
+    report = (root / 'docs/playoff-picture' / final_report).read_text(encoding='utf8')
+    baseline = json.JSONDecoder().raw_decode(report.split('const data=', 1)[1].lstrip())[0]
+    totals = {}
+    for team in (team for conference in baseline.values() for team in conference):
+        fid = team['franchise_id']
+        if fid in totals or [row['week'] for row in team['actualDetails']['weeks']] != list(range(1, 13)):
+            raise ValueError(f'Invalid final regular-season scoring data for {league}: {fid}')
+        totals[fid] = np.array([float(team['pointsTotal']), float(team['off']) * 12,
+                                float(team['deff']) * 12, float(team['potentialPointsTotal'])])
+    if totals.keys() != expected_ids:
+        raise ValueError(f'Incomplete final regular-season scoring data for {league}')
+    with (root / 'data' / filename).open(encoding='utf-8-sig', newline='') as handle:
+        for row in csv.DictReader(handle):
+            week = int(row['week'])
+            if int(row['season']) != season or week not in weekly:
+                continue
+            fid = row['franchise_id'].zfill(4)
+            if fid in weekly[week]:
+                raise ValueError(f'Duplicate scoring row for {league} Week {week}: {fid}')
+            weekly[week][fid] = tuple(float(row[column]) for column in columns)
+    outlooks = {}
+    for week, scores in weekly.items():
+        if scores.keys() != expected_ids:
+            raise ValueError(f'Incomplete scoring rows for {league} Week {week}')
+        for fid, points in scores.items():
+            totals[fid] += points
+        outlooks[str(week)] = [
+            dict(franchise_id=fid, **dict(zip(('ppg', 'off', 'deff', 'pot'), totals[fid] / week)))
+            for fid in sorted(expected_ids)
+        ]
+    (out / 'postseason-scoring.json').write_text(
+        json.dumps(dict(league=league, season=season, weeks=outlooks),
+                   separators=(',', ':'), allow_nan=False), encoding='utf8')
+
+
 def build(league,root,payload=None):
     out=root/'docs/bonus-games/matchups';out.mkdir(parents=True,exist_ok=True)
     payload=payload or json.loads((root/'docs/bonus-games/snapshots.json').read_text())
@@ -114,6 +164,7 @@ def build(league,root,payload=None):
             if p.get('score') not in [None,'']:
                 pid=p['id'];total[pid]=total.get(pid,0)+float(p['score']);count[pid]=count.get(pid,0)+1
         print(league,'Weekly Matchups',week,len(teams),'teams',flush=True)
+    write_postseason_scoring(league, root, out, season, through)
     (out/'index.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     return manifest
 
