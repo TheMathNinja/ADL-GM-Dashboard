@@ -146,7 +146,7 @@
   if(data?.final)return '';const next=nextKickoff(clubs);if(!next)return '';
   const hue=140-100*Math.max(0,Math.min(1,next.seconds/21600)),color=next.seconds>86400?'var(--gm-muted,#687386)':`light-dark(hsl(${hue} 80% 33%),hsl(${hue} 85% 72%))`;
   const when=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(next.at*1000));
-  return `<span class="wm-kickoff" style="--wm-kickoff-color:${color}" title="Scheduled NFL kickoff: ${escape(when)}. Counts include available starters, not bench players."><span>Next Kickoff: <strong>${kickoffClock(next.seconds)}</strong></span><small>${clubs.map((team,i)=>escape(teamAbbr(team))+' '+next.counts[i]).join(' · ')} starters kicking off</small></span>`;
+  return `<span class="wm-kickoff" style="--wm-kickoff-color:${color}" title="Scheduled NFL kickoff: ${escape(when)}. Counts include available starters, not bench players."><span>${shared().weekStarted(data)?'Next Kickoff':'First Kickoff'}: <strong>${kickoffClock(next.seconds)}</strong></span><small>${clubs.map((team,i)=>escape(teamAbbr(team))+' '+next.counts[i]).join(' · ')} starters kicking off</small></span>`;
  }
  function updateKickoffs(){if(!data)return;for(const {clubs,bye} of gamedayEntries()){const key=bye?byeKey(clubs):clubs.map(t=>t.id).sort().join('-'),node=panel.querySelector(`[data-wm-kickoff="${key}"]`);if(node)node.innerHTML=kickoffMarkup(...clubs);const card=panel.querySelector(`[data-wm-match="${key}"]`);if(card&&card.dataset.wmStarted!==String(data.final||shared().weekStarted(data))){draw();return;}}}
  function teamLive(t){return !data?.final&&shared().teamProgress(t).playing>0;}
