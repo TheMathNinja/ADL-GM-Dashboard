@@ -80,6 +80,26 @@ def record_text(wins, losses, ties):
     return f'{wins}-{losses}-{ties}' if ties else f'{wins}-{losses}'
 
 
+def update_postseason_records(games):
+    records = {}
+    for week in sorted({game['week'] for game in games}):
+        for game in (game for game in games if game['week'] == week):
+            teams = game['teams']
+            for team in teams:
+                name = team['name']
+                if name not in records:
+                    counts = [int(value) for value in team['record'].split('-')]
+                    records[name] = counts + [0] * (3 - len(counts))
+                team['record'] = record_text(*records[name])
+            if len(teams) < 2 or any(team['points'] is None for team in teams):
+                continue
+            high = max(team['points'] for team in teams)
+            tied = sum(team['points'] == high for team in teams) > 1
+            for team in teams:
+                outcome = 1 if team['points'] < high else 2 if tied else 0
+                records[team['name']][outcome] += 1
+
+
 def make_games(field,completed,scoreweeks,elo,scale):
     prob.scale=scale
     ap_records=all_play_records(field,completed,scoreweeks)
@@ -152,6 +172,7 @@ def make_games(field,completed,scoreweeks,elo,scale):
             vals=scoreweeks[w]
             for n in teams:
                 p=vals[n]['points'];ap[n]+=sum(p>v['points'] for m,v in vals.items() if m!=n)+.5*sum(p==v['points'] for m,v in vals.items() if m!=n);pf[n]+=p;pot[n]+=vals[n]['potential']
+    update_postseason_records(result)
     return result
 
 def main():
