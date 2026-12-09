@@ -5,9 +5,13 @@ import json
 from pathlib import Path
 
 
-def plan(bracket, league_export, official_week):
+def score_order(teams):
+    return sorted(teams, key=lambda team: (-team['points'], team['seed']))
+
+
+def plan(bracket, league_export, official_week, *, completed=False, reconcile=False):
     league = bracket['league']
-    week = official_week + 1
+    week = official_week if completed else official_week + 1
     if league not in ('ADL', 'FAFL') or week not in range(13, 18):
         raise ValueError('Expected an ADL or FAFL target in Weeks 13–17')
     if bracket['completedWeek'] != official_week:
@@ -24,6 +28,7 @@ def plan(bracket, league_export, official_week):
     used = set()
     games = []
     byes = []
+    scores = {}
     for game in bracket['games']:
         if game['week'] != week:
             continue
@@ -34,12 +39,18 @@ def plan(bracket, league_export, official_week):
         if len(set(ids)) != len(ids) or used.intersection(ids):
             raise ValueError('Franchise appears twice in the target week')
         used.update(ids)
+        if completed:
+            scores.update(zip(ids, (team['points'] for team in teams), strict=True))
         if len(teams) == 1:
             if game['title'] != 'Bye':
                 raise ValueError('Unexpected one-team game')
             byes.append(ids[0])
             continue
 
+        if reconcile and len(teams) == 3:
+            top, middle, bottom = score_order(teams)
+            byes.append(identities[middle['name']])
+            teams = [top, bottom]
         ranked = sorted(teams, key=lambda t: (-t['allPlayPct'], t['seed']))
         if (ranked[0]['allPlayPct'], ranked[0]['seed']) == (ranked[1]['allPlayPct'], ranked[1]['seed']):
             raise ValueError(f"Unresolved home-field tie in {game['title']}")
@@ -52,10 +63,10 @@ def plan(bracket, league_export, official_week):
             'third': identities[ranked[2]['name']] if len(ranked) == 3 else None,
         })
     expected_byes = 2 if week in (13, 14) else 0
-    if len(used) != 32 or len(byes) != expected_byes:
+    if len(used) != 32 or (not reconcile and len(byes) != expected_byes):
         raise ValueError('Incomplete postseason slate')
     return {'league': league, 'leagueId': expected, 'season': bracket['season'],
-            'officialThroughWeek': official_week, 'week': week,
+            'officialThroughWeek': official_week, 'week': week, 'scores': scores,
             'games': games, 'byes': byes}
 
 

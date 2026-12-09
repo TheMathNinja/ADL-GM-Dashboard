@@ -80,6 +80,9 @@ def record_text(wins, losses, ties):
     return f'{wins}-{losses}-{ties}' if ties else f'{wins}-{losses}'
 
 
+from preview import score_order
+
+
 def update_postseason_records(games):
     records = {}
     for week in sorted({game['week'] for game in games}):
@@ -93,6 +96,9 @@ def update_postseason_records(games):
                 team['record'] = record_text(*records[name])
             if len(teams) < 2 or any(team['points'] is None for team in teams):
                 continue
+            if len(teams) == 3:
+                top, _, bottom = score_order(teams)
+                teams = [top, bottom]
             high = max(team['points'] for team in teams)
             tied = sum(team['points'] == high for team in teams) > 1
             for team in teams:

@@ -406,6 +406,19 @@ jobs:
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.elo.outcome == 'success' && steps.playoffs.outcome == 'success'
         run: python scripts/bracket.py --league ADL
 
+      - name: Reconcile completed three-team postseason matchups in MFL
+        if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.schedule.outputs.score_status == 'official' && inputs.score_revision != '' && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 13 && fromJSON(inputs.ready_week) <= 17
+        env:
+          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
+          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
+          OFFICIAL_WEEK: ${{ inputs.ready_week }}
+        run: |
+          test "${{ steps.bracket.outcome }}" = success
+          test "${{ steps.bonus_mfl.outcome }}" = success
+          previous_bracket="$(mktemp)"
+          git show HEAD:docs/playoff-picture/bracket-data.json > "$previous_bracket"
+          python scripts/write_mfl.py --league ADL --official-week "$OFFICIAL_WEEK" --reconcile-completed --previous-bracket "$previous_bracket"
+
       - name: Enter and verify next postseason schedule in MFL
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && ((inputs.score_revision == '' && steps.schedule.outputs.score_status == 'unofficial') || (inputs.score_revision != '' && steps.schedule.outputs.score_status == 'official')) && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 12 && fromJSON(inputs.ready_week) < 17
         env:

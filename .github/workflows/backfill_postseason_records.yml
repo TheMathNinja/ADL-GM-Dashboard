@@ -1,0 +1,21 @@
+name: Verify and reconcile Week 13 postseason records
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gm-dashboard-data-writes
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Reconcile Week 13 MFL schedule and verify results
+        env:
+          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
+          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
+        run: python3 scripts/write_mfl.py --league ADL --official-week 13 --reconcile-completed

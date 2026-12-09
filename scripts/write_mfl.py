@@ -21,12 +21,12 @@ def schedule_rows(plan):
     return rows
 
 
-def sync(plan, previous_plan=None):
+def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
     host, league_id = HOSTS[plan['league']]
     if str(plan['leagueId']) != league_id or plan['season'] != 2026:
         raise ValueError('Wrong league or season')
     week = plan['week']
-    if not 13 <= week <= 17 or plan['officialThroughWeek'] != week - 1:
+    if not 13 <= week <= 17 or plan['officialThroughWeek'] != week - (0 if completed else 1):
         raise ValueError('Wrong postseason week')
     base = f'https://{host}.myfantasyleague.com/2026/'
     body = urllib.parse.urlencode({
@@ -75,20 +75,65 @@ def sync(plan, previous_plan=None):
     rows = schedule_rows(plan)
     expected = collections.Counter(rows)
     existing = snapshot()
+
+    def results_match(*, check_results=True):
+        data = json.loads(get(f'export?TYPE=weeklyResults&L={league_id}&W={week}&JSON=1'))['weeklyResults']
+        if int(data['week']) != week:
+            raise RuntimeError('MFL returned the wrong scoring week')
+        games = data['matchup']
+        franchises = {team['id']: team for game in games for team in game['franchise'] if team['id'] != 'BYE'}
+        scores = plan['scores']
+        if set(franchises) != set(scores) or any(
+            score is None or abs(float(franchises[fid]['score']) - score) > .001
+            for fid, score in scores.items()
+        ):
+            raise RuntimeError(f'MFL Week {week} scores differ from the complete bracket scores')
+        if not check_results:
+            return True
+        for away, home in rows:
+            if home == 'BYE':
+                if franchises[away].get('result') not in (None, ''):
+                    return False
+            else:
+                a, h = scores[away], scores[home]
+                want = ('W', 'L') if a > h else ('L', 'W') if a < h else ('T', 'T')
+                if (franchises[away].get('result'), franchises[home].get('result')) != want:
+                    return False
+        actual_pairs = {frozenset(team['id'] for team in game['franchise'])
+                        for game in games if all(team['id'] != 'BYE' for team in game['franchise'])}
+        return actual_pairs == {frozenset(pair) for pair in rows if pair[1] != 'BYE'}
+
+    def verify_results():
+        for attempt in range(6):
+            if results_match():
+                print(f'Verified Week {week} MFL results and unchanged scores for all 32 teams')
+                return
+            if attempt < 5:
+                time.sleep(5)
+        raise RuntimeError(f'MFL Week {week} results did not reflect the verified schedule')
+
     if existing == expected:
+        if completed:
+            verify_results()
         print(f'Week {week} already matches and was verified')
         return
-    if existing and (previous_plan is None or existing != collections.Counter(schedule_rows(previous_plan))):
+    known = [collections.Counter(schedule_rows(candidate))
+             for candidate in (previous_plan, original_plan) if candidate is not None]
+    if (completed or existing) and existing not in known:
         raise RuntimeError(f'MFL Week {week} differs from the previously published slate; review required')
 
-    with urllib.request.urlopen(
-        f'https://api.myfantasyleague.com/2026/export?TYPE=nflSchedule&W={week}&JSON=1',
-        timeout=30,
-    ) as response:
-        nfl = json.load(response)['nflSchedule']
-    kickoffs = [int(game['kickoff']) for game in nfl['matchup']]
-    if int(nfl['week']) != week or not kickoffs or min(kickoffs) <= time.time():
-        raise RuntimeError(f'MFL Week {week} kickoff has passed or could not be verified')
+    kickoffs = []
+    if completed:
+        results_match(check_results=False)
+    else:
+        with urllib.request.urlopen(
+            f'https://api.myfantasyleague.com/2026/export?TYPE=nflSchedule&W={week}&JSON=1',
+            timeout=30,
+        ) as response:
+            nfl = json.load(response)['nflSchedule']
+        kickoffs = [int(game['kickoff']) for game in nfl['matchup']]
+        if int(nfl['week']) != week or not kickoffs or min(kickoffs) <= time.time():
+            raise RuntimeError(f'MFL Week {week} kickoff has passed or could not be verified')
 
     document = get(f'csetup?L={league_id}&C=WEEKSCHED&W={week}')
     match = re.search(r'<form action="csetup" method="post" name="sched">(.*?)</form>', document, re.S)
@@ -103,11 +148,13 @@ def sync(plan, previous_plan=None):
     for i, (away, home) in enumerate(rows + [('BYE', 'BYE')] * (row_count - len(rows))):
         fields[f'AWAY_{i}'] = away
         fields[f'HOME_{i}'] = home
-    if snapshot() != existing or min(kickoffs) <= time.time():
+    if snapshot() != existing or (kickoffs and min(kickoffs) <= time.time()):
         raise RuntimeError('MFL slate or kickoff state changed during preparation')
     response = get('csetup', fields)
     if f'Week {week} Schedule Saved' not in response or snapshot() != expected:
         raise RuntimeError(f'MFL Week {week} save/readback was not verified')
+    if completed:
+        verify_results()
     print(f'Verified Week {week} schedule in MFL: {len(rows)} rows')
 
 
@@ -121,6 +168,7 @@ if __name__ == '__main__':
     parser.add_argument('--official-week', required=True, type=int)
     parser.add_argument('--previous-bracket', type=Path)
     parser.add_argument('--verified-plan', type=Path)
+    parser.add_argument('--reconcile-completed', action='store_true')
     args = parser.parse_args()
     host, league_id = HOSTS[args.league]
     bracket = json.loads(Path('docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
@@ -137,8 +185,12 @@ if __name__ == '__main__':
         if (raw_previous.get('league'), raw_previous.get('season')) != (bracket['league'], bracket['season']):
             raise ValueError('Previous bracket belongs to a different league or season')
         if raw_previous.get('completedWeek') == args.official_week:
-            previous = build_plan(raw_previous, directory, args.official_week)
-    current = build_plan(bracket, directory, args.official_week)
-    sync(current, previous_plan=previous)
+            previous = build_plan(raw_previous, directory, args.official_week,
+                                  completed=args.reconcile_completed, reconcile=args.reconcile_completed)
+    current = build_plan(bracket, directory, args.official_week,
+                         completed=args.reconcile_completed, reconcile=args.reconcile_completed)
+    original = (build_plan(bracket, directory, args.official_week, completed=True)
+                if args.reconcile_completed else None)
+    sync(current, previous_plan=previous, completed=args.reconcile_completed, original_plan=original)
     if args.verified_plan:
         args.verified_plan.write_text(json.dumps(current), encoding='utf-8')
