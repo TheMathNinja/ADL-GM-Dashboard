@@ -78,7 +78,15 @@
    return false;
   }
   service.note?.('Matchup overlay applied',live);
-  const names=new Map(data.teams.map(t=>[t.id,t]));data={...data,fetchedAt:live.fetchedAt,liveProbabilityModel:live.liveProbabilityModel,forecastsPending:!!live.forecastsPending,forecastAsOf:live.forecastAsOf,manualFreshAt:live.manualFreshAt,scoresCheckedAt:live.scoresCheckedAt,lineupsCheckedAt:live.lineupsCheckedAt,teams:live.teams.map(t=>({...names.get(t.id),...t,postseasonWin:t.postseasonWin}))};cache.set(week,data);return true;
+  const names=new Map(data.teams.map(t=>[t.id,t]));data={...data,fetchedAt:live.fetchedAt,liveProbabilityModel:live.liveProbabilityModel,forecastsPending:!!live.forecastsPending,forecastAsOf:live.forecastAsOf,manualFreshAt:live.manualFreshAt,scoresCheckedAt:live.scoresCheckedAt,lineupsCheckedAt:live.lineupsCheckedAt,teams:live.teams.map(t=>{
+   const previous=names.get(t.id);
+   const retained=live.forecastsPending?{
+    projectedScore:t.projectedScore??previous?.projectedScore,
+    liveMatchups:Object.keys(t.liveMatchups??{}).length?t.liveMatchups:previous?.liveMatchups,
+    postseasonWin:t.postseasonWin??previous?.postseasonWin
+   }:{postseasonWin:t.postseasonWin};
+   return {...previous,...t,...retained};
+  })};cache.set(week,data);return true;
  }
 
  const stakeFmt=v=>v==null?'—':String(Math.round(Number(v)));
@@ -170,7 +178,7 @@
  }
  function cumulativeProbability(t,postseason){
   const odds=t.postseasonWin;
-  if(!odds||odds.week!==week||data.forecastsPending)return null;
+  if(!odds||odds.week!==week)return null;
   if(Object.keys(odds.banked).length!==postseason.scores.size)return null;
   for(const [id,scoring] of postseason.scores){
    const points=scoring.weeks[0][1];
