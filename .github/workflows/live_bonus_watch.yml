@@ -27,6 +27,7 @@ on:
     # hours and polls once per minute. Long workers bridge scheduling delays.
     # Full snapshots hourly every day also keep pregame lineups/forecasts fresh.
     - cron: '10 * * * *'
+    - cron: '40 * * * *'  # Off-hours backup if the primary missed its slot.
     - cron: '0,20,30,40,50 0-6,11-23 * * 0-2,4,5'
 permissions:
   contents: write
@@ -49,16 +50,36 @@ jobs:
           WATCH_ONCE: ${{ inputs.once }}
           DRY_RUN: ${{ inputs.dry_run }}
           PREGAME_REFRESH: ${{ github.event_name == 'schedule' && github.event.schedule == '10 * * * *' }}
+          PREGAME_BACKUP: ${{ github.event_name == 'schedule' && github.event.schedule == '40 * * * *' }}
           ROLLOVER_WEEK: ${{ inputs.rollover_week }}
         run: |
           python3 - <<'PY'
-          import datetime as dt, os, sys
+          import datetime as dt, json, os, sys, urllib.request
           sys.path.insert(0, 'scripts')
-          from collect_live_bonus import near_window
-          near = near_window(dt.datetime.now(dt.timezone.utc))
-          single_pass = os.environ.get('PREGAME_REFRESH') == 'true' and not near
+          from collect_live_bonus import near_window, published_postseason_week
+          from pathlib import Path
+          now = dt.datetime.now(dt.timezone.utc)
+          near = near_window(now)
+          backup = os.environ.get('PREGAME_BACKUP') == 'true'
+          single_pass = (os.environ.get('PREGAME_REFRESH') == 'true' or backup) and not near
+          if backup and single_pass:
+              repo = os.environ['GITHUB_REPOSITORY']
+              league = repo.split('/')[-1].split('-')[0]
+              try:
+                  with urllib.request.urlopen(
+                      f'https://raw.githubusercontent.com/{repo}/live-bonus-watch/watch-state.json?slot={int(now.timestamp())}',
+                      timeout=10,
+                  ) as response:
+                      marker = json.load(response)
+                  season = int(os.environ.get('CURRENT_SEASON', '2026'))
+                  expected = published_postseason_week(Path.cwd(), league, season)
+                  age = now - dt.datetime.fromisoformat(marker['fetchedAt'])
+                  single_pass = not (marker['league'] == league and marker['season'] == season
+                                     and marker['week'] >= expected and age < dt.timedelta(minutes=55))
+              except (OSError, ValueError, KeyError, TypeError):
+                  pass
           ready = (os.environ['WATCH_ONCE'] == 'true' or os.environ['DRY_RUN'] == 'true'
-                   or bool(os.environ['ROLLOVER_WEEK']) or near or single_pass)
+                   or bool(os.environ['ROLLOVER_WEEK']) or (near and not backup) or single_pass)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write('active=' + str(ready).lower() + '\n')
               out.write('single_pass=' + str(single_pass).lower() + '\n')

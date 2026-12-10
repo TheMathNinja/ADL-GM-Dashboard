@@ -61,6 +61,21 @@ def correction_next_week(receipt,league,season,expected_week=None,source_run=Non
             raise ValueError('Rollover requires this successful official correction run receipt')
     return min(receipt['week']+1,18) if valid else 1
 
+def published_postseason_week(root, league, season):
+    path = root / 'docs/bonus-games/matchups/index.json'
+    if not path.exists():
+        return 1
+    manifest = json.loads(path.read_text(encoding='utf-8'))
+    week = manifest.get('currentWeek')
+    if (manifest.get('league'), manifest.get('season')) != (league, season):
+        return 1
+    if (isinstance(week, int) and 13 <= week <= 17
+            and manifest.get('publishedThroughWeek') == week - 1
+            and week in manifest.get('weeks', [])):
+        return week
+    return 1
+
+
 def snapshot_advances(current,incoming):
     if not current:return True
     if current.get('league')!=incoming['league']:raise ValueError('Wrong league in live branch state')
@@ -441,9 +456,11 @@ def main():
     if a.preview_week is not None and (not a.dry_run or not 1<=a.preview_week<=17):p.error('Preview week requires --dry-run and a week from 1 to 17')
     if not a.once and not near_window(now):print('Outside live-watch hours; no upstream requests.');return
     season=int(os.environ.get('CURRENT_SEASON','2026'))
-    path=Path(__file__).resolve().parents[1]/'data/refresh_receipts/corrections.json'
+    root=Path(__file__).resolve().parents[1]
+    path=root/'data/refresh_receipts/corrections.json'
     receipt=json.loads(path.read_text()) if path.exists() else {}
-    minimum=correction_next_week(receipt,a.league,season,a.rollover_after_week,a.source_run)
+    correction_minimum=correction_next_week(receipt,a.league,season,a.rollover_after_week,a.source_run)
+    minimum=max(correction_minimum,published_postseason_week(root,a.league,season))
     if a.preview_week is not None:minimum=max(minimum,a.preview_week)
     collector=Collector(a.league,season,minimum)
     stop=time.monotonic()+345*60
@@ -452,7 +469,7 @@ def main():
         if window(now) or a.once:
             try:
                 data=collector.collect()
-                if minimum>1 and receipt.get('process')=='corrections':
+                if correction_minimum>1:
                     data.update(officialCorrectionWeek=receipt.get('week',0),officialCorrectionAt=receipt.get('completed_at',''))
                 if a.dry_run:
                     print(json.dumps(dict(dry_run=True,league=a.league,week=data['week'],sourceWeek=data['sourceWeek'],teams=len(data['teams']),completedWeeks=[w['week'] for w in data['completed']],minimumWeek=minimum,liveProbabilityUnavailable=data.get('liveProbabilityUnavailable',False),liveBonusProbabilityUnavailable=data.get('liveBonusProbabilityUnavailable',False))));return
