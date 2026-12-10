@@ -609,7 +609,7 @@ function teamStatRows(team,week){
     label.textContent='Live';
     $('status').replaceChildren(label,$('status').textContent.slice(4));
   }
-  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?'Lineups and scores are fresh · model projections and odds await the next complete collector update.':watchActive()?'Scores re-scraped about once per minute during live hours.':'Lineups and scores are scheduled to refresh hourly outside live hours.<br>Use Refresh to refresh MFL lineups and scores between scheduled updates.'}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
+  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?'Lineups and scores are fresh · model projections and odds await the next complete collector update.':watchActive()?'Scores re-scraped about once per minute during live hours.':'Lineups refresh hourly outside live hours.<br>Use Refresh to refresh MFL lineups and scores between scheduled updates.'}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
  }
  const activeLiveTab=()=>gameday?window.WeeklyMatchups?.isLiveWeek():state.race==='Live';
  const announce=()=>document.dispatchEvent(new CustomEvent('bonus-live-update'));
