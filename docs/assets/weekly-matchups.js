@@ -351,7 +351,7 @@
  setInterval(updateKickoffs,1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateKickoffs()});
  document.addEventListener('bonus-live-update',()=>{if(isLiveWeek()){applyLive();draw()}});
- document.addEventListener('click',e=>{if(isLiveWeek()&&e.target.closest('[data-live-refresh]'))liveService().refresh(true,true)});
+ document.addEventListener('click',e=>{if(isLiveWeek()&&e.target.closest('[data-live-refresh]'))liveService().refresh(true,true,false,data)});
  window.WeeklyMatchups.render();
 })();
 
