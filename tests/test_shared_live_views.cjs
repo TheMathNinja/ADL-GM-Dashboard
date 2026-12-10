@@ -18,12 +18,14 @@ assert(c.matchupDone([{starters:[{gameStatus:'Final',seconds:0},{gameStatus:'Bye
 assert.equal(c.activeLineup([{position:'QB',gameStatus:'Bye'}]).active,0);
 assert.equal(c.activeLineup([{position:'QB',gameStatus:'Final'}]).active,1);
 const matchups=fs.readFileSync(path.join(__dirname,'../docs/assets/weekly-matchups.js'),'utf8');
-const lineupMarkup=sourcePolicy().match(/ function lineupInfo\([\s\S]*?\n }/)[0];
-const lineupInfo=vm.runInNewContext(lineupMarkup+'\nlineupInfo',{
- activeLineup:c.activeLineup,LINEUP_RULES:{count:21},escape:String,lineupDot:()=>'',submissionMarkup:()=>''
+const lineupMarkup=sourcePolicy().split(' function lineupStatus(')[1].split(' const matchupIdentityCache')[0];
+const lineupInfo=vm.runInNewContext('function lineupStatus('+lineupMarkup+'\nlineupInfo',{
+ activeLineup:c.activeLineup,LINEUP_RULES:{count:21},escape:String,submissionMarkup:()=>''
 });
 const submitted=Array.from({length:21},(_,i)=>({position:'LB',gameStatus:'Final',injuryStatus:i<2?'O':''}));
 assert.match(lineupInfo({starters:submitted},true),/19 active starters \(2 inactive\).*Semi-Active Lineup/);
+assert.match(lineupInfo({starters:submitted},true),/title="Semi-Active Lineup"[^>]*><\/span> Semi-Active Lineup/);
+assert.match(lineupInfo({starters:submitted.slice(2)},true),/title="Incomplete Lineup"[^>]*><\/span> Incomplete Lineup/);
 assert.match(lineupInfo({starters:submitted},true),/Needs 1 Active QB, 1 Active RB/);
 assert.match(lineupInfo({starters:submitted.slice(2)},true),/19 active starters<\/span>.*Incomplete Lineup/);
 assert.match(lineupInfo({starters:submitted.slice(2)},true),/Needs 1 QB, 1 RB/);

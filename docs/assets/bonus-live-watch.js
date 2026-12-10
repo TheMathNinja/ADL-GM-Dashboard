@@ -354,13 +354,22 @@ const clubStyles={"Arizona Cardinals":{"abbr":"ARI","color":"#a40227"},"Atlanta 
   if(weekStarted(weekData||{teams}))return 'Live scores'+(clubs.some(c=>(c.starters||[]).some(playerLive))?' <span class="gm-live-live-key"><span class="gm-live-status-dot" aria-hidden="true">●</span> Game live</span>':'');
   return 'Pregame';
  }
- function lineupDot(t){const info=activeLineup(t.starters||[]),label=info.complete?'Complete Lineup':'Incomplete Lineup',detail=info.needs.length?' · Needs: '+info.needs.join(', '):'';return `<span class="wm-lineup-dot ${info.complete?'wm-complete':'wm-incomplete'}" role="img" aria-label="${escape(label+detail)}" title="${escape(label+detail)}"></span>`;}
+ function lineupStatus(players,info,gameday){
+  if(!gameday)return info.complete?'Complete Lineup':'Incomplete Lineup';
+  if(players.length!==LINEUP_RULES.count)return 'Incomplete Lineup';
+  return players.length>info.active?'Semi-Active Lineup':'Full Active Lineup';
+ }
+ function lineupDot(t,gameday=false){
+  const players=t.starters||[],info=activeLineup(players),label=lineupStatus(players,info,gameday);
+  const detail=!gameday&&info.needs.length?' · Needs: '+info.needs.join(', '):'';
+  return `<span class="wm-lineup-dot ${info.complete?'wm-complete':'wm-incomplete'}" role="img" aria-label="${escape(label+detail)}" title="${escape(label+detail)}"></span>`;
+ }
  function lineupInfo(t,gameday=false){
   const players=t.starters||[],info=activeLineup(players),inactive=players.length-info.active;
-  const status=gameday?(players.length!==LINEUP_RULES.count?'Incomplete Lineup':inactive?'Semi-Active Lineup':'Full Active Lineup'):(info.complete?'Complete Lineup':'Incomplete Lineup');
+  const status=lineupStatus(players,info,gameday);
   const count=info.active+' active starters'+(gameday&&inactive?' ('+inactive+' inactive)':'');
   const needs=gameday&&status==='Semi-Active Lineup'?info.needs.map(need=>need.replace(/^(\d+) /,'$1 Active ')):info.needs;
-  return `<div class="wm-lineup-status"><span class="wm-muted">${count}</span><span class="wm-lineup-flag ${info.complete?'wm-complete':'wm-incomplete'}">${lineupDot(t)} ${status}</span>${info.needs.length?`<span class="wm-lineup-needs">Needs${gameday?' ':': '}${escape(needs.join(', '))}</span>`:''}${info.corrections.length?`<span class="wm-lineup-needs">${escape(info.corrections.join('; '))}</span>`:''}</div><div class="wm-muted wm-lineup-submitted">${submissionMarkup(t)}</div>`;
+  return `<div class="wm-lineup-status"><span class="wm-muted">${count}</span><span class="wm-lineup-flag ${info.complete?'wm-complete':'wm-incomplete'}">${lineupDot(t,gameday)} ${status}</span>${info.needs.length?`<span class="wm-lineup-needs">Needs${gameday?' ':': '}${escape(needs.join(', '))}</span>`:''}${info.corrections.length?`<span class="wm-lineup-needs">${escape(info.corrections.join('; '))}</span>`:''}</div><div class="wm-muted wm-lineup-submitted">${submissionMarkup(t)}</div>`;
  }
  const matchupIdentityCache=new Map();
  function matchupIdentity(id){
