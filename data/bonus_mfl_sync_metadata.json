@@ -1,9 +1,9 @@
 {
-  "run_id": "47108677450",
-  "source_sha256": "5673d343393e948d3f80a8a9431ddf7d84779765133454a637ef7e9821ca47a9",
+  "run_id": "48515127214",
+  "source_sha256": "0a03f6a4e61a5f4473f6d64362d5625f537661574e4b62e6633d6af0d0990855",
   "league": "ADL",
   "season": 2026,
-  "week": 12,
+  "week": 13,
   "mode": "official",
   "status": "success",
   "due_weeks": [
@@ -1059,8 +1059,8 @@
           "note": "Q4 Bonus Game (#32 - 6.5 APW) + RS Bonus Game L"
         }
       ],
-      "missing_before": 32
+      "missing_before": 0
     }
   ],
-  "verified_at": "2026-12-03T12:51:16.987Z"
+  "verified_at": "2026-12-10T09:36:41.943Z"
 }

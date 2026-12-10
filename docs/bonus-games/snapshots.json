@@ -2,8 +2,8 @@
   "league": "ADL",
   "season": 2026,
   "through_week": 12,
-  "status": "unofficial",
-  "updated_at": "2026-12-08T17:38:22.620420+00:00",
+  "status": "official",
+  "updated_at": "2026-12-10T09:38:40.592872+00:00",
   "simulations": 12000,
   "weeks": {
     "1": [
@@ -36569,7 +36569,7 @@
         "bonus": "3-2-0",
         "allplay": "210-161-1",
         "ppg": 202.61666666666667,
-        "potential": 259.03333333333336,
+        "potential": 258.90833333333336,
         "expected_bonus": 3.0,
         "events": [
           {
@@ -36616,7 +36616,7 @@
             "ap_games": 93,
             "rank": 11,
             "points": 612.5999999999999,
-            "potential_points": 779.5,
+            "potential_points": 778.0,
             "p_loss": 0.0,
             "p_tie": 0.0,
             "p_win": 1.0,
@@ -36650,7 +36650,7 @@
             "ap_games": 372,
             "rank": 12,
             "points": 2431.4,
-            "potential_points": 3108.4,
+            "potential_points": 3106.9,
             "p_loss": 0.0,
             "p_tie": 0.0,
             "p_win": 1.0,
@@ -62871,7 +62871,7 @@
         {
           "id": "0018",
           "points": 226.1,
-          "potential": 285.2,
+          "potential": 283.7,
           "record": "24-7-0",
           "ap": 24.0,
           "rank": 8,
@@ -64514,8 +64514,8 @@
     },
     "12": {
       "kind": "published",
-      "published_at": "2026-12-08T17:38:22.620420+00:00",
-      "status": "unofficial"
+      "published_at": "2026-12-10T09:38:40.592872+00:00",
+      "status": "official"
     }
   }
 }

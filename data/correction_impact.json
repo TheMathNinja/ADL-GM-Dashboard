@@ -1,57 +1,84 @@
 {
   "league": "ADL",
   "season": 2026,
-  "week": 12,
-  "run_id": "47108677450",
-  "score_revision": "2917cf55aadae46328fac2d5b4959138a86c56d8c1ed9560f21653c3a184b77d",
+  "week": 13,
+  "run_id": "48515127214",
+  "score_revision": "f22a055b321757ee1d389e03e0b266f1fd09ffa72ae75295207cb2abc4f14f74",
   "ext_pr": [
     {
       "player_id": "15378",
       "player": "Odafe Oweh",
       "position": "DE",
-      "old_score": 10.5,
-      "new_score": 12.0,
-      "old_rank": 30.0,
-      "new_rank": 29.5
-    },
-    {
-      "player_id": "15813",
-      "player": "Kingsley Enagbare",
-      "position": "DE",
-      "old_score": 7.4,
-      "new_score": 6.4,
-      "old_rank": 38.0,
-      "new_rank": 39.0
+      "old_score": 2.0,
+      "new_score": 3.0,
+      "old_rank": 32.0,
+      "new_rank": 31.0
     }
   ],
   "all_play": [
     {
-      "franchise_id": "0018",
-      "franchise": "Miami Dolphins",
-      "old_wins": 21,
-      "new_wins": 20,
+      "franchise_id": "0002",
+      "franchise": "New York Giants",
+      "old_wins": 16,
+      "new_wins": 19,
+      "score_corrected": true
+    },
+    {
+      "franchise_id": "0008",
+      "franchise": "Minnesota Vikings",
+      "old_wins": 10.5,
+      "new_wins": 9.5,
       "score_corrected": false
     },
     {
-      "franchise_id": "0024",
-      "franchise": "Pittsburgh Steelers",
-      "old_wins": 20,
-      "new_wins": 21,
-      "score_corrected": true
-    }
-  ],
-  "bonus_games": [
-    {
-      "franchise": "Atlanta Falcons",
-      "event": "Q4",
-      "old_result": "L",
-      "new_result": "T"
+      "franchise_id": "0010",
+      "franchise": "Carolina Panthers",
+      "old_wins": 10.5,
+      "new_wins": 9.5,
+      "score_corrected": false
     },
     {
-      "franchise": "Miami Dolphins",
-      "event": "Q4",
-      "old_result": "T",
-      "new_result": "L"
+      "franchise_id": "0012",
+      "franchise": "Tampa Bay Buccaneers",
+      "old_wins": 12,
+      "new_wins": 11,
+      "score_corrected": false
+    },
+    {
+      "franchise_id": "0015",
+      "franchise": "San Francisco 49ers",
+      "old_wins": 23,
+      "new_wins": 22,
+      "score_corrected": true
+    },
+    {
+      "franchise_id": "0019",
+      "franchise": "New England Patriots",
+      "old_wins": 9,
+      "new_wins": 12,
+      "score_corrected": true
+    },
+    {
+      "franchise_id": "0023",
+      "franchise": "Cleveland Browns",
+      "old_wins": 19,
+      "new_wins": 15.5,
+      "score_corrected": true
+    },
+    {
+      "franchise_id": "0027",
+      "franchise": "Jacksonville Jaguars",
+      "old_wins": 15,
+      "new_wins": 15.5,
+      "score_corrected": true
+    },
+    {
+      "franchise_id": "0032",
+      "franchise": "Los Angeles Chargers",
+      "old_wins": 22,
+      "new_wins": 23,
+      "score_corrected": false
     }
-  ]
+  ],
+  "bonus_games": []
 }
