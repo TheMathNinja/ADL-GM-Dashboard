@@ -340,7 +340,7 @@ class Collector:
                     pid=p['id'];total[pid]=total.get(pid,0)+float(p['score']);count[pid]=count.get(pid,0)+1
         return {pid:total[pid]/count[pid] for pid in count}
 
-    def collect(self,requested_week=None,include_bonus=True):
+    def collect(self,requested_week=None,include_bonus=True,postseason_context=None):
         live=self.get('liveScoring','&DETAILS=1'+(f'&W={requested_week}' if requested_week else ''));sourceweek=int(live['week'])
         if requested_week is not None and sourceweek!=requested_week:raise ValueError('Wrong requested live week')
         if sourceweek<self.minimum_week:
@@ -399,7 +399,7 @@ class Collector:
         snapshot=dict(league=self.league,season=self.season,week=week,sourceWeek=sourceweek,complete=sourceweek>17,bonusComplete=sourceweek>12,clockDiagnostics=clock_diagnostics,fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat(),source='MFL fresh live raw stats with liveScoring fallback',teams=teams,injuries=injuries,injuriesCheckedAt=injuries_checked_at,completed=previous,provisional=True,unitOnFieldDefinition=UNIT_ON_FIELD_DEFINITION)
         try:
             from live_win_probability import add_probabilities,load_model
-            return add_probabilities(snapshot,load_model(self.league)) if include_bonus else add_probabilities(snapshot,load_model(self.league),include_bonus=False)
+            return add_probabilities(snapshot,load_model(self.league)) if include_bonus else add_probabilities(snapshot,load_model(self.league),include_bonus=False,postseason_context=postseason_context)
         except Exception as error:
             print('Live probability unavailable; retaining live scores:',type(error).__name__,flush=True)
             snapshot['liveProbabilityUnavailable']=True
@@ -449,6 +449,45 @@ def publish(repo,token,snapshot):
             if error.code not in [409,422] or attempt==2:raise
             head=github(repo+'/git/ref/heads/'+BRANCH,token)['object']['sha']
 
+def scheduled_forecast(collector, root):
+    """Use Vercel's Gameday snapshot, then attach the scheduled league outputs."""
+    league = collector.league
+    try:
+        manifest = json.loads((root / 'docs/bonus-games/matchups/index.json').read_text(encoding='utf-8'))
+        week = manifest['currentWeek']
+        if ((manifest['league'], manifest['season']) != (league, collector.season)
+                or not collector.minimum_week <= week <= 17 or manifest['publishedThroughWeek'] != week - 1):
+            raise ValueError('No open, verified Gameday week')
+        host = f'{league.lower()}-gameday-forecast.vercel.app'
+        url = f'https://{host}/api/forecast?league={league}&week={week}'
+        with urllib.request.urlopen(url, timeout=30) as response:
+            snapshot = json.load(response)
+        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(snapshot['fetchedAt'])
+        version = dt.datetime.fromisoformat(snapshot['publicationGeneratedAt'])
+        expected = dt.datetime.fromisoformat(manifest['generatedAt'])
+        if ((snapshot['league'], snapshot['season'], snapshot['week']) != (league, collector.season, week)
+                or version != expected or not dt.timedelta(0) <= age <= dt.timedelta(seconds=60)
+                or len({team['id'] for team in snapshot['teams']}) != 32
+                or snapshot.get('liveProbabilityUnavailable') or not snapshot.get('liveProbabilityModel')):
+            raise ValueError('Incomplete, stale, or mismatched Vercel forecast')
+        from live_win_probability import add_probabilities, attach_completed_bonus, load_model
+        model = load_model(league)
+        if snapshot['liveProbabilityModel'].get('parameters') != model:
+            raise ValueError('Vercel model differs from the official model')
+        if week > 12:
+            attach_completed_bonus(snapshot)
+        else:
+            # Bonus/Playoff trajectories are built from the official local model artifacts.
+            odds = {team['id']: team['liveMatchups'] for team in snapshot['teams']}
+            add_probabilities(snapshot, model)
+            if any(team['liveMatchups'] != odds[team['id']] for team in snapshot['teams']):
+                raise ValueError('Vercel and official probability replay differ')
+        print('Using verified Vercel Gameday forecast.', flush=True)
+        return snapshot
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print('Vercel Gameday forecast unavailable; running the full collector:', type(error).__name__, flush=True)
+        return collector.collect()
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--league',choices=['ADL','FAFL'],required=True);p.add_argument('--once',action='store_true');p.add_argument('--dry-run',action='store_true');p.add_argument('--preview-week',type=int);p.add_argument('--rollover-after-week',type=int);p.add_argument('--source-run');a=p.parse_args();now=dt.datetime.now(dt.timezone.utc)
     if a.rollover_after_week is not None and (not a.once or not a.source_run):p.error('Rollover requires --once and --source-run')
@@ -468,7 +507,7 @@ def main():
         now=dt.datetime.now(dt.timezone.utc)
         if window(now) or a.once:
             try:
-                data=collector.collect()
+                data=collector.collect() if a.dry_run or a.rollover_after_week is not None else scheduled_forecast(collector,root)
                 if correction_minimum>1:
                     data.update(officialCorrectionWeek=receipt.get('week',0),officialCorrectionAt=receipt.get('completed_at',''))
                 if a.dry_run:

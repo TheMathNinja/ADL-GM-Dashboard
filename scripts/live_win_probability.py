@@ -117,13 +117,17 @@ def attach_h2h_probabilities(teams,model,draws=20000):
     return samples,seed
 
 
-def attach_postseason_probabilities(teams, samples, league, season, week):
+def attach_postseason_probabilities(teams, samples, league, season, week, postseason_context=None):
     """Use the existing score draws and banked points for a deciding leg."""
     if week not in (14, 16):
         return
     docs = Path(__file__).resolve().parents[1] / 'docs'
-    bracket = json.loads((docs / 'playoff-picture/bracket-data.json').read_text(encoding='utf8'))
-    directory = json.loads((docs / 'bonus-games/snapshots.json').read_text(encoding='utf8'))
+    if postseason_context is None:
+        postseason_context = (
+            json.loads((docs / 'playoff-picture/bracket-data.json').read_text(encoding='utf8')),
+            json.loads((docs / 'bonus-games/snapshots.json').read_text(encoding='utf8')),
+        )
+    bracket, directory = postseason_context
     if (bracket['league'], bracket['season']) != (league, season) or directory['season'] != season:
         return
     ids = {html.unescape(team['name']): team['id']
@@ -148,12 +152,12 @@ def attach_postseason_probabilities(teams, samples, league, season, week):
             }
 
 
-def add_probabilities(snapshot,model,draws=20000,include_bonus=True):
+def add_probabilities(snapshot,model,draws=20000,include_bonus=True,postseason_context=None):
     samples,seed=attach_h2h_probabilities(snapshot["teams"],model,draws)
     if snapshot.get('week') in (14, 16):
         try:
             attach_postseason_probabilities(snapshot["teams"], samples, snapshot['league'],
-                                            snapshot['season'], snapshot['week'])
+                                            snapshot['season'], snapshot['week'], postseason_context)
         except (OSError, ValueError, KeyError) as error:
             print(f'Cumulative Gameday odds unavailable: {error}', flush=True)
     teams={t["id"]:t for t in snapshot["teams"]}
@@ -177,15 +181,19 @@ def add_probabilities(snapshot,model,draws=20000,include_bonus=True):
         except (ValueError, KeyError, TypeError, OSError) as error:
             print('Live playoff odds unavailable:', str(error)[:180], flush=True)
     if include_bonus and len(teams)==32 and snapshot.get('week',0)>12:
-        history={w['week']:w for w in snapshot['completed']}
-        frozen=dict(league=snapshot['league'],season=snapshot['season'],week=12,
-            fetchedAt=snapshot['fetchedAt'],complete=True,teams=[{**t,'potentialComplete':t.get('potential') is not None} for t in history[12]['teams']],
-            completed=[w for w in snapshot['completed'] if w['week']<12])
-        final_samples={t['id']:np.array([t['score']]) for t in frozen['teams']}
-        add_bonus_probabilities(frozen,final_samples)
-        frozen['liveBonusProbabilityBasis']='final_event_outcome'
-        snapshot['bonusSnapshot']=frozen
+        attach_completed_bonus(snapshot)
     return snapshot
+
+
+def attach_completed_bonus(snapshot):
+    history={w['week']:w for w in snapshot['completed']}
+    frozen=dict(league=snapshot['league'],season=snapshot['season'],week=12,
+        fetchedAt=snapshot['fetchedAt'],complete=True,teams=[{**t,'potentialComplete':t.get('potential') is not None} for t in history[12]['teams']],
+        completed=[w for w in snapshot['completed'] if w['week']<12])
+    final_samples={t['id']:np.array([t['score']]) for t in frozen['teams']}
+    add_bonus_probabilities(frozen,final_samples)
+    frozen['liveBonusProbabilityBasis']='final_event_outcome'
+    snapshot['bonusSnapshot']=frozen
 
 def load_model(league):
     return json.loads((Path(__file__).resolve().parents[1]/'data/live_win_probability.json').read_text())[league]

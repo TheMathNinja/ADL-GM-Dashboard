@@ -296,7 +296,7 @@
  async function load(force=false){
   const seq=++request;busy=true;error='';draw();
   try{
-   if(!manifest||force){const m=await getJSON(matchupUrl('index.json?v='+Date.now()));if(seq!==request)return;if(m.league!==DATA.league||m.season!==DATA.season)throw Error('Wrong matchup season');manifest=m;if(!week||!m.weeks.includes(week))week=m.currentWeek}
+   if(!manifest||force){const m=await getJSON(matchupUrl('index.json?v='+Date.now()));if(seq!==request)return;if(m.league!==DATA.league||m.season!==DATA.season)throw Error('Wrong matchup season');if(!week||!m.weeks.includes(week)||week===manifest?.currentWeek)week=m.currentWeek;manifest=m}
    try{stakes=await getJSON(matchupUrl('stakes.json?v='+Date.now()))}catch{/* Unarchived stakes remain explicitly unavailable. */}
    if(seq!==request)return;
    const chosen=week;let d=!force&&cache.get(chosen);if(!d)d=await getJSON(matchupUrl(`week-${String(chosen).padStart(2,'0')}.json?v=${Date.now()}`));

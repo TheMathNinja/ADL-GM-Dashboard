@@ -208,6 +208,20 @@
   });
   return {...prior,teams,injuries,injuriesCheckedAt:fresh.injuriesCheckedAt??prior.injuriesCheckedAt,fetchedAt:fresh.checkedAt,scoresCheckedAt:fresh.scoresCheckedAt,lineupsCheckedAt:fresh.lineupsCheckedAt,forecastAsOf:prior.forecastAsOf||prior.fetchedAt,forecastsPending:true,manualFreshAt:fresh.checkedAt,liveProbabilityUnavailable:true,liveBonusProbabilityBasis:null,source:fresh.source};
  }
+ async function readGamedayForecast(base,fetcher=fetch){
+  const url='https://'+base.league.toLowerCase()+'-gameday-forecast.vercel.app/api/forecast?'+new URLSearchParams({league:base.league,week:String(base.week)});
+  const response=await fetcher(url,{cache:'no-store',signal:AbortSignal.timeout(30000)});
+  if(!response.ok)throw Error('Complete forecast temporarily unavailable');
+  const data=await response.json();
+  const checked=Date.parse(data.fetchedAt),published=Date.parse(data.publicationGeneratedAt);
+  if(data.league!==base.league||data.season!==base.season||data.week!==base.week||
+    !Number.isFinite(checked)||checked<Date.parse(base.fetchedAt)||!Number.isFinite(published)||
+    published<Date.parse(base.generatedAt)||!data.liveProbabilityModel||data.liveProbabilityUnavailable||
+    (base.liveProbabilityModel?.id&&data.liveProbabilityModel.id!==base.liveProbabilityModel.id)||
+    data.teams?.length!==32||new Set(data.teams.map(t=>t.id)).size!==32)
+   throw Error('Complete forecast does not match the displayed outlook');
+  return data;
+ }
  async function readMflRefresh(base,fetcher=fetch,refreshGamedayProjection=false){
   const r=await fetcher('https://mfl-live-refresh.fili-mikey.chatgpt.site/live?'+new URLSearchParams({league:base.league,week:String(base.week),refresh:String(Date.now())}),{cache:'no-store',signal:AbortSignal.timeout(35000)}),fresh=await r.json();if(!r.ok)throw Error(fresh.error||'Fresh MFL scrape unavailable');return applyMflRefresh(base,fresh,refreshGamedayProjection);
  }
@@ -240,7 +254,7 @@
   };
   return {...data,teams:data.teams.map(t=>({...t,starters:(t.starters||[]).map(finish),bench:(t.bench||[]).map(finish)}))};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v1:'+DATA.league+':'+DATA.season;
@@ -270,6 +284,7 @@
 
  let nflTeamContract, nflFinalFeed, recordedNflFinals;
  async function reconcileNflFinals(data){
+  if(data.publicationGeneratedAt)return data;
   const now=Date.now(),stale=now-Date.parse(data.fetchedAt)>90000;
   if(!data.teams?.some(t=>[...(t.starters||[]),...(t.bench||[])].some(p=>p.nflGame&&(p.gameStatus?.startsWith('Awaiting')||(stale&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&p.kickoff>0&&p.kickoff*1000<=now)))))return data;
   const get=async url=>{
@@ -623,7 +638,7 @@ function teamStatRows(team,week){
     label.textContent='Live';
     $('status').replaceChildren(label,$('status').textContent.slice(4));
   }
-  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?(gameday?'Lineups and scores refreshed. Win probabilities and any missing projections will update with the next forecast.':'Lineups and scores are fresh · model projections and odds await the next complete collector update.'):watchActive()?'Scores re-scraped about once per minute during live hours.':'Lineups refresh hourly outside live hours.<br>Click Refresh to instantly update MFL lineups and scores.'}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
+  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?(gameday?'Lineups and scores refreshed. Win probabilities and any missing projections will update with the next forecast.':'Lineups and scores are fresh · model projections and odds await the next complete collector update.'):watchActive()?'Scores re-scraped about once per minute during live hours.':'Lineups refresh hourly outside live hours.<br>Click Refresh to update lineups, scores, and forecasts.'}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
  }
  const activeLiveTab=()=>gameday?window.WeeklyMatchups?.isLiveWeek():state.race==='Live';
  const announce=()=>document.dispatchEvent(new CustomEvent('bonus-live-update'));
@@ -650,16 +665,16 @@ function teamStatRows(team,week){
   try{if(full&&(matchup||snapshot)){
    const sameWeek=snapshot&&matchup&&snapshot.league===matchup.league&&snapshot.season===matchup.season&&snapshot.week===matchup.week;
    const base=matchup&&(!sameWeek||Date.parse(matchup.fetchedAt)>Date.parse(snapshot.fetchedAt))?matchup:snapshot;
-   note('Requesting MFL refresh',base);await acceptSnapshot(await readMflRefresh(base,fetch,gameday));error='';refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(snapshot.fetchedAt));return;}const url=`https://raw.githubusercontent.com/TheMathNinja/${DATA.league}-GM-Dashboard/live-bonus-watch/live.json?${force?'refresh='+Date.now()+'-'+Math.random().toString(36).slice(2):'minute='+minute}`;note('Requesting published snapshot',null,force?'manual':'poll');const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok){note('Published snapshot HTTP error',null,String(r.status));throw Error('Live snapshot unavailable');}let data=await r.json();note('Published snapshot received',data);if(stalledKickoff(data)||((force||watchActive())&&Date.now()-Date.parse(data.fetchedAt)>90000)||(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))){
+   note('Requesting MFL refresh',base);await acceptSnapshot(await (gameday?readGamedayForecast(base):readMflRefresh(base)));error='';refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(snapshot.fetchedAt));return;}const url=`https://raw.githubusercontent.com/TheMathNinja/${DATA.league}-GM-Dashboard/live-bonus-watch/live.json?${force?'refresh='+Date.now()+'-'+Math.random().toString(36).slice(2):'minute='+minute}`;note('Requesting published snapshot',null,force?'manual':'poll');const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok){note('Published snapshot HTTP error',null,String(r.status));throw Error('Live snapshot unavailable');}let data=await r.json();note('Published snapshot received',data);if(stalledKickoff(data)||((force||watchActive())&&Date.now()-Date.parse(data.fetchedAt)>90000)||(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))){
     // Raw branch URLs can serve an older CDN copy despite cache-busting. Use
     // the public contents API only when that copy is stale or moves backward.
     note('Requesting alternate snapshot',data,stalledKickoff(data)?'Pregame clock after kickoff':'Snapshot timestamp');
     try{const latest=await fetch(`https://api.github.com/repos/TheMathNinja/${DATA.league}-GM-Dashboard/contents/live.json?ref=live-bonus-watch&check=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(15000)});if(!latest.ok){note('Alternate snapshot HTTP error',null,String(latest.status));throw Error('Newest score check unavailable');}let candidate=await latest.json();if(candidate.encoding==='base64'&&candidate.content)candidate=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(candidate.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));note('Alternate snapshot received',candidate);if(Date.parse(candidate.fetchedAt)>=Date.parse(data.fetchedAt))data=candidate;else note('Alternate snapshot skipped',candidate,'Older than published snapshot');}catch(e){note('Alternate check failed',null,e.name);error=String(e.message||e)}
-   }if(data.league!==DATA.league||data.season!==DATA.season){note('Snapshot rejected',data,'Wrong league or season');throw Error('Wrong scoring season');}const races=bonusView(data);if(!races){note('Snapshot rejected',data,'Completed Bonus standings unavailable');throw Error('Completed Bonus standings unavailable');}standings(races);standings(races,true);standings(races,false,true);standings(races,true,true);const unchanged=snapshot&&JSON.stringify(snapshot.teams)===JSON.stringify(data.teams)&&JSON.stringify(snapshot.completed)===JSON.stringify(data.completed);if(snapshot?.forecastsPending&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot skipped',data,'Keeping newer manual refresh');refreshNotice='Lineups and scores are fresh · waiting for updated model forecasts';return;}if(full&&snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))data=snapshot;if(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot rejected',data,'Older than latest accepted snapshot');throw Error('Older live snapshot received');}if(full){data=await readMflRefresh(data,fetch,gameday);error='';}await acceptSnapshot(data);if(!full&&pregamePoll){
+   }if(data.league!==DATA.league||data.season!==DATA.season){note('Snapshot rejected',data,'Wrong league or season');throw Error('Wrong scoring season');}const races=bonusView(data);if(!races){note('Snapshot rejected',data,'Completed Bonus standings unavailable');throw Error('Completed Bonus standings unavailable');}standings(races);standings(races,true);standings(races,false,true);standings(races,true,true);const unchanged=snapshot&&JSON.stringify(snapshot.teams)===JSON.stringify(data.teams)&&JSON.stringify(snapshot.completed)===JSON.stringify(data.completed);if(snapshot?.forecastsPending&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot skipped',data,'Keeping newer manual refresh');refreshNotice='Lineups and scores are fresh · waiting for updated model forecasts';return;}if(full&&snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))data=snapshot;if(gameday&&snapshot?.publicationGeneratedAt&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))return;if(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot rejected',data,'Older than latest accepted snapshot');throw Error('Older live snapshot received');}if(full){data=await (gameday?readGamedayForecast(data):readMflRefresh(data));error='';}await acceptSnapshot(data);if(!full&&pregamePoll){
     const stale=stalePregameMatchup(Date.now());
     if(stale){
      lastPregameCheck=Date.now();
-     await acceptSnapshot(await readMflRefresh(stale,fetch,true));
+     await acceptSnapshot(await readGamedayForecast(stale));
      error='';
     }
    }
@@ -667,7 +682,7 @@ function teamStatRows(team,week){
    const stale=!full&&pregamePoll?stalePregameMatchup(Date.now()):null;
    if(stale){
     lastPregameCheck=Date.now();
-    try{await acceptSnapshot(await readMflRefresh(stale,fetch,true));error='';return}
+    try{await acceptSnapshot(await readGamedayForecast(stale));error='';return}
     catch(directError){e=directError}
    }
    note('Refresh failed',null,e.name);error=String(e.message||e);
