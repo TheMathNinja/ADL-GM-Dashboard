@@ -80,12 +80,7 @@
   service.note?.('Matchup overlay applied',live);
   const names=new Map(data.teams.map(t=>[t.id,t]));data={...data,fetchedAt:live.fetchedAt,liveProbabilityModel:live.liveProbabilityModel,forecastsPending:!!live.forecastsPending,forecastAsOf:live.forecastAsOf,manualFreshAt:live.manualFreshAt,scoresCheckedAt:live.scoresCheckedAt,lineupsCheckedAt:live.lineupsCheckedAt,teams:live.teams.map(t=>{
    const previous=names.get(t.id);
-   const retained=live.forecastsPending?{
-    projectedScore:t.projectedScore??previous?.projectedScore,
-    liveMatchups:Object.keys(t.liveMatchups??{}).length?t.liveMatchups:previous?.liveMatchups,
-    postseasonWin:t.postseasonWin??previous?.postseasonWin
-   }:{postseasonWin:t.postseasonWin};
-   return {...previous,...t,...retained};
+   return {...previous,...t,postseasonWin:t.postseasonWin};
   })};cache.set(week,data);return true;
  }
 
