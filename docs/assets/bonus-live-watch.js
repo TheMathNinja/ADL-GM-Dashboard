@@ -160,6 +160,13 @@
  // END GENERATED LIVE DISPLAY POLICY
  function probabilityText(p,done=false){return p==null?'—':p===0?'0%':p===1?'100%':!done&&p<liveDisplayPolicy.lowCutoff?liveDisplayPolicy.lowLabel:!done&&p>liveDisplayPolicy.highCutoff?liveDisplayPolicy.highLabel:(100*p).toFixed(1).replace(/^(0|100)\.0$/, '$1')+'%'}
  function tieMarkup(p){return p?.tie>liveDisplayPolicy.tieMinimumExclusive?`<small class="gm-h2h-tie">Tie ${(100*p.tie).toFixed(1)}%</small>`:''}
+ function completeGamedayForecast(data){
+  return !data?.forecastsPending&&!data?.liveProbabilityUnavailable&&!!data?.liveProbabilityModel&&
+   data.teams?.length===32&&new Set(data.teams.map(t=>t.id)).size===32&&
+   data.teams.every(t=>Number.isFinite(t.projectedScore)&&Array.isArray(t.starters)&&
+    t.starters.every(p=>Number.isFinite(p.liveProjection))&&
+    (t.opponentIds||[]).every(id=>Number.isFinite(t.liveMatchups?.[id]?.win)));
+ }
  function overlayIssue(data,live){
   if(!data||!live)return 'No matchup or live snapshot yet';
   if(data.final)return 'Matchup archive is final';
@@ -254,7 +261,7 @@
   };
   return {...data,teams:data.teams.map(t=>({...t,starters:(t.starters||[]).map(finish),bench:(t.bench||[]).map(finish)}))};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v1:'+DATA.league+':'+DATA.season;
@@ -262,7 +269,7 @@
   if(!gameday)return null;
   try{
    const saved=JSON.parse(sessionStorage.getItem(snapshotKey)),age=Date.now()-Date.parse(saved?.fetchedAt);
-   return saved?.league===DATA.league&&saved.season===DATA.season&&Number.isInteger(saved.week)&&saved.teams?.length===32&&age>=0&&age<86400000?saved:null;
+   return saved?.league===DATA.league&&saved.season===DATA.season&&Number.isInteger(saved.week)&&completeGamedayForecast(saved)&&age>=0&&age<86400000?saved:null;
   }catch{return null}
  }
  let snapshot=restoreSnapshot(),busy=false,error='',lastAttempt=-1,view='current',refreshNotice='';
@@ -308,6 +315,7 @@
   return applyConfirmedNflFinals(data,contract.value?feed.value?.events||[]:[],contract.value,recorded.value||[]);
  }
  async function acceptSnapshot(data){
+  if(gameday&&!completeGamedayForecast(data))throw Error('Incomplete forecast; keeping the last complete lineup and projections.');
   snapshot=await reconcileNflFinals(data);
   data=snapshot;
   note('Snapshot accepted',data,data.forecastsPending?'Forecasts pending':'Forecasts available');
