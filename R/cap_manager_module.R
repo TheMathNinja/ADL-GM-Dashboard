@@ -562,7 +562,14 @@ cap_manager_server <- function(id, players_data, snapshots_data, history_data, s
             lapply(seq_along(fields),function(i) shiny::tags$th(fields[i],title=definitions[i],scope="col")))),
           shiny::tags$tbody(lapply(seq_len(nrow(ledger)),function(i) shiny::tags$tr(class=if(illegal[i]) "cap-ledger-illegal" else NULL,
             shiny::tags$th(paste("Week",ledger$week[i]),scope="row"),
-            lapply(fields,function(field) shiny::tags$td(format_cell(ledger[[field]][i],field)))))),
+            lapply(fields,function(field) {
+              value <- format_cell(ledger[[field]][i],field)
+              note <- if (field=="Corr") ledger[["correction_note"]][i] else NULL
+              if (length(note) && !is.na(note) && nzchar(note)) {
+                value <- bslib::tooltip(shiny::tags$span(value, tabindex="0"), shiny::tags$span(style="white-space:pre-line", note))
+              }
+              shiny::tags$td(value)
+            })))),
           shiny::tags$tfoot(shiny::tags$tr(shiny::tags$th(shiny::tags$strong("Average"),scope="row"),
             lapply(fields,function(field) shiny::tags$td(shiny::tags$strong(format_cell(cumulative[[field]],field,average=TRUE)))))))),
         shiny::tags$p(class="cap-source","Hover over a column heading for its definition."),
