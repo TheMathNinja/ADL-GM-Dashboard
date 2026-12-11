@@ -78,6 +78,28 @@ cap_injury_week <- function(season, now=Sys.time()) {
   as.integer(min(18,max(started)))
 }
 
+cap_attach_correction_notes <- function(ledger, notes) {
+  ledger$correction_note <- rep(NA_character_, nrow(ledger))
+  if (is.null(notes) || !all(c("franchise", "week", "amount", "note") %in% names(notes))) return(ledger)
+  keys <- paste(notes$franchise, notes$week, sep = ":")
+  if (anyDuplicated(keys)) return(ledger)
+  index <- match(paste(ledger$franchise, ledger$week, sep = ":"), keys)
+  matches <- which(!is.na(index) & !is.na(ledger$Corr) &
+    abs(ledger$Corr - suppressWarnings(as.numeric(notes$amount[index]))) < .005)
+  ledger$correction_note[matches] <- notes$note[index[matches]]
+  ledger
+}
+
+cap_correction_notes <- function(season) {
+  url <- paste0("https://raw.githubusercontent.com/TheMathNinja/ADL-Commissioner-Dashboard/main/",
+    "data/cap_accounting/", season, "/cap_correction_notes.csv")
+  tryCatch({
+    response <- httr::GET(url, httr::timeout(5))
+    httr::stop_for_status(response)
+    utils::read.csv(text = httr::content(response, as = "text", encoding = "UTF-8"), stringsAsFactors = FALSE)
+  }, error = function(e) NULL)
+}
+
 cap_fetch_data <- function(season, players, workbook=NULL) {
   if (is.null(workbook)) {
     workbook <- tempfile(fileext=".xlsx")
@@ -88,6 +110,7 @@ cap_fetch_data <- function(season, players, workbook=NULL) {
     writeBin(httr::content(response, as="raw"), workbook)
   }
   sheet <- cap_read_sheet(workbook, season)
+  sheet$ledger <- cap_attach_correction_notes(sheet$ledger, cap_correction_notes(season))
   franchises <- cap_mfl("league", season)$league$franchises$franchise
   roster_data <- cap_mfl("rosters", season)$rosters$franchise
   injuries <- cap_mfl("injuries", season)$injuries$injury
