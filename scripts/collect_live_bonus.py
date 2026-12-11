@@ -439,6 +439,11 @@ def publish(repo,token,snapshot):
         marker={key:snapshot[key] for key in ('league','season','week','fetchedAt')};marker['complete']=snapshot.get('complete',False)
         marker.update(officialCorrectionWeek=snapshot.get('officialCorrectionWeek',0),officialCorrectionAt=snapshot.get('officialCorrectionAt',''))
         entries=[dict(path='live.json',mode='100644',type='blob',content=json.dumps(snapshot,separators=(',',':'),allow_nan=False)),dict(path=path,mode='100644',type='blob',sha=blob['sha']),dict(path='watch-state.json',mode='100644',type='blob',content=json.dumps(marker))]
+        if (not snapshot.get('liveProbabilityUnavailable') and not snapshot.get('forecastsPending')
+                and snapshot.get('liveProbabilityModel') and len(snapshot.get('teams', [])) == 32
+                and all(isinstance(t.get('projectedScore'), (int, float)) and math.isfinite(t['projectedScore'])
+                        for t in snapshot['teams'])):
+            entries.append({**entries[0], 'path': 'gameday.json'})
         tree=github(repo+'/git/trees',token,'POST',dict(base_tree=parent['tree']['sha'],tree=entries))
         commit=github(repo+'/git/commits',token,'POST',dict(message='Archive live probabilities and refresh live standings',tree=tree['sha'],parents=[head]))
         try:
