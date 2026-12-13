@@ -665,6 +665,9 @@ function teamStatRows(team,week){
    const x=value(a),y=value(b);
    return cfg.dir*(typeof x==='string'?x.localeCompare(y):x-y)||a.rank-b.rank;
   });
+  const table=$('live-season-head').closest('table');
+  table.setAttribute('aria-label','Live playoff seed standings');
+  table.querySelector('colgroup').innerHTML='<col style="width:8%"><col style="width:28%"><col style="width:16%"><col style="width:14%"><col style="width:34%">';
   $('live-season-title').textContent=view==='projected'?'Projected Standings':'Current Standings';
   $('live-season-summary').textContent='Weeks 1–'+snapshot.week;
   $('live-season-conference').innerHTML='';
