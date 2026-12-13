@@ -19,7 +19,10 @@
   const league = document.currentScript.dataset.gmDirectoryLeague;
   const dashboard = `https://themathninja.github.io/${league}-GM-Dashboard/`;
   const currentPath = location.pathname.split('/');
-  const itemsFor = group => group.modules.filter(item => !item.leagues || item.leagues.includes(league));
+  const labelOrder = new Intl.Collator('en-US', { sensitivity: 'base' });
+  const itemsFor = group => group.modules
+    .filter(item => !item.leagues || item.leagues.includes(league))
+    .sort((a, b) => labelOrder.compare(a.label, b.label));
 
   function moduleLink(item) {
     const link = document.createElement('a');
