@@ -318,6 +318,7 @@
   if(gameday&&!completeGamedayForecast(data))throw Error('Incomplete forecast; keeping the last complete lineup and projections.');
   if(gameday&&snapshot?.week===data.week&&Date.parse(snapshot.fetchedAt)>Date.parse(data.fetchedAt))return;
   snapshot=await reconcileNflFinals(data);
+  if(!gameday&&$('bonus-live-tab'))$('bonus-live-tab').textContent=seedWatch(snapshot)?'Live Playoff Seed Watch':'Live Bonus Game Watch';
   data=snapshot;
   note('Snapshot accepted',data,data.forecastsPending?'Forecasts pending':'Forecasts available');
   if(gameday)try{sessionStorage.setItem(snapshotKey,JSON.stringify(data))}catch{/* Storage may be disabled or full. */}
@@ -651,12 +652,39 @@ function teamStatRows(team,week){
  }
  const activeLiveTab=()=>gameday?window.WeeklyMatchups?.isLiveWeek():state.race==='Live';
  const announce=()=>document.dispatchEvent(new CustomEvent('bonus-live-update'));
+ function seedWatch(s){return s?.week>12&&s.bonusSnapshot?.week===12&&Number(s.officialCorrectionWeek)>=12;}
+ function seedPanel(){
+  const s=standings(snapshot,true,view==='projected'),cfg=sorts.season;
+  const names=Object.fromEntries(DATA.weeks[DATA.through_week].map(t=>[t.id,t]));
+  const columns=[['rank','Seed'],['name','Team'],['ap','All-Play Record'],['points',view==='projected'?'Proj. Points':'Points']];
+  if(!columns.some(([key])=>key===cfg.key)){cfg.key='rank';cfg.dir=1;}
+  const rank=t=>snapshot.liveSeedWatch?.[t.id]?.[view];
+  const name=t=>names[t.id]?.name||t.id;
+  const value=t=>cfg.key==='rank'?rank(t)??99:cfg.key==='name'?name(t):t[cfg.key];
+  const rows=s.rows.filter(t=>name(t).toLowerCase().includes($('search').value.toLowerCase())).sort((a,b)=>{
+   const x=value(a),y=value(b);
+   return cfg.dir*(typeof x==='string'?x.localeCompare(y):x-y)||a.rank-b.rank;
+  });
+  $('live-season-title').textContent=view==='projected'?'Projected Standings':'Current Standings';
+  $('live-season-summary').textContent='Weeks 1–'+snapshot.week;
+  $('live-season-conference').innerHTML='';
+  $('live-season-head').innerHTML='<tr>'+columns.map(([key,label])=>'<th><button type="button" class="gm-sort-heading" data-live-panel="season" data-live-sort="'+key+'">'+label+' '+(cfg.key===key?(cfg.dir===1?'↑':'↓'):'↕')+'</button></th>').join('')+'<th>Seed Probabilities</th></tr>';
+  $('live-season-portrait-sort').replaceChildren(...columns.map(([key,label])=>new Option('Sort: '+label,key,key===cfg.key,key===cfg.key)));
+  $('live-season-rows').innerHTML=rows.map(t=>{
+   const info=names[t.id]||{},conf=CONFERENCES[t.id],seeds=snapshot.liveSeedWatch?.[t.id]?.probabilities;
+   const odds=seeds?.flatMap((p,i)=>p>=.0005?['#'+(i+1)+' '+(100*p).toFixed(1).replace(/\.0$/,'')+'%']:[]).join(' · ')||'—';
+   return '<tr class="gm-live-row" data-conference="'+escape(conf)+'"><td data-label="Seed">'+(rank(t)??'—')+'</td><td data-label="Team">'+(info.logo?'<img src="'+escape(info.logo)+'" alt="" width="24" height="24"> ':'')+escape(name(t))+' <small>'+escape(conf)+'</small></td><td data-label="All-Play Record">'+t.w+'-'+t.l+'-'+t.t+'</td><td data-label="Points">'+nf.format(t.points)+'</td><td data-label="Seed Probabilities">'+odds+'</td></tr>';
+  }).join('');
+ }
  function draw(){hideLiveAp();
   if(gameday||state.race!=='Live')return;if(snapshot?.forecastsPending&&view==='projected')view='current';closePopup();container.hidden=false;$('race-view').hidden=true;document.querySelector('.gm-outlook-nav').hidden=true;document.querySelector('.gm-method').hidden=true;$('download').hidden=true;
   document.querySelectorAll('[data-race]').forEach(b=>{const yes=b.dataset.race==='Live';b.setAttribute('aria-selected',yes);b.tabIndex=yes?0:-1});container.querySelectorAll('[data-live-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.liveView===view));$('gm-live-search').value=$('search').value;
-  $('outlook').textContent='Live Bonus Game Watch';$('through').textContent=snapshot?.bonusComplete?'Bonus Games complete · Live matchups: Week '+snapshot.week:snapshot?'Week '+snapshot.week+' · '+(matchupCaption(snapshot.teams,snapshot)==='Unofficial results'?'Unofficial results':'Provisional live standings'):'Current MFL live scoring';$('race-caption').textContent='';$('table-guide').textContent=view==='projected'?'Projected points use current scoring, calibrated pregame estimates, game clock and NFL score context.':'';
+  const postseason=seedWatch(snapshot);$('outlook').textContent=postseason?'Live Playoff Seed Watch':'Live Bonus Game Watch';$('through').textContent=snapshot?.bonusComplete?'Bonus Games complete · Live matchups: Week '+snapshot.week:snapshot?'Week '+snapshot.week+' · '+(matchupCaption(snapshot.teams,snapshot)==='Unofficial results'?'Unofficial results':'Provisional live standings'):'Current MFL live scoring';$('race-caption').textContent='';$('table-guide').textContent=view==='projected'?'Projected points use current scoring, calibrated pregame estimates, game clock and NFL score context.':'';
   paintStatus();
   if(!snapshot){$('footer').textContent='Waiting for a complete 32-team MFL live snapshot.';return}
+  $('live-quarter-title').closest('.gm-live-panel').hidden=postseason;
+  container.querySelector('.gm-live-grid').style.gridTemplateColumns=postseason?'minmax(0,1fr)':'';
+  if(postseason){seedPanel();$('footer').textContent=snapshot.liveSeedWatch?'Seeds are conference seeds. Probabilities use the remaining games this week.':'Seed odds are waiting for a complete forecast update.';return;}
   panelMarkup('quarter');panelMarkup('season');if(lineupTarget)showLineup(lineupTarget.id,lineupTarget.panel,lineupTarget.anchorId);
   $('footer').textContent=(view==='projected'?'Projections finish the current week only; later weeks are not added. Missing FS projections use YTD PPG when available. ':'')+(snapshot.bonusComplete||snapshot.complete?'Regular-season Bonus Games complete. ':'Provisional MFL live scores; official results remain in the quarterly tabs. ')+(watchActive()&&!snapshot.complete?'Automatic refresh every minute.':'Automatic refresh paused outside live-watch hours.')+(snapshot.teams.some(t=>t.potential===null)?' An unavailable Potential tiebreaker remains tied.':'');
  }
@@ -714,7 +742,7 @@ function teamStatRows(team,week){
  function renderLive(){draw();if(!snapshot)refresh(true);else refresh(false)}
  window.BonusLiveWatch={render:renderLive,leave,refresh,paintStatus,getSnapshot:()=>snapshot,getBusy:()=>busy,note,overlayIssue,inWindow:watchActive};
  container.addEventListener('change',e=>{const panel=e.target.dataset.portraitLiveSort,key=e.target.value;if(panel&&key)$('live-'+panel+'-head').querySelector('[data-live-sort="'+key+'"]').click();});
- document.addEventListener('click',e=>{if(gameday||state.race!=='Live')return;const b=e.target.closest('[data-live-refresh],[data-live-sort],[data-live-view],[data-live-lineup]');if(!b)return;if(b.hasAttribute('data-live-view')){view=b.dataset.liveView;draw()}else if(b.hasAttribute('data-live-lineup')){showLineup(b.dataset.liveLineup,b.dataset.livePanel)}else if(b.hasAttribute('data-live-refresh'))refresh(true,true);else{const cfg=sorts[b.dataset.livePanel],key=b.dataset.liveSort;cfg.dir=key===cfg.key?-cfg.dir:key==='rank'||key==='name'?1:-1;cfg.key=key;draw()}});
+ document.addEventListener('click',e=>{if(gameday||state.race!=='Live')return;const b=e.target.closest('[data-live-refresh],[data-live-sort],[data-live-view],[data-live-lineup]');if(!b)return;if(b.hasAttribute('data-live-view')){view=b.dataset.liveView;draw()}else if(b.hasAttribute('data-live-lineup')){showLineup(b.dataset.liveLineup,b.dataset.livePanel)}else if(b.hasAttribute('data-live-refresh'))refresh(true,!seedWatch(snapshot));else{const cfg=sorts[b.dataset.livePanel],key=b.dataset.liveSort;cfg.dir=key===cfg.key?-cfg.dir:key==='rank'||key==='name'?1:-1;cfg.key=key;draw()}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeLiveTab())refresh(false,false,true)});
  function tick(){if(!document.hidden&&activeLiveTab()){draw();announce();refresh(false,false,true)}setTimeout(tick,60100-Date.now()%60000)}setTimeout(tick,60100-Date.now()%60000);
  if(!gameday&&state.race==='Live')renderLive();
