@@ -152,8 +152,68 @@ def attach_postseason_probabilities(teams, samples, league, season, week, postse
             }
 
 
+def attach_seed_watch(snapshot,samples):
+    week=snapshot.get('week',0)
+    if not 13<=week<=17:
+        return
+    root=Path(__file__).resolve().parents[1]
+    try:
+        bracket=json.loads((root/'docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
+        identity=json.loads((root/'docs/bonus-games/matchups/week-13.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError):
+        return
+    if any(source.get('league')!=snapshot['league'] or source.get('season')!=snapshot['season'] for source in (bracket,identity)):
+        return
+    ids={t['name']:t['id'] for t in identity['teams']}
+    teams=snapshot['teams']
+    if len(teams)!=32 or any(t['id'] not in samples for t in teams):
+        return
+    index={t['id']:i for i,t in enumerate(teams)}
+    history={row['week']:{t['id']:t for t in row['teams']} for row in snapshot.get('completed',[])}
+    if any(w not in history or set(history[w])!=set(index) for w in range(1,week)):
+        return
+    past=np.array([[history[w][t['id']]['score'] for t in teams] for w in range(1,week)])
+    ap=((past[:,:,None]>past[:,None,:]).sum(2)+.5*((past[:,:,None]==past[:,None,:]).sum(2)-1)).sum(0)
+    pf=past.sum(0)
+    def club(t):
+        return index[ids[t['name']]]
+    def outcomes(scores):
+        total_ap=ap+(scores[:,:,None]>scores[:,None,:]).sum(2)+.5*((scores[:,:,None]==scores[:,None,:]).sum(2)-1)
+        total_pf=np.rint((pf+scores)*10)
+        result=np.zeros(scores.shape,dtype=int)
+        for conf in ('NFC','AFC'):
+            field=sorted((t for g in bracket['games'] if g['week']==13 and g['conference']==conf for t in g['teams']),key=lambda t:t['seed'])
+            if [t['seed'] for t in field]!=list(range(1,17)):
+                raise ValueError('Incomplete conference seed field')
+            indices=[club(t) for t in field]
+            group=np.broadcast_to([0]*7+[2]*9,(len(scores),16)).copy()
+            if week>=14:
+                games=[g for g in bracket['games'] if g['week']==14 and g['conference']==conf and g['title']=='Wild Card Round']
+                if len(games)!=3:
+                    raise ValueError('Incomplete Wild Card matchups')
+                for game in games:
+                    a,b=sorted(game['teams'],key=lambda t:t['seed'])
+                    leg=scores if week==14 else past[13:14]
+                    a_wins=np.rint((leg[:,club(a)]+a['bankedPoints'])*10)>=np.rint((leg[:,club(b)]+b['bankedPoints'])*10)
+                    group[:,indices.index(club(a))]=~a_wins
+                    group[:,indices.index(club(b))]=a_wins
+            order=np.lexsort((np.broadcast_to(np.arange(16),group.shape),-total_pf[:,indices],-total_ap[:,indices],group),axis=1)
+            np.put_along_axis(result,np.asarray(indices)[order],np.broadcast_to(np.arange(1,17),group.shape),axis=1)
+        return result
+    try:
+        scores=np.column_stack([samples[t['id']] for t in teams])
+        simulated=outcomes(np.rint(scores*10)/10)
+        current=outcomes(np.array([[t['score'] for t in teams]]))[0]
+        projected=outcomes(np.array([[round(t['projectedScore'],1) for t in teams]]))[0]
+    except (KeyError,TypeError,ValueError,IndexError):
+        return
+    snapshot['liveSeedWatch']={t['id']:dict(current=int(current[i]),projected=int(projected[i]),
+        probabilities=(np.bincount(simulated[:,i],minlength=17)[1:]/len(simulated)).tolist()) for i,t in enumerate(teams)}
+
+
 def add_probabilities(snapshot,model,draws=20000,include_bonus=True,postseason_context=None):
     samples,seed=attach_h2h_probabilities(snapshot["teams"],model,draws)
+    attach_seed_watch(snapshot,samples)
     if snapshot.get('week') in (14, 16):
         try:
             attach_postseason_probabilities(snapshot["teams"], samples, snapshot['league'],
