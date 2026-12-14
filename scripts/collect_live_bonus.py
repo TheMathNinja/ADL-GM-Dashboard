@@ -444,7 +444,24 @@ def usable_forecast(snapshot):
     return scheduled
 
 
+def ensure_live_seed_watch(snapshot, model=None):
+    if not 13 <= snapshot.get('week', 0) <= 17 or snapshot.get('liveSeedWatch'):
+        return
+    from live_win_probability import attach_h2h_probabilities, attach_seed_watch, load_model
+    seed_teams = [dict(team) for team in snapshot['teams']]
+    model = model if model is not None else load_model(snapshot['league'])
+    samples, _ = attach_h2h_probabilities(seed_teams, model)
+    attach_seed_watch(snapshot, samples)
+    if not snapshot.get('liveSeedWatch'):
+        raise ValueError('Seed Watch requires a complete conference seed field')
+
+
 def publish(repo,token,snapshot):
+    if snapshot.get('bonusSnapshot', {}).get('week') == 12 and usable_forecast(snapshot):
+        try:
+            ensure_live_seed_watch(snapshot)
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            print('Seed Watch forecast unavailable:', type(error).__name__, flush=True)
     # Latest display and immutable calibration evidence advance in one commit.
     try:head=github(repo+'/git/ref/heads/'+BRANCH,token)['object']['sha']
     except urllib.error.HTTPError as e:
@@ -505,18 +522,13 @@ def scheduled_forecast(collector, root):
                 or version != expected or not dt.timedelta(0) <= age <= dt.timedelta(seconds=60)
                 or not usable_forecast(snapshot)):
             raise ValueError('Incomplete, stale, or mismatched Vercel forecast')
-        from live_win_probability import add_probabilities, attach_completed_bonus, attach_seed_watch, attach_h2h_probabilities, load_model
+        from live_win_probability import add_probabilities, attach_completed_bonus, load_model
         model = load_model(league)
         if snapshot['liveProbabilityModel'].get('parameters') != model:
             raise ValueError('Vercel model differs from the official model')
         if week > 12:
             attach_completed_bonus(snapshot)
-            if week <= 17 and not snapshot.get('liveSeedWatch'):
-                seed_teams = [dict(team) for team in snapshot['teams']]
-                samples, _ = attach_h2h_probabilities(seed_teams, model)
-                attach_seed_watch(snapshot, samples)
-                if not snapshot.get('liveSeedWatch'):
-                    raise ValueError('Seed Watch requires a complete conference seed field')
+            ensure_live_seed_watch(snapshot, model)
         else:
             # Bonus/Playoff trajectories are built from the official local model artifacts.
             odds = {team['id']: team['liveMatchups'] for team in snapshot['teams']}
