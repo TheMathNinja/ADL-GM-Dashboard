@@ -54,7 +54,7 @@ def publish_office_session(cookie, issued_at, get_export):
         request=urllib.request.Request(OFFICE_SITE+'/api/internal/mfl-session',
             data=json.dumps(payload).encode(),headers={
                 'Content-Type':'application/json','Authorization':'Bearer '+renewal_key,
-                'OAI-Sites-Authorization':'Bearer '+site_token,
+                'User-Agent': 'CHI-Team-Tools/2.0', 'OAI-Sites-Authorization':'Bearer '+site_token,
             },method='POST')
         response=json.loads(read_with_retry(opener.open,request,30,'Private League Office renewal'))
         if response.get('ok') is not True or not isinstance(response.get('expiresAt'),int):
@@ -174,7 +174,7 @@ def run():
         session=dict(uid=cookie,seq=sequence or '',createdAt=now.isoformat(),expiresAt=(now+datetime.timedelta(hours=6)).isoformat())
         snapshot=dict(league=league,trades=trades,roster=roster,syncedAt=now.isoformat(),session=session)
         # A separate opener prevents MFL cookies from accompanying the Site upload.
-        req=urllib.request.Request(SITE+'/api/trade-sync',data=json.dumps(snapshot,allow_nan=False).encode(),headers={'Content-Type':'application/json','OAI-Sites-Authorization':'Bearer '+token},method='POST')
+        req=urllib.request.Request(SITE+'/api/trade-sync',data=json.dumps(snapshot,allow_nan=False).encode(),headers={'Content-Type':'application/json','User-Agent': 'CHI-Team-Tools/2.0', 'OAI-Sites-Authorization':'Bearer '+token},method='POST')
         result=json.loads(read_with_retry(urllib.request.urlopen,req,45,league+' private trade publication'))
         if not result.get('ok'):raise RuntimeError('Private Site rejected snapshot')
         print(league+': private CHI trade snapshot updated.')
