@@ -186,17 +186,9 @@ def attach_seed_watch(snapshot,samples):
             if [t['seed'] for t in field]!=list(range(1,17)):
                 raise ValueError('Incomplete conference seed field')
             indices=[club(t) for t in field]
-            group=np.broadcast_to([0]*7+[2]*9,(len(scores),16)).copy()
-            if week>=14:
-                games=[g for g in bracket['games'] if g['week']==14 and g['conference']==conf and g['title']=='Wild Card Round']
-                if len(games)!=3:
-                    raise ValueError('Incomplete Wild Card matchups')
-                for game in games:
-                    a,b=sorted(game['teams'],key=lambda t:t['seed'])
-                    leg=scores if week==14 else past[13:14]
-                    a_wins=np.rint((leg[:,club(a)]+a['bankedPoints'])*10)>=np.rint((leg[:,club(b)]+b['bankedPoints'])*10)
-                    group[:,indices.index(club(a))]=~a_wins
-                    group[:,indices.index(club(b))]=a_wins
+            # Initial qualification fixes the two branches. Series results
+            # determine matchups only and never affect All-Play seed order.
+            group=np.broadcast_to([0]*7+[1]*9,(len(scores),16))
             order=np.lexsort((np.broadcast_to(np.arange(16),group.shape),-total_pf[:,indices],-total_ap[:,indices],group),axis=1)
             np.put_along_axis(result,np.asarray(indices)[order],np.broadcast_to(np.arange(1,17),group.shape),axis=1)
         return result
@@ -207,6 +199,7 @@ def attach_seed_watch(snapshot,samples):
         projected=outcomes(np.array([[round(t['projectedScore'],1) for t in teams]]))[0]
     except (KeyError,TypeError,ValueError,IndexError):
         return
+    snapshot['liveSeedWatchBasis']='all-play-within-branch'
     snapshot['liveSeedWatch']={t['id']:dict(current=int(current[i]),projected=int(projected[i]),
         probabilities=(np.bincount(simulated[:,i],minlength=17)[1:]/len(simulated)).tolist()) for i,t in enumerate(teams)}
 

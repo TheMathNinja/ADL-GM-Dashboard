@@ -445,8 +445,10 @@ def usable_forecast(snapshot):
 
 
 def ensure_live_seed_watch(snapshot, model=None):
-    if not 13 <= snapshot.get('week', 0) <= 17 or snapshot.get('liveSeedWatch'):
+    if not 13 <= snapshot.get('week', 0) <= 17 or (snapshot.get('liveSeedWatch') and snapshot.get('liveSeedWatchBasis') == 'all-play-within-branch'):
         return
+    snapshot.pop('liveSeedWatch', None)
+    snapshot.pop('liveSeedWatchBasis', None)
     from live_win_probability import attach_h2h_probabilities, attach_seed_watch, load_model
     seed_teams = [dict(team) for team in snapshot['teams']]
     model = model if model is not None else load_model(snapshot['league'])
@@ -493,7 +495,7 @@ def publish(repo,token,snapshot):
         if usable_forecast(snapshot):
             entries.append({**entries[0], 'path': 'gameday.json'})
         if snapshot.get('liveSeedWatch'):
-            saved = {key: snapshot[key] for key in ('league','season','week','fetchedAt','liveSeedWatch')}
+            saved = {key: snapshot[key] for key in ('league','season','week','fetchedAt','liveSeedWatch','liveSeedWatchBasis')}
             entries.append(dict(path='seed-watch.json',mode='100644',type='blob',
                                 content=json.dumps(saved,separators=(',',':'),allow_nan=False)))
         tree=github(repo+'/git/trees',token,'POST',dict(base_tree=parent['tree']['sha'],tree=entries))
