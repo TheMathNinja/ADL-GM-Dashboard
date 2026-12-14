@@ -353,6 +353,12 @@
  function leave(){hideLiveAp();closeLineup();document.querySelector('.gm-outlook-nav').hidden=false;document.querySelector('.gm-method').hidden=false;$('download').hidden=false;$('race-view').hidden=false;container.hidden=true}
  function panelMarkup(panel){
   const snapshot=bonusView(window.BonusLiveWatch.getSnapshot());
+  const liveTable=$('live-'+panel+'-head').closest('table');
+  if(liveTable.classList.contains('gm-seed-table')){
+   liveTable.classList.remove('gm-seed-table');
+   liveTable.setAttribute('aria-label','Live standings');
+   liveTable.querySelector('colgroup').innerHTML='<col><col><col><col><col><col>';
+  }
   const isSeason=panel==='season',s=standings(snapshot,isSeason,view==='projected'),label=isSeason?'Reg Season':'Q'+Math.ceil(snapshot.week/3),cfg=sorts[panel],names=Object.fromEntries(DATA.weeks[DATA.through_week].map(t=>[t.id,t]));
   $('live-'+panel+'-title').textContent=isSeason?'Reg Season '+(view==='projected'?'Projected':'Current')+' Standings':label+' '+(view==='projected'?'Projected':'Current')+' Standings';
   $('live-'+panel+'-summary').innerHTML=`<span>${Number(s.start)===Number(s.week)?`Week ${s.start} only`:`Weeks ${s.start}–${s.week}`} · ${liveWeekLabel(snapshot,DATA,view==='projected')}</span><span class="gm-outcome-win">Win Cutoff <strong>${nf.format(s.winCutoff)}</strong> APW</span><span class="gm-outcome-tie">Tie Cutoff <strong>${nf.format(s.tieCutoff)}</strong> APW</span>`;
@@ -654,29 +660,33 @@ function teamStatRows(team,week){
  const announce=()=>document.dispatchEvent(new CustomEvent('bonus-live-update'));
  function seedWatch(s){return s?.week>12&&s.bonusSnapshot?.week===12&&Number(s.officialCorrectionWeek)>=12;}
  function seedPanel(){
-  const s=standings(snapshot,true,view==='projected'),cfg=sorts.season;
+  const projected=view==='projected',s=standings(snapshot,true,projected),cfg=sorts.season;
   const names=Object.fromEntries(DATA.weeks[DATA.through_week].map(t=>[t.id,t]));
-  const columns=[['rank','Seed'],['name','Team'],['ap','All-Play Record'],['points',view==='projected'?'Proj. Points':'Points']];
+  const seedData=snapshot.liveSeedWatch||{};
+  const columns=[['rank','Seed'],['name','Team'],['ap','All-Play Record'],['points',projected?'Proj. Points':'Points']];
   if(!columns.some(([key])=>key===cfg.key)){cfg.key='rank';cfg.dir=1;}
-  const rank=t=>snapshot.liveSeedWatch?.[t.id]?.[view];
-  const name=t=>names[t.id]?.name||t.id;
+  const rank=t=>seedData[t.id]?.[view];
+  const name=t=>names[t.id]?.name||t.name||t.id;
   const value=t=>cfg.key==='rank'?rank(t)??99:cfg.key==='name'?name(t):t[cfg.key];
-  const rows=s.rows.filter(t=>name(t).toLowerCase().includes($('search').value.toLowerCase())).sort((a,b)=>{
+  const rows=s.rows.filter(t=>name(t).toLowerCase().includes($('search').value.trim().toLowerCase())).sort((a,b)=>{
    const x=value(a),y=value(b);
    return cfg.dir*(typeof x==='string'?x.localeCompare(y):x-y)||a.rank-b.rank;
   });
   const table=$('live-season-head').closest('table');
+  table.classList.add('gm-seed-table');
   table.setAttribute('aria-label','Live playoff seed standings');
-  table.querySelector('colgroup').innerHTML='<col style="width:8%"><col style="width:28%"><col style="width:16%"><col style="width:14%"><col style="width:34%">';
-  $('live-season-title').textContent=view==='projected'?'Projected Standings':'Current Standings';
+  table.querySelector('colgroup').innerHTML='<col><col><col><col><col>';
+  $('live-season-title').textContent=projected?'Projected Standings':'Current Standings';
   $('live-season-summary').textContent='Weeks 1–'+snapshot.week;
   $('live-season-conference').innerHTML='';
-  $('live-season-head').innerHTML='<tr>'+columns.map(([key,label])=>'<th><button type="button" class="gm-sort-heading" data-live-panel="season" data-live-sort="'+key+'">'+label+' '+(cfg.key===key?(cfg.dir===1?'↑':'↓'):'↕')+'</button></th>').join('')+'<th>Seed Probabilities</th></tr>';
+  $('live-season-head').innerHTML='<tr>'+columns.map(([key,label])=>'<th scope="col" aria-sort="'+(cfg.key===key?(cfg.dir===1?'ascending':'descending'):'none')+'"><button type="button" class="gm-sort-heading" data-live-panel="season" data-live-sort="'+key+'">'+label+' '+(cfg.key===key?(cfg.dir===1?'↑':'↓'):'↕')+'</button></th>').join('')+'<th scope="col">Seed Probabilities</th></tr>';
   $('live-season-portrait-sort').replaceChildren(...columns.map(([key,label])=>new Option('Sort: '+label,key,key===cfg.key,key===cfg.key)));
+  const formatChance=p=>p===1?'100%':p<.001?'<0.1%':p>.999?'>99.9%':(100*p).toFixed(1).replace(/\.0$/,'')+'%';
   $('live-season-rows').innerHTML=rows.map(t=>{
-   const info=names[t.id]||{},conf=CONFERENCES[t.id],seeds=snapshot.liveSeedWatch?.[t.id]?.probabilities;
-   const odds=seeds?.flatMap((p,i)=>p>=.0005?['#'+(i+1)+' '+(100*p).toFixed(1).replace(/\.0$/,'')+'%']:[]).join(' · ')||'—';
-   return '<tr class="gm-live-row" data-conference="'+escape(conf)+'"><td data-label="Seed">'+(rank(t)??'—')+'</td><td data-label="Team">'+(info.logo?'<img src="'+escape(info.logo)+'" alt="" width="24" height="24"> ':'')+escape(name(t))+' <small>'+escape(conf)+'</small></td><td data-label="All-Play Record">'+t.w+'-'+t.l+'-'+t.t+'</td><td data-label="Points">'+nf.format(t.points)+'</td><td data-label="Seed Probabilities">'+odds+'</td></tr>';
+   const info=names[t.id]||{...t,name:name(t)},conf=CONFERENCES[t.id],seeds=seedData[t.id]?.probabilities;
+   const odds=Array.isArray(seeds)?seeds.flatMap((p,i)=>p>0?[`<span class="gm-seed-chance"><span>#${i+1}</span> <strong>${escape(formatChance(p))}</strong></span>`]:[]).join(''):'';
+   const seed=rank(t);
+   return `<tr class="gm-conference-row ${escape(String(conf||'').toLowerCase())}" data-live-team="${escape(t.id)}"><td><strong class="gm-live-primary">${Number.isInteger(seed)?'#'+seed:'—'}</strong></td><td>${conf?team(info):escape(name(t))}</td><td data-label="All-Play"><strong class="gm-live-primary">${t.w}-${t.l}${t.t?'-'+t.t:''}</strong><div class="gm-live-small">W${s.week}: ${nf.format(t.weekly.ap)} APW</div></td><td data-label="${projected?'Proj. Points':'Points'}"><strong class="gm-live-primary">${nf.format(t.points)}</strong><div class="gm-live-small">W${s.week}: ${Number(t.score).toFixed(1)}</div></td><td data-label="Seed odds"><div class="gm-seed-chances">${odds||'—'}</div></td></tr>`;
   }).join('');
  }
  function draw(){hideLiveAp();

@@ -505,12 +505,18 @@ def scheduled_forecast(collector, root):
                 or version != expected or not dt.timedelta(0) <= age <= dt.timedelta(seconds=60)
                 or not usable_forecast(snapshot)):
             raise ValueError('Incomplete, stale, or mismatched Vercel forecast')
-        from live_win_probability import add_probabilities, attach_completed_bonus, load_model
+        from live_win_probability import add_probabilities, attach_completed_bonus, attach_seed_watch, attach_h2h_probabilities, load_model
         model = load_model(league)
         if snapshot['liveProbabilityModel'].get('parameters') != model:
             raise ValueError('Vercel model differs from the official model')
         if week > 12:
             attach_completed_bonus(snapshot)
+            if week <= 17 and not snapshot.get('liveSeedWatch'):
+                seed_teams = [dict(team) for team in snapshot['teams']]
+                samples, _ = attach_h2h_probabilities(seed_teams, model)
+                attach_seed_watch(snapshot, samples)
+                if not snapshot.get('liveSeedWatch'):
+                    raise ValueError('Seed Watch requires a complete conference seed field')
         else:
             # Bonus/Playoff trajectories are built from the official local model artifacts.
             odds = {team['id']: team['liveMatchups'] for team in snapshot['teams']}
