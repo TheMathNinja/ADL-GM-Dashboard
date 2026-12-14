@@ -417,6 +417,33 @@ def archive_record(snapshot):
     path=f"archive/{snapshot['season']}/week-{snapshot['week']:02d}/{stamp:%Y-%m-%d}/{stamp:%H%M%S.%f}Z-{digest[:12]}.json.gz"
     return path,gzip.compress(raw,mtime=0),raw
 
+def usable_forecast(snapshot):
+    """A complete matchup map may be empty only for a postseason bye."""
+    teams = snapshot.get('teams') or []
+    if (snapshot.get('forecastsPending') or snapshot.get('liveProbabilityUnavailable')
+            or not snapshot.get('liveProbabilityModel') or len(teams) != 32
+            or not all(isinstance(t, dict) for t in teams)
+            or {t.get('id') for t in teams} != IDS):
+        return False
+    scheduled = False
+    for team in teams:
+        score = team.get('projectedScore')
+        opponents = team.get('opponentIds')
+        odds = team.get('liveMatchups')
+        if (type(score) not in (int, float) or not math.isfinite(score)
+                or not isinstance(opponents, list) or not isinstance(odds, dict)
+                or not all(isinstance(o, str) and o in IDS and o != team['id'] for o in opponents)
+                or set(odds) != set(opponents) or (not odds and snapshot['week'] <= 12)):
+            return False
+        for row in odds.values():
+            if not isinstance(row, dict) or not all(
+                    type(row.get(k)) in (int, float) and 0 <= row[k] <= 1
+                    for k in ('win', 'tie', 'loss')):
+                return False
+            scheduled = True
+    return scheduled
+
+
 def publish(repo,token,snapshot):
     # Latest display and immutable calibration evidence advance in one commit.
     try:head=github(repo+'/git/ref/heads/'+BRANCH,token)['object']['sha']
@@ -433,16 +460,20 @@ def publish(repo,token,snapshot):
             if error.code!=404:raise
             current=None
         if not snapshot_advances(current,snapshot):
-            print('A newer live week/snapshot is already published; retaining it.',flush=True)
+            # A concurrent score refresh can win the minute without changing
+            # the official inputs. Skip this write but keep collecting.
+            if (not current.get('complete') and
+                    all(current.get(k, default) == snapshot.get(k, default) for k, default in
+                        [('season', None), ('week', None), ('officialCorrectionWeek', 0),
+                         ('officialCorrectionAt', '')])):
+                print('Newer scrape already published. Retaining active Watch.', flush=True)
+                return None
             return False
         parent=github(repo+'/git/commits/'+head,token)
         marker={key:snapshot[key] for key in ('league','season','week','fetchedAt')};marker['complete']=snapshot.get('complete',False)
         marker.update(officialCorrectionWeek=snapshot.get('officialCorrectionWeek',0),officialCorrectionAt=snapshot.get('officialCorrectionAt',''))
         entries=[dict(path='live.json',mode='100644',type='blob',content=json.dumps(snapshot,separators=(',',':'),allow_nan=False)),dict(path=path,mode='100644',type='blob',sha=blob['sha']),dict(path='watch-state.json',mode='100644',type='blob',content=json.dumps(marker))]
-        if (not snapshot.get('liveProbabilityUnavailable') and not snapshot.get('forecastsPending')
-                and snapshot.get('liveProbabilityModel') and len(snapshot.get('teams', [])) == 32
-                and all(isinstance(t.get('projectedScore'), (int, float)) and math.isfinite(t['projectedScore'])
-                        for t in snapshot['teams'])):
+        if usable_forecast(snapshot):
             entries.append({**entries[0], 'path': 'gameday.json'})
         tree=github(repo+'/git/trees',token,'POST',dict(base_tree=parent['tree']['sha'],tree=entries))
         commit=github(repo+'/git/commits',token,'POST',dict(message='Archive live probabilities and refresh live standings',tree=tree['sha'],parents=[head]))
@@ -472,8 +503,7 @@ def scheduled_forecast(collector, root):
         expected = dt.datetime.fromisoformat(manifest['generatedAt'])
         if ((snapshot['league'], snapshot['season'], snapshot['week']) != (league, collector.season, week)
                 or version != expected or not dt.timedelta(0) <= age <= dt.timedelta(seconds=60)
-                or len({team['id'] for team in snapshot['teams']}) != 32
-                or snapshot.get('liveProbabilityUnavailable') or not snapshot.get('liveProbabilityModel')):
+                or not usable_forecast(snapshot)):
             raise ValueError('Incomplete, stale, or mismatched Vercel forecast')
         from live_win_probability import add_probabilities, attach_completed_bonus, load_model
         model = load_model(league)
@@ -517,10 +547,14 @@ def main():
                     data.update(officialCorrectionWeek=receipt.get('week',0),officialCorrectionAt=receipt.get('completed_at',''))
                 if a.dry_run:
                     print(json.dumps(dict(dry_run=True,league=a.league,week=data['week'],sourceWeek=data['sourceWeek'],teams=len(data['teams']),completedWeeks=[w['week'] for w in data['completed']],minimumWeek=minimum,liveProbabilityUnavailable=data.get('liveProbabilityUnavailable',False),liveBonusProbabilityUnavailable=data.get('liveBonusProbabilityUnavailable',False))));return
-                if not publish(os.environ['GITHUB_REPOSITORY'],os.environ['GH_TOKEN'],data):
-                    print('Yielding outdated worker; the next worker will check out current official data.',flush=True);return
-                print('Updated',a.league,'Week',data['week'],data['fetchedAt'],flush=True)
-                if data['complete']:return
+                published = publish(os.environ['GITHUB_REPOSITORY'], os.environ['GH_TOKEN'], data)
+                if published is False:
+                    print('Yielding outdated worker; the next worker will check out current official data.', flush=True)
+                    return
+                if published:
+                    print('Updated', a.league, 'Week', data['week'], data['fetchedAt'], flush=True)
+                    if data['complete']:
+                        return
             except Exception as error:
                 print('Live refresh failed; retaining last valid snapshot:',type(error).__name__,flush=True)
                 if a.once:

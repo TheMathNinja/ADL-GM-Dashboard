@@ -164,6 +164,39 @@ class RolloverTests(unittest.TestCase):
         self.assertFalse(c.snapshot_advances(dict(old,complete=True),old))
         self.assertTrue(c.snapshot_advances(old,dict(old,season=2027,week=1)))
 
+    def test_refresh_race_keeps_same_week_worker_but_yields_to_corrections(self):
+        snapshot = dict(league='ADL', season=2026, week=14, fetchedAt='2026-12-14T01:26:00Z',
+                        officialCorrectionWeek=13, officialCorrectionAt='2026-12-10T09:00:00Z')
+        current = dict(snapshot, fetchedAt='2026-12-14T01:26:30Z')
+        def api(path, token, method='GET', data=None):
+            if '/git/ref/' in path:
+                return {'object': {'sha': 'head'}}
+            if '/git/blobs' in path:
+                return {'sha': 'blob'}
+            if '/contents/watch-state.json' in path:
+                return {'content': base64.b64encode(json.dumps(current).encode()).decode()}
+            self.fail('A stale worker must never advance the branch')
+        with patch.object(c, 'github', side_effect=api):
+            self.assertIsNone(c.publish('fixture', 'token', snapshot))
+            current['officialCorrectionAt'] = '2026-12-14T01:25:00Z'
+            self.assertIs(c.publish('fixture', 'token', snapshot), False)
+
+    def test_incomplete_odds_never_replace_gameday(self):
+        teams = [dict(id=f'{i:04}', projectedScore=10, opponentIds=[], liveMatchups={}) for i in range(1, 33)]
+        snapshot = dict(week=14, liveProbabilityModel={'id': 'fixture'}, teams=teams)
+        self.assertFalse(c.usable_forecast(snapshot))
+        for team, other in zip(teams, reversed(teams)):
+            team.update(opponentIds=[other['id']], liveMatchups={other['id']: dict(win=.5, loss=.5, tie=0)})
+        self.assertTrue(c.usable_forecast(snapshot))
+        teams[0]['liveMatchups'] = {}
+        self.assertFalse(c.usable_forecast(snapshot))
+        teams[0]['opponentIds'] = []
+        self.assertTrue(c.usable_forecast(snapshot))
+        self.assertFalse(c.usable_forecast(dict(snapshot, week=12)))
+        self.assertFalse(c.usable_forecast(dict(snapshot, forecastsPending=True)))
+        teams[1]['projectedScore'] = float('nan')
+        self.assertFalse(c.usable_forecast(snapshot))
+
     def test_branch_guard_prevents_a_late_worker_overwriting_rollover(self):
         old=dict(league='ADL',season=2026,week=8,fetchedAt='2026-10-29T14:00:00Z')
         calls=[]
