@@ -16,6 +16,15 @@
 #bonus-design .gm-live-standings.gm-seed-table col:nth-child(3){width:14%!important}
 #bonus-design .gm-live-standings.gm-seed-table col:nth-child(4){width:12%!important}
 #bonus-design .gm-live-standings.gm-seed-table col:nth-child(5){width:37%!important}
+@media (min-width:651px), (orientation:landscape){
+ #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-seed-table col:nth-child(2){width:34%!important}
+ #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-seed-table col:nth-child(5){width:33%!important}
+ #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-seed-table :is(th,td):nth-child(2){padding-right:7px}
+ #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-seed-table td:nth-child(2) .gm-team{
+   box-sizing:border-box;max-width:100%;padding-right:0;white-space:normal
+ }
+ #bonus-design[aria-label$="Bonus Games"] .gm-live-panel .gm-seed-table :is(th,td):nth-child(5){padding-right:3px}
+}
 #bonus-design .gm-seed-chances{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;align-items:start;font-variant-numeric:tabular-nums}
 #bonus-design .gm-seed-chance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:2px 3px;align-items:baseline}
 #bonus-design .gm-seed-chance{display:block;text-align:left;white-space:nowrap;line-height:1.25;font-size:clamp(9px,1vw,11px)}
