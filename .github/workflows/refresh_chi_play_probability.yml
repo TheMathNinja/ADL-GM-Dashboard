@@ -1,0 +1,28 @@
+name: Refresh CHI play probabilities
+on:
+  schedule:
+    - cron: '0 7,19 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chi-play-probability-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Refresh the private snapshot
+        env:
+          CHI_SITE_SERVICE_TOKEN: ${{ secrets.CHI_SITE_SERVICE_TOKEN }}
+        run: |
+          for attempt in 1 2; do
+            if python3 scripts/refresh_chi_play_probability.py; then exit 0; fi
+            if [ "$attempt" = 1 ]; then sleep 5; fi
+          done
+          exit 1
