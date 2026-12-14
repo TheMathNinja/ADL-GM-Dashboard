@@ -701,7 +701,12 @@ function teamStatRows(team,week){
    const info=names[t.id]||{...t,name:name(t)},conf=CONFERENCES[t.id],seeds=seedData[t.id]?.probabilities;
    const seed=rank(t),group=bracketGroup(t);
    const boundary=index>0&&group===1&&bracketGroup(rows[index-1])===0;
-   const odds=Array.isArray(seeds)?seeds.flatMap((p,i)=>p>0&&(group===2||(i<7)===(group===0))?[`<span class="gm-seed-chance"><span>#${i+1}</span> <strong>${escape(formatChance(p))}</strong></span>`]:[]).join(''):'';
+   const eligible=Array.isArray(seeds)?seeds.flatMap((p,i)=>p>0&&(group===2||(i<7)===(group===0))?[{seed:i+1,p}]:[]):[];
+   const shown=eligible.length>4?[...eligible].sort((a,b)=>b.p-a.p||a.seed-b.seed).slice(0,4).sort((a,b)=>a.seed-b.seed):eligible;
+   const chance=({seed,p})=>`<span class="gm-seed-chance"><span>#${seed}:</span> <strong>${escape(formatChance(p))}</strong></span>`;
+   const more=eligible.filter(item=>!shown.includes(item));
+   const details=more.length?`<details class="gm-seed-more"><summary aria-label="Show ${more.length} more seed probabilities">+${more.length}</summary><div class="gm-seed-chance-grid" style="--seed-more-rows:${Math.ceil(more.length/2)}">${more.map(chance).join('')}</div></details>`:'';
+   const odds=shown.length?`<div class="gm-seed-chance-grid">${shown.map(chance).join('')}</div>${details}`:'—';
    return `<tr class="gm-conference-row ${escape(String(conf||'').toLowerCase())}${boundary?' gm-seed-boundary':''}" data-live-team="${escape(t.id)}"><td><strong class="gm-live-primary">${Number.isInteger(seed)?'#'+seed:'—'}</strong></td><td>${conf?liveTeam(info,panel):escape(name(t))}</td><td data-label="All-Play"><button type="button" class="gm-metric gm-live-primary" data-live-ap="${escape(t.id)}" data-live-ap-panel="${panel}" aria-describedby="bonus-live-ap-popup" aria-expanded="false" style="font:inherit;font-weight:700;color:inherit;border:0;background:none;padding:0;cursor:pointer;width:100%">${t.w}-${t.l}${t.t?'-'+t.t:''}</button><div class="gm-live-small">W${s.week}: ${nf.format(t.weekly.ap)} APW</div></td><td data-label="${projected?'Proj. Points':'Points'}"><strong class="gm-live-primary">${nf.format(t.points)}</strong><div class="gm-live-small">W${s.week}: ${Number(t.score).toFixed(1)}</div></td><td data-label="${snapshot.week<17?'W'+(snapshot.week+1)+' Seed Odds':'Final Seed Odds'}"><div class="gm-seed-chances">${odds||'—'}</div></td></tr>`;
   }).join('');
  }
