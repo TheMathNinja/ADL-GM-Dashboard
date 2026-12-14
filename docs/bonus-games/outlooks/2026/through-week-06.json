@@ -405,7 +405,7 @@
       "bonus": "2-0-0",
       "allplay": "126-60-0",
       "ppg": 219.63333333333333,
-      "potential": 277.04999999999995,
+      "potential": 279.40000000000003,
       "expected_bonus": 4.6662083333333335,
       "events": [
         {
@@ -435,7 +435,7 @@
           "ap_games": 93,
           "rank": 15,
           "points": 607.3,
-          "potential_points": 754.6999999999999,
+          "potential_points": 768.8,
           "p_loss": 0.0,
           "p_tie": 0.0,
           "p_win": 1.0,
@@ -486,7 +486,7 @@
           "ap_games": 186,
           "rank": 6,
           "points": 1317.8,
-          "potential_points": 1662.2999999999997,
+          "potential_points": 1676.4,
           "p_loss": 0.00275,
           "p_tie": 0.00575,
           "p_win": 0.9915,
@@ -1593,7 +1593,7 @@
       "bonus": "1-1-0",
       "allplay": "128-58-0",
       "ppg": 227.98333333333332,
-      "potential": 304.43333333333334,
+      "potential": 304.4333333333333,
       "expected_bonus": 3.737791666666667,
       "events": [
         {
@@ -1606,7 +1606,7 @@
           "ap_games": 93,
           "rank": 18,
           "points": 607.8000000000001,
-          "potential_points": 858.9,
+          "potential_points": 858.8999999999999,
           "p_loss": 1.0,
           "p_tie": 0.0,
           "p_win": 0.0,
@@ -1674,7 +1674,7 @@
           "ap_games": 186,
           "rank": 5,
           "points": 1367.8999999999999,
-          "potential_points": 1826.6,
+          "potential_points": 1826.5999999999997,
           "p_loss": 0.0015833333333333333,
           "p_tie": 0.0035833333333333333,
           "p_win": 0.9948333333333333,
@@ -2781,7 +2781,7 @@
       "bonus": "1-0-1",
       "allplay": "117-68-1",
       "ppg": 211.29999999999998,
-      "potential": 249.25,
+      "potential": 249.4,
       "expected_bonus": 3.228791666666667,
       "events": [
         {
@@ -2811,7 +2811,7 @@
           "ap_games": 93,
           "rank": 5,
           "points": 681.8,
-          "potential_points": 798.5999999999999,
+          "potential_points": 799.5,
           "p_loss": 0.0,
           "p_tie": 0.0,
           "p_win": 1.0,
@@ -2862,7 +2862,7 @@
           "ap_games": 186,
           "rank": 8,
           "points": 1267.8,
-          "potential_points": 1495.5,
+          "potential_points": 1496.4,
           "p_loss": 0.149,
           "p_tie": 0.09458333333333334,
           "p_win": 0.7564166666666666,
@@ -2880,7 +2880,7 @@
       "bonus": "0-2-0",
       "allplay": "62-124-0",
       "ppg": 175.95000000000002,
-      "potential": 248.54999999999998,
+      "potential": 251.3333333333333,
       "expected_bonus": 0.5519166666666666,
       "events": [
         {
@@ -2910,7 +2910,7 @@
           "ap_games": 93,
           "rank": 28,
           "points": 500.90000000000003,
-          "potential_points": 660.8,
+          "potential_points": 677.5,
           "p_loss": 1.0,
           "p_tie": 0.0,
           "p_win": 0.0,
@@ -2961,7 +2961,7 @@
           "ap_games": 186,
           "rank": 27,
           "points": 1055.7,
-          "potential_points": 1491.3,
+          "potential_points": 1507.9999999999998,
           "p_loss": 0.9665833333333333,
           "p_tie": 0.016916666666666667,
           "p_win": 0.0165,
@@ -3481,7 +3481,7 @@
       {
         "id": "0013",
         "points": 191.1,
-        "potential": 243.3,
+        "potential": 243.29999999999998,
         "record": "11-20-0",
         "ap": 11.0,
         "rank": 21,
@@ -3888,7 +3888,7 @@
       {
         "id": "0026",
         "points": 198.6,
-        "potential": 255.3,
+        "potential": 255.29999999999998,
         "record": "18-13-0",
         "ap": 18.0,
         "rank": 14,
@@ -4097,7 +4097,7 @@
       {
         "id": "0017",
         "points": 282.1,
-        "potential": 326.6,
+        "potential": 326.59999999999997,
         "record": "31-0-0",
         "ap": 31.0,
         "rank": 1,
@@ -4306,7 +4306,7 @@
       {
         "id": "0008",
         "points": 179.8,
-        "potential": 231.7,
+        "potential": 231.70000000000002,
         "record": "8-23-0",
         "ap": 8.0,
         "rank": 24,
@@ -4569,7 +4569,7 @@
       {
         "id": "0005",
         "points": 170.6,
-        "potential": 207.1,
+        "potential": 221.2,
         "record": "7-24-0",
         "ap": 7.0,
         "rank": 25,
@@ -4794,7 +4794,7 @@
       {
         "id": "0030",
         "points": 129.1,
-        "potential": 197.5,
+        "potential": 214.1,
         "record": "0-31-0",
         "ap": 0.0,
         "rank": 32,
@@ -5075,7 +5075,7 @@
       {
         "id": "0029",
         "points": 208.3,
-        "potential": 242.3,
+        "potential": 243.2,
         "record": "23-7-1",
         "ap": 23.5,
         "rank": 9,
@@ -5084,7 +5084,7 @@
       {
         "id": "0030",
         "points": 165.8,
-        "potential": 197.5,
+        "potential": 197.6,
         "record": "6-25-0",
         "ap": 6.0,
         "rank": 26,

@@ -8,6 +8,30 @@ import quarterly_bonus as shared
 from bonus_outlook_archive import DESCRIPTIONS,observed_weeks,merge_outlooks,preserve_playoff_pages
 from datetime import datetime,timezone
 
+def refresh_adl_potential(payload, ids, potential):
+    """Update observed 2026 scores without re-running any archived simulations."""
+    if (payload['league'], payload['season']) != ('ADL', 2026):
+        return
+    columns = {team: i for i, team in enumerate(ids)}
+    for key, teams in payload['weeks'].items():
+        week = int(key)
+        for number, observations in payload['observations'][key].items():
+            for obs in observations:
+                obs['potential'] = float(potential[int(number)-1, columns[obs['id']]])
+        for team in teams:
+            scores = potential[:week, columns[team['id']]]
+            team['potential'] = float(scores.mean())
+            for event in team['events']:
+                values = scores[event['start']-1:event['end']]
+                event['potential_points'] = float(values.sum())
+        for i, event in enumerate(teams[0]['events']):
+            if event['elapsed']:
+                rows = [team['events'][i] for team in teams]
+                ranked = sorted(rows, key=lambda r: (-r['ap'], -r['points'], -r['potential_points']))
+                for rank, row in enumerate(ranked, 1):
+                    row['rank'] = rank
+
+
 def build(league,root,out,N=shared.DEFAULT_SIMULATIONS):
     previous_path=out/'snapshots.json'
     previous=json.loads(previous_path.read_text(encoding='utf8')) if previous_path.exists() else None
@@ -103,6 +127,7 @@ def build(league,root,out,N=shared.DEFAULT_SIMULATIONS):
         print(league,'snapshot',w,flush=True)
     out.mkdir(parents=True,exist_ok=True)
     merge_outlooks(payload,previous)
+    refresh_adl_potential(payload, ids, p)
     preserve_playoff_pages(root,out,payload)
     (out/'snapshots.json').write_text(json.dumps(payload,indent=2,allow_nan=False),encoding='utf8')
     template=(Path(__file__).parent/'bonus_template.html').read_text(encoding='utf8')
