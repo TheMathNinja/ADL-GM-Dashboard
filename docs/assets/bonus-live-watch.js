@@ -314,22 +314,42 @@
   if(feed.status==='rejected'||contract.status==='rejected')note('NFL final lookup failed',data,'Retaining verified final records');
   return applyConfirmedNflFinals(data,contract.value?feed.value?.events||[]:[],contract.value,recorded.value||[]);
  }
+ async function readSeedForecast(data, recheck=false){
+  try{
+   const url='https://raw.githubusercontent.com/TheMathNinja/'+DATA.league+'-GM-Dashboard/live-bonus-watch/seed-watch.json?'+(recheck?'refresh='+Math.floor(Date.now()/4000):'minute='+Math.floor(Date.now()/60000));
+   const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(5000)});
+   if(!response.ok)return null;
+   const saved=await response.json();
+   if(saved.liveSeedWatchBasis!=='all-play-within-branch'||saved.league!==data.league||saved.season!==data.season||saved.week!==data.week||
+      !Number.isFinite(Date.parse(saved.fetchedAt))||Date.parse(saved.fetchedAt)>Date.parse(data.fetchedAt)||
+      !data.teams.every(t=>saved.liveSeedWatch?.[t.id]?.probabilities?.length===16))return null;
+   return saved;
+  }catch{return null}
+ }
+ function applySeedForecast(data,saved){
+  data.liveSeedWatch=saved.liveSeedWatch;
+  data.liveSeedWatchBasis=saved.liveSeedWatchBasis;
+  data.seedForecastAt=saved.fetchedAt===data.fetchedAt?null:saved.fetchedAt;
+ }
+ function followSeedForecast(data,remaining=5){
+  if(!remaining||!watchActive())return;
+  setTimeout(async()=>{
+   if(snapshot!==data||state.race!=='Live')return;
+   const saved=await readSeedForecast(data,true);
+   if(snapshot!==data||state.race!=='Live')return;
+   if(saved?.fetchedAt===data.fetchedAt){applySeedForecast(data,saved);draw();return}
+   followSeedForecast(data,remaining-1);
+  },4000);
+ }
  async function acceptSnapshot(data){
   if(gameday&&!completeGamedayForecast(data))throw Error('Incomplete forecast; keeping the last complete lineup and projections.');
   if(gameday&&snapshot?.week===data.week&&Date.parse(snapshot.fetchedAt)>Date.parse(data.fetchedAt))return;
   snapshot=await reconcileNflFinals(data);
   if(!gameday&&seedWatch(snapshot)&&(snapshot.liveSeedWatchBasis!=='all-play-within-branch'||!snapshot.liveSeedWatch)){
    snapshot={...snapshot,liveSeedWatch:null};
-   try{
-    const url='https://raw.githubusercontent.com/TheMathNinja/'+DATA.league+'-GM-Dashboard/live-bonus-watch/seed-watch.json?minute='+Math.floor(Date.now()/60000);
-    const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(5000)});
-    if(response.ok){
-     const saved=await response.json();
-     if(saved.liveSeedWatchBasis==='all-play-within-branch'&&saved.league===snapshot.league&&saved.season===snapshot.season&&saved.week===snapshot.week&&Number.isFinite(Date.parse(saved.fetchedAt))&&snapshot.teams.every(t=>saved.liveSeedWatch?.[t.id]?.probabilities?.length===16)){
-      snapshot={...snapshot,liveSeedWatch:saved.liveSeedWatch,seedForecastAt:saved.fetchedAt};
-     }
-    }
-   }catch{ /* Keep fresh standings while the next full forecast is pending. */ }
+   const saved=await readSeedForecast(snapshot);
+   if(saved)applySeedForecast(snapshot,saved);
+   if(!saved||saved.fetchedAt!==snapshot.fetchedAt)followSeedForecast(snapshot);
   }
   if(!gameday&&$('bonus-live-tab'))$('bonus-live-tab').textContent=seedWatch(snapshot)?'Live Playoff Seed Watch':'Live Bonus Game Watch';
   data=snapshot;
