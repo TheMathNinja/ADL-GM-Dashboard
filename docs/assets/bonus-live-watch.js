@@ -696,12 +696,12 @@ function teamStatRows(team,week){
   $('live-'+panel+'-conference').innerHTML='';
   $('live-'+panel+'-head').innerHTML='<tr>'+columns.map(([key,label])=>'<th scope="col" aria-sort="'+(cfg.key===key?(cfg.dir===1?'ascending':'descending'):'none')+'"><button type="button" class="gm-sort-heading" data-live-panel="'+panel+'" data-live-sort="'+key+'">'+label+' '+(cfg.key===key?(cfg.dir===1?'↑':'↓'):'↕')+'</button></th>').join('')+'<th scope="col">'+(snapshot.week<17?'W'+(snapshot.week+1):'Final')+' Seed Probabilities</th></tr>';
   $('live-'+panel+'-portrait-sort').replaceChildren(...columns.map(([key,label])=>new Option('Sort: '+label,key,key===cfg.key,key===cfg.key)));
-  const formatChance=p=>p===1?'100%':p<.001?'<0.1%':p>.999?'>99.9%':(100*p).toFixed(1).replace(/\.0$/,'')+'%';
+  const formatChance=p=>p===1?'100%':p>.999?'>99.9%':(100*p).toFixed(1).replace(/\.0$/,'')+'%';
   $('live-'+panel+'-rows').innerHTML=rows.map((t,index)=>{
    const info=names[t.id]||{...t,name:name(t)},conf=CONFERENCES[t.id],seeds=seedData[t.id]?.probabilities;
    const seed=rank(t),group=bracketGroup(t);
    const boundary=index>0&&group===1&&bracketGroup(rows[index-1])===0;
-   const eligible=Array.isArray(seeds)?seeds.flatMap((p,i)=>p>0&&(group===2||(i<7)===(group===0))?[{seed:i+1,p}]:[]):[];
+   const eligible=Array.isArray(seeds)?seeds.flatMap((p,i)=>p>=.001&&(group===2||(i<7)===(group===0))?[{seed:i+1,p}]:[]):[];
    const shown=eligible.length>4?[...eligible].sort((a,b)=>b.p-a.p||a.seed-b.seed).slice(0,4).sort((a,b)=>a.seed-b.seed):eligible;
    const chance=({seed,p})=>`<span class="gm-seed-chance"><span>#${seed}:</span> <strong>${escape(formatChance(p))}</strong></span>`;
    const more=eligible.filter(item=>!shown.includes(item));
