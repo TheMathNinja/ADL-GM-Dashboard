@@ -703,7 +703,7 @@ function teamStatRows(team,week){
    const seed=rank(t),group=bracketGroup(t);
    const boundary=index>0&&group===1&&bracketGroup(rows[index-1])===0;
    const eligible=Array.isArray(seeds)?seeds.flatMap((p,i)=>p>=.001&&(group===2||(i<7)===(group===0))?[{seed:i+1,p}]:[]):[];
-   const shown=eligible.length>4?[...eligible].sort((a,b)=>b.p-a.p||a.seed-b.seed).slice(0,4).sort((a,b)=>a.seed-b.seed):eligible;
+   const shown=eligible.length>6?[...eligible].sort((a,b)=>b.p-a.p||a.seed-b.seed).slice(0,6).sort((a,b)=>a.seed-b.seed):eligible;
    const chance=({seed,p})=>`<span class="gm-seed-chance"><strong>#${seed}:</strong> <span>${escape(formatChance(p))}</span></span>`;
    const more=eligible.filter(item=>!shown.includes(item));
    const details=more.length?`<details class="gm-seed-more"><summary aria-label="Show ${more.length} more seed probabilities">+${more.length}</summary><div class="gm-seed-chance-grid" style="--seed-more-rows:${Math.ceil(more.length/2)}">${more.map(chance).join('')}</div></details>`:'';
