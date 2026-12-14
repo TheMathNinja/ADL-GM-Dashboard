@@ -1,0 +1,417 @@
+season,week,franchise_id,franchise_name,potential_points,mfl_selected,correction
+2026,1,0013,Arizona Cardinals,243.29999999999998,243.29999999999998,0
+2026,1,0009,Atlanta Falcons,231.7,231.7,0
+2026,1,0021,Baltimore Ravens,336.6,336.6,0
+2026,1,0017,Buffalo Bills,277.9,277.9,0
+2026,1,0010,Carolina Panthers,292,292,0
+2026,1,0005,Chicago Bears,322.8,322.8,0
+2026,1,0022,Cincinnati Bengals,280.40000000000003,280.40000000000003,0
+2026,1,0023,Cleveland Browns,242.2,242.2,0
+2026,1,0001,Dallas Cowboys,289,289,0
+2026,1,0029,Denver Broncos,242.1,242.1,0
+2026,1,0006,Detroit Lions,205.3,205.3,0
+2026,1,0007,Green Bay Packers,286.40000000000003,286.40000000000003,0
+2026,1,0025,Houston Texans,237,237,0
+2026,1,0026,Indianapolis Colts,281.5,281.5,0
+2026,1,0027,Jacksonville Jaguars,257.1,257.1,0
+2026,1,0030,Kansas City Chiefs,301.8,301.8,0
+2026,1,0031,Las Vegas Raiders,288.7,288.7,0
+2026,1,0032,Los Angeles Chargers,225,225,0
+2026,1,0014,Los Angeles Rams,313.4,313.4,0
+2026,1,0018,Miami Dolphins,280.9,280.9,0
+2026,1,0008,Minnesota Vikings,223.5,223.5,0
+2026,1,0019,New England Patriots,269.7,269.7,0
+2026,1,0011,New Orleans Saints,239.8,239.8,0
+2026,1,0002,New York Giants,257,257,0
+2026,1,0020,New York Jets,198.2,198.2,0
+2026,1,0003,Philadelphia Eagles,282.90000000000003,282.90000000000003,0
+2026,1,0024,Pittsburgh Steelers,209.5,209.5,0
+2026,1,0015,San Francisco 49ers,262.5,262.5,0
+2026,1,0016,Seattle Seahawks,233.6,233.6,0
+2026,1,0012,Tampa Bay Buccaneers,253.5,253.5,0
+2026,1,0028,Tennessee Titans,235.7,235.7,0
+2026,1,0004,Washington Commanders,300.3,300.3,0
+2026,2,0013,Arizona Cardinals,273.3,273.3,0
+2026,2,0009,Atlanta Falcons,250.7,250.7,0
+2026,2,0021,Baltimore Ravens,289.3,289.3,0
+2026,2,0017,Buffalo Bills,254.4,254.4,0
+2026,2,0010,Carolina Panthers,280.2,280.2,0
+2026,2,0005,Chicago Bears,301.4,301.4,0
+2026,2,0022,Cincinnati Bengals,219.3,219.3,0
+2026,2,0023,Cleveland Browns,256,256,0
+2026,2,0001,Dallas Cowboys,249.4,249.4,0
+2026,2,0029,Denver Broncos,225.9,225.9,0
+2026,2,0006,Detroit Lions,241.8,241.8,0
+2026,2,0007,Green Bay Packers,297.2,297.2,0
+2026,2,0025,Houston Texans,289,289,0
+2026,2,0026,Indianapolis Colts,255.29999999999998,255.29999999999998,0
+2026,2,0027,Jacksonville Jaguars,250.4,250.4,0
+2026,2,0030,Kansas City Chiefs,282.7,282.7,0
+2026,2,0031,Las Vegas Raiders,291.1,291.1,0
+2026,2,0032,Los Angeles Chargers,227.4,227.4,0
+2026,2,0014,Los Angeles Rams,262,262,0
+2026,2,0018,Miami Dolphins,303.9,303.9,0
+2026,2,0008,Minnesota Vikings,270.8,270.8,0
+2026,2,0019,New England Patriots,217.2,217.2,0
+2026,2,0011,New Orleans Saints,220.3,220.3,0
+2026,2,0002,New York Giants,215.2,215.2,0
+2026,2,0020,New York Jets,301.8,301.8,0
+2026,2,0003,Philadelphia Eagles,266.9,266.9,0
+2026,2,0024,Pittsburgh Steelers,195.4,195.4,0
+2026,2,0015,San Francisco 49ers,297.2,297.2,0
+2026,2,0016,Seattle Seahawks,282.1,282.1,0
+2026,2,0012,Tampa Bay Buccaneers,153.2,153.2,0
+2026,2,0028,Tennessee Titans,202.4,202.4,0
+2026,2,0004,Washington Commanders,286.5,286.5,0
+2026,3,0013,Arizona Cardinals,288.1,288.1,0
+2026,3,0009,Atlanta Falcons,245.6,245.6,0
+2026,3,0021,Baltimore Ravens,285.5,285.5,0
+2026,3,0017,Buffalo Bills,326.59999999999997,326.59999999999997,0
+2026,3,0010,Carolina Panthers,247.2,247.2,0
+2026,3,0005,Chicago Bears,283.4,283.4,0
+2026,3,0022,Cincinnati Bengals,255.7,255.7,0
+2026,3,0023,Cleveland Browns,235.2,235.2,0
+2026,3,0001,Dallas Cowboys,212.1,212.1,0
+2026,3,0029,Denver Broncos,228.9,228.9,0
+2026,3,0006,Detroit Lions,340.7,340.7,0
+2026,3,0007,Green Bay Packers,244.9,244.9,0
+2026,3,0025,Houston Texans,290.3,290.3,0
+2026,3,0026,Indianapolis Colts,242,242,0
+2026,3,0027,Jacksonville Jaguars,254.1,254.1,0
+2026,3,0030,Kansas City Chiefs,246,246,0
+2026,3,0031,Las Vegas Raiders,288.5,288.5,0
+2026,3,0032,Los Angeles Chargers,280.1,280.1,0
+2026,3,0014,Los Angeles Rams,253.1,253.1,0
+2026,3,0018,Miami Dolphins,263.4,263.4,0
+2026,3,0008,Minnesota Vikings,251.5,251.5,0
+2026,3,0019,New England Patriots,284.5,284.5,0
+2026,3,0011,New Orleans Saints,274.7,274.7,0
+2026,3,0002,New York Giants,222.8,222.8,0
+2026,3,0020,New York Jets,251.5,251.5,0
+2026,3,0003,Philadelphia Eagles,288.4,288.4,0
+2026,3,0024,Pittsburgh Steelers,216.2,216.2,0
+2026,3,0015,San Francisco 49ers,270.2,270.2,0
+2026,3,0016,Seattle Seahawks,213.3,213.3,0
+2026,3,0012,Tampa Bay Buccaneers,266.6,266.6,0
+2026,3,0028,Tennessee Titans,223,223,0
+2026,3,0004,Washington Commanders,329.4,329.4,0
+2026,4,0013,Arizona Cardinals,282.5,282.5,0
+2026,4,0009,Atlanta Falcons,287.7,287.7,0
+2026,4,0021,Baltimore Ravens,251.2,251.2,0
+2026,4,0017,Buffalo Bills,320.9,320.9,0
+2026,4,0010,Carolina Panthers,233.5,233.5,0
+2026,4,0005,Chicago Bears,255.7,255.7,0
+2026,4,0022,Cincinnati Bengals,194.8,194.8,0
+2026,4,0023,Cleveland Browns,226.2,226.2,0
+2026,4,0001,Dallas Cowboys,262,262,0
+2026,4,0029,Denver Broncos,287.1,287.1,0
+2026,4,0006,Detroit Lions,263.4,263.4,0
+2026,4,0007,Green Bay Packers,275.3,275.3,0
+2026,4,0025,Houston Texans,233.3,233.3,0
+2026,4,0026,Indianapolis Colts,311.7,311.7,0
+2026,4,0027,Jacksonville Jaguars,285.9,285.9,0
+2026,4,0030,Kansas City Chiefs,265.8,265.8,0
+2026,4,0031,Las Vegas Raiders,290.9,290.9,0
+2026,4,0032,Los Angeles Chargers,280.3,280.3,0
+2026,4,0014,Los Angeles Rams,277.5,277.5,0
+2026,4,0018,Miami Dolphins,248.9,248.9,0
+2026,4,0008,Minnesota Vikings,231.70000000000002,231.70000000000002,0
+2026,4,0019,New England Patriots,233.7,233.7,0
+2026,4,0011,New Orleans Saints,318.9,318.9,0
+2026,4,0002,New York Giants,311.4,311.4,0
+2026,4,0020,New York Jets,286.6,286.6,0
+2026,4,0003,Philadelphia Eagles,277.9,277.9,0
+2026,4,0024,Pittsburgh Steelers,257.1,257.1,0
+2026,4,0015,San Francisco 49ers,213.3,213.3,0
+2026,4,0016,Seattle Seahawks,286.4,286.4,0
+2026,4,0012,Tampa Bay Buccaneers,291.1,291.1,0
+2026,4,0028,Tennessee Titans,304.1,304.1,0
+2026,4,0004,Washington Commanders,249.1,249.1,0
+2026,5,0013,Arizona Cardinals,236.4,236.4,0
+2026,5,0009,Atlanta Falcons,212.7,212.7,0
+2026,5,0021,Baltimore Ravens,266.8,262.2,4.6
+2026,5,0017,Buffalo Bills,381,381,0
+2026,5,0010,Carolina Panthers,362.6,362.6,0
+2026,5,0005,Chicago Bears,221.2,207.1,14.1
+2026,5,0022,Cincinnati Bengals,197.2,197.2,0
+2026,5,0023,Cleveland Browns,254.1,254.1,0
+2026,5,0001,Dallas Cowboys,242.3,242.3,0
+2026,5,0029,Denver Broncos,269.2,269.2,0
+2026,5,0006,Detroit Lions,233.5,233.5,0
+2026,5,0007,Green Bay Packers,223.4,223.4,0
+2026,5,0025,Houston Texans,218.9,218.9,0
+2026,5,0026,Indianapolis Colts,208.9,208.9,0
+2026,5,0027,Jacksonville Jaguars,286.8,286.8,0
+2026,5,0030,Kansas City Chiefs,214.1,197.5,16.6
+2026,5,0031,Las Vegas Raiders,313.7,313.7,0
+2026,5,0032,Los Angeles Chargers,211,211,0
+2026,5,0014,Los Angeles Rams,256,256,0
+2026,5,0018,Miami Dolphins,309.6,309.6,0
+2026,5,0008,Minnesota Vikings,270.3,267.4,2.9
+2026,5,0019,New England Patriots,289.7,289.7,0
+2026,5,0011,New Orleans Saints,261.7,261.7,0
+2026,5,0002,New York Giants,204.4,204.4,0
+2026,5,0020,New York Jets,217.5,217.5,0
+2026,5,0003,Philadelphia Eagles,320.9,320.9,0
+2026,5,0024,Pittsburgh Steelers,211.2,211.2,0
+2026,5,0015,San Francisco 49ers,281,281,0
+2026,5,0016,Seattle Seahawks,273.6,273.6,0
+2026,5,0012,Tampa Bay Buccaneers,231,231,0
+2026,5,0028,Tennessee Titans,276.8,276.8,0
+2026,5,0004,Washington Commanders,356.6,356.6,0
+2026,6,0013,Arizona Cardinals,224.6,224.6,0
+2026,6,0009,Atlanta Falcons,209.4,209.4,0
+2026,6,0021,Baltimore Ravens,255.2,255.2,0
+2026,6,0017,Buffalo Bills,265.8,265.8,0
+2026,6,0010,Carolina Panthers,262.2,262.2,0
+2026,6,0005,Chicago Bears,291.9,291.9,0
+2026,6,0022,Cincinnati Bengals,199.9,199.9,0
+2026,6,0023,Cleveland Browns,207.5,207.5,0
+2026,6,0001,Dallas Cowboys,246.9,246.9,0
+2026,6,0029,Denver Broncos,243.2,242.3,0.9
+2026,6,0006,Detroit Lions,200.1,200.1,0
+2026,6,0007,Green Bay Packers,247,247,0
+2026,6,0025,Houston Texans,231.3,231.3,0
+2026,6,0026,Indianapolis Colts,197.5,197.5,0
+2026,6,0027,Jacksonville Jaguars,230.9,230.9,0
+2026,6,0030,Kansas City Chiefs,197.6,197.5,0.1
+2026,6,0031,Las Vegas Raiders,236.9,236.9,0
+2026,6,0032,Los Angeles Chargers,214.4,174.3,40.1
+2026,6,0014,Los Angeles Rams,272.6,272.6,0
+2026,6,0018,Miami Dolphins,230.4,230.4,0
+2026,6,0008,Minnesota Vikings,167.8,167.8,0
+2026,6,0019,New England Patriots,257.7,257.7,0
+2026,6,0011,New Orleans Saints,206,206,0
+2026,6,0002,New York Giants,160.1,160.1,0
+2026,6,0020,New York Jets,215.2,215.2,0
+2026,6,0003,Philadelphia Eagles,265.3,265.3,0
+2026,6,0024,Pittsburgh Steelers,176.8,176.8,0
+2026,6,0015,San Francisco 49ers,244.7,233.4,11.3
+2026,6,0016,Seattle Seahawks,237.6,237.6,0
+2026,6,0012,Tampa Bay Buccaneers,205.4,205.4,0
+2026,6,0028,Tennessee Titans,264.5,264.5,0
+2026,6,0004,Washington Commanders,226.3,226.3,0
+2026,7,0013,Arizona Cardinals,191.29999999999998,190.7,0.6
+2026,7,0009,Atlanta Falcons,235,235,0
+2026,7,0021,Baltimore Ravens,275,252,23
+2026,7,0017,Buffalo Bills,262.4,262.4,0
+2026,7,0010,Carolina Panthers,271.3,271.3,0
+2026,7,0005,Chicago Bears,319.9,319.9,0
+2026,7,0022,Cincinnati Bengals,207.20000000000002,207.20000000000002,0
+2026,7,0023,Cleveland Browns,191.5,191.5,0
+2026,7,0001,Dallas Cowboys,256.2,252.4,3.8
+2026,7,0029,Denver Broncos,181.8,181.8,0
+2026,7,0006,Detroit Lions,149.2,149.2,0
+2026,7,0007,Green Bay Packers,172.1,172.1,0
+2026,7,0025,Houston Texans,263.6,263.6,0
+2026,7,0026,Indianapolis Colts,270.59999999999997,270,0.6
+2026,7,0027,Jacksonville Jaguars,213,211.3,1.7
+2026,7,0030,Kansas City Chiefs,239.5,239.5,0
+2026,7,0031,Las Vegas Raiders,254.9,253.9,1
+2026,7,0032,Los Angeles Chargers,166,166,0
+2026,7,0014,Los Angeles Rams,234.9,211.9,23
+2026,7,0018,Miami Dolphins,285.2,283.7,1.5
+2026,7,0008,Minnesota Vikings,205.5,205,0.5
+2026,7,0019,New England Patriots,136.7,136.7,0
+2026,7,0011,New Orleans Saints,290.7,290.7,0
+2026,7,0002,New York Giants,146.7,142.2,4.5
+2026,7,0020,New York Jets,244.5,243.7,0.8
+2026,7,0003,Philadelphia Eagles,250.8,250.8,0
+2026,7,0024,Pittsburgh Steelers,189.6,189.6,0
+2026,7,0015,San Francisco 49ers,271.2,271.2,0
+2026,7,0016,Seattle Seahawks,245,245,0
+2026,7,0012,Tampa Bay Buccaneers,206.6,206.6,0
+2026,7,0028,Tennessee Titans,233.5,233.5,0
+2026,7,0004,Washington Commanders,218.7,218.7,0
+2026,8,0013,Arizona Cardinals,217.9,216.9,1
+2026,8,0009,Atlanta Falcons,229.8,229.8,0
+2026,8,0021,Baltimore Ravens,199.9,199.9,0
+2026,8,0017,Buffalo Bills,273.2,273.2,0
+2026,8,0010,Carolina Panthers,278.7,278.7,0
+2026,8,0005,Chicago Bears,269.3,261.4,7.9
+2026,8,0022,Cincinnati Bengals,178.9,178.9,0
+2026,8,0023,Cleveland Browns,255.5,247.6,7.9
+2026,8,0001,Dallas Cowboys,231.2,231.2,0
+2026,8,0029,Denver Broncos,316.5,316.5,0
+2026,8,0006,Detroit Lions,186.7,186.7,0
+2026,8,0007,Green Bay Packers,243.70000000000002,243.70000000000002,0
+2026,8,0025,Houston Texans,194,194,0
+2026,8,0026,Indianapolis Colts,214.9,214.9,0
+2026,8,0027,Jacksonville Jaguars,244.2,244.2,0
+2026,8,0030,Kansas City Chiefs,263.2,263.2,0
+2026,8,0031,Las Vegas Raiders,259.7,259.7,0
+2026,8,0032,Los Angeles Chargers,236.9,236.9,0
+2026,8,0014,Los Angeles Rams,281.7,281.7,0
+2026,8,0018,Miami Dolphins,242.5,241,1.5
+2026,8,0008,Minnesota Vikings,239.79999999999998,239.79999999999998,0
+2026,8,0019,New England Patriots,291.5,291.5,0
+2026,8,0011,New Orleans Saints,265.1,265.1,0
+2026,8,0002,New York Giants,153.7,153.7,0
+2026,8,0020,New York Jets,267.3,267.3,0
+2026,8,0003,Philadelphia Eagles,297.3,297.3,0
+2026,8,0024,Pittsburgh Steelers,230.4,230.4,0
+2026,8,0015,San Francisco 49ers,324.1,324.1,0
+2026,8,0016,Seattle Seahawks,249.6,249.6,0
+2026,8,0012,Tampa Bay Buccaneers,183.2,183.2,0
+2026,8,0028,Tennessee Titans,193.6,193.6,0
+2026,8,0004,Washington Commanders,223.3,223.3,0
+2026,9,0013,Arizona Cardinals,238.8,238.8,0
+2026,9,0009,Atlanta Falcons,192,192,0
+2026,9,0021,Baltimore Ravens,289.1,289.1,0
+2026,9,0017,Buffalo Bills,288.6,288.6,0
+2026,9,0010,Carolina Panthers,279.4,279.4,0
+2026,9,0005,Chicago Bears,282.8,282.8,0
+2026,9,0022,Cincinnati Bengals,195.6,195.6,0
+2026,9,0023,Cleveland Browns,185.2,179.1,6.1
+2026,9,0001,Dallas Cowboys,263.1,263.1,0
+2026,9,0029,Denver Broncos,251.3,251.3,0
+2026,9,0006,Detroit Lions,192,192,0
+2026,9,0007,Green Bay Packers,223.7,223.7,0
+2026,9,0025,Houston Texans,206.6,206.6,0
+2026,9,0026,Indianapolis Colts,266.6,266.6,0
+2026,9,0027,Jacksonville Jaguars,278.1,278.1,0
+2026,9,0030,Kansas City Chiefs,236,236,0
+2026,9,0031,Las Vegas Raiders,288.4,288.4,0
+2026,9,0032,Los Angeles Chargers,153,153,0
+2026,9,0014,Los Angeles Rams,250.1,250.1,0
+2026,9,0018,Miami Dolphins,253.3,253.3,0
+2026,9,0008,Minnesota Vikings,273,273,0
+2026,9,0019,New England Patriots,271.4,271.4,0
+2026,9,0011,New Orleans Saints,276.5,276.5,0
+2026,9,0002,New York Giants,162.2,162.2,0
+2026,9,0020,New York Jets,251.4,251.4,0
+2026,9,0003,Philadelphia Eagles,226.2,226.2,0
+2026,9,0024,Pittsburgh Steelers,168.7,168.7,0
+2026,9,0015,San Francisco 49ers,278.3,278.3,0
+2026,9,0016,Seattle Seahawks,300.6,300.6,0
+2026,9,0012,Tampa Bay Buccaneers,187.3,187.3,0
+2026,9,0028,Tennessee Titans,362.5,362.5,0
+2026,9,0004,Washington Commanders,305,305,0
+2026,10,0013,Arizona Cardinals,296.3,296.3,0
+2026,10,0009,Atlanta Falcons,226.9,226.9,0
+2026,10,0021,Baltimore Ravens,309.9,309.9,0
+2026,10,0017,Buffalo Bills,343.6,343.6,0
+2026,10,0010,Carolina Panthers,285.7,285.7,0
+2026,10,0005,Chicago Bears,365,365,0
+2026,10,0022,Cincinnati Bengals,224.3,224.3,0
+2026,10,0023,Cleveland Browns,208.29999999999998,208.29999999999998,0
+2026,10,0001,Dallas Cowboys,260.2,260.2,0
+2026,10,0029,Denver Broncos,213.4,213.4,0
+2026,10,0006,Detroit Lions,166.3,166.3,0
+2026,10,0007,Green Bay Packers,248.6,248.6,0
+2026,10,0025,Houston Texans,340.8,340.8,0
+2026,10,0026,Indianapolis Colts,161.8,161.5,0.3
+2026,10,0027,Jacksonville Jaguars,224.8,224.1,0.7
+2026,10,0030,Kansas City Chiefs,300.6,300.6,0
+2026,10,0031,Las Vegas Raiders,296.9,296.9,0
+2026,10,0032,Los Angeles Chargers,251.6,251.6,0
+2026,10,0014,Los Angeles Rams,301.3,301.3,0
+2026,10,0018,Miami Dolphins,287.2,287.2,0
+2026,10,0008,Minnesota Vikings,197.3,197.3,0
+2026,10,0019,New England Patriots,186.5,186.5,0
+2026,10,0011,New Orleans Saints,254.2,254.2,0
+2026,10,0002,New York Giants,159.1,159.1,0
+2026,10,0020,New York Jets,259,259,0
+2026,10,0003,Philadelphia Eagles,292.1,292.1,0
+2026,10,0024,Pittsburgh Steelers,189.9,189.9,0
+2026,10,0015,San Francisco 49ers,322,322,0
+2026,10,0016,Seattle Seahawks,172.5,172.3,0.2
+2026,10,0012,Tampa Bay Buccaneers,232.3,232.3,0
+2026,10,0028,Tennessee Titans,192.5,192.5,0
+2026,10,0004,Washington Commanders,256.6,262.9,-6.3
+2026,11,0013,Arizona Cardinals,227.3,227.3,0
+2026,11,0009,Atlanta Falcons,233.8,233.8,0
+2026,11,0021,Baltimore Ravens,224.9,224.9,0
+2026,11,0017,Buffalo Bills,272.9,272.9,0
+2026,11,0010,Carolina Panthers,146.9,146.9,0
+2026,11,0005,Chicago Bears,313.7,313.7,0
+2026,11,0022,Cincinnati Bengals,209.7,209.7,0
+2026,11,0023,Cleveland Browns,148.8,148.8,0
+2026,11,0001,Dallas Cowboys,261.5,261.5,0
+2026,11,0029,Denver Broncos,210.7,210.7,0
+2026,11,0006,Detroit Lions,210,210,0
+2026,11,0007,Green Bay Packers,156.7,156.7,0
+2026,11,0025,Houston Texans,208.1,208.1,0
+2026,11,0026,Indianapolis Colts,212.1,212.1,0
+2026,11,0027,Jacksonville Jaguars,325,325,0
+2026,11,0030,Kansas City Chiefs,174.5,174.5,0
+2026,11,0031,Las Vegas Raiders,215.3,215.3,0
+2026,11,0032,Los Angeles Chargers,179.4,179.4,0
+2026,11,0014,Los Angeles Rams,247.9,247.9,0
+2026,11,0018,Miami Dolphins,160.5,143,17.5
+2026,11,0008,Minnesota Vikings,161.8,160.9,0.9
+2026,11,0019,New England Patriots,172.2,176,-3.8
+2026,11,0011,New Orleans Saints,161,161,0
+2026,11,0002,New York Giants,161.4,161.4,0
+2026,11,0020,New York Jets,227.3,227.3,0
+2026,11,0003,Philadelphia Eagles,239.5,239.5,0
+2026,11,0024,Pittsburgh Steelers,193,193,0
+2026,11,0015,San Francisco 49ers,227.8,227.8,0
+2026,11,0016,Seattle Seahawks,187.70000000000002,187.70000000000002,0
+2026,11,0012,Tampa Bay Buccaneers,208.4,208.4,0
+2026,11,0028,Tennessee Titans,277.9,277.9,0
+2026,11,0004,Washington Commanders,243.8,238.9,4.9
+2026,12,0013,Arizona Cardinals,322,322,0
+2026,12,0009,Atlanta Falcons,253.6,253.6,0
+2026,12,0021,Baltimore Ravens,274.1,274.1,0
+2026,12,0017,Buffalo Bills,310.7,310.7,0
+2026,12,0010,Carolina Panthers,263.4,263.4,0
+2026,12,0005,Chicago Bears,284.8,284.8,0
+2026,12,0022,Cincinnati Bengals,221.8,221.8,0
+2026,12,0023,Cleveland Browns,268.8,268.8,0
+2026,12,0001,Dallas Cowboys,275.7,275.7,0
+2026,12,0029,Denver Broncos,230.1,230.1,0
+2026,12,0006,Detroit Lions,250.2,250.2,0
+2026,12,0007,Green Bay Packers,279.5,279.5,0
+2026,12,0025,Houston Texans,271.7,271.7,0
+2026,12,0026,Indianapolis Colts,176.7,176.7,0
+2026,12,0027,Jacksonville Jaguars,247.9,247.9,0
+2026,12,0030,Kansas City Chiefs,166.4,166.4,0
+2026,12,0031,Las Vegas Raiders,313.5,313.5,0
+2026,12,0032,Los Angeles Chargers,281,281,0
+2026,12,0014,Los Angeles Rams,262.5,262.5,0
+2026,12,0018,Miami Dolphins,261.6,261.6,0
+2026,12,0008,Minnesota Vikings,209.4,209.4,0
+2026,12,0019,New England Patriots,204.2,204.2,0
+2026,12,0011,New Orleans Saints,272.6,272.6,0
+2026,12,0002,New York Giants,148,148,0
+2026,12,0020,New York Jets,280.2,280.2,0
+2026,12,0003,Philadelphia Eagles,307.7,307.7,0
+2026,12,0024,Pittsburgh Steelers,253.70000000000002,253.70000000000002,0
+2026,12,0015,San Francisco 49ers,238.7,238.7,0
+2026,12,0016,Seattle Seahawks,244.2,244.2,0
+2026,12,0012,Tampa Bay Buccaneers,199,199,0
+2026,12,0028,Tennessee Titans,253.7,253.7,0
+2026,12,0004,Washington Commanders,247.5,247.5,0
+2026,13,0013,Arizona Cardinals,316.2,316.2,0
+2026,13,0009,Atlanta Falcons,207.6,207.6,0
+2026,13,0021,Baltimore Ravens,219.4,219.4,0
+2026,13,0017,Buffalo Bills,214.9,212.9,2
+2026,13,0010,Carolina Panthers,223.1,223.1,0
+2026,13,0005,Chicago Bears,206.8,206.8,0
+2026,13,0022,Cincinnati Bengals,185.8,185.8,0
+2026,13,0023,Cleveland Browns,262.3,262.3,0
+2026,13,0001,Dallas Cowboys,263.1,263.1,0
+2026,13,0029,Denver Broncos,265.2,265.2,0
+2026,13,0006,Detroit Lions,256.3,256.3,0
+2026,13,0007,Green Bay Packers,207.3,207.3,0
+2026,13,0025,Houston Texans,318.8,318.8,0
+2026,13,0026,Indianapolis Colts,266.4,266.4,0
+2026,13,0027,Jacksonville Jaguars,246.7,246.7,0
+2026,13,0030,Kansas City Chiefs,294.9,294.9,0
+2026,13,0031,Las Vegas Raiders,280.7,283.3,-2.6
+2026,13,0032,Los Angeles Chargers,234.5,234.5,0
+2026,13,0014,Los Angeles Rams,263.2,263.2,0
+2026,13,0018,Miami Dolphins,185.9,185.9,0
+2026,13,0008,Minnesota Vikings,234.2,234.2,0
+2026,13,0019,New England Patriots,200.7,200.7,0
+2026,13,0011,New Orleans Saints,262.1,262.1,0
+2026,13,0002,New York Giants,223.4,223.4,0
+2026,13,0020,New York Jets,218,218,0
+2026,13,0003,Philadelphia Eagles,285.2,285.2,0
+2026,13,0024,Pittsburgh Steelers,185.79999999999998,185.79999999999998,0
+2026,13,0015,San Francisco 49ers,292,292,0
+2026,13,0016,Seattle Seahawks,195.9,195.9,0
+2026,13,0012,Tampa Bay Buccaneers,236,235,1
+2026,13,0028,Tennessee Titans,250.2,250.2,0
+2026,13,0004,Washington Commanders,267.09999999999997,267.09999999999997,0
