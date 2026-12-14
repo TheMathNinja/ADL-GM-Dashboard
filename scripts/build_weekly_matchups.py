@@ -69,6 +69,17 @@ def write_postseason_scoring(league, root, out, season, published_through):
                    separators=(',', ':'), allow_nan=False), encoding='utf8')
 
 
+def update_optimal_archive(out, through):
+    """Keep the legacy Weeks 1–7 browser fallback in sync with final matchups."""
+    archive = {}
+    for week in range(1, min(7, through) + 1):
+        snapshot = json.loads((out / f'week-{week:02}.json').read_text())
+        if not snapshot['final'] or snapshot.get('potentialSource') != 'adl-optimal-v1':
+            raise ValueError(f'Unverified ADL optimal lineup for Week {week}')
+        archive[str(week)] = {t['id']: t['optimalLineup'] for t in snapshot['teams']}
+    (out / 'optimal-2026.json').write_text(json.dumps(archive, separators=(',', ':')))
+
+
 def build(league,root,payload=None):
     out=root/'docs/bonus-games/matchups';out.mkdir(parents=True,exist_ok=True)
     payload=payload or json.loads((root/'docs/bonus-games/snapshots.json').read_text())
@@ -184,6 +195,8 @@ def build(league,root,payload=None):
             if p.get('score') not in [None,'']:
                 pid=p['id'];total[pid]=total.get(pid,0)+float(p['score']);count[pid]=count.get(pid,0)+1
         print(league,'Weekly Matchups',week,len(teams),'teams',flush=True)
+    if expected:
+        update_optimal_archive(out, through)
     write_postseason_scoring(league, root, out, season, through)
     (out/'index.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     return manifest
