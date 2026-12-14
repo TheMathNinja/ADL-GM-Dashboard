@@ -20,7 +20,7 @@ def request(endpoint, query='', value=None):
     if not token:
         raise RuntimeError('The CHI Site credential is unavailable')
     url = SITE + '/api/' + endpoint + ('?worker=1' + query if value is None else '?scope=all')
-    req = urllib.request.Request(url, data=None if value is None else json.dumps(value, allow_nan=False).encode(),
+    req = urllib.request.Request(url, method='GET' if value is None else 'PUT', data=None if value is None else json.dumps(value, allow_nan=False).encode(),
         headers={'OAI-Sites-Authorization': 'Bearer ' + token, 'X-CHI-Hover-Authorization': 'Bearer ' + token,
                  'Content-Type': 'application/json', 'User-Agent': 'CHI-Tools-GitHub-Refresh/1.0'})
     with urllib.request.build_opener(NoRedirect()).open(req, timeout=25) as response:
