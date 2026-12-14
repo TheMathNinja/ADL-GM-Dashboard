@@ -318,6 +318,18 @@
   if(gameday&&!completeGamedayForecast(data))throw Error('Incomplete forecast; keeping the last complete lineup and projections.');
   if(gameday&&snapshot?.week===data.week&&Date.parse(snapshot.fetchedAt)>Date.parse(data.fetchedAt))return;
   snapshot=await reconcileNflFinals(data);
+  if(!gameday&&seedWatch(snapshot)&&!snapshot.liveSeedWatch){
+   try{
+    const url='https://raw.githubusercontent.com/TheMathNinja/'+DATA.league+'-GM-Dashboard/live-bonus-watch/seed-watch.json?minute='+Math.floor(Date.now()/60000);
+    const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    if(response.ok){
+     const saved=await response.json();
+     if(saved.league===snapshot.league&&saved.season===snapshot.season&&saved.week===snapshot.week&&Number.isFinite(Date.parse(saved.fetchedAt))&&snapshot.teams.every(t=>saved.liveSeedWatch?.[t.id]?.probabilities?.length===16)){
+      snapshot={...snapshot,liveSeedWatch:saved.liveSeedWatch,seedForecastAt:saved.fetchedAt};
+     }
+    }
+   }catch{ /* Keep fresh standings while the next full forecast is pending. */ }
+  }
   if(!gameday&&$('bonus-live-tab'))$('bonus-live-tab').textContent=seedWatch(snapshot)?'Live Playoff Seed Watch':'Live Bonus Game Watch';
   data=snapshot;
   note('Snapshot accepted',data,data.forecastsPending?'Forecasts pending':'Forecasts available');
@@ -700,7 +712,7 @@ function teamStatRows(team,week){
   paintStatus();
   if(!snapshot){$('footer').textContent='Waiting for a complete 32-team MFL live snapshot.';return}
   container.querySelector('.gm-live-grid').classList.toggle('gm-seed-grid',postseason);
-  if(postseason){seedPanel('quarter','NFC');seedPanel('season','AFC');$('footer').textContent=snapshot.liveSeedWatch?'Seeds are conference seeds. Probabilities use the remaining games this week.':'Seed odds are waiting for a complete forecast update.';return;}
+  if(postseason){seedPanel('quarter','NFC');seedPanel('season','AFC');$('footer').textContent=snapshot.seedForecastAt?'Seeds and odds from the last complete forecast · '+stamp.format(new Date(snapshot.seedForecastAt)):snapshot.liveSeedWatch?'Seeds are conference seeds. Probabilities use the remaining games this week.':'Seed odds are waiting for a complete forecast update.';return;}
   panelMarkup('quarter');panelMarkup('season');if(lineupTarget)showLineup(lineupTarget.id,lineupTarget.panel,lineupTarget.anchorId);
   $('footer').textContent=(view==='projected'?'Projections finish the current week only; later weeks are not added. Missing FS projections use YTD PPG when available. ':'')+(snapshot.bonusComplete||snapshot.complete?'Regular-season Bonus Games complete. ':'Provisional MFL live scores; official results remain in the quarterly tabs. ')+(watchActive()&&!snapshot.complete?'Automatic refresh every minute.':'Automatic refresh paused outside live-watch hours.')+(snapshot.teams.some(t=>t.potential===null)?' An unavailable Potential tiebreaker remains tied.':'');
  }

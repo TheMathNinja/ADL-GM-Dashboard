@@ -492,6 +492,10 @@ def publish(repo,token,snapshot):
         entries=[dict(path='live.json',mode='100644',type='blob',content=json.dumps(snapshot,separators=(',',':'),allow_nan=False)),dict(path=path,mode='100644',type='blob',sha=blob['sha']),dict(path='watch-state.json',mode='100644',type='blob',content=json.dumps(marker))]
         if usable_forecast(snapshot):
             entries.append({**entries[0], 'path': 'gameday.json'})
+        if snapshot.get('liveSeedWatch'):
+            saved = {key: snapshot[key] for key in ('league','season','week','fetchedAt','liveSeedWatch')}
+            entries.append(dict(path='seed-watch.json',mode='100644',type='blob',
+                                content=json.dumps(saved,separators=(',',':'),allow_nan=False)))
         tree=github(repo+'/git/trees',token,'POST',dict(base_tree=parent['tree']['sha'],tree=entries))
         commit=github(repo+'/git/commits',token,'POST',dict(message='Archive live probabilities and refresh live standings',tree=tree['sha'],parents=[head]))
         try:
