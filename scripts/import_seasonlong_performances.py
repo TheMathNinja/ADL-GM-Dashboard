@@ -143,6 +143,9 @@ def build(league,cache,history=False,overlay=None):
             games[week]=opponents;native_results[week]=results;scheduled_matchups[week]=scheduled
             eligible[week]={fid for fid in fs if week<=12 or fid in qualifiers and fid in opponents}
             for mode in modes:frames[mode][week]={}
+            if league == 'ADL' and year == 2026:
+                from adl_optimal import apply_week
+                apply_week(fs.values(), players)
             for fid,f in fs.items():
                 pools={'native':[],'current':[]};starter_ids=[]
                 for p in arr(f.get('player')):

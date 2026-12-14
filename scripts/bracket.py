@@ -211,6 +211,11 @@ def main():
         meta=json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=league&L={lid}&JSON=1'))['league']['franchises']['franchise'];names={f['id']:f['name'] for f in meta}
         for w in range(13,completed+1):
             data=json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=weeklyResults&L={lid}&W={w}&JSON=1'))['weeklyResults'];fs=[f for m in data['matchup'] for f in m['franchise']];fs+=data.get('franchise',[])
+            if league == 'ADL' and year == 2026:
+                from adl_optimal import apply_week
+                roster = json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=players&L={lid}&JSON=1'))
+                fs = [f for f in fs if f['id'] != 'BYE']
+                apply_week(fs, {p['id']: p for p in roster['players']['player']})
             scoreweeks[w]={names[f['id']]:{'points':float(f['score']),'potential':float(f['opt_pts'])} for f in fs}
             if len(scoreweeks[w])!=32:raise ValueError(f'Incomplete Week {w} scores')
     scale=30.625025877938 if league=='ADL' else 31.57649140329526

@@ -245,6 +245,9 @@ def build(league,cache,history=False,overlay=None,stats_path=None):
                 pair=arr(match['franchise'])
                 for f in pair:opponents[f['id']]=next((x['id'] for x in pair if x['id']!=f['id']),'BYE')
             for pid,names in started_in_week(fs,franchises).items():started[week,pid].update(names)
+            if league == 'ADL' and year == 2026:
+                from adl_optimal import apply_week
+                apply_week(fs.values(), players)
             for fid,f in fs.items():
                 franchise=franchises[fid];conf='NFC' if int(fid)<=16 else 'AFC'
                 phase='regular' if week<=12 else 'playoffs'

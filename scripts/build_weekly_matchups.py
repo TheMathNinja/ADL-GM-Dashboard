@@ -85,12 +85,24 @@ def build(league,root,payload=None):
     with (root/'data/elo_ratings.csv').open(encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
             if int(row['season'])==season:elo[int(row['week']),row['franchise_name']]=float(row['elo'])
+    expected = {}
+    if league == 'ADL' and season == 2026:
+        with (root / 'data/weekly_team_metrics.csv').open(encoding='utf-8-sig') as source:
+            expected = {(int(r['week']), r['franchise_id'].zfill(4)): float(r['potential_points'])
+                        for r in csv.DictReader(source) if int(r['season']) == season}
     total={};count={};manifest=dict(league=league,season=season,currentWeek=current,publishedThroughWeek=through,weeks=list(range(1,current+1)),generatedAt=dt.datetime.now(dt.timezone.utc).isoformat())
     for week in range(1,current+1):
         final=week<=through
         saved=out/f'week-{week:02}.json'
         existing=json.loads(saved.read_text(encoding='utf8')) if saved.exists() else {}
-        if week<through and existing.get('final') and existing.get('season')==season and existing.get('modelId')==model['id'] and existing.get('lineupSchema')==4:
+        # Never reuse a pre-correction roster or stale pregame Elo after a backfill.
+        reusable = not expected or (
+            existing.get('potentialSource') == 'adl-optimal-v1'
+            and len(existing.get('teams', [])) == 32
+            and all(t.get('optimalLineup', {}).get('points') == expected.get((week, t['id']))
+                    and t.get('elo') == elo.get((week - 1, t['name']))
+                    for t in existing['teams']))
+        if reusable and week<through and existing.get('final') and existing.get('season')==season and existing.get('modelId')==model['id'] and existing.get('lineupSchema')==4:
             # Older published results are stable; always refresh the latest
             # completed week for Thursday corrections and the upcoming week.
             scores=collector.get('playerScores',f'&W={week}&COUNT=10000',ttl=300)
@@ -127,6 +139,9 @@ def build(league,root,payload=None):
         details=collector.scoring_details(week,detail_players)
         week_meta=weekly_metadata(collector,meta,week)
         previous={t['id']:t for t in payload['weeks'].get(str(min(week-1,12)),[])}
+        if final and league == 'ADL' and season == 2026:
+            from adl_optimal import apply_week
+            apply_week(clubs.values(), week_meta)
         for fid,f in sorted(clubs.items()):
             players=many(f.get('player')) if final else many(f.get('players',{}).get('player'))
             starters=[];bench=[]
@@ -157,6 +172,11 @@ def build(league,root,payload=None):
                 t['pregameProjectedScore']=p['projectedScore'];t['pregameMatchups']=p['liveMatchups']
                 if 'postseasonWin' in p:t['postseasonWin']=p['postseasonWin']
         data=dict(**manifest,lineupSchema=4,week=week,final=final,teams=teams,modelId=model['id'],estimateBasis='Rebuilt pregame estimates use the current calibration and historical submitted starters; these are not archived pregame forecasts.' if final else 'Current MFL starting lineups and the shared live scoring model.',fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat())
+        if final and expected:
+            for team in teams:
+                if abs(team['optimalLineup']['points'] - expected[week, team['id']]) > 1e-6:
+                    raise ValueError(f"ADL Week {week} {team['id']} potential differs from weekly source")
+            data['potentialSource'] = 'adl-optimal-v1'
         (out/f'week-{week:02}.json').write_text(json.dumps(data,separators=(',',':'),allow_nan=False),encoding='utf8')
         # Only earlier games contribute to fallback PPG for the next week.
         scores=collector.get('playerScores',f'&W={week}&COUNT=10000',ttl=300)

@@ -56,6 +56,24 @@ adl_schedule <- function(conn) {
     })
   })
 }
+# Recalculate all fetched weeks before any scoring or playoff aggregation.
+adl_optimal_starters <- function(value, season) {
+  if (as.integer(season) != 2026L) return(value)
+  source_path <- tempfile()
+  result_path <- tempfile()
+  on.exit(unlink(c(source_path, result_path)))
+  fields <- c("week", "franchise_id", "pos", "player_score")
+  write.csv(value[, fields], source_path, row.names = FALSE)
+  status <- system2("python3", c("scripts/adl_optimal.py", shQuote(source_path), shQuote(result_path)))
+  if (status != 0) stop("ADL lineup optimization failed")
+  flags <- scan(result_path, integer(), quiet = TRUE)
+  if (length(flags) != nrow(value)) stop("Incomplete ADL optimal lineup")
+  if (anyDuplicated(value[c("week", "franchise_id", "player_id")])) stop("Duplicate weekly player")
+  value$mfl_should_start <- value$should_start
+  value$should_start <- flags
+  value
+}
+
 adl_fetch <- function(kind, conn, week = seq_len(adl_max_week)) {
   key <- paste(conn$season, kind, paste(week, collapse = ","), sep = "_")
   if (!exists(key, envir = adl_fetch_cache, inherits = FALSE)) {
@@ -69,12 +87,13 @@ adl_fetch <- function(kind, conn, week = seq_len(adl_max_week)) {
       }
       message("Reusing the score job's starter cache for ", conn$season, ".")
       value <- dplyr::filter(value, .data$week %in% .env$week)
+      value <- adl_optimal_starters(value, conn$season)
       assign(key, value, envir = adl_fetch_cache)
       return(value)
     }
     value <- switch(kind,
       schedule = adl_schedule(conn),
-      starters = ffscrapr::ff_starters(conn, week = week),
+      starters = adl_optimal_starters(ffscrapr::ff_starters(conn, week = week), conn$season),
       franchises = ffscrapr::ff_franchises(conn))
     assign(key, value, envir = adl_fetch_cache)
   }

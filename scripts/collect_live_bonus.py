@@ -356,6 +356,10 @@ class Collector:
         for w in range(1,week):
             feed=self.get('weeklyResults','&W='+str(w),ttl=1200)
             if int(feed.get('week',-1))!=w:raise ValueError('Completed score feed returned the wrong week')
+            if self.league == 'ADL' and self.season == 2026:
+                from adl_optimal import apply_week
+                prior_players = self.get('players','&DETAILS=1',ttl=21600)
+                apply_week(franchises(feed).values(), {p['id']: p for p in many(prior_players['player'])})
             result=franchises(feed);previous.append(dict(week=w,teams=[dict(id=fid,score=number(f['score']),potential=number(f['opt_pts']) if f.get('opt_pts') not in [None,''] else None) for fid,f in sorted(result.items())]))
         details={}
         result=franchises(live);opponents=weekly_opponents(live);rules=self.get('league',ttl=3600)['starters'];players=self.get('players','&DETAILS=1',ttl=21600);metadata={p['id']:p for p in many(players.get('player'))};positions={pid:p['position'] for pid,p in metadata.items()};rosters=self.get('rosters',ttl=300);status={(f['id'],p['id']):str(p.get('status','ROSTER')).upper() for f in many(rosters.get('franchise')) for p in many(f.get('player'))};teams=[]

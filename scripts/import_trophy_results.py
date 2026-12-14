@@ -99,6 +99,9 @@ def build(league, cache=None):
             if number > end:
                 continue
             fs = arr(week.get('franchise')) + [f for m in arr(week.get('matchup')) for f in arr(m['franchise'])]
+            if league == 'ADL' and year == 2026:
+                from adl_optimal import apply_week
+                apply_week(fs, players)
             weeks[number] = {f['id']: f for f in fs if f['id'] != 'BYE'}
         assert set(weeks) == set(range(1, end + 1)), (year, 'missing weeks')
         assert all(len(fs) == 32 for fs in weeks.values()), (year, 'missing franchises')

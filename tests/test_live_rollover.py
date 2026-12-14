@@ -131,16 +131,20 @@ class RolloverTests(unittest.TestCase):
             collector = c.Collector(league, minimum_week=2)
             fs = [dict(id=f'{i:04}', score='0', players={'player':[
                 dict(id='new', score='0', status='starter', gameSecondsRemaining='3600')]}) for i in range(1,33)]
+            positions = 'QB RB WR WR WR WR TE PK PN DT DT DE DE LB LB LB CB CB S S S'.split()
+            prior = [dict(id=str(i), position=pos, name='Prior', team='DEN')
+                     for i, pos in enumerate(positions)]
+            pool = [dict(id=p['id'], score='7') for p in prior]
             calls = []
             def get(kind, extra='', **kwargs):
                 calls.append((kind, extra))
                 if kind == 'liveScoring':
                     return dict(week='2', franchise=fs) if '&W=2' in extra else dict(week='1')
                 if kind == 'weeklyResults':
-                    return dict(week='1', franchise=[dict(id=f['id'], score='123.4', opt_pts='150') for f in fs])
+                    return dict(week='1', franchise=[dict(id=f['id'], score='123.4', opt_pts='150', player=pool) for f in fs])
                 return {
                     'league':dict(starters=dict(count='1',iop_starters='0',idp_starters='1',position=[dict(name='LB',limit='1')])),
-                    'players':dict(player=[dict(id='new',name='Upcoming starter',position='LB',team='DEN')]),
+                    'players':dict(player=prior+[dict(id='new',name='Upcoming starter',position='LB',team='DEN')]),
                     'rosters':dict(franchise=[dict(id=f['id'],player=[dict(id='new',status='ROSTER')]) for f in fs]),
                     'projectedScores':dict(week='2',playerScore=[dict(id='new',score='10')]),
                     'playerScores':dict(playerScore=[]),'injuries':dict(week='2',injury=[])}[kind]
@@ -151,6 +155,7 @@ class RolloverTests(unittest.TestCase):
                 result = collector.collect()
             self.assertEqual((result['week'],result['sourceWeek']), (2,2))
             self.assertEqual(result['completed'][0]['teams'][0]['score'],123.4)
+            self.assertEqual(result['completed'][0]['teams'][0]['potential'], 147 if league == 'ADL' else 150)
             self.assertEqual(result['teams'][0]['score'],0)
             self.assertEqual(result['teams'][0]['starters'][0]['name'],'Upcoming starter')
             self.assertIn(('projectedScores','&W=2'),calls)

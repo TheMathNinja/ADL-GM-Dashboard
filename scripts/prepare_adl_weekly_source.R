@@ -15,7 +15,23 @@ if (!is.finite(season) || !is.finite(through_week) || through_week < 1L || throu
   stop("Invalid season or completed week in score metadata.")
 }
 
+if (season == 2026L) {
+  options(adl.shared_starters = list(season = season, path = metadata$starters_path[[1]]))
+}
 team_weeks <- build_adl_team_week_data(season, through_week)
+if (season == 2026L) {
+  pool <- adl_fetch("starters", adl_connection(season), week = seq_len(through_week))
+  reported <- pool |>
+    dplyr::group_by(week, franchise_id) |>
+    dplyr::summarise(mfl_selected = sum(player_score[mfl_should_start == 1], na.rm = TRUE),
+                     .groups = "drop")
+  audit <- team_weeks |>
+    dplyr::select(season, week, franchise_id, franchise_name, potential_points) |>
+    dplyr::left_join(reported, by = c("week", "franchise_id")) |>
+    dplyr::mutate(correction = round(potential_points - mfl_selected, 6))
+  if (anyNA(audit$mfl_selected)) stop("Incomplete ADL potential audit")
+  readr::write_csv(audit, "data/adl_potential_audit.csv")
+}
 shadow <- calculate_adl_elo(team_weeks, season)
 if (nrow(shadow) != 32L * (through_week + 1L) || any(!is.finite(shadow$elo))) {
   stop("Internal Elo comparison output is incomplete.")

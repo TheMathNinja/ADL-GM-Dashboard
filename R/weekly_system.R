@@ -82,6 +82,9 @@ build_adl_team_week_data <- function(season, through_week) {
     stop("Shared MFL team-week data is incomplete through Week ", through_week,
          if (length(bad_weeks)) paste0("; incomplete weeks: ", paste(bad_weeks, collapse = ", ")) else "")
   }
+  if (season == 2026L && any(result$potential_points + 1e-6 < result$franchise_score)) {
+    stop("ADL optimal lineup below actual points")
+  }
   mismatch <- abs(result$franchise_score - result$total_points) > 0.011
   if (any(mismatch)) {
     stop("Starter components do not reconcile to MFL totals for: ",
