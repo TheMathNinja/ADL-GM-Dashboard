@@ -697,7 +697,7 @@
           "allPlayPct": 55.831265508684865,
           "elo": 1563.0041245482455,
           "points": 201.8,
-          "aggregate": 377.20000000000005,
+          "aggregate": 377.2,
           "bankedPoints": 175.4,
           "odds": 35.59456568585954
         }
@@ -1301,21 +1301,21 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 64.9204956201653
+          "odds": 69.21220106777571
         },
         {
-          "name": "Dallas Cowboys",
-          "abbrev": "DAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+          "name": "New Orleans Saints",
+          "abbrev": "NOS",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
           "seed": 4,
-          "record": "11-8",
-          "allPlayRecord": "240-192-2",
-          "allPlayPct": 55.52995391705069,
-          "elo": 1568.3664908308122,
+          "record": "14-5",
+          "allPlayRecord": "264-170",
+          "allPlayPct": 60.82949308755761,
+          "elo": 1534.576234317392,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 35.0795043798347
+          "odds": 30.7877989322243
         }
       ],
       "remainingWeeks": 1,
@@ -1339,21 +1339,21 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 59.68168685641684
+          "odds": 50.111374724751954
         },
         {
-          "name": "New Orleans Saints",
-          "abbrev": "NOS",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+          "name": "Philadelphia Eagles",
+          "abbrev": "PHI",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
           "seed": 3,
           "record": "14-5",
-          "allPlayRecord": "264-170",
-          "allPlayPct": 60.82949308755761,
-          "elo": 1534.576234317392,
+          "allPlayRecord": "277-155-2",
+          "allPlayPct": 64.0552995391705,
+          "elo": 1601.9378165958105,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 40.31831314358317
+          "odds": 49.888625275248046
         }
       ],
       "remainingWeeks": 1,
@@ -1366,24 +1366,10 @@
       "title": "5th Place Game",
       "teams": [
         {
-          "name": "Philadelphia Eagles",
-          "abbrev": "PHI",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
-          "seed": 6,
-          "record": "14-5",
-          "allPlayRecord": "277-155-2",
-          "allPlayPct": 64.0552995391705,
-          "elo": 1601.9378165958105,
-          "points": null,
-          "aggregate": null,
-          "bankedPoints": 0,
-          "odds": 38.18415531673742
-        },
-        {
           "name": "Los Angeles Rams",
           "abbrev": "LAR",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
-          "seed": 7,
+          "seed": 6,
           "record": "13-5-1",
           "allPlayRecord": "275-158-1",
           "allPlayPct": 63.47926267281107,
@@ -1391,7 +1377,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 22.315717674237426
+          "odds": 24.572366913472184
         },
         {
           "name": "San Francisco 49ers",
@@ -1405,7 +1391,21 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 39.500127009024986
+          "odds": 43.295070948164906
+        },
+        {
+          "name": "Dallas Cowboys",
+          "abbrev": "DAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+          "seed": 7,
+          "record": "11-8",
+          "allPlayRecord": "240-192-2",
+          "allPlayPct": 55.52995391705069,
+          "elo": 1568.3664908308122,
+          "points": null,
+          "aggregate": null,
+          "bankedPoints": 0,
+          "odds": 32.13256213836279
         }
       ],
       "remainingWeeks": 2,
@@ -2589,7 +2589,7 @@
           "allPlayPct": 55.831265508684865,
           "elo": 1563.0041245482455,
           "points": 201.8,
-          "aggregate": 377.20000000000005,
+          "aggregate": 377.2,
           "bankedPoints": 175.4,
           "odds": 35.59456568585954
         }
@@ -3193,21 +3193,21 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 64.9204956201653
+          "odds": 69.21220106777571
         },
         {
-          "name": "Dallas Cowboys",
-          "abbrev": "DAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+          "name": "New Orleans Saints",
+          "abbrev": "NOS",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
           "seed": 4,
-          "record": "11-8",
-          "allPlayRecord": "240-192-2",
-          "allPlayPct": 55.52995391705069,
-          "elo": 1568.3664908308122,
+          "record": "14-5",
+          "allPlayRecord": "264-170",
+          "allPlayPct": 60.82949308755761,
+          "elo": 1534.576234317392,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 35.0795043798347
+          "odds": 30.7877989322243
         }
       ],
       "remainingWeeks": 1,
@@ -3231,21 +3231,21 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 59.68168685641684
+          "odds": 50.111374724751954
         },
         {
-          "name": "New Orleans Saints",
-          "abbrev": "NOS",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+          "name": "Philadelphia Eagles",
+          "abbrev": "PHI",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
           "seed": 3,
           "record": "14-5",
-          "allPlayRecord": "264-170",
-          "allPlayPct": 60.82949308755761,
-          "elo": 1534.576234317392,
+          "allPlayRecord": "277-155-2",
+          "allPlayPct": 64.0552995391705,
+          "elo": 1601.9378165958105,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 40.31831314358317
+          "odds": 49.888625275248046
         }
       ],
       "remainingWeeks": 1,
@@ -3258,24 +3258,10 @@
       "title": "5th Place Game",
       "teams": [
         {
-          "name": "Philadelphia Eagles",
-          "abbrev": "PHI",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
-          "seed": 6,
-          "record": "14-5",
-          "allPlayRecord": "277-155-2",
-          "allPlayPct": 64.0552995391705,
-          "elo": 1601.9378165958105,
-          "points": null,
-          "aggregate": null,
-          "bankedPoints": 0,
-          "odds": 38.18415531673742
-        },
-        {
           "name": "Los Angeles Rams",
           "abbrev": "LAR",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
-          "seed": 7,
+          "seed": 6,
           "record": "13-5-1",
           "allPlayRecord": "275-158-1",
           "allPlayPct": 63.47926267281107,
@@ -3283,7 +3269,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 22.315717674237426
+          "odds": 24.572366913472184
         },
         {
           "name": "San Francisco 49ers",
@@ -3297,7 +3283,21 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 39.500127009024986
+          "odds": 43.295070948164906
+        },
+        {
+          "name": "Dallas Cowboys",
+          "abbrev": "DAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+          "seed": 7,
+          "record": "11-8",
+          "allPlayRecord": "240-192-2",
+          "allPlayPct": 55.52995391705069,
+          "elo": 1568.3664908308122,
+          "points": null,
+          "aggregate": null,
+          "bankedPoints": 0,
+          "odds": 32.13256213836279
         }
       ],
       "remainingWeeks": 2,

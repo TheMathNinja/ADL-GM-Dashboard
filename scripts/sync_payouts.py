@@ -117,7 +117,7 @@ def postseason_prizes(bracket, teams, week, season):
         field = 'aggregate' if aggregate else 'points'
         if any(t.get(field) is None for t in game['teams']):
             raise ValueError('Missing completed postseason result')
-        return sorted(game['teams'], key=lambda t: (-t[field], t['seed']))
+        return sorted(game['teams'], key=lambda t: (-round(t[field] * 10), t['seed']))
     games = bracket['games']
     if week >= 12:
         for conf in ['NFC', 'AFC']:

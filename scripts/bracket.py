@@ -108,6 +108,15 @@ def update_postseason_records(games):
                 records[team['name']][outcome] += 1
 
 
+def score_sum(a, b):
+    """Add each leg in integer tenths before resolving ties by seed."""
+    return (round(a * 10) + round(b * 10)) / 10
+
+
+def score_order_key(team, total):
+    return -round(10 * team['aggregate' if total else 'points']), team['seed']
+
+
 def make_games(field,completed,scoreweeks,elo,scale):
     prob.scale=scale
     franchise_codes=codes_for("ADL", 2026)
@@ -120,15 +129,15 @@ def make_games(field,completed,scoreweeks,elo,scale):
     for conf,ts in field.items():
         names=[html.unescape(t['name']) for t in sorted(ts,key=lambda t:t['seed'])]
         states[conf]={'playoff':names[:7],'survivors':names[:7],'losers':[], 'ladder':[names[7:9],names[9:11],names[11:13],names[13:]],'wc':[names[1:2]+names[6:7],names[2:3]+names[5:6],names[3:5]],'bye':names[0],'series':None}
-    def ranking(ns):return sorted(ns,key=lambda n:(-ap[n],-pf[n],-pot[n],n))
+    def ranking(ns):return sorted(ns,key=lambda n:(-ap[n],-round(pf[n]*10),-round(pot[n]*10),n))
     def points(n,w):return scoreweeks[w][n]['points']
-    def winner(g,total=False):return min(g['teams'],key=lambda t:(-(t['aggregate'] if total else t['points']),t['seed']))['name']
+    def winner(g,total=False):return min(g['teams'],key=lambda t:score_order_key(t,total))['name']
     def add(w,conf,cat,title,ns,first=None,series=None):
         es=elo[min(completed,w-1)];ts=[]
         for n in ns:
             t=teams[n];bank=points(n,first) if first and first<w else 0
             now=points(n,w) if w<=completed else None
-            ts.append(dict(name=n,abbrev=mfl_team(franchise_codes[int(t['franchise_id'])-1], strict=True) if 'franchise_id' in t else None,logo=t['logo'],seed=ranks[n],record=t['record'],allPlayRecord=ap_records.get(n, {}).get(min(completed,w-1)),allPlayPct=ap[n]/(31*min(completed,w-1))*100,elo=es[n],points=now,aggregate=now+bank if now is not None else None,bankedPoints=bank))
+            ts.append(dict(name=n,abbrev=mfl_team(franchise_codes[int(t['franchise_id'])-1], strict=True) if 'franchise_id' in t else None,logo=t['logo'],seed=ranks[n],record=t['record'],allPlayRecord=ap_records.get(n, {}).get(min(completed,w-1)),allPlayPct=ap[n]/(31*min(completed,w-1))*100,elo=es[n],points=now,aggregate=score_sum(now,bank) if now is not None else None,bankedPoints=bank))
         legs=2 if first==w else 1
         odds=prob.two_leg(ts) if legs==2 and len(ts)>1 else prob.softmax([prob.c*t['elo']+t['bankedPoints']/scale for t in ts])
         g=dict(week=w,conference=conf,category=cat,title=title,teams=ts,remainingWeeks=legs,probabilityLabel='win prob')
@@ -140,7 +149,7 @@ def make_games(field,completed,scoreweeks,elo,scale):
         for t,p in zip(ts,odds):t['odds']=float(p)*100
         if w<=completed and series:
             wins=series['priorWins'].copy();pts=series['priorPoints'].copy();wins[winner(g)]+=1
-            for n in ns:pts[n]+=points(n,w)
+            for n in ns:pts[n]=score_sum(pts[n],points(n,w))
             g['seriesWinner']=min(ns,key=lambda n:(-wins[n],-pts[n],ranks[n]));g['series']['winsAfter']=wins
         result.append(g);return g
     for w in range(13,min(17,completed+1)+1 if completed>=12 else 14):
@@ -164,7 +173,7 @@ def make_games(field,completed,scoreweeks,elo,scale):
                 if w<=completed:st['finish']=[winner(title)]+[n for n in st['finalists'] if n!=winner(title)]+[winner(third)]+[n for n in st['third'] if n!=winner(third)]
             if w in [15,16]:
                 fifth=add(w,conf,'placement','5th Place Game',st['losers'],15)
-                if w==16 and w<=completed:st['finish'] += [t['name'] for t in sorted(fifth['teams'],key=lambda t:(-t['aggregate'],t['seed']))]
+                if w==16 and w<=completed:st['finish'] += [t['name'] for t in sorted(fifth['teams'],key=lambda t:score_order_key(t,True))]
             gs=[]
             for i,ns in enumerate(st['ladder']):
                 series=st['series'] if i==0 and st['series'] and set(st['series']['priorWins'])==set(ns) else None
@@ -174,7 +183,7 @@ def make_games(field,completed,scoreweeks,elo,scale):
                 a=gs[0].get('seriesWinner',winner(gs[0]));b=next(n for n in st['ladder'][0] if n!=a);c=winner(gs[1]);d=next(n for n in st['ladder'][1] if n!=c);e=winner(gs[2]);f=next(n for n in st['ladder'][2] if n!=e);g=winner(gs[3]);bottom=[n for n in st['ladder'][3] if n!=g]
                 promote=points(c,w)>points(b,w)
                 st['ladder']=[[a,c if promote else b],[b if promote else c,e],[d,g],[f]+bottom]
-                old=gs[0];st['series']={'startWeek':old['series']['startWeek'],'priorWins':old['series']['winsAfter'],'priorPoints':{t['name']:old['series']['priorPoints'][t['name']]+t['points'] for t in old['teams']}}
+                old=gs[0];st['series']={'startWeek':old['series']['startWeek'],'priorWins':old['series']['winsAfter'],'priorPoints':{t['name']:score_sum(old['series']['priorPoints'][t['name']],t['points']) for t in old['teams']}}
         if w==17:
             for i in range(7):add(w,'ADL','championship' if i==0 else 'placement','Super Bowl' if i==0 else f'{i+1}{"nd" if i==1 else "rd" if i==2 else "th"} Place', [states[c]['finish'][i] for c in ['NFC','AFC']])
         if w<=completed:

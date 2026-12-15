@@ -106,7 +106,7 @@ def forecast(requested_week):
             if collector is None or collector[0] != version:
                 active = Collector(LEAGUE, season, minimum_week=week)
                 postseason_context = None
-                if week in (14, 16):
+                if week in (14, 15, 16):
                     with ThreadPoolExecutor(max_workers=2) as pool:
                         bracket, standings = pool.map(published_json, (
                             "playoff-picture/bracket-data.json", "bonus-games/snapshots.json",

@@ -1,0 +1,95 @@
+{
+  "league": "ADL",
+  "leagueId": "60206",
+  "season": 2026,
+  "officialThroughWeek": 14,
+  "week": 15,
+  "scores": {},
+  "games": [
+    {
+      "title": "Divisional Round",
+      "home": "0005",
+      "away": "0001",
+      "third": null
+    },
+    {
+      "title": "Divisional Round",
+      "home": "0004",
+      "away": "0011",
+      "third": null
+    },
+    {
+      "title": "5th Place Game",
+      "home": "0015",
+      "away": "0003",
+      "third": "0014"
+    },
+    {
+      "title": "Consolation Game 1",
+      "home": "0010",
+      "away": "0013",
+      "third": null
+    },
+    {
+      "title": "Consolation Game 2",
+      "home": "0012",
+      "away": "0002",
+      "third": null
+    },
+    {
+      "title": "Consolation Game 3",
+      "home": "0006",
+      "away": "0009",
+      "third": null
+    },
+    {
+      "title": "Consolation Game 4",
+      "home": "0016",
+      "away": "0008",
+      "third": "0007"
+    },
+    {
+      "title": "Divisional Round",
+      "home": "0031",
+      "away": "0025",
+      "third": null
+    },
+    {
+      "title": "Divisional Round",
+      "home": "0017",
+      "away": "0027",
+      "third": null
+    },
+    {
+      "title": "5th Place Game",
+      "home": "0021",
+      "away": "0018",
+      "third": "0032"
+    },
+    {
+      "title": "Consolation Game 1",
+      "home": "0020",
+      "away": "0026",
+      "third": null
+    },
+    {
+      "title": "Consolation Game 2",
+      "home": "0029",
+      "away": "0023",
+      "third": null
+    },
+    {
+      "title": "Consolation Game 3",
+      "home": "0030",
+      "away": "0024",
+      "third": null
+    },
+    {
+      "title": "Consolation Game 4",
+      "home": "0028",
+      "away": "0019",
+      "third": "0022"
+    }
+  ],
+  "byes": []
+}

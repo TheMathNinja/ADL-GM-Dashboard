@@ -31,7 +31,7 @@ const pointsAt=(name,w)=>D.games.find(g=>g.week===w&&g.teams.some(t=>t.name===na
 $('.week-tabs').innerHTML=Object.entries(weeks).map(([w,a])=>`<button role="tab" data-week="${w}" ${Number(w)>Math.max(13,D.completedWeek+1)?'disabled':''} aria-selected="${w==state.week}"><strong>${Number(w)===18?'Final':'Week '+w}</strong>${a[0]?`<small>${a[0]}</small>`:''}</button>`).join('');
 function games(w,cat,conf=state.conference){return D.games.filter(g=>g.week===w&&g.category===cat&&(g.conference===conf||g.conference==='__LEAGUE__'));}
 function placeholder(title,note){return `<div class="placeholder" aria-label="Future matchup"></div>`;}
-function best(g,aggregate=false){if(g.seriesWinner)return g.seriesWinner;return [...g.teams].sort((a,b)=>(aggregate?b.aggregate-a.aggregate:b.points-a.points)||a.seed-b.seed)[0].name;}
+function best(g,aggregate=false){if(g.seriesWinner)return g.seriesWinner;return [...g.teams].sort((a,b)=>(Math.round(10*(aggregate?b.aggregate:b.points))-Math.round(10*(aggregate?a.aggregate:a.points)))||a.seed-b.seed)[0].name;}
 function seriesNote(g){
  const wins=g.series?.priorWins;
  if(g.category!=='ladder'||!wins||g.series.startWeek>=g.week||g.teams.length!==2)return '';

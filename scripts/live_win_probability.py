@@ -204,7 +204,36 @@ def attach_seed_watch(snapshot,samples):
         probabilities=(np.bincount(simulated[:,i],minlength=17)[1:]/len(simulated)).tolist()) for i,t in enumerate(teams)}
 
 
+def align_divisional_opponents(snapshot, postseason_context=None):
+    """Use the published divisional field before MFL reconciles preliminary scores."""
+    if snapshot.get('week') != 15 or snapshot.get('final') or snapshot.get('complete'):
+        return
+    if postseason_context is None:
+        docs = Path(__file__).resolve().parents[1] / 'docs'
+        postseason_context = tuple(json.loads((docs / path).read_text(encoding='utf8'))
+                                   for path in ('playoff-picture/bracket-data.json', 'bonus-games/snapshots.json'))
+    bracket, directory = postseason_context
+    if (bracket['league'], bracket['season'], bracket['completedWeek']) != (snapshot['league'], snapshot['season'], 14):
+        return
+    ids = {html.unescape(t['name']): t['id'] for t in directory['weeks'][str(directory['through_week'])]}
+    opponents = {}
+    for game in bracket['games']:
+        if game['week'] != 15 or game['title'] not in ('Divisional Round', '5th Place Game'):
+            continue
+        ranked = sorted(game['teams'], key=lambda t: (-t['allPlayPct'], t['seed']))
+        home, away, *third = [ids[t['name']] for t in ranked]
+        opponents[home], opponents[away] = [away], [home]
+        for fid in third:
+            opponents[fid] = []
+    if len(opponents) != 14 or len(snapshot['teams']) != 32:
+        raise ValueError('Incomplete divisional bracket')
+    for team in snapshot['teams']:
+        if team['id'] in opponents:
+            team['opponentIds'] = opponents[team['id']]
+
+
 def add_probabilities(snapshot,model,draws=20000,include_bonus=True,postseason_context=None):
+    align_divisional_opponents(snapshot, postseason_context)
     samples,seed=attach_h2h_probabilities(snapshot["teams"],model,draws)
     attach_seed_watch(snapshot,samples)
     if snapshot.get('week') in (14, 16):

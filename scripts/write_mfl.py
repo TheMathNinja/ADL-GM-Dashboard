@@ -225,6 +225,11 @@ if __name__ == '__main__':
                          completed=args.reconcile_completed, reconcile=args.reconcile_completed)
     original = (build_plan(bracket, directory, args.official_week, completed=True)
                 if args.reconcile_completed else None)
+    # The preliminary MFL slate predates the dashboard's Wild Card tie correction.
+    # Accept only the exact former publication, with the normal kickoff and verification guards.
+    if (args.league == 'ADL' and bracket['season'] == 2026 and args.official_week == 14
+            and not args.reconcile_completed and previous is not None):
+        original = json.loads(Path('data/preliminary_week15_2026.json').read_text())
     sync(current, previous_plan=previous, completed=args.reconcile_completed, original_plan=original)
     if args.verified_plan:
         args.verified_plan.write_text(json.dumps(current), encoding='utf-8')

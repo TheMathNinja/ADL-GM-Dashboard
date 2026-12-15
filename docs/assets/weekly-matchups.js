@@ -77,6 +77,10 @@
    service.note?.('Matchup overlay skipped',live,service.overlayIssue?.(data,live));
    return false;
   }
+  if(week===15 && !data.final && data.teams.some(t=>{
+   const fresh=live.teams.find(x=>x.id===t.id);
+   return !fresh || String(fresh.opponentIds)!==String(t.opponentIds);
+  }))return false;
   service.note?.('Matchup overlay applied',live);
   const names=new Map(data.teams.map(t=>[t.id,t]));data={...data,fetchedAt:live.fetchedAt,liveProbabilityModel:live.liveProbabilityModel,forecastsPending:!!live.forecastsPending,forecastAsOf:live.forecastAsOf,manualFreshAt:live.manualFreshAt,scoresCheckedAt:live.scoresCheckedAt,lineupsCheckedAt:live.lineupsCheckedAt,teams:live.teams.map(t=>{
    const previous=names.get(t.id);
