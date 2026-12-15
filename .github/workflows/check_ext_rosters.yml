@@ -1,0 +1,29 @@
+name: Check EXT rosters
+on:
+  schedule:
+    # 9am through midnight EST, 10am through 1am EDT. Daily maintenance covers mornings.
+    - cron: '37 2,5,14,17,20,23 * * *'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/check_ext_rosters.py
+            data/current_rosters.csv
+            data/roster_metadata.csv
+          sparse-checkout-cone-mode: false
+      - id: roster
+        run: python3 scripts/check_ext_rosters.py
+      - if: steps.roster.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh_rosters.yml --ref main -f reason=scheduled-roster-change
