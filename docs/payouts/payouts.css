@@ -26,12 +26,12 @@ body { margin: 0; background: var(--page); color: var(--text); }
 .mast { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; z-index: 2; }
 .league-home { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-weight: 750; text-decoration: none; }
 .league-home img { width: 44px; height: 44px; object-fit: contain; }
-.page-heading { padding: clamp(22px, 5vw, 45px) 0 16px; }
+.page-heading { padding: 4px 0 2px; }
 h1, h2, p { margin: 0; }
 h1 { font-size: clamp(2.35rem, 7vw, 4rem); line-height: 1; letter-spacing: -.065em; }
 h2 { font-size: clamp(1.08rem, 3vw, 1.4rem); letter-spacing: -.025em; }
 p { color: var(--muted); line-height: 1.5; }
-.page-heading p, .section-heading p { margin-top: 6px; }
+.section-heading p { margin-top: 6px; }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
 .tabs button { font: inherit; font-weight: 760; color: var(--muted); cursor: pointer; padding: 12px 22px; background: transparent; border: 0; border-bottom: 3px solid transparent; }
 .tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
@@ -46,6 +46,7 @@ thead { background: var(--subtle); }
 thead tr:last-child > * { border-bottom: 1px solid var(--line); }
 .awards-conference, .award-role-short { display: none; }
 .awards-grid { overflow-wrap: anywhere; }
+.awards-grid thead { position: sticky; top: 0; z-index: 1; box-shadow: 0 1px var(--line); }
 .awards-grid tbody th { width: 160px; text-align: left; }
 .awards-grid tbody td { text-align: center; }
 .awards-grid tbody tr:not(.period-total):nth-child(even) { background: var(--subtle); }
@@ -68,7 +69,7 @@ summary { cursor: pointer; font-weight: 680; }
 .money-active .payout-shell { max-width: 1500px; padding: 8px clamp(12px, 2vw, 26px) 12px; }
 .money-active .payout-shell .mast > img { width: 42px; height: 42px; object-fit: contain; }
 .money-active .payout-shell .mast h1 { font-size: 1.85rem; letter-spacing: -.045em; }
-.money-active .page-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 4px 0 2px; }
+.money-active .page-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .money-active .page-heading p { margin: 0; font-size: .78rem; }
 .money-active .tabs { margin-bottom: 7px; }
 .money-active .tabs button { padding: 6px 16px; font-size: .84rem; }
