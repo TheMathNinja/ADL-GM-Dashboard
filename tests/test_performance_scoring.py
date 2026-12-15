@@ -27,7 +27,14 @@ class PerformanceScoringTests(unittest.TestCase):
    if d['kind']!='player':continue
    scoring=d['scoring']
    self.assertAlmostEqual(sum(r['points'] for r in scoring['rows']),scoring['total'],places=6,msg=key)
-   if d['mode']=='current':self.assertAlmostEqual(scoring['total'],d['score'],places=6,msg=key)
+   if d['mode']=='current' and d['year'] < data['meta']['scoringYear']:
+    self.assertAlmostEqual(scoring['total'],d['score'],places=6,msg=key)
+   elif d['year']==data['meta']['scoringYear']:
+    # Current-season projections of event points cannot replace MFL totals.
+    from weekly_scoring_audit import compare
+    result=compare(d['score'],scoring['total'])
+    self.assertEqual(result['official'],d['nativeScore'],key)
+    self.assertEqual(scoring.get('recordedTotal',d['score']),result['official'],key)
   hill=data['details']['current:player:2022:5:13424']
   self.assertEqual(hill['scoring']['total'],47.8)
   self.assertNotIn('KY',{r['eventCode'] for r in hill['scoring']['rows']})

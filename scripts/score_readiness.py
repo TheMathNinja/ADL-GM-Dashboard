@@ -136,6 +136,11 @@ def main():
             receipt.update(player_score_digest=evidence.get('digest'),
                            player_scores_captured_at=evidence.get('captured_at'),
                            player_scores_verified_at=evidence.get('verified_at'))
+            try:
+                from weekly_scoring_audit import collect
+                receipt['scoring_audit'] = collect(ROOT, league, season, week, evidence)
+            except Exception as exc:
+                print('Advisory scoring audit unavailable:', type(exc).__name__)
         directory = ROOT/'data/refresh_receipts'
         directory.mkdir(exist_ok=True)
         (directory/(receipt['process']+'.json')).write_text(json.dumps(receipt,indent=2)+'\n')

@@ -26,7 +26,13 @@ class EnvironmentTests(unittest.TestCase):
   from quarterly_bonus import forecast
   import bonus_predictor as predictor
   q=pd.read_csv(ROOT/'data/weekly_team_metrics.csv',dtype={'franchise_id':str}).rename(columns={'franchise_score':'points','potential_points':'potential'})
-  w=int(q.week.max());result=forecast(ROOT,q,'ADL',2026,w,200)
+  latest=int(q.week.max())
+  if latest>=12:
+   completed=forecast(ROOT,q,'ADL',2026,latest,200)
+   self.assertEqual(completed['model']['model'],'completed')
+   self.assertEqual(completed['future'].shape,(200,0,32))
+   np.testing.assert_allclose(completed['quarterly_credits'].sum(2),16)
+  w=min(11,latest);result=forecast(ROOT,q,'ADL',2026,w,200)
   self.assertEqual(result['model']['league_environment']['expected_factor'],1.)
   self.assertIn('all 32 teams',result['model']['league_environment']['scope'])
   raw=predictor.draw_future(result['mu'],result['sigma'],result['tau'],'ADL',2026,w,200,shape=result['model']['weekly_shape'])
