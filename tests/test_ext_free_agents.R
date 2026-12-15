@@ -26,7 +26,7 @@ cat("PASS: conference availability, ID exclusion, supported positions, blank/inv
 
 # Exercise the app's pricing gate, including the jsonlite/shiny validate name collision.
 app <- paste(readLines("app.R", warn=FALSE), collapse="\n")
-start <- regexpr("  result <- reactive({", app, fixed=TRUE)[[1]]
+start <- regexpr("  contract_terms_ready <- reactive({", app, fixed=TRUE)[[1]]
 end <- regexpr("  robust_season_rows <- reactive({", app, fixed=TRUE)[[1]]
 stopifnot(start>0, end>start)
 check_gate <- function(salary) {
