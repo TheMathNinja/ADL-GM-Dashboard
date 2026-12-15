@@ -154,4 +154,43 @@ class LiveBonusTests(unittest.TestCase):
   with self.assertRaises(ValueError):franchises({'franchise':[dict(id='0001',score='0')]})
   rows=[dict(id=f'{i:04}',score='1') for i in range(1,33)]
   self.assertEqual(len(franchises({'matchup':[{'franchise':rows}]})),32)
+
+class LiveFailoverTests(unittest.TestCase):
+    def test_fresh_scores_from_league_server(self):
+        import io
+        from unittest.mock import patch
+        from collect_live_bonus import Collector
+        for league, host in [('ADL', 'www46'), ('FAFL', 'www43')]:
+            feed = io.BytesIO(b'{"liveScoring":{"week":"14"}}')
+            with patch('collect_live_bonus.time.sleep'), patch(
+                    'collect_live_bonus.urllib.request.urlopen',
+                    side_effect=[TimeoutError(), feed]) as read:
+                result = Collector(league).get('liveScoring', '&DETAILS=1&W=14')
+                self.assertEqual(result['week'], '14')
+                first, second = [call.args[0].full_url for call in read.call_args_list]
+                self.assertEqual(second, first.replace('https://api.', 'https://' + host + '.'))
+
+    def test_long_retry_after_blocks_next_poll(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from collect_live_bonus import Collector, MFLReadExhausted
+        active = Collector('ADL')
+        error = HTTPError('https://api.myfantasyleague.com', 429, 'Busy', {'Retry-After':'120'}, None)
+        with patch('collect_live_bonus.urllib.request.urlopen', side_effect=error) as read:
+            for _ in range(2):
+                with self.assertRaises(MFLReadExhausted):
+                    active.get('liveScoring')
+            self.assertEqual(read.call_count, 1)
+
+    def test_outage_never_relabels_old_scores(self):
+        from unittest.mock import patch
+        from collect_live_bonus import Collector, MFLReadExhausted
+        active = Collector('FAFL')
+        active.cache['liveScoring', ''] = (0, {'week':'13'})
+        with patch('collect_live_bonus.time.sleep'), patch(
+                'collect_live_bonus.urllib.request.urlopen', side_effect=TimeoutError()) as read:
+            with self.assertRaises(MFLReadExhausted):
+                active.get('liveScoring')
+            self.assertEqual(read.call_count, len(active.read_timeouts))
+
 if __name__=='__main__':unittest.main()
