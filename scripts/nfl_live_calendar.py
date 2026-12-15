@@ -3,29 +3,33 @@ import datetime as dt
 import json
 import time
 import urllib.request
+from zoneinfo import ZoneInfo
 
 SCOREBOARD = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'
 FRESH_SECONDS = 45
 FINAL_GRACE = dt.timedelta(minutes=12)
 _cached = {}
 _recently_live = {}
+EASTERN = ZoneInfo('America/New_York')
 
 
-def games(season):
-    checked, events = _cached.get(season, (0, ()))
+def games(season, game_day=None):
+    key = (season, game_day)
+    cached = _cached.get(key)
     now = time.monotonic()
-    if now - checked < FRESH_SECONDS:
-        return events
+    if cached and now - cached[0] < FRESH_SECONDS:
+        return cached[1]
+    query = f'dates={game_day:%Y%m%d}' if game_day else f'dates={season}&seasontype=2&limit=1000'
     try:
-        with urllib.request.urlopen(f'{SCOREBOARD}?dates={season}&seasontype=2&limit=1000', timeout=8) as response:
+        with urllib.request.urlopen(f'{SCOREBOARD}?{query}', timeout=8) as response:
             events = json.load(response)['events']
-        if not events:
-            raise ValueError('NFL schedule is empty')
-    except (OSError, ValueError, KeyError):
-        if now - checked < 600:
-            return events
+        if not isinstance(events, list) or (not events and game_day is None):
+            raise ValueError('NFL schedule is empty or invalid')
+    except (OSError, ValueError, KeyError, TypeError):
+        if cached and now - cached[0] < 600:
+            return cached[1]
         raise
-    _cached[season] = (now, events)
+    _cached[key] = (now, events)
     return events
 
 
@@ -49,4 +53,14 @@ def coverage_due(events, now, lead_minutes=5):
 
 
 def active(now, season, lead_minutes=5):
+    local = now.astimezone(EASTERN)
+    days = [local.date()]
+    if local.hour < 6:
+        days.append(local.date() - dt.timedelta(days=1))
+    for day in days:
+        try:
+            if coverage_due(games(season, day), now, lead_minutes):
+                return True
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
     return coverage_due(games(season), now, lead_minutes)
