@@ -50,10 +50,10 @@ class CorrectionsTest(unittest.TestCase):
 
     def test_et_window_and_dst(self):
         for time, week in [
-            ('2026-10-01T08:14:00+00:00', None), ('2026-10-01T08:15:00+00:00', 3),
+            ('2026-10-01T07:59:00+00:00', None), ('2026-10-01T08:00:00+00:00', 3),
             ('2026-10-02T03:59:00+00:00', 3), ('2026-10-02T04:00:00+00:00', None),
-            ('2026-11-12T09:14:00+00:00', None), ('2026-11-12T09:15:00+00:00', 9),
-            ('2026-09-10T08:45:00+00:00', None), ('2027-01-07T09:15:00+00:00', 17),
+            ('2026-11-12T08:59:00+00:00', None), ('2026-11-12T09:00:00+00:00', 9),
+            ('2026-09-10T08:45:00+00:00', None), ('2027-01-07T09:00:00+00:00', 17),
             ('2027-01-14T08:45:00+00:00', None), ('2026-09-29T08:45:00+00:00', None)]:
             self.assertEqual(m.target_week(datetime.fromisoformat(time), 2026), week, time)
 
@@ -172,7 +172,7 @@ class CorrectionsTest(unittest.TestCase):
         self.assertEqual(m.changed_players(corrected, original), ['002'])
 
     def test_stability_window_changes_reset_and_stale_observations_expire(self):
-        now=datetime.fromisoformat('2026-10-01T08:15:00+00:00')
+        now=datetime.fromisoformat('2026-10-01T08:00:00+00:00')
         current=self.snap()
         self.assertFalse(m.settled_observation(current,now))
         self.assertFalse(m.settled_observation(current,now+timedelta(minutes=4)))
@@ -182,7 +182,7 @@ class CorrectionsTest(unittest.TestCase):
         self.assertFalse(m.settled_observation(self.snap(),now+timedelta(hours=2)))
 
     def test_pre_update_observation_does_not_establish_stability(self):
-        now=datetime.fromisoformat('2026-10-01T08:15:00+00:00')
+        now=datetime.fromisoformat('2026-10-01T08:00:00+00:00')
         m.OBSERVATION.write_text(json.dumps({**self.snap(),'observed_at':(now-timedelta(minutes=10)).isoformat()}))
         self.assertFalse(m.settled_observation(self.snap(),now))
 
@@ -195,15 +195,15 @@ class CorrectionsTest(unittest.TestCase):
         self.assertTrue(m.settled_observation(self.snap(),now+timedelta(minutes=30)))
 
     def test_malformed_or_naive_cached_observations_restart_wait_safely(self):
-        now=datetime.fromisoformat('2026-10-01T08:15:00+00:00')
-        for value in ([],{**self.snap(),'observed_at':'2026-10-01T08:15:00'}):
+        now=datetime.fromisoformat('2026-10-01T08:00:00+00:00')
+        for value in ([],{**self.snap(),'observed_at':'2026-10-01T08:00:00'}):
             m.OBSERVATION.write_text(json.dumps(value))
             self.assertFalse(m.settled_observation(self.snap(),now))
 
     def test_premature_manual_official_capture_is_rejected_before_fetch(self):
         with patch.dict(os.environ,{'REFRESH_PROCESS':'corrections'}),patch.object(m,'datetime',wraps=datetime)as clock,patch.object(m,'mfl')as fetch:
             clock.now.return_value=datetime.fromisoformat('2026-10-01T07:51:00+00:00')
-            with self.assertRaisesRegex(ValueError,'04:15'):m.capture(2026,'60206',3)
+            with self.assertRaisesRegex(ValueError,'04:00'):m.capture(2026,'60206',3)
             fetch.assert_not_called()
 
     def test_pre_update_completion_receipt_does_not_count_as_corrected_publication(self):

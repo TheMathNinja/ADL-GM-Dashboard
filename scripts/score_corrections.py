@@ -23,7 +23,7 @@ def correction_available_at(season, week):
     sept = date(season, 9, 1)
     first_monday = sept + timedelta(days=(-sept.weekday()) % 7 + 7)
     thursday = first_monday + timedelta(weeks=week-1, days=3)
-    return datetime(thursday.year, thursday.month, thursday.day, 4, 15, tzinfo=ET)
+    return datetime(thursday.year, thursday.month, thursday.day, 4, 0, tzinfo=ET)
 
 
 def settled_observation(current, now):
@@ -60,7 +60,7 @@ def official_complete(season, league, week):
 
 def target_week(now, season):
     local = now.astimezone(ET)
-    if local.weekday() != 3 or (local.hour, local.minute) < (4, 15):
+    if local.weekday() != 3 or (local.hour, local.minute) < (4, 0):
         return None
     sept = date(season, 9, 1)
     first_monday = sept + timedelta(days=(-sept.weekday()) % 7 + 7)
@@ -128,7 +128,7 @@ def load_baseline(season, league):
 def capture(season, league, week):
     now = datetime.now(timezone.utc)
     if os.environ.get('REFRESH_PROCESS') == 'corrections' and now < correction_available_at(season, week):
-        raise ValueError('Thursday corrections are not eligible before 04:15 Eastern')
+        raise ValueError('Thursday corrections are not eligible before 04:00 Eastern')
     current = snapshot(mfl('playerScores', season, league, week), season, league, week)
     current.update(captured_at=now.isoformat(), capture_run_id=os.environ.get('GITHUB_RUN_ID',''))
     CAPTURE.write_text(json.dumps(current, indent=2) + '\n')
@@ -162,7 +162,7 @@ def main():
     now = datetime.now(timezone.utc)
     week = args.week if args.week is not None else target_week(now, season)
     if week is None:
-        print('Outside Thursday 04:15–23:59 Eastern correction window')
+        print('Outside Thursday 04:00–23:59 Eastern correction window')
         return
     if not 1 <= week <= 17:
         raise ValueError('Invalid target week')
@@ -173,7 +173,7 @@ def main():
         complete(season, league, week)
         return
     if now < correction_available_at(season, week):
-        print('Waiting for the normal Thursday correction window (04:15 Eastern); not an error')
+        print('Waiting for the normal Thursday correction window (04:00 Eastern); not an error')
         return
     players = mfl('playerScores', season, league, week)
     current = snapshot(players, season, league, week)

@@ -111,7 +111,7 @@ Manual test: dispatch the polling workflow with `dry_run=true` and a target `wee
 
 ### Thursday score corrections
 
-The [correction checker](scripts/score_corrections.py) uses **Thursday 4:15 a.m. through 11:59 p.m.** Eastern. Apps Script targets five-minute intervals. The [GitHub workflow](.github/workflows/poll_score_corrections.yml) schedules backups at 6:30 and 7:00 a.m. and 1:30 and 8:30 p.m. Eastern.
+The [correction checker](scripts/score_corrections.py) uses **Thursday 4:00 a.m. through 11:59 p.m.** Eastern. Apps Script targets five-minute intervals. The [GitHub workflow](.github/workflows/poll_score_corrections.yml) schedules backups at 4:00, 4:05, 4:10, 6:30 and 7:00 a.m. and 1:30 and 8:30 p.m. Eastern.
 
 The checker compares player scores, including bench players, with [processed scores](data/processed_player_scores.json). Unchanged scores can still require work if official completion or MFL Bonus Games verification is missing. A missing baseline requires a refresh. Before dispatch, the checker requires readiness and a matching observation at least five minutes later. An active worker or recent failure on the same revision can defer dispatch. Later changes, including reversions, can trigger another official refresh.
 
