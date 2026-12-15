@@ -3019,14 +3019,16 @@ server <- function(input, output, session) {
 
 
 
+  contract_terms_ready <- reactive({
+    row <- selected_player_base()
+    !identical(row$franchise[[1]], "Free Agents") ||
+      !is.null(apply_free_agent_terms(row, input$fa_salary, input$fa_years))
+  })
+
   result <- reactive({
 
     req(input$ext_years, input$week)
-    if (identical(selected_player_base()$franchise[[1]], "Free Agents")) {
-      shiny::validate(shiny::need(!is.null(apply_free_agent_terms(selected_player_base(),
-        input$fa_salary, input$fa_years)),
-        "Enter a positive current salary in millions to calculate this hypothetical contract."))
-    }
+    req(contract_terms_ready())
 
     extension_breakdown(
 
@@ -3919,6 +3921,8 @@ server <- function(input, output, session) {
 
 
   output$pricing_bridge <- renderUI({
+    shiny::validate(shiny::need(contract_terms_ready(),
+      "Enter a positive current salary in millions to calculate this hypothetical contract."))
 
     req(input$week, input$ext_years)
 
