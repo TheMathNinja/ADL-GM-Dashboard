@@ -293,6 +293,8 @@ format_next_kickoff_label <- function(team, week, schedule = nfl_schedule) {
 }
 position_order <- c("QB", "RB", "WR", "TE", "PK", "PN", "DT", "DE", "LB", "CB", "S")
 current_season <- as.integer(format(Sys.Date(), "%Y"))
+jersey_file <- sprintf("docs/assets/nfl-player-jerseys-%d.json", current_season)
+listed_jerseys <- if (file.exists(jersey_file)) jsonlite::fromJSON(jersey_file, simplifyVector = FALSE) else list()
 
 options(adl.pr_starter_floor_season = current_season)
 
@@ -1178,7 +1180,7 @@ ui <- page_sidebar(
 
       gap: 2rem;
 
-      margin: 2.2rem 0 2.55rem;
+      margin: 2.2rem 0;
 
       color: #1f2937;
 
@@ -2529,7 +2531,7 @@ server <- function(input, output, session) {
   output$player_ui <- renderUI({
     req(input$conference, input$franchise)
 
-    player_rows <- candidate_players() |>
+    player_rows <- franchise_candidates(input$franchise) |>
 
       filter(conference == input$conference, franchise == input$franchise) |>
 
@@ -2613,6 +2615,12 @@ server <- function(input, output, session) {
     tags$div(class = "slider-helper next-kickoff-helper", label)
   })
 
+  # Avoid loading and joining both free-agent pools on ordinary team views.
+  franchise_candidates <- function(franchise) {
+    if (identical(franchise, "Free Agents")) candidate_players() else
+      mutate(players_data(), player_id = as.character(player_id))
+  }
+
   candidate_players <- reactive({
     free_agents <- refreshed_free_agents()
     if (is.null(free_agents)) free_agents <- if (file.exists("data/ext_free_agents.csv")) {
@@ -2656,7 +2664,7 @@ server <- function(input, output, session) {
 
 
 
-    row <- candidate_players() |>
+    row <- franchise_candidates(input$franchise) |>
 
       filter(conference == input$conference, franchise == input$franchise, player == input$player) |>
 
@@ -3464,13 +3472,21 @@ server <- function(input, output, session) {
 
     jersey <- row$player_jersey[[1]] %||% NA_character_
 
+    jersey_label <- if (has_url(jersey)) paste0("#", jersey) else "--"
+    if (jersey_label == "--" && identical(row$franchise[[1]], "Free Agents")) {
+      entry <- listed_jerseys[[as.character(row$player_id[[1]])]]
+      if (length(entry) == 2L && identical(entry[[1]], row$player_team[[1]]) &&
+          grepl("^[0-9]{1,2}$", entry[[2]])) {
+        jersey_label <- paste0("#", entry[[2]], " (last listed)")
+      }
+    }
     age <- player_age(row$player_birth_date)
 
     bio_line <- paste0(
 
       "Jersey: ",
 
-      if (has_url(jersey)) paste0("#", jersey) else "--",
+      jersey_label,
 
       " | Age: ",
 

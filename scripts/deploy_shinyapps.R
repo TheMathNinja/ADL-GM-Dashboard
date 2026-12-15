@@ -47,6 +47,7 @@ app_files <- c(
   "data/cap_manager.json",
   "data/cap_projection_rules.json",
   list.files("data",pattern="^tag_roster_weeks_[0-9]{4}[.]csv$",full.names=TRUE),
+  list.files("docs/assets", pattern = "^nfl-player-jerseys-[0-9]{4}[.]json$", full.names = TRUE),
   "data/nfl-player-photo-urls.json",
   "data/ext_candidates.csv",
   "data/ext_free_agents.csv",
