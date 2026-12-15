@@ -12,6 +12,13 @@ class ReadTransportTests(unittest.TestCase):
             self.assertEqual([call.args[0].host for call in read.call_args_list],
                 ['api.myfantasyleague.com','api.myfantasyleague.com','www46.myfantasyleague.com'])
 
+    def test_fafl_player_scores_final_retry_uses_league_host(self):
+        response = io.BytesIO(b'{"playerScores":{"week":"12"}}')
+        with patch.object(m.urllib.request,'urlopen',side_effect=[TimeoutError(),TimeoutError(),response]) as read, patch.object(m.time,'sleep'):
+            self.assertEqual(m.mfl('playerScores',2026,'22686',12),{'week':'12'})
+            self.assertEqual([call.args[0].host for call in read.call_args_list],
+                ['api.myfantasyleague.com','api.myfantasyleague.com','www43.myfantasyleague.com'])
+
     def test_ssl_handshake_timeout_is_retried_and_recovers(self):
         with patch.object(m.urllib.request,'urlopen',side_effect=[urllib.error.URLError(TimeoutError('handshake')),io.BytesIO(b'{"ok":true}')])as read,patch.object(m.time,'sleep'):
             self.assertEqual(m.request('https://api.myfantasyleague.com/test'),{'ok':True})

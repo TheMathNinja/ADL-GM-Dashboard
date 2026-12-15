@@ -73,9 +73,11 @@ def request(url, payload=None, token=None):
     attempts = 3 if payload is None else 1
     parsed = urllib.parse.urlsplit(url)
     query = urllib.parse.parse_qs(parsed.query)
+    league_host = {('60206',): 'www46.myfantasyleague.com',
+                   ('22686',): 'www43.myfantasyleague.com'}.get(tuple(query.get('L', [])))
     can_use_league_host = (payload is None and token is None and parsed.netloc == 'api.myfantasyleague.com'
                            and parsed.scheme == 'https' and parsed.path.endswith('/export')
-                           and query.get('TYPE') == ['playerScores'] and query.get('L') == ['60206'])
+                           and query.get('TYPE') == ['playerScores'] and league_host is not None)
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=20 if payload is None else 45) as response:
@@ -86,7 +88,7 @@ def request(url, payload=None, token=None):
             transient = code in (429,500,502,503,504) if code is not None else not isinstance(getattr(error,'reason',error),ssl.SSLCertVerificationError)
             if not transient or attempt == attempts-1:raise
             if can_use_league_host and attempt == attempts-2 and code != 429:
-                url = parsed._replace(netloc='www46.myfantasyleague.com').geturl()
+                url = parsed._replace(netloc=league_host).geturl()
             print('Read-only feed connection interrupted; retrying (' + str(attempt+1) + '/2)')
             time.sleep(2**attempt)
 
@@ -167,14 +169,18 @@ def main():
     print(json.dumps(dict(league=league,season=season,week=week,ready=ready,reason=reason,dry_run=args.dry_run)))
     digest=publication_digest(feeds[1],feeds[2],feeds[0]) if ready else None
     if ready and not args.dry_run:
-        title=f'Preliminary ADL weekly update · Week {week} · {digest}'
+        # Match the deployed run names so failed revisions retain their backoff.
+        label = {'60206': 'Preliminary ADL', '22686': 'Official FAFL'}[league]
+        title=f'{label} weekly update · Week {week} · {digest}'
         from score_corrections import recent_failed_revision
         if recent_failed_revision([r for r in runs if r.get('display_title')==title],digest,now):
             print('Identical preliminary inputs failed recently; deferred, not marked complete.');return
         inputs = {'preliminary_digest':digest,'score_status':'unofficial', 'ready_week':str(week),
                   'triggered_at':datetime.now(timezone.utc).isoformat(),
                   'trigger_run_id':os.environ.get('GITHUB_RUN_ID',''),
-                  'capture_cap_snapshot':'true', 'authorize_official_writes':'true'}
+                  'authorize_official_writes':'true'}
+        if league == '60206':
+            inputs['capture_cap_snapshot'] = 'true'
         url = f'https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches'
         request(url, {'ref':'main', 'inputs':inputs}, token)
         print('Dispatched '+key)
