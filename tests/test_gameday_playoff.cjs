@@ -51,3 +51,13 @@ test('a fresh pairing, a bye and single-week rounds retain their existing scores
   assert.equal(postseasonScoring(games, 17, clubs([['C', 100], ['D', 80]]), true), null);
   assert.equal(postseasonScoring(games, 14, clubs([['E', 100]]), true), null);
 });
+
+test('ladder order follows the current bracket, including partial bottom-rung pairs', () => {
+  const { ladderNumber } = globalThis.WeeklyMatchupsCore;
+  const games = [game(13,'Consolation Game 1','ladder',[['A',0],['B',0]]),
+    game(14,'Consolation Game 2','ladder',[['A',0],['B',0]]),
+    game(14,'Consolation Game 1','ladder',[['C',0],['D',0]]),
+    game(14,'Consolation Game 4','ladder',[['E',0],['F',0],['G',0]])];
+  const rank = names => ladderNumber(games,14,names.map(name=>({name})));
+  assert.deepEqual([rank(['A','B']),rank(['C','D']),rank(['E','G']),rank(['E','F','G']),rank(['H','I'])],[2,1,4,4,0]);
+});

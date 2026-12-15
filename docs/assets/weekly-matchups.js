@@ -8,6 +8,11 @@
  function publicationChanged(a,b){return !!a&&['generatedAt','publishedThroughWeek','modelId'].some(k=>String(a[k]??'')!==String(b[k]??''));}
  function pairs(teams){const byId=new Map(teams.map(t=>[t.id,t])),seen=new Set(),out=[];for(const t of teams)for(const id of t.opponentIds||[]){const other=byId.get(id),key=[t.id,id].sort().join('-');if(other&&id!==t.id&&!seen.has(key)){seen.add(key);out.push([t,other])}}return out}
  const verifiedScore=value=>typeof value==='number'&&Number.isFinite(value)?value:null;
+ function ladderNumber(games,week,clubs){
+  // Earlier rounds show just the MFL pair for the three-team bottom rung.
+  const game=games.find(g=>g.week===week&&g.category==='ladder'&&clubs.every(t=>g.teams.some(p=>p.name===t.name)));
+  return Number(game?.title.match(/^Consolation (?:Ladder )?Game (\d+)$/)?.[1]||0);
+ }
  function postseasonGame(games,week,clubs){
   return games.find(g=>g.week===week&&g.teams.length===clubs.length&&clubs.every(t=>g.teams.some(p=>p.name===t.name)));
  }
@@ -54,7 +59,7 @@
   return {shift,rank:1+values.filter(v=>rounded(v)>rounded(shift)).length,total:teams.size,hue:120*Math.max(0,shift)/Math.max(1e-9,...values)};
  }
  const {submissionTime,activeLineup,matchupStarted,teamAbbr}=globalThis.BonusLiveWatchCore||window.BonusLiveLineup;
- if(typeof document==='undefined'){globalThis.WeeklyMatchupsCore={rankingWeek,standingsForWeek,publicationChanged,pairs,postseasonScoring,submissionTime,nextKickoff,kickoffClock,activeLineup,stakeStanding,matchupStarted};return}
+ if(typeof document==='undefined'){globalThis.WeeklyMatchupsCore={ladderNumber,rankingWeek,standingsForWeek,publicationChanged,pairs,postseasonScoring,submissionTime,nextKickoff,kickoffClock,activeLineup,stakeStanding,matchupStarted};return}
  const panel=document.getElementById('weekly-matchups');
  if(!panel)return;
  const toolbar=document.getElementById('gameday-week-toolbar')||panel;
@@ -221,7 +226,7 @@
   const games=pairs(data.teams);
   if(!postseasonGameday()||!postseasonBracket)return games;
   for(const game of postseasonBracket.games||[]){
-   if(game.week!==week||game.teams.length!==3||game.category!=='placement')continue;
+   if(game.week!==week||game.teams.length!==3||!(game.category==='placement'||(week>=15&&game.category==='ladder')))continue;
    const clubs=game.teams.map(p=>data.teams.find(t=>t.name===p.name&&CONFERENCES[t.id]===game.conference));
    if(!clubs.every(Boolean))continue;
    for(let i=games.length-1;i>=0;i--)if(games[i].some(t=>clubs.includes(t)))games.splice(i,1);
@@ -237,7 +242,8 @@
   const conference=([team])=>CONFERENCES[team.id];
   const order=game=>conference(game)==='NFC'?0:conference(game)==='AFC'?1:2;
   const best=game=>Math.min(...game.map(team=>seeds.get(CONFERENCES[team.id]+':'+team.name)??17));
-  return games.sort((a,b)=>order(a)-order(b)||best(a)-best(b));
+  const ladder=clubs=>ladderNumber(postseasonBracket.games||[],week,clubs);
+  return games.sort((a,b)=>order(a)-order(b)||ladder(a)-ladder(b)||best(a)-best(b));
  }
  function gamedayEntries(){
   const games=gamedayPairs(),entries=games.map(clubs=>({clubs}));
