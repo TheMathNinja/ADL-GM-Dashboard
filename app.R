@@ -40,7 +40,9 @@ pr_weekly_snapshots <- if (file.exists("data/pr_weekly_snapshots.csv")) {
 } else {
   tibble()
 }
-nfl_schedule_path <- file.path("data", paste0("nfl_schedule_", as.integer(format(Sys.Date(), "%Y")), ".csv"))
+# Keep the hosted app on the published league season through January.
+current_season <- as.integer(read.csv("data/score_metadata.csv", nrows = 1L)$season[[1]])
+nfl_schedule_path <- file.path("data", paste0("nfl_schedule_", current_season, ".csv"))
 nfl_schedule <- if (file.exists(nfl_schedule_path)) {
   read_csv(nfl_schedule_path, show_col_types = FALSE)
 } else {
@@ -292,7 +294,6 @@ format_next_kickoff_label <- function(team, week, schedule = nfl_schedule) {
   paste0(team, " Week ", week, " begins at ", kickoff)
 }
 position_order <- c("QB", "RB", "WR", "TE", "PK", "PN", "DT", "DE", "LB", "CB", "S")
-current_season <- as.integer(format(Sys.Date(), "%Y"))
 jersey_file <- sprintf("docs/assets/nfl-player-jerseys-%d.json", current_season)
 listed_jerseys <- if (file.exists(jersey_file)) jsonlite::fromJSON(jersey_file, simplifyVector = FALSE) else list()
 
@@ -361,27 +362,12 @@ current_stats_finalized <- function(week = NULL) {
 }
 
 
-nfl_bye_weeks_2026 <- c(
-
-  CAR = 5, KCC = 5,
-
-  CIN = 6, DET = 6, MIA = 6, MIN = 6,
-
-  BUF = 7, JAC = 7, LAC = 7, WAS = 7,
-
-  HOU = 8, NOS = 8, NYG = 8, SFO = 8,
-
-  PIT = 9, TEN = 9,
-
-  CHI = 10, DEN = 10, PHI = 10, TBB = 10,
-
-  ATL = 11, CLE = 11, GBP = 11, LAR = 11, NEP = 11, SEA = 11,
-
-  BAL = 13, IND = 13, LVR = 13, NYJ = 13,
-
-  ARI = 14, DAL = 14
-
-)
+nfl_bye_weeks <- if (nrow(nfl_schedule)) {
+  byes <- nfl_schedule[nfl_schedule$is_bye %in% TRUE, ]
+  setNames(byes$week, byes$mfl_team)
+} else {
+  integer()
+}
 
 
 
@@ -2754,7 +2740,7 @@ server <- function(input, output, session) {
 
 
 
-    bye_week <- unname(nfl_bye_weeks_2026[row$player_team])
+    bye_week <- unname(nfl_bye_weeks[row$player_team])
 
     if (extension_week_current > extension_week_max) return(NA_integer_)
 
@@ -2785,7 +2771,7 @@ server <- function(input, output, session) {
 
     row <- selected_player()
 
-    bye_week <- unname(nfl_bye_weeks_2026[row$player_team])
+    bye_week <- unname(nfl_bye_weeks[row$player_team])
 
 
 

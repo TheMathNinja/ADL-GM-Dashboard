@@ -26,7 +26,10 @@ function runEloChartBridgeRepair_(payload) {
     const originals = [], written = [];
     let sheet;
     try {
-      check(q.version === 1 && q.league === league && q.season === 2026, 'Invalid chart range request');
+      check(q.version === 1 && q.league === league && q.season === (() => {
+        const now = new Date(), y = now.getUTCFullYear();
+        return now.getTime() < Date.UTC(y, 1, 1, 5) ? y - 1 : y;
+      })(), 'Invalid chart range request');
       check(Number.isInteger(q.week) && q.week >= 0 && q.week <= 17, 'Invalid chart range week');
       sheet = SpreadsheetApp.openById(books[league].elo).getSheetByName('Readout');
       const names = sheet.getRange('C2:C33').getValues().flat();

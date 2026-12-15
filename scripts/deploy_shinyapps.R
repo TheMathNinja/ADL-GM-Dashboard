@@ -59,6 +59,7 @@ app_files <- c(
   file.path("data", paste0("ext_roster_weekly_snapshots_", Sys.getenv("CURRENT_SEASON", unset = format(Sys.Date(), "%Y")), ".csv")),
   "data/roster_metadata.csv",
   "data/score_metadata.csv",
+  list.files("data", pattern = "^score_thursdays_[0-9]{4}[.]txt$", full.names = TRUE),
   "data/tag_accrual_history.csv",
   "data/ext_score_publication.rds",
   "data/salary_curves.csv",

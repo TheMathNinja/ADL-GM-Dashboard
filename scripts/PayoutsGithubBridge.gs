@@ -203,6 +203,7 @@ function auditGithubBonusMfl_() {
   return {status:'success',audit_version:1,season:BONUS_MFL.year,due:BONUS_MFL.due,
     mfl_credentials_configured:BONUS_MFL.credentialKeys.every(k=>!!props.getProperty(k)),
     handler_present:typeof refreshGithubBonusMflLocked_==='function',
+    scheduler_trigger_count:names.filter(n=>n==='runCloudLeagueScheduler').length,
     scheduler_installed:names.includes('runCloudLeagueScheduler'),
     scheduler_last_run:stamp?new Date(stamp).toISOString():null,
     legacy_elo_trigger_count:names.filter(n=>n==='updateElo').length};

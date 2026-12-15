@@ -37,7 +37,6 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     env:
-      CURRENT_SEASON: '2026'
       READY_WEEK: ${{ inputs.week }}
       SOURCE_RUN_ID: ${{ inputs.source_run_id }}
       REFRESH_PROCESS: ${{ inputs.refresh_process }}
@@ -45,6 +44,10 @@ jobs:
       APPS_SCRIPT_BRIDGE_URL: ${{ secrets.APPS_SCRIPT_BRIDGE_URL }}
       APPS_SCRIPT_BRIDGE_TOKEN: ${{ secrets.APPS_SCRIPT_BRIDGE_TOKEN }}
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
         with:

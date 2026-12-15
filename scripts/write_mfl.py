@@ -1,4 +1,5 @@
 """Write and verify one finalized postseason slate using MFL's schedule editor."""
+from football_season import current_season
 import collections
 import http.cookiejar
 import json
@@ -23,12 +24,13 @@ def schedule_rows(plan):
 
 def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
     host, league_id = HOSTS[plan['league']]
-    if str(plan['leagueId']) != league_id or plan['season'] != 2026:
+    season = current_season()
+    if str(plan['leagueId']) != league_id or plan['season'] != season:
         raise ValueError('Wrong league or season')
     week = plan['week']
     if not 13 <= week <= 17 or plan['officialThroughWeek'] != week - (0 if completed else 1):
         raise ValueError('Wrong postseason week')
-    base = f'https://{host}.myfantasyleague.com/2026/'
+    base = f'https://{host}.myfantasyleague.com/{season}/'
     body = urllib.parse.urlencode({
         'USERNAME': os.environ['MFL_USERNAME'],
         'PASSWORD': os.environ['MFL_PASSWORD'], 'XML': '1',
@@ -37,7 +39,7 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
         # Retain MFL's companion cookies across login and commissioner mode.
         jar = http.cookiejar.CookieJar()
         client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-        with client.open('https://api.myfantasyleague.com/2026/login', body, timeout=30) as response:
+        with client.open(f'https://api.myfantasyleague.com/{season}/login', body, timeout=30) as response:
             token = ET.fromstring(response.read()).get('MFL_USER_ID')
         if not token:
             raise RuntimeError('MFL commissioner login failed')
@@ -135,7 +137,7 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
         results_match(check_results=False)
     else:
         with urllib.request.urlopen(
-            f'https://api.myfantasyleague.com/2026/export?TYPE=nflSchedule&W={week}&JSON=1',
+            f'https://api.myfantasyleague.com/{season}/export?TYPE=nflSchedule&W={week}&JSON=1',
             timeout=30,
         ) as response:
             nfl = json.load(response)['nflSchedule']
@@ -206,10 +208,13 @@ if __name__ == '__main__':
     args = parser.parse_args()
     host, league_id = HOSTS[args.league]
     bracket = json.loads(Path('docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
+    season = current_season()
+    if bracket['season'] != season:
+        raise ValueError('Wrong bracket season')
     if bracket['league'] != args.league:
         raise ValueError('Wrong bracket league')
     with urllib.request.urlopen(
-        f'https://{host}.myfantasyleague.com/2026/export?TYPE=league&L={league_id}&JSON=1',
+        f'https://{host}.myfantasyleague.com/{season}/export?TYPE=league&L={league_id}&JSON=1',
         timeout=30,
     ) as response:
         directory = json.load(response)

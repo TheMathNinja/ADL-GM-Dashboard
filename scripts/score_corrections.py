@@ -1,4 +1,5 @@
 """Refresh on Thursday player-score changes, independently of standings changes."""
+from football_season import current_season
 import argparse
 import hashlib
 import json
@@ -20,9 +21,8 @@ FAILED_REVISION_BACKOFF = timedelta(hours=6)
 
 
 def correction_available_at(season, week):
-    sept = date(season, 9, 1)
-    first_monday = sept + timedelta(days=(-sept.weekday()) % 7 + 7)
-    thursday = first_monday + timedelta(weeks=week-1, days=3)
+    from football_season import correction_dates
+    thursday = correction_dates(season)[week]
     return datetime(thursday.year, thursday.month, thursday.day, 4, 0, tzinfo=ET)
 
 
@@ -62,10 +62,8 @@ def target_week(now, season):
     local = now.astimezone(ET)
     if local.weekday() != 3 or (local.hour, local.minute) < (4, 0):
         return None
-    sept = date(season, 9, 1)
-    first_monday = sept + timedelta(days=(-sept.weekday()) % 7 + 7)
-    week = (local.date() - first_monday).days // 7 + 1
-    return week if 1 <= week <= 17 else None
+    from football_season import scheduled_week
+    return scheduled_week(local.date(), season)
 
 
 def snapshot(feed, season, league, week):
@@ -157,7 +155,7 @@ def main():
     parser.add_argument('--capture', action='store_true')
     parser.add_argument('--complete', action='store_true')
     args = parser.parse_args()
-    season = int(os.environ.get('CURRENT_SEASON', '2026'))
+    season = current_season()
     league = os.environ['LEAGUE_ID']
     now = datetime.now(timezone.utc)
     week = args.week if args.week is not None else target_week(now, season)

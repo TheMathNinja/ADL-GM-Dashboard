@@ -62,7 +62,6 @@ jobs:
     runs-on: ubuntu-24.04
 
     env:
-      CURRENT_SEASON: "2026"
       ADL_SCORE_WEEK: ${{ inputs.ready_week }}
       READY_WEEK: ${{ inputs.ready_week }}
       TRIGGERED_AT: ${{ inputs.triggered_at }}
@@ -83,6 +82,10 @@ jobs:
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
 
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - name: Check out repository
         uses: actions/checkout@v6
         with:
@@ -97,6 +100,11 @@ jobs:
           SCORE_STATUS: ${{ inputs.score_status || 'manual' }}
           FORCE: ${{ inputs.force || 'false' }}
         run: python3 scripts/score_schedule.py
+      - name: Validate season inputs before any league writes
+        if: steps.schedule.outputs.should_run == 'true'
+        run: |
+          python3 scripts/check_season_inputs.py ADL --archive-previous
+          python3 scripts/export_score_calendar.py
 
       - name: Create cache directories
         if: steps.schedule.outputs.should_run == 'true'

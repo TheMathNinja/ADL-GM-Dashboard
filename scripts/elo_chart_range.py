@@ -16,13 +16,14 @@ import posixpath
 import re
 import time
 import uuid
+from football_season import current_season
 from apps_script_bridge import request_bridge
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 BOOKS = {
-    'ADL': ('1iu7oJUQ8IEhHDTp5RiArK7oTD4-DmjTbI1xtOwuwRBI', 'Data', '26'),
-    'FAFL': ('1yWEzFx8hKhhlTQ47gacHSQXmZtPsX9k7hB2s6D6-g3k', '2026', ''),
+    'ADL': ('1iu7oJUQ8IEhHDTp5RiArK7oTD4-DmjTbI1xtOwuwRBI', 'Data', str(current_season())[-2:]),
+    'FAFL': ('1yWEzFx8hKhhlTQ47gacHSQXmZtPsX9k7hB2s6D6-g3k', str(current_season()), ''),
 }
 PAYOUTS = {'ADL': '1oh7P9TRUj356U7xjC26X5a6lunYI73zpSPjT11t1Vok',
            'FAFL': '1E-N1YK-udh88c7LFbB57itbMIEAzt6z1N4M5s_J1XBA'}
@@ -189,7 +190,7 @@ def plan(charts, lower, upper):
 def finish_range_request(ref, league, request):
     """Resume the same idempotent request; never abandon an unacknowledged write."""
     if (not isinstance(request, dict) or request.get('version') != 1
-            or request.get('league') != league or request.get('season') != 2026
+            or request.get('league') != league or request.get('season') != current_season()
             or not re.fullmatch(r'[a-f0-9]{32}', str(request.get('request_id', '')))):
         raise ValueError('Invalid pending Elo chart request; refusing to overwrite it')
     request_id = request['request_id']
@@ -272,7 +273,7 @@ def sync_ranges(book, league, expected_week=None, apply=False, output_dir=None, 
                     raise ValueError('Charts changed unexpectedly during pending-request recovery')
                 desired, requests = plan(current, lower, upper)
             if requests:
-                request = dict(version=1,request_id=uuid.uuid4().hex,league=league,season=2026,
+                request = dict(version=1,request_id=uuid.uuid4().hex,league=league,season=current_season(),
                            created_at=datetime.now(timezone.utc).isoformat(),
                            week=week,lower=lower,upper=upper,teams=teams,
                            charts=[dict(chart_id=c['chartId'],title=c['spec']['title'],style=styles[c['spec']['title']])

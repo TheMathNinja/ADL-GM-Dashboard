@@ -9,8 +9,8 @@ from bonus_outlook_archive import DESCRIPTIONS,observed_weeks,merge_outlooks,pre
 from datetime import datetime,timezone
 
 def refresh_adl_potential(payload, ids, potential):
-    """Update observed 2026 scores without re-running any archived simulations."""
-    if (payload['league'], payload['season']) != ('ADL', 2026):
+    """Update observed scores without re-running any archived simulations."""
+    if payload['league'] != 'ADL' or payload['season'] < 2026:
         return
     columns = {team: i for i, team in enumerate(ids)}
     for key, teams in payload['weeks'].items():

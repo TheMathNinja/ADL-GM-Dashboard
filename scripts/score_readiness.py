@@ -11,10 +11,8 @@ def target_week(now, season):
     # Poll Monday 23:15 through Tuesday 23:59; never guess readiness from the clock.
     if not (local.weekday() == 1 or (local.weekday() == 0 and (local.hour, local.minute) >= (23, 15))):
         return None
-    sept = date(season, 9, 1)
-    first_monday = sept + timedelta(days=(-sept.weekday()) % 7 + 7)
-    week = (local.date() - first_monday).days // 7 + 1
-    return week if 1 <= week <= 17 else None
+    from football_season import scheduled_week
+    return scheduled_week(local.date(), season)
 
 def rows(value):
     return value if isinstance(value, list) else [value] if isinstance(value, dict) else []
@@ -119,7 +117,8 @@ def duplicate(runs, key):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--week',type=int);parser.add_argument('--dry-run',action='store_true');parser.add_argument('--complete',action='store_true');args=parser.parse_args()
-    season=int(os.environ.get('CURRENT_SEASON','2026'));league=os.environ['LEAGUE_ID'];repo=os.environ.get('GITHUB_REPOSITORY','');workflow=os.environ.get('WORKER_WORKFLOW','');now=datetime.now(timezone.utc)
+    from football_season import current_season
+    season=current_season();league=os.environ['LEAGUE_ID'];repo=os.environ.get('GITHUB_REPOSITORY','');workflow=os.environ.get('WORKER_WORKFLOW','');now=datetime.now(timezone.utc)
     if args.complete:
         week=int(os.environ['READY_WEEK'])
         if not 1<=week<=17:raise ValueError('Invalid ready week')

@@ -1,3 +1,4 @@
+from football_season import current_season
 import math
 from player_availability import status_code, unavailable_status, remaining_exposure, weekly_metadata
 """Public MFL live-score relay; separate data branch, no forecast/result writes."""
@@ -44,11 +45,11 @@ def public_read_delay(error,attempt):
 
 def many(x):return [] if x is None else x if isinstance(x,list) else [x]
 def window(now):
-    return calendar_active(now, int(os.environ.get('CURRENT_SEASON', '2026')))
+    return calendar_active(now, current_season())
 
 
 def near_window(now):
-    return calendar_active(now, int(os.environ.get('CURRENT_SEASON', '2026')), lead_minutes=65)
+    return calendar_active(now, current_season(), lead_minutes=65)
 
 
 def correction_next_week(receipt,league,season,expected_week=None,source_run=None):
@@ -259,7 +260,7 @@ class Collector:
     request_spacing=0
     max_retry_delay=15
 
-    def __init__(self,league,season=2026,minimum_week=1):self.league=league;self.season=season;self.lid={'ADL':'60206','FAFL':'22686'}[league];self.cache={};self.minimum_week=minimum_week
+    def __init__(self,league,season=None,minimum_week=1):self.league=league;self.season=current_season() if season is None else season;self.lid={'ADL':'60206','FAFL':'22686'}[league];self.cache={};self.minimum_week=minimum_week
     def get(self,kind,extra='',ttl=0):
         key=kind,extra;now=time.time()
         if key in self.cache and now-self.cache[key][0]<ttl:return self.cache[key][1]
@@ -375,7 +376,7 @@ class Collector:
         for w in range(1,week):
             feed=self.get('weeklyResults','&W='+str(w),ttl=1200)
             if int(feed.get('week',-1))!=w:raise ValueError('Completed score feed returned the wrong week')
-            if self.league == 'ADL' and self.season == 2026:
+            if self.league == 'ADL' and self.season >= 2026:
                 from adl_optimal import apply_week
                 prior_players = self.get('players','&DETAILS=1',ttl=21600)
                 apply_week(franchises(feed).values(), {p['id']: p for p in many(prior_players['player'])})
@@ -576,7 +577,7 @@ def main():
     if a.dry_run and not a.once:p.error('Dry run requires --once')
     if a.preview_week is not None and (not a.dry_run or not 1<=a.preview_week<=17):p.error('Preview week requires --dry-run and a week from 1 to 17')
     if not a.once and not near_window(now):print('Outside live-watch hours; no upstream requests.');return
-    season=int(os.environ.get('CURRENT_SEASON','2026'))
+    season=current_season()
     root=Path(__file__).resolve().parents[1]
     path=root/'data/refresh_receipts/corrections.json'
     receipt=json.loads(path.read_text()) if path.exists() else {}

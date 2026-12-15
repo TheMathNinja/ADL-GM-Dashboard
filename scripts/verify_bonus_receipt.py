@@ -1,4 +1,5 @@
 """Validate an authoritative MFL readback receipt, never a queue acknowledgement."""
+from football_season import current_season
 import argparse,json,os,re
 from datetime import datetime
 from pathlib import Path
@@ -32,5 +33,5 @@ if __name__=='__main__':
         snapshot=json.loads(a.source_snapshot.read_text())
         validate_snapshot(snapshot,a.league,int(os.environ['CURRENT_SEASON']),int(os.environ['READY_WEEK']),os.environ['GITHUB_RUN_ID'])
         digest=request_body(snapshot,a.mode)['source_sha256']
-    validate_bonus_receipt(json.loads(path.read_text()),a.league,int(os.environ.get('CURRENT_SEASON','2026')),int(os.environ['READY_WEEK']),os.environ['GITHUB_RUN_ID'],digest,a.mode)
+    validate_bonus_receipt(json.loads(path.read_text()),a.league,current_season(),int(os.environ['READY_WEEK']),os.environ['GITHUB_RUN_ID'],digest,a.mode)
     print(a.league+': authoritative MFL Bonus Games readback verified')

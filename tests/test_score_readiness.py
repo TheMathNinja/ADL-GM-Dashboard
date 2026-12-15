@@ -1,6 +1,8 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import copy, importlib.util, unittest
 from datetime import datetime, timezone
-from pathlib import Path
 spec=importlib.util.spec_from_file_location('readiness',Path(__file__).parents[1]/'scripts/score_readiness.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 

@@ -3,6 +3,7 @@
 No future workbook rating or unpublished game result is used. Current-season
 qualification stays owned by the existing forecast, with postseason progression here.
 """
+from football_season import current_season
 from pathlib import Path
 import argparse, csv, html, io, json, math, re, urllib.request
 import numpy as np
@@ -195,7 +196,7 @@ def make_games(field,completed,scoreweeks,elo,scale):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--league',choices=BOOKS,required=True);p.add_argument('--book');a=p.parse_args();league=a.league
-    year=2026;out=ROOT/'docs/playoff-picture';page=(out/'index.html').read_text(encoding='utf8');field=json.JSONDecoder().raw_decode(page.split('const data=',1)[1].lstrip())[0]
+    year=current_season();out=ROOT/'docs/playoff-picture';page=(out/'index.html').read_text(encoding='utf8');field=json.JSONDecoder().raw_decode(page.split('const data=',1)[1].lstrip())[0]
     if league=='ADL':completed=int(next(csv.DictReader((ROOT/'data/playoff_picture_metadata.csv').open()))['through_week'])
     else:completed=int(json.loads((ROOT/'data/current_forecast.json').read_text())['through_week'])
     if league=='ADL' and not a.book:
@@ -220,7 +221,7 @@ def main():
         meta=json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=league&L={lid}&JSON=1'))['league']['franchises']['franchise'];names={f['id']:f['name'] for f in meta}
         for w in range(13,completed+1):
             data=json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=weeklyResults&L={lid}&W={w}&JSON=1'))['weeklyResults'];fs=[f for m in data['matchup'] for f in m['franchise']];fs+=data.get('franchise',[])
-            if league == 'ADL' and year == 2026:
+            if league == 'ADL' and year >= 2026:
                 from adl_optimal import apply_week
                 roster = json.loads(fetch(f'https://api.myfantasyleague.com/{year}/export?TYPE=players&L={lid}&JSON=1'))
                 fs = [f for f in fs if f['id'] != 'BYE']

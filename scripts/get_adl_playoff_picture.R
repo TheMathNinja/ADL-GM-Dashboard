@@ -58,7 +58,7 @@ adl_schedule <- function(conn) {
 }
 # Recalculate all fetched weeks before any scoring or playoff aggregation.
 adl_optimal_starters <- function(value, season) {
-  if (as.integer(season) != 2026L) return(value)
+  if (as.integer(season) < 2026L) return(value)
   source_path <- tempfile()
   result_path <- tempfile()
   on.exit(unlink(c(source_path, result_path)))

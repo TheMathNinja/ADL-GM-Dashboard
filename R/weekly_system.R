@@ -82,7 +82,7 @@ build_adl_team_week_data <- function(season, through_week) {
     stop("Shared MFL team-week data is incomplete through Week ", through_week,
          if (length(bad_weeks)) paste0("; incomplete weeks: ", paste(bad_weeks, collapse = ", ")) else "")
   }
-  if (season == 2026L && any(result$potential_points + 1e-6 < result$franchise_score)) {
+  if (season >= 2026L && any(result$potential_points + 1e-6 < result$franchise_score)) {
     stop("ADL optimal lineup below actual points")
   }
   mismatch <- abs(result$franchise_score - result$total_points) > 0.011
@@ -94,8 +94,10 @@ build_adl_team_week_data <- function(season, through_week) {
 }
 
 calculate_adl_elo <- function(team_weeks, season,
-                              seed_path = file.path("data", "elo_seed_2026.csv")) {
-  config <- adl_elo_config[[as.character(season)]]
+                              seed_path = file.path("data", sprintf("elo_seed_%d.csv", season))) {
+  years <- as.integer(names(adl_elo_config))
+  eligible <- years[years <= season]
+  config <- if (length(eligible)) adl_elo_config[[as.character(max(eligible))]] else NULL
   if (is.null(config)) {
     stop("No reviewed Elo configuration exists for season ", season,
          ". Add the season's Week 0 seed, component weights, and weekly K values before publishing.")

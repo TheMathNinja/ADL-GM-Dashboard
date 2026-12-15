@@ -175,7 +175,7 @@ def build(league,cache,history=False,overlay=None,stats_path=None):
     careers=json.loads((ROOT/'data/gm_career_seasons.json').read_text())
     status=json.loads((ROOT/'docs/weekly-refresh-status.json').read_text())
     season=int(status['season']);through=int(status['week'])
-    assert season==2026,'Refresh the scoring overlay and rules audit before advancing Current Scoring to a new year.'
+    assert season==2026 or (not history and season>2026),'Refresh the scoring overlay and rules audit before advancing Current Scoring to a new year.'
     current=json.loads((ROOT/f'data/current_gms_{season}.json').read_text())['profiles']
     if league=='ADL':
         aliases={k.lower():v for k,v in json.loads((ROOT/'data/gm_name_aliases.json').read_text()).items()}
@@ -245,7 +245,7 @@ def build(league,cache,history=False,overlay=None,stats_path=None):
                 pair=arr(match['franchise'])
                 for f in pair:opponents[f['id']]=next((x['id'] for x in pair if x['id']!=f['id']),'BYE')
             for pid,names in started_in_week(fs,franchises).items():started[week,pid].update(names)
-            if league == 'ADL' and year == 2026:
+            if league == 'ADL' and year >= 2026:
                 from adl_optimal import apply_week
                 apply_week(fs.values(), players)
             for fid,f in fs.items():
@@ -311,7 +311,7 @@ def build(league,cache,history=False,overlay=None,stats_path=None):
     meta=dict(league=league,teamRankingLimit=10,individualRankingLimit=25,scoringYear=season,firstSeason=min(r['season'] for r in careers),throughSeason=season,throughWeek=through,regularSeasonWeeks=12,
               scoringRulesSignature=rules_signature,
               playoffDefinition='Scheduled games by the playoff field, including placement games; byes and consolation teams excluded.',
-              currentDefinition='2026 rules applied to reconstructed historical NFL statistics, using original starters and positional eligibility. Potential Points reselects the highest-scoring legal lineup. The current season uses recorded MFL scores. Historical positions absent from 2026 rules, including KR, are unsupported and omitted.',
+              currentDefinition=f'{season} rules applied to reconstructed historical NFL statistics, using original starters and positional eligibility. Potential Points reselects the highest-scoring legal lineup. The current season uses recorded MFL scores. Historical positions absent from 2026 rules, including KR, are unsupported and omitted.',
               coverage=dict(coverage),sources=sources)
     payload=dict(meta=meta,modes=modes,details=details)
     dest=ROOT/'data/trophy_room';dest.mkdir(parents=True,exist_ok=True)

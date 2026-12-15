@@ -10,10 +10,10 @@ on:
       - scripts/adjusted_lineup_selection.py
       - scripts/player_team_strength.py
       - scripts/player_uncertainty.py
-      - data/player_strength/player_uncertainty_2026.json
+      - data/player_strength/player_uncertainty_*.json
       - scripts/simple_availability.py
       - scripts/availability_recovery.py
-      - data/player_strength/availability_recovery_2026.json
+      - data/player_strength/availability_recovery_*.json
       - scripts/player_blend_scoring.py
       - scripts/refresh_player_strength_inputs.py
       - scripts/fit_adl_scoring.py
@@ -54,13 +54,16 @@ jobs:
   rebuild:
     runs-on: ubuntu-24.04
     env:
-      CURRENT_SEASON: "2026"
       ADL_RAW_LEAGUE_DATA_DIR: cache/raw_league_data
       R_LIBS_USER: ${{ github.workspace }}/_lib
       MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
       MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
       ADL_LEAGUE_ID: "60206"
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v6
         with:
           ref: main
@@ -204,6 +207,7 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           export ADL_SCORE_STATUS="$(python -c "import csv; print(next(csv.DictReader(open('data/score_metadata.csv')))['status'])")"
+          python3 scripts/export_score_calendar.py
           Rscript scripts/cache_current_scores.R
           Rscript scripts/refresh_playoff_picture.R 2>&1 | tee artifacts/model-build.log
           # Full weekly runs replace the shadow calculation from the workbook.

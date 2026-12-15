@@ -20,12 +20,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Validate the ADL payout rebuild
         env:
-          CURRENT_SEASON: '2026'
           READY_WEEK: ${{ inputs.ready_week }}
         run: python scripts/build_payouts.py --league ADL --check

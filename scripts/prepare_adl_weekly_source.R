@@ -15,11 +15,11 @@ if (!is.finite(season) || !is.finite(through_week) || through_week < 1L || throu
   stop("Invalid season or completed week in score metadata.")
 }
 
-if (season == 2026L) {
+if (season >= 2026L) {
   options(adl.shared_starters = list(season = season, path = metadata$starters_path[[1]]))
 }
 team_weeks <- build_adl_team_week_data(season, through_week)
-if (season == 2026L) {
+if (season >= 2026L) {
   pool <- adl_fetch("starters", adl_connection(season), week = seq_len(through_week))
   reported <- pool |>
     dplyr::group_by(week, franchise_id) |>

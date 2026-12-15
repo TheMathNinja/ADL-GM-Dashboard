@@ -18,7 +18,6 @@ jobs:
   deploy:
     runs-on: ubuntu-24.04
     env:
-      CURRENT_SEASON: "2026"
       ADL_RAW_LEAGUE_DATA_DIR: cache/raw_league_data
       R_LIBS_USER: ${{ github.workspace }}/_lib
       SHINYAPPS_ACCOUNT: ${{ secrets.SHINYAPPS_ACCOUNT }}
@@ -27,6 +26,10 @@ jobs:
       SHINYAPPS_APP_NAME: adl-ext-calculator
       ADL_GITHUB_WORKFLOW_TOKEN: ${{ secrets.ADL_GITHUB_WORKFLOW_TOKEN }}
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - name: Check out repository
         uses: actions/checkout@v6
         with:

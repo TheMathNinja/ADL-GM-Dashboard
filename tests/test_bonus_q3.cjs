@@ -1,3 +1,4 @@
+const Date=class extends global.Date { constructor(...args){super(...(args.length?args:['2026-12-03T12:00Z']));} };
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 for(const league of ['ADL','FAFL']) {
  const c=vm.createContext({console,Date,LockService:{getUserLock:()=>({tryLock:()=>true,releaseLock:()=>{}})}});

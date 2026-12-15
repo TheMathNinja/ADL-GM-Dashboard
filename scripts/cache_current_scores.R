@@ -79,8 +79,9 @@ current_nfl_week_for_scores <- function(today = NULL, season = get_current_seaso
 should_refresh_scores <- function(today = NULL, season = get_current_season()) {
   if (identical(Sys.getenv("ADL_FORCE_SCORE_REFRESH", unset = "FALSE"), "TRUE")) return(TRUE)
   if (is.null(today)) today <- as.Date(format(Sys.time(), tz = "America/New_York"))
-  first_unofficial <- as.Date(paste0(season, "-09-15"))
-  last_official <- as.Date(paste0(season + 1L, "-01-07"))
+  dates <- score_thursdays(season)
+  first_unofficial <- dates[1] - 2L
+  last_official <- dates[17]
   today >= first_unofficial && today <= last_official
 }
 

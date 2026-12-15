@@ -1,8 +1,19 @@
-// Final step of the existing 2026 Elo/Bonus Games refresh. No separate time trigger.
+// January's postseason belongs to the prior football season. February 1 ET is 05:00 UTC.
+function bonusSeasonYear_(now) {
+  const y = now.getUTCFullYear();
+  return now.getTime() < Date.UTC(y, 1, 1, 5) ? y - 1 : y;
+}
+function bonusDueDates_(year) {
+  const dates = year === 2026 ? {3:'2026-10-01',6:'2026-10-22',9:'2026-11-12',12:'2026-12-03'}
+    : leagueCorrectionDates_(year);
+  return Object.fromEntries([3,6,9,12].map(w => [w, dates[w]]));
+}
+const BONUS_YEAR = bonusSeasonYear_(new Date());
+// Final step of the existing Elo/Bonus Games refresh. No separate time trigger.
 // Store BONUS_MFL_USERNAME and BONUS_MFL_PASSWORD in Script Properties to enable.
 const BONUS_MFL = {
-  year:2026,
-  due:{3:'2026-10-01',6:'2026-10-22',9:'2026-11-12',12:'2026-12-03'},
+  year:BONUS_YEAR,
+  get due() { return bonusDueDates_(BONUS_YEAR); },
   credentialKeys:['BONUS_MFL_USERNAME','BONUS_MFL_PASSWORD']
 };
 function bonusMflRequire(ok,message) { if(!ok)throw new Error('Bonus Games: '+message); }
@@ -44,7 +55,7 @@ function bonusMflPlan(reports,week) {
 function bonusMflEligible(last,now) {
   if(Utilities.formatDate(now,ELO.timezone,'EEE')!=='Thu')return [];
   const day=Utilities.formatDate(now,ELO.timezone,'yyyy-MM-dd');
-  bonusMflRequire(Number(Utilities.formatDate(now,ELO.timezone,'yyyy'))===BONUS_MFL.year,'season configuration needs updating');
+  bonusMflRequire(bonusSeasonYear_(now)===BONUS_MFL.year,'season configuration needs updating');
   return [3,6,9,12].filter(w=>last>=w&&day>=BONUS_MFL.due[w]);
 }
 function bonusMflAttributes(tag) {
@@ -94,9 +105,9 @@ function bonusMflMissing(existing,desired) {
   });
 }
 function bonusMflRequest(url,cookies,payload) {
-  const allowed=/^https:\/\/(api|www46|www43)\.myfantasyleague\.com\/2026\//;
+  const allowed=/^https:\/\/(api|www46|www43)\.myfantasyleague\.com\/([0-9]{4})\//;
   for(let redirect=0;redirect<5;redirect++) {
-    bonusMflRequire(allowed.test(url),'unexpected request destination');
+    bonusMflRequire(Number((allowed.exec(url)||[])[2])===BONUS_MFL.year,'unexpected request destination');
     const options={method:payload?'post':'get',followRedirects:false,muteHttpExceptions:true,
       headers:{Cookie:Object.entries(cookies).map(([k,v])=>k+'='+v).join('; '),'Cache-Control':'no-cache'}};
     // Use the browser form encoding explicitly. MFL dropped explanation fields
@@ -130,13 +141,13 @@ function bonusMflLogin() {
   const props=PropertiesService.getScriptProperties();
   const user=props.getProperty(BONUS_MFL.credentialKeys[0]),password=props.getProperty(BONUS_MFL.credentialKeys[1]);
   bonusMflRequire(user&&password,'MFL credentials have not been configured in Script Properties');
-  const cookies={},xml=bonusMflRequest('https://api.myfantasyleague.com/2026/login',cookies,{USERNAME:user,PASSWORD:password,XML:'1'});
+  const cookies={},xml=bonusMflRequest('https://api.myfantasyleague.com/'+BONUS_MFL.year+'/login',cookies,{USERNAME:user,PASSWORD:password,XML:'1'});
   const root=XmlService.parse(xml).getRootElement(),cookie=root.getAttribute('MFL_USER_ID');
   bonusMflRequire(root.getName()==='status'&&cookie,'MFL login failed');
   cookies.MFL_USER_ID=encodeURIComponent(cookie.getValue());return cookies;
 }
 function bonusMflGetForm(c,cookies) {
-  const base='https://'+c.server+'.myfantasyleague.com/2026/';
+  const base='https://'+c.server+'.myfantasyleague.com/'+BONUS_MFL.year+'/';
   const url=base+'csetup?L='+c.id+'&C=STANDADJ';let html=bonusMflRequest(url,cookies);
   if(html.includes('Commissioner Access Required')) {
     const become=base+'logout?L='+c.id+'&BECOME=0000';
@@ -153,7 +164,7 @@ function bonusMflSubmit(c,cookies,form,missing) {
   }
   body.ASUBMIT='Adjust Standings';
   // Never retry an uncertain POST. A later run reconciles against live MFL first.
-  const response=bonusMflRequest('https://'+c.server+'.myfantasyleague.com/2026/csetup',cookies,body);
+  const response=bonusMflRequest('https://'+c.server+'.myfantasyleague.com/'+BONUS_MFL.year+'/csetup',cookies,body);
   bonusMflRequire(!response.includes('Error(s) Validating Input'),'MFL rejected the standings form; verify its input fields before retrying');
 }
 function bonusMflVerifySheet(c,source) {
@@ -166,12 +177,12 @@ function bonusMflVerifySheet(c,source) {
 }
 function bonusMflAfterRefresh(c,source) {
   const props=PropertiesService.getScriptProperties(),now=new Date();
-  const due=bonusMflEligible(source.last,now).filter(w=>!props.getProperty('bonus_mfl_done_2026_'+c.id+'_'+w));
+  const due=bonusMflEligible(source.last,now).filter(w=>!props.getProperty('bonus_mfl_done_'+BONUS_MFL.year+'_'+c.id+'_'+w));
   if(!due.length)return;
   bonusMflVerifySheet(c,source);
   const cookies=bonusMflLogin();
   for(const week of due) {
-    const desired=bonusMflPlan(source.reports,week),key='bonus_mfl_done_2026_'+c.id+'_'+week;
+    const desired=bonusMflPlan(source.reports,week),key='bonus_mfl_done_'+BONUS_MFL.year+'_'+c.id+'_'+week;
     let form=bonusMflGetForm(c,cookies),missing=bonusMflMissing(form.existing,desired);
     if(missing.length) {
       form=bonusMflGetForm(c,cookies);missing=bonusMflMissing(form.existing,desired);

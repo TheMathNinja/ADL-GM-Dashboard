@@ -8,17 +8,19 @@ suppressPackageStartupMessages({
 `%||%` <- function(x, y) if (is.null(x) || !length(x) || is.na(x) || !nzchar(x)) y else x
 league <- toupper(Sys.getenv("LEAGUE", unset = commandArgs(trailingOnly = TRUE)[1] %||% "ADL"))
 
+season <- as.integer(Sys.getenv("CURRENT_SEASON"))
+if (is.na(season)) stop("Missing football season.")
 configs <- list(
   ADL = list(
     elo_id = "1iu7oJUQ8IEhHDTp5RiArK7oTD4-DmjTbI1xtOwuwRBI",
-    elo_sheet = "Data", prefix = "26",
+    elo_sheet = "Data", prefix = sprintf("%02d", season %% 100L),
     source = "data/weekly_team_metrics.csv",
     score_cols = c(OPF = "offense_points", DPF = "defense_points", PPF = "potential_points", TPF = "total_points"),
     blocks = list(OPF = c(36L, 37L, 1L), DPF = c(70L, 71L, 1L), PPF = c(104L, 105L, 1L))
   ),
   FAFL = list(
     elo_id = "1yWEzFx8hKhhlTQ47gacHSQXmZtPsX9k7hB2s6D6-g3k",
-    elo_sheet = "2026", prefix = "",
+    elo_sheet = as.character(season), prefix = "",
     source = "data/current_weekly.csv",
     score_cols = c(OPF = "off", DPF = "deff", PPF = "potential", TPF = "points"),
     blocks = list(OPF = c(36L, 37L, 1L), DPF = c(36L, 37L, 20L), PPF = c(36L, 37L, 39L))
@@ -65,6 +67,7 @@ write_matrix <- function(ss, sheet, first_row, first_col, values) {
 scores <- read_csv(cfg$source, show_col_types = FALSE, col_types = cols(.default = col_character()))
 scores$week <- as.integer(scores$week)
 scores$season <- as.integer(scores$season)
+stopifnot(all(scores$season == season))
 through_week <- max(scores$week, na.rm = TRUE)
 if (!is.finite(through_week) || through_week < 1L || through_week > 17L) stop("Invalid completed week.")
 if (nrow(scores) != 32L * through_week) stop("Validated score snapshot must contain exactly 32 rows per completed week.")
@@ -104,7 +107,7 @@ official <- NULL
 for (attempt in 1:12) {
   parts <- lapply(seq_along(elo_cols), function(i) {
     raw <- read_col(cfg$elo_id, cfg$elo_sheet, elo_cols[[i]], 2L, 32L)
-    data.frame(season = 2026L, week = i - 1L, franchise_name = team_names,
+    data.frame(season = season, week = i - 1L, franchise_name = team_names,
                elo = suppressWarnings(as.numeric(raw)), stringsAsFactors = FALSE)
   })
   candidate <- do.call(rbind, parts)
@@ -134,7 +137,7 @@ official_output <- merge(
 official_output <- official_output[order(official_output$week, match(official_output$franchise_name, team_names)), ]
 write_csv(official_output, "data/elo_ratings.csv", na = "")
 write_csv(data.frame(
-  league = league, season = 2026L, through_week = through_week,
+  league = league, season = season, through_week = through_week,
   source_rows = nrow(scores), official_elo_rows = nrow(official),
   shadow_mismatches = sum(!comparison$within_tolerance),
   synced_at = format(Sys.time(), tz = "UTC", usetz = TRUE)

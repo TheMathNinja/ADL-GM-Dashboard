@@ -19,7 +19,10 @@ function refreshGithubEloChartRange(league, ref) {
   const originals = [], written = [];
   let sheet;
   try {
-    requireElo(q.version === 1 && q.league === league && q.season === 2026 && /^[a-f0-9]{32}$/.test(q.request_id), 'Invalid chart range request');
+    requireElo(q.version === 1 && q.league === league && q.season === (() => {
+        const now = new Date(), y = now.getUTCFullYear();
+        return now.getTime() < Date.UTC(y, 1, 1, 5) ? y - 1 : y;
+      })() && /^[a-f0-9]{32}$/.test(q.request_id), 'Invalid chart range request');
     requireElo(Number.isInteger(q.week) && q.week >= 0 && q.week <= 17, 'Invalid chart range week');
     const c = ELO.leagues.find(c=>c.name===league);
     sheet = SpreadsheetApp.openById(c.book).getSheetByName('Readout');

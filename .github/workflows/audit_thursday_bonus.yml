@@ -14,12 +14,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CURRENT_SEASON: '2026'
       READY_WEEK: ${{ inputs.week }}
       GH_TOKEN: ${{ secrets.ADL_GITHUB_WORKFLOW_TOKEN || github.token }}
       APPS_SCRIPT_BRIDGE_URL: ${{ secrets.APPS_SCRIPT_BRIDGE_URL }}
       APPS_SCRIPT_BRIDGE_TOKEN: ${{ secrets.APPS_SCRIPT_BRIDGE_TOKEN }}
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v6
         with:
           ref: main
@@ -47,7 +50,13 @@ jobs:
           from apps_script_bridge import request_bridge
           result=request_bridge(operation='bonus_audit')
           assert result.get('handler_present') and result.get('mfl_credentials_configured'),result
-          assert result.get('season')==2026 and result.get('due',{}).get('9')=='2026-11-12',result
+          import os
+          from score_corrections import correction_available_at
+          year=int(os.environ['CURRENT_SEASON'])
+          expected={str(w):correction_available_at(year,w).date().isoformat() for w in (3,6,9,12)}
+          assert result.get('season')==year and result.get('due')==expected,result
+          assert result.get('legacy_elo_trigger_count')==0,result
+          assert result.get('scheduler_trigger_count')==1,result
           Path('artifacts').mkdir(exist_ok=True)
           Path('artifacts/bonus-bridge-health.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result,indent=2))

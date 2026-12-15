@@ -4,6 +4,7 @@ The existing Apps Script owns commissioner credentials and form reconciliation.
 Reference!Z12:Z13 is the authenticated request/ack channel, using the same
 service account and five-minute bridge as Payouts. No second score scrape.
 """
+from football_season import current_season
 import argparse
 import csv
 import json
@@ -56,7 +57,7 @@ def main():
     p.add_argument('--allow-queued', action='store_true',
                    help='Deprecated compatibility option; authoritative verification is always required')
     args = p.parse_args()
-    season = int(os.environ.get('CURRENT_SEASON', '2026'))
+    season = current_season()
     week = int(os.environ['READY_WEEK'])
     run_id = os.environ.get('SOURCE_RUN_ID') or os.environ['GITHUB_RUN_ID']
     if os.environ.get('SOURCE_RUN_ID') and not args.source_snapshot:

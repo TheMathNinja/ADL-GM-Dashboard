@@ -79,7 +79,7 @@ def season_is_complete(season,through,process):
 def build(league,cache,history=False,overlay=None):
     cache=Path(cache);cache.mkdir(parents=True,exist_ok=True)
     careers=json.loads((ROOT/'data/gm_career_seasons.json').read_bytes());status=json.loads((ROOT/'docs/weekly-refresh-status.json').read_bytes())
-    season,through=int(status['season']),int(status['week']);assert season==2026,'Audit reconstruction before changing current scoring year.'
+    season,through=int(status['season']),int(status['week']);assert season==2026 or (not history and season>2026),'Audit reconstruction before changing current scoring year.'
     ownership=json.loads((ROOT/f'data/current_gms_{season}.json').read_bytes());assert ownership['season']==season
     profiles=ownership['profiles'];assert len(profiles)==32
     aliases={k.lower():v for k,v in json.loads((ROOT/'data/gm_name_aliases.json').read_bytes()).items()} if league=='ADL' else {}
@@ -143,7 +143,7 @@ def build(league,cache,history=False,overlay=None):
             games[week]=opponents;native_results[week]=results;scheduled_matchups[week]=scheduled
             eligible[week]={fid for fid in fs if week<=12 or fid in qualifiers and fid in opponents}
             for mode in modes:frames[mode][week]={}
-            if league == 'ADL' and year == 2026:
+            if league == 'ADL' and year >= 2026:
                 from adl_optimal import apply_week
                 apply_week(fs.values(), players)
             for fid,f in fs.items():
@@ -264,7 +264,7 @@ def build(league,cache,history=False,overlay=None):
     if history:
         payload['meta']['overlay']=dict(file=Path(overlay).name,sha256=hashlib.sha256(Path(overlay).read_bytes()).hexdigest())
     else:
-        old=json.loads((dest/'seasonlong_performances_history.json').read_bytes());assert old['meta']['scoringRulesSignature']==signature
+        old=json.loads((dest/'seasonlong_performances_history.json').read_bytes());assert old['meta']['scoringYear']==season and old['meta']['scoringRulesSignature']==signature
         payload['modes']=merge(old['modes'],modes);combined_details={**old['details'],**details};payload['details']={k:combined_details[k] for k in retained(payload['modes'])}
         payload['meta']['sources']=old['meta']['sources']+sources;payload['meta']['overlay']=old['meta']['overlay'];payload['meta']['officialBonusDifferences']=old['meta']['officialBonusDifferences']+adjustments
         payload['meta']['coverage']=dict(Counter(old['meta']['coverage'])+coverage)

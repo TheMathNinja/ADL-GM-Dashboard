@@ -41,6 +41,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v6
         with:
           ref: main
@@ -71,7 +75,7 @@ jobs:
                       timeout=10,
                   ) as response:
                       marker = json.load(response)
-                  season = int(os.environ.get('CURRENT_SEASON', '2026'))
+                  season = int(os.environ['CURRENT_SEASON'])
                   expected = published_postseason_week(Path.cwd(), league, season)
                   age = now - dt.datetime.fromisoformat(marker['fetchedAt'])
                   single_pass = not (marker['league'] == league and marker['season'] == season

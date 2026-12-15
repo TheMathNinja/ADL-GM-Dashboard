@@ -69,7 +69,7 @@ def write_postseason_scoring(league, root, out, season, published_through):
                    separators=(',', ':'), allow_nan=False), encoding='utf8')
 
 
-def update_optimal_archive(out, through):
+def update_optimal_archive(out, through, season):
     """Keep the legacy Weeks 1–7 browser fallback in sync with final matchups."""
     archive = {}
     for week in range(1, min(7, through) + 1):
@@ -77,7 +77,7 @@ def update_optimal_archive(out, through):
         if not snapshot['final'] or snapshot.get('potentialSource') != 'adl-optimal-v1':
             raise ValueError(f'Unverified ADL optimal lineup for Week {week}')
         archive[str(week)] = {t['id']: t['optimalLineup'] for t in snapshot['teams']}
-    (out / 'optimal-2026.json').write_text(json.dumps(archive, separators=(',', ':')))
+    (out / f'optimal-{season}.json').write_text(json.dumps(archive, separators=(',', ':')))
 
 
 def build(league,root,payload=None):
@@ -97,7 +97,7 @@ def build(league,root,payload=None):
         for row in csv.DictReader(f):
             if int(row['season'])==season:elo[int(row['week']),row['franchise_name']]=float(row['elo'])
     expected = {}
-    if league == 'ADL' and season == 2026:
+    if league == 'ADL' and season >= 2026:
         with (root / 'data/weekly_team_metrics.csv').open(encoding='utf-8-sig') as source:
             expected = {(int(r['week']), r['franchise_id'].zfill(4)): float(r['potential_points'])
                         for r in csv.DictReader(source) if int(r['season']) == season}
@@ -150,7 +150,7 @@ def build(league,root,payload=None):
         details=collector.scoring_details(week,detail_players)
         week_meta=weekly_metadata(collector,meta,week)
         previous={t['id']:t for t in payload['weeks'].get(str(min(week-1,12)),[])}
-        if final and league == 'ADL' and season == 2026:
+        if final and league == 'ADL' and season >= 2026:
             from adl_optimal import apply_week
             apply_week(clubs.values(), week_meta)
         for fid,f in sorted(clubs.items()):
@@ -196,7 +196,7 @@ def build(league,root,payload=None):
                 pid=p['id'];total[pid]=total.get(pid,0)+float(p['score']);count[pid]=count.get(pid,0)+1
         print(league,'Weekly Matchups',week,len(teams),'teams',flush=True)
     if expected:
-        update_optimal_archive(out, through)
+        update_optimal_archive(out, through, season)
     write_postseason_scoring(league, root, out, season, through)
     (out/'index.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     return manifest

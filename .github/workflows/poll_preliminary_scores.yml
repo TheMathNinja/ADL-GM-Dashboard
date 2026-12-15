@@ -31,6 +31,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: Select football season including January playoffs
+        run: |
+          read -r year month <<< "$(TZ=America/New_York date '+%Y %m')"
+          echo "CURRENT_SEASON=$((year - (10#$month == 1)))" >> "$GITHUB_ENV"
       - name: Select fixed Eastern backup slot
         id: timing
         shell: bash
@@ -63,7 +67,6 @@ jobs:
       - name: Check MFL and dispatch once
         if: steps.timing.outputs.should_run == 'true'
         env:
-          CURRENT_SEASON: "2026"
           LEAGUE_ID: "60206"
           WORKER_WORKFLOW: "refresh_extension_calculator.yml"
           GH_TOKEN: ${{ github.token }}

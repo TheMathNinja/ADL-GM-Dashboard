@@ -1,3 +1,4 @@
+const Date=class extends global.Date { constructor(...args){super(...(args.length?args:['2026-12-03T12:00Z']));} };
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');

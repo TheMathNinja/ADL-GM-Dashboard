@@ -1,10 +1,7 @@
 latest_finalizable_score_week <- function(now = Sys.time(), season) {
   local_date <- as.Date(format(now, tz = "America/New_York", format = "%Y-%m-%d"))
-  first_thursday <- first_score_tuesday(season) + 2L
-  eligible <- as.integer(floor(as.numeric(local_date - first_thursday) / 7L)) + 1L
-  if (as.POSIXlt(local_date)$wday == 4L &&
-      format(now, tz = "America/New_York", format = "%H:%M") < "04:00") eligible <- eligible - 1L
-  max(0L, min(17L, eligible))
+  cutoff <- local_date - as.integer(format(now, tz = "America/New_York", format = "%H:%M") < "04:00")
+  sum(score_thursdays(season) <= cutoff)
 }
 
 confirmed_score_status <- function(status, week, now = Sys.time(), season) {

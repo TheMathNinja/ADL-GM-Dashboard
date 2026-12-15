@@ -1,11 +1,20 @@
-# The Tuesday after kickoff starts each completed scoring week. Thursday's
-# corrections still belong to that same week, even though the next game is due.
-first_score_tuesday <- function(season) {
-  september <- as.Date(sprintf("%d-09-01", season))
-  first_monday <- september + (1L - as.POSIXlt(september)$wday + 7L) %% 7L
-  first_monday + 8L
+# Read the same verified Thursday dates used by the MFL poller.
+score_thursdays <- function(season, directory = "data") {
+  path <- file.path(directory, sprintf("score_thursdays_%d.txt", season))
+  if (!file.exists(path) && season == 2026L) {
+    return(as.Date("2026-09-17") + 7L * 0:16)
+  }
+  if (!file.exists(path)) stop("Missing verified MFL calendar for ", season)
+  dates <- as.Date(readLines(path, warn = FALSE), format = "%Y-%m-%d")
+  if (length(dates) != 17L || anyNA(dates) || any(diff(dates) <= 0) ||
+      any(as.POSIXlt(dates)$wday != 4L) ||
+      any(dates < as.Date(sprintf("%d-08-01", season))) ||
+      any(dates >= as.Date(sprintf("%d-02-01", season + 1L)))) {
+    stop("Invalid MFL calendar for ", season)
+  }
+  dates
 }
 
 completed_score_week <- function(today, season) {
-  max(0L, min(17L, as.integer(floor(as.numeric(as.Date(today) - first_score_tuesday(season)) / 7)) + 1L))
+  sum(as.Date(today) >= score_thursdays(season) - 2L)
 }
