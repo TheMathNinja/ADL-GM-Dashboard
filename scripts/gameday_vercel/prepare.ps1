@@ -18,6 +18,7 @@ foreach ($league in 'ADL', 'FAFL') {
         'docs/bonus-games/matchups/index.json', 'docs/bonus-games/snapshots.json',
         'docs/playoff-picture/bracket-data.json'
     )
+    if ($league -eq 'ADL') { $files += 'scripts/adl_optimal.py' }
     foreach ($file in $files) {
         $dest = Join-Path $target $file
         New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
