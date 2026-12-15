@@ -33,16 +33,24 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
         'USERNAME': os.environ['MFL_USERNAME'],
         'PASSWORD': os.environ['MFL_PASSWORD'], 'XML': '1',
     }).encode()
-    with urllib.request.urlopen('https://api.myfantasyleague.com/2026/login', body, timeout=30) as response:
-        token = ET.fromstring(response.read()).get('MFL_USER_ID')
-    if not token:
-        raise RuntimeError('MFL commissioner login failed')
-    jar = http.cookiejar.CookieJar()
-    jar.set_cookie(http.cookiejar.Cookie(
-        0, 'MFL_USER_ID', urllib.parse.quote(token, safe=''), None, False,
-        '.myfantasyleague.com', True, True, '/', True, True, None,
-        True, None, None, {}, False))
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    def login():
+        # Retain MFL's companion cookies across login and commissioner mode.
+        jar = http.cookiejar.CookieJar()
+        client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        with client.open('https://api.myfantasyleague.com/2026/login', body, timeout=30) as response:
+            token = ET.fromstring(response.read()).get('MFL_USER_ID')
+        if not token:
+            raise RuntimeError('MFL commissioner login failed')
+        for cookie in list(jar):
+            if cookie.name == 'MFL_USER_ID':
+                jar.clear(cookie.domain, cookie.path, cookie.name)
+        jar.set_cookie(http.cookiejar.Cookie(
+            0, 'MFL_USER_ID', urllib.parse.quote(token, safe=''), None, False,
+            '.myfantasyleague.com', True, True, '/', True, True, None,
+            True, None, None, {}, False))
+        return client
+
+    opener = login()
 
     def get(path, fields=None):
         data = None if fields is None else urllib.parse.urlencode(fields).encode()
@@ -136,13 +144,23 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
             raise RuntimeError(f'MFL Week {week} kickoff has passed or could not be verified')
 
     match = None
-    for attempt in range(3 if completed else 1):
+    for attempt in range(3):
         if attempt:
             time.sleep(5)
+        if attempt == 2:
+            # A single clean session before any submission. HTTP errors propagate.
+            opener = login()
+            get(f'logout?L={league_id}&BECOME=0000')
         document = get(f'csetup?L={league_id}&C=WEEKSCHED&W={week}')
         match = re.search(r'<form action="csetup" method="post" name="sched">(.*?)</form>', document, re.S)
         if match:
             break
+        if 'Access Denied' in document or '403 Forbidden' in document:
+            raise RuntimeError('MFL schedule access denied')
+        reason = ('commissioner mode required' if 'Commissioner Access Required' in document
+                  else 'unrecognized schedule form' if 'name="sched"' in document
+                  else 'no schedule form')
+        print(f'Week {week} editor read {attempt+1}: {reason}. No schedule submitted.')
     if not match:
         raise RuntimeError('MFL commissioner schedule editor unavailable')
     form = match[1]
