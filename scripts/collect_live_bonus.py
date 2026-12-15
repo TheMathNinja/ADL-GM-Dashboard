@@ -266,6 +266,9 @@ class Collector:
         url=f'https://api.myfantasyleague.com/{self.season}/export?TYPE={kind}&JSON=1'+('' if kind in ['nflSchedule','injuries'] else '&L='+self.lid)+extra
         if not ttl:url+='&_='+str(int(now//60))
         req=urllib.request.Request(url,headers={'User-Agent':'GM-Dashboard-Live-Bonus-Watch/1.0'})
+        if time.monotonic() < getattr(self, '_mfl_resume_at', 0):
+            raise MFLReadExhausted('MFL rate limit cooldown: '+kind)
+        rate_limit_seen = False
         if self.request_spacing:time.sleep(self.request_spacing)
         for attempt,timeout in enumerate(self.read_timeouts):
             try:
@@ -274,13 +277,29 @@ class Collector:
             except (OSError,IncompleteRead,json.JSONDecodeError) as error:
                 if not transient_public_read(error):raise
                 delay=max(self.request_spacing,public_read_delay(error,attempt))
+                if getattr(error, 'code', None) == 429:
+                    rate_limit_seen = True
+                    self._mfl_resume_at = max(getattr(self, '_mfl_resume_at', 0),
+                                              time.monotonic() + delay)
                 if attempt==len(self.read_timeouts)-1 or delay>self.max_retry_delay:
                     raise MFLReadExhausted('MFL public read retry exhausted: '+kind) from error
-                if (kind == 'weeklyResults' and self.league == 'ADL' and attempt == len(self.read_timeouts)-2
+                if (not rate_limit_seen and kind == 'weeklyResults' and self.league == 'ADL' and attempt == len(self.read_timeouts)-2
                         and getattr(error, 'code', None) != 429):
                     alternate = url.replace('https://api.myfantasyleague.com/', 'https://www46.myfantasyleague.com/', 1)
                     req = urllib.request.Request(alternate, headers=req.headers)
                     print('Retrying public ADL weekly results on the league server.', flush=True)
+                # Spend one existing retry on the league server. Never swap
+                # hosts after a rate limit or substitute cached live scores.
+                if (not rate_limit_seen and self.season == 2026 and attempt == 0
+                        and kind in ('liveScoring', 'players', 'league', 'rosters',
+                                     'projectedScores', 'playerScores', 'rules')
+                        and len(self.read_timeouts) > 1):
+                    host = {'ADL': 'www46', 'FAFL': 'www43'}[self.league]
+                    alternate = url.replace('https://api.myfantasyleague.com/',
+                                            f'https://{host}.myfantasyleague.com/', 1)
+                    req = urllib.request.Request(alternate, headers=req.headers)
+                elif attempt == 1 and kind != 'weeklyResults' and not rate_limit_seen:
+                    req = urllib.request.Request(url, headers=req.headers)
                 print('Retrying public MFL read:',kind,'attempt',attempt+2,flush=True)
                 time.sleep(delay)
         if not isinstance(data,dict) or data.get('error') or not isinstance(data.get(kind),dict):
