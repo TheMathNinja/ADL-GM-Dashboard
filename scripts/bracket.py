@@ -155,10 +155,8 @@ def make_games(field,completed,scoreweeks,elo,scale):
         result.append(g);return g
     for w in range(13,min(17,completed+1)+1 if completed>=12 else 14):
         for conf,st in states.items():
-            if w>=15:
-                for offset,group in [(0,st['survivors']),(4,st['losers']),(7,sum(st['ladder'],[]))]:
-                    for i,n in enumerate(ranking(group),offset+1):ranks[n]=i
-            elif w==14:
+            # Advancement determines opponents. All seven qualifiers retain a common seed table.
+            if w>=14:
                 for offset,group in [(0,st['playoff']),(7,sum(st['ladder'],[]))]:
                     for i,n in enumerate(ranking(group),offset+1):ranks[n]=i
             if w<=14:
