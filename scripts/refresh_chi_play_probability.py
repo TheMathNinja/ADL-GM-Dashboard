@@ -71,7 +71,8 @@ for label,table in re.findall(r'<div class="d3-o-section-sub-title"><span>([^<]+
         cells=[html.unescape(re.sub('<[^>]+>','',v)).strip() for v in re.findall(r'<td(?:\s[^>]*)?>(.*?)</td>',row,re.S)]
         if len(cells)==5:
             nfl_rows[(teams[label],name_key(cells[0]))].append(cells)
-assert len(nfl_rows)>100,'Official NFL report could not be parsed'
+from chi_injury_report import validate_sparse_report
+validate_sparse_report(source, teams, nfl_rows)
 ratings={
     'Full Participation in Practice': (90,40),
     'Limited Participation in Practice': (75,20),
