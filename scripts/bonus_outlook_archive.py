@@ -1,6 +1,7 @@
 """Preserve published outlook values and their matching Playoff pages."""
 from pathlib import Path
 from copy import deepcopy
+import re
 import json
 import numpy as np
 DESCRIPTIONS={
@@ -40,6 +41,11 @@ def refresh_playoff_navigation(page,latest,selected_value):
  nav,count=option_pattern.subn(lambda m:m.group(1)+' selected'+m.group(2),nav,count=1)
  if count!=1:raise ValueError('Latest Playoff navigation is missing '+selected_value)
  return page[:page_match.start()]+nav+page[page_match.end():]
+def playoff_assets(page, *, archive):
+ # The frozen copy lives two directories deeper than the Playoff page.
+ prefix = '../../../assets/' if archive else '../assets/'
+ return re.sub(r'''((?:src|href)=["'])(?:\.\./){1,3}assets/''',lambda m:m[1]+prefix,page)
+
 def preserve_playoff_pages(root,out,payload):
  """Keep each forecast frozen while updating every page's week navigation."""
  season=int(payload['season']);last=int(payload['through_week']);archive=out/'outlooks'/str(season);archive.mkdir(parents=True,exist_ok=True)
@@ -56,10 +62,10 @@ def preserve_playoff_pages(root,out,payload):
    else:
     if not saved.exists():raise ValueError(f'Missing archived Playoff outlook: {saved}')
     archived=saved.read_text(encoding='utf8')
-   refreshed=refresh_playoff_navigation(archived,latest,target.name)
+   refreshed=refresh_playoff_navigation(playoff_assets(archived,archive=False),latest,target.name)
    target.write_text(refreshed,encoding='utf8')
-   saved.write_text(refreshed,encoding='utf8')
-  else:saved.write_text(latest,encoding='utf8')
+   saved.write_text(playoff_assets(refreshed,archive=True),encoding='utf8')
+  else:saved.write_text(playoff_assets(latest,archive=True),encoding='utf8')
  for w in range(1,last+1):
   key=str(w);packet={name:payload[name][key] for name in ['weeks','cutoffs','models','observations','outlooks']};packet.update(league=payload['league'],season=season,through_week=w)
   (archive/f'through-week-{w:02}.json').write_text(json.dumps(packet,indent=2,allow_nan=False),encoding='utf8')

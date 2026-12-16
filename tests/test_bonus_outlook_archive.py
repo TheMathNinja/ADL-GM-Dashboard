@@ -51,3 +51,20 @@ class OutlookArchiveTests(unittest.TestCase):
    self.assertNotIn('value="ADL_2026_W05_playoff_and_draft_forecast.html" selected',page)
 
 if __name__=='__main__':unittest.main()
+
+class ArchiveAssetTests(unittest.TestCase):
+ def test_asset_depth_and_restore(self):
+  from bonus_outlook_archive import playoff_assets
+  import re
+  root=Path(__file__).resolve().parents[1]
+  pages=list((root/'docs/bonus-games/outlooks').glob('*/*-playoffs.html'))
+  self.assertTrue(pages)
+  for path in pages:
+   page=path.read_text()
+   self.assertEqual(page,playoff_assets(page,archive=True))
+   restored=playoff_assets(page,archive=False)
+   self.assertEqual(page,playoff_assets(restored,archive=True))
+   for folder,html in [(path.parent,page),(root/'docs/playoff-picture',restored)]:
+    for asset in re.findall(r'''(?:src|href)=["']([^"'?]*?/assets/[^"'?]+)''',html):
+     if asset.startswith('../'):
+      self.assertTrue((folder/asset).is_file(),(path,asset))
