@@ -1,0 +1,37 @@
+name: Reconcile ADL 2026 divisional schedule
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gm-dashboard-data-writes
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Require reviewed bracket and matching Gameday feed
+        run: |
+          sha256sum -c <<'HASH'
+          17403fa5f74fe04059c8b311e885a06816e1d6c06f0b1e4803bbaddeb6aa46ec  docs/playoff-picture/bracket-data.json
+          fd474384bfdde0f99f27680c523e0ffbfd56fa96babb825321cd9f90bd5712e4  data/preliminary_week15_2026.json
+          f6fff84d06a36eec3bbd8747be6f07a88fa3a078031a2b514f4de90c17e1db2f  docs/bonus-games/matchups/week-15.json
+          HASH
+          PYTHONPATH=scripts python - <<'PY'
+          import json, urllib.request
+          from preview import plan
+          from verify_gameday_schedule import verify
+          with urllib.request.urlopen('https://api.myfantasyleague.com/2026/export?TYPE=league&L=60206&JSON=1',timeout=30) as response:
+              league=json.load(response)
+          verify(plan(json.load(open('docs/playoff-picture/bracket-data.json')),league,14),
+                 json.load(open('docs/bonus-games/matchups/week-15.json')))
+          PY
+      - name: Correct only the known preliminary schedule before kickoff and verify
+        env:
+          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
+          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
+        run: python3 scripts/write_mfl.py --league ADL --official-week 14 --previous-bracket docs/playoff-picture/bracket-data.json
