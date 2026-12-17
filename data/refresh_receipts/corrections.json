@@ -1,16 +1,108 @@
 {
   "season": 2026,
-  "week": 13,
+  "week": 14,
   "league_id": "60206",
   "status": "success",
-  "run_id": "48515127214",
-  "completed_at": "2026-12-10T09:42:27.845071+00:00",
+  "run_id": "50018376226",
+  "completed_at": "2026-12-17T09:31:52.198507+00:00",
   "bonus_mfl_verified": true,
   "payouts_verified": true,
   "process": "corrections",
-  "triggered_at": "2026-12-10T09:29:54.758817+00:00",
-  "trigger_run_id": "48515074339",
-  "player_score_digest": "f22a055b321757ee1d389e03e0b266f1fd09ffa72ae75295207cb2abc4f14f74",
-  "player_scores_captured_at": "2026-12-10T09:31:56.239411+00:00",
-  "player_scores_verified_at": "2026-12-10T09:42:27.765915+00:00"
+  "triggered_at": "2026-12-17T09:14:48.217339+00:00",
+  "trigger_run_id": "50018333294",
+  "player_score_digest": "7d69dc5ba6c9750c821e0fc0b570aeb2f2e8ef2255bb4ee79f381d89e3d2b452",
+  "player_scores_captured_at": "2026-12-17T09:18:51.786381+00:00",
+  "player_scores_verified_at": "2026-12-17T09:31:52.141262+00:00",
+  "scoring_audit": {
+    "version": 1,
+    "checked": 968,
+    "available": 1139,
+    "differences": [
+      {
+        "id": "16266",
+        "name": "Tuipulotu, Tuli",
+        "official": 16.6,
+        "calculated": 13.6,
+        "difference": -3.0
+      },
+      {
+        "id": "14467",
+        "name": "Phillips, Del'Shawn",
+        "official": 15.4,
+        "calculated": 16.9,
+        "difference": 1.5
+      },
+      {
+        "id": "15484",
+        "name": "Cooper, Jonathon",
+        "official": 10.4,
+        "calculated": 11.4,
+        "difference": 1.0
+      },
+      {
+        "id": "16485",
+        "name": "Incoom, Thomas",
+        "official": 9.0,
+        "calculated": 8.0,
+        "difference": -1.0
+      },
+      {
+        "id": "10816",
+        "name": "Davis, Demario",
+        "official": 6.0,
+        "calculated": 5.5,
+        "difference": -0.5
+      },
+      {
+        "id": "14412",
+        "name": "Singleton, Alex",
+        "official": 15.5,
+        "calculated": 15.0,
+        "difference": -0.5
+      },
+      {
+        "id": "15875",
+        "name": "Belton, Dane",
+        "official": 4.5,
+        "calculated": 5.0,
+        "difference": 0.5
+      },
+      {
+        "id": "16018",
+        "name": "Blankenship, Reed",
+        "official": 10.5,
+        "calculated": 11.0,
+        "difference": 0.5
+      },
+      {
+        "id": "16667",
+        "name": "Gray, Cedric",
+        "official": 8.5,
+        "calculated": 9.0,
+        "difference": 0.5
+      },
+      {
+        "id": "17560",
+        "name": "Hill Jr., Anthony",
+        "official": 14.8,
+        "calculated": 14.3,
+        "difference": -0.5
+      },
+      {
+        "id": "17621",
+        "name": "Woodaz, Wade",
+        "official": 5.0,
+        "calculated": 4.5,
+        "difference": -0.5
+      },
+      {
+        "id": "17822",
+        "name": "DeWalt, Malcom",
+        "official": 2.2,
+        "calculated": 2.4,
+        "difference": 0.2
+      }
+    ],
+    "digest": "7d69dc5ba6c9750c821e0fc0b570aeb2f2e8ef2255bb4ee79f381d89e3d2b452"
+  }
 }
