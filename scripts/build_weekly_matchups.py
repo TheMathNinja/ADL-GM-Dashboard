@@ -1,4 +1,5 @@
 """Published-week matchup browser. Historical lineups are never today's rosters."""
+import pregame_matchups
 import argparse,copy,csv,datetime as dt,json
 from pathlib import Path
 import numpy as np
@@ -80,7 +81,7 @@ def update_optimal_archive(out, through, season):
     (out / f'optimal-{season}.json').write_text(json.dumps(archive, separators=(',', ':')))
 
 
-def write_player_history(out, manifest, weekly, root, details):
+def write_player_history(out, manifest, weekly, root, details, meta=None):
     """Combine league-wide scores with archived NFL opponents, independent of fantasy ownership."""
     through = manifest['publishedThroughWeek']
     output = out / 'player-history'
@@ -139,8 +140,10 @@ def write_player_history(out, manifest, weekly, root, details):
     groups = {}
     for pid, history in players.items():
         groups.setdefault(int(pid) % 64, {})[pid] = history
+    ranks = pregame_matchups.player_ranks(players, meta or {})
     for key, group in groups.items():
-        result = dict(league=manifest['league'], season=manifest['season'], through=through, players=group)
+        result = dict(league=manifest['league'], season=manifest['season'], through=through, players=group,
+                      ranks={pid: ranks[pid] for pid in group if pid in ranks})
         (output / f'{key}.json').write_text(json.dumps(result, separators=(',', ':'), allow_nan=False), encoding='utf8')
 
 
@@ -268,7 +271,8 @@ def build(league,root,payload=None):
     if expected:
         update_optimal_archive(out, through, season)
     write_postseason_scoring(league, root, out, season, through)
-    write_player_history(out, manifest, weekly_scores, root, weekly_details)
+    write_player_history(out, manifest, weekly_scores, root, weekly_details, meta)
+    pregame_matchups.publish(out, manifest)
     (out/'index.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     return manifest
 
