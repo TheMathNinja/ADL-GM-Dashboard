@@ -25,6 +25,11 @@ class PregameTests(unittest.TestCase):
         rows = ['>QB Tot</a>']
         for i, team in enumerate(sorted(pm.MFL_TEAMS)):
             rows.append(f'TEAM={team}&POS=QB<td class="points">{i}</td><td class="points">{32-i}</td></tr>')
-        self.assertEqual(pm.allowed_report(''.join(rows))[min(pm.MFL_TEAMS)]['QB'], [0,32,32,1])
+        self.assertEqual(pm.allowed_report(''.join(rows))[min(pm.MFL_TEAMS)]['QB'], spec['allowedExample'])
         with self.assertRaises(ValueError):
             pm.allowed_report(''.join(rows[:-1]))
+
+    def test_allowed_ties(self):
+        groups = {'WR': {'HOU': (10, 5), 'JAC': (10, 10), 'BUF': (15, 5)}}
+        self.assertEqual(pm.ranked(groups, highest_first=False),
+                         {('HOU','WR'): [1,1], ('JAC','WR'): [1,3], ('BUF','WR'): [3,1]})

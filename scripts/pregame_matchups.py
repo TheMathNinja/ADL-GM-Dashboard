@@ -7,12 +7,12 @@ from urllib.request import urlopen
 from nfl_teams import MFL_TEAMS, mfl_team
 
 
-def ranked(groups):
+def ranked(groups, *, highest_first=True):
     result = {}
     for position, entries in groups.items():
         ranks = []
         for column in zip(*entries.values()):
-            order = sorted(column, reverse=True)
+            order = sorted(column, reverse=highest_first)
             ranks.append({value: i for i, value in reversed(list(enumerate(order, 1)))})
         for key, (total, average) in entries.items():
             result[key, position] = [ranks[0][total], ranks[1][average]]
@@ -42,7 +42,7 @@ def allowed_report(html):
                 groups[pos][team] = float(values[2*i]), float(values[2*i+1])
     if not groups or any(set(rows) != MFL_TEAMS for rows in groups.values()):
         raise ValueError('Incomplete MFL points allowed')
-    ranks = ranked(groups)
+    ranks = ranked(groups, highest_first=False)
     return {team: {pos: [*rows[team], *ranks[team, pos]] for pos, rows in groups.items()}
             for team in sorted(MFL_TEAMS)}
 

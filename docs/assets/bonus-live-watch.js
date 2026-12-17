@@ -26,7 +26,7 @@
    `<a data-game-weather href="${escape(weather)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Game weather ↗</a>`:'Weather unavailable';
   const rates=Object.values(report.allowed).map(row=>row[p.position]?.[1]).filter(Number.isFinite);
   const average=rates.length===32?Number((rates.reduce((sum,v)=>sum+v,0)/32).toFixed(1)):null;
-  const tone=rank=>rank<=8?'easy':rank>=25?'tough':'';
+  const tone=rank=>rank<=8?'tough':rank>=25?'easy':'';
   const row=(label,value,color)=>`<dt>${label}</dt><dd class="${color}">${value}</dd>`;
   let allowed='Points allowed unavailable.';
   if(stats){
@@ -749,7 +749,7 @@ function teamStatRows(team,week){
    historyTimer=setTimeout(closeStats,Math.min(untilKickoff+10,2147483647));
    statPopup.textContent='Loading matchup…';
    positionStatsPopup(anchor);
-   const url=new URL('../bonus-games/matchups/pregame.json',location.href);
+   const url=new URL('../bonus-games/matchups/pregame.json?rank=fewest',location.href);
    url.searchParams.set('week',sourceSnapshot.week);
    if(!historyRequests.has(url.href)){
     historyRequests.set(url.href,fetch(url).then(r=>{
