@@ -80,6 +80,70 @@ def update_optimal_archive(out, through, season):
     (out / f'optimal-{season}.json').write_text(json.dumps(archive, separators=(',', ':')))
 
 
+def write_player_history(out, manifest, weekly, root, details):
+    """Combine league-wide scores with archived NFL opponents, independent of fantasy ownership."""
+    through = manifest['publishedThroughWeek']
+    output = out / 'player-history'
+    output.mkdir(exist_ok=True)
+    previous = {}
+    for file in output.glob('*.json'):
+        cached = json.loads(file.read_text())
+        if cached['league'] == manifest['league'] and cached['season'] == manifest['season']:
+            previous.update(cached['players'])
+    players = {}
+    # nflGame and gameSide are sorted by team code, not venue.
+    schedule = root / 'data' / f"nfl_schedule_{manifest['season']}.csv"
+    venues = {}
+    if schedule.exists():
+        with schedule.open(encoding='utf-8-sig') as stream:
+            venues = {(int(row['week']), row['mfl_team']): row for row in csv.DictReader(stream)}
+    for week in range(1, through + 1):
+        snapshot = json.loads((out / f'week-{week:02}.json').read_text(encoding='utf8'))
+        if not snapshot['final'] or any(snapshot[k] != manifest[k] for k in ('league', 'season')) or snapshot['week'] != week:
+            raise ValueError('Invalid completed week for player history')
+        points = weekly[week]
+        archived = {p['id']: p for club in snapshot['teams']
+                    for p in club['starters'] + club['bench']}
+        for pid in sorted(points.keys() | archived.keys()):
+            p = archived.get(pid, {})
+            raw = details.get(week, {}).get(pid) or {}
+            team = raw.get('nflTeam') or p.get('nflTeam')
+            fixture = venues.get((week, team))
+            if fixture and fixture['home_away'] in ('home', 'away'):
+                opponent = ('@' if fixture['home_away'] == 'away' else '') + fixture['opponent']
+            else:
+                opponent = None
+            score = points.get(pid, p.get('score'))
+            if p.get('gameStatus') == 'Bye' and not score:
+                score = None
+                opponent = 'Bye' if team and team != 'FA' else None
+            old = previous.get(pid, [])
+            prior = old[week-1] if len(old) >= week else None
+            events = []
+            if prior and prior[0] == score:
+                if week not in details or not opponent:
+                    opponent = prior[1] or opponent
+                events = prior[2]
+            if score is not None:
+                for source in (p.get('scoringDetails'), raw):
+                    if not source or source.get('week') != week or not source.get('rows'):
+                        continue
+                    rows = [[r['event'], r['points']] for r in source['rows']]
+                    if not events and abs(sum(r[1] for r in rows) - source['total']) < .05:
+                        events = rows
+                    if abs(sum(r[1] for r in rows) - score) < .05 and abs(source['total'] - score) < .05:
+                        events = rows
+                        break
+            players.setdefault(pid, [None] * through)[week-1] = [score, opponent, events]
+    # A hover downloads only its player group. No request is needed for each week.
+    groups = {}
+    for pid, history in players.items():
+        groups.setdefault(int(pid) % 64, {})[pid] = history
+    for key, group in groups.items():
+        result = dict(league=manifest['league'], season=manifest['season'], through=through, players=group)
+        (output / f'{key}.json').write_text(json.dumps(result, separators=(',', ':'), allow_nan=False), encoding='utf8')
+
+
 def build(league,root,payload=None):
     out=root/'docs/bonus-games/matchups';out.mkdir(parents=True,exist_ok=True)
     payload=payload or json.loads((root/'docs/bonus-games/snapshots.json').read_text())
@@ -101,6 +165,8 @@ def build(league,root,payload=None):
         with (root / 'data/weekly_team_metrics.csv').open(encoding='utf-8-sig') as source:
             expected = {(int(r['week']), r['franchise_id'].zfill(4)): float(r['potential_points'])
                         for r in csv.DictReader(source) if int(r['season']) == season}
+    weekly_scores = {}
+    weekly_details = {}
     total={};count={};manifest=dict(league=league,season=season,currentWeek=current,publishedThroughWeek=through,weeks=list(range(1,current+1)),generatedAt=dt.datetime.now(dt.timezone.utc).isoformat())
     for week in range(1,current+1):
         final=week<=through
@@ -117,6 +183,7 @@ def build(league,root,payload=None):
             # Older published results are stable; always refresh the latest
             # completed week for Thursday corrections and the upcoming week.
             scores=collector.get('playerScores',f'&W={week}&COUNT=10000',ttl=300)
+            weekly_scores[week] = {p['id']: float(p['score']) for p in many(scores.get('playerScore')) if p.get('score') not in (None, '')}
             for p in many(scores.get('playerScore')):
                 if p.get('score') not in [None,'']:
                     pid=p['id'];total[pid]=total.get(pid,0)+float(p['score']);count[pid]=count.get(pid,0)+1
@@ -147,7 +214,9 @@ def build(league,root,payload=None):
         submitted=get_submissions(collector,week)
         games=collector.game_states(week);teams=[]
         detail_players={p['id']:meta[p['id']]['position'] for f in clubs.values() for p in many(f.get('player')) if p['id'] in meta}
+        detail_players.update({pid: info['position'] for pid, info in meta.items() if info.get('position')})
         details=collector.scoring_details(week,detail_players)
+        weekly_details[week] = details
         week_meta=weekly_metadata(collector,meta,week)
         previous={t['id']:t for t in payload['weeks'].get(str(min(week-1,12)),[])}
         if final and league == 'ADL' and season >= 2026:
@@ -191,6 +260,7 @@ def build(league,root,payload=None):
         (out/f'week-{week:02}.json').write_text(json.dumps(data,separators=(',',':'),allow_nan=False),encoding='utf8')
         # Only earlier games contribute to fallback PPG for the next week.
         scores=collector.get('playerScores',f'&W={week}&COUNT=10000',ttl=300)
+        weekly_scores[week] = {p['id']: float(p['score']) for p in many(scores.get('playerScore')) if p.get('score') not in (None, '')}
         for p in many(scores.get('playerScore')):
             if p.get('score') not in [None,'']:
                 pid=p['id'];total[pid]=total.get(pid,0)+float(p['score']);count[pid]=count.get(pid,0)+1
@@ -198,6 +268,7 @@ def build(league,root,payload=None):
     if expected:
         update_optimal_archive(out, through, season)
     write_postseason_scoring(league, root, out, season, through)
+    write_player_history(out, manifest, weekly_scores, root, weekly_details)
     (out/'index.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     return manifest
 

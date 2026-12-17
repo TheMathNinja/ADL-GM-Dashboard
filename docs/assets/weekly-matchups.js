@@ -350,9 +350,12 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPublication()});
  panel.addEventListener('toggle',e=>{const bench=e.target;if(!bench.matches?.('details[data-bench-key]')||!bench.isConnected)return;if(bench.open)collapsedBenches.delete(bench.dataset.benchKey);else collapsedBenches.add(bench.dataset.benchKey);},true);
  function playerStats(anchor){const club=data?.teams.find(t=>t.id===anchor.closest('[data-lineup-team]')?.dataset.lineupTeam);if(club&&["team-total","team-potential"].includes(anchor.dataset.liveStats))return shared().showTeamStats(club,anchor,data.week);if(club)shared().showStats(anchor.dataset.liveStats,{club,anchor,snapshot:data})}
- panel.addEventListener('pointerover',e=>{const a=e.target.closest('[data-live-stats]');if(a&&!shared().sameStatsRegion(a,e.relatedTarget))playerStats(a)});
- panel.addEventListener('pointerout',e=>{const a=e.target.closest('[data-live-stats]');if(a&&!shared().sameStatsRegion(a,e.relatedTarget))shared().delayStatsClose()});
- panel.addEventListener('focusin',e=>{const a=e.target.closest('[data-live-stats]');if(a)playerStats(a)});
+ panel.addEventListener('pointerover',e=>{const a=e.target.closest('[data-live-stats]');if(e.pointerType!=='touch'&&a&&!shared().sameStatsRegion(a,e.relatedTarget))playerStats(a)});
+ panel.addEventListener('pointerout',e=>{const a=e.target.closest('[data-live-stats]');if(e.pointerType!=='touch'&&a&&!shared().sameStatsRegion(a,e.relatedTarget))shared().delayStatsClose()});
+ // On touch, opening on focus covers the target before its click arrives.
+ let touchTrigger=null;
+ panel.addEventListener('pointerdown',e=>{touchTrigger=e.pointerType==='touch'?e.target.closest('[data-live-stats]'):null});
+ panel.addEventListener('focusin',e=>{const a=e.target.closest('[data-live-stats]');if(a&&a!==touchTrigger)playerStats(a);touchTrigger=null});
  panel.addEventListener('focusout',e=>{if(e.target.closest('[data-live-stats]'))shared().delayStatsClose()});
  panel.addEventListener('click',e=>{const a=e.target.closest('[data-live-stats]');if(a){e.preventDefault();e.stopPropagation();playerStats(a)}});
  panel.addEventListener('scroll',()=>shared().closeStats(),true);

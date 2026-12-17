@@ -5,6 +5,21 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from weekly_matchup_stakes import add_rows
 
 class WeeklyMatchupsTests(unittest.TestCase):
+    def test_player_history(self):
+        from build_weekly_matchups import write_player_history
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            meta=dict(league='ADL',season=2026,publishedThroughWeek=1)
+            club=dict(starters=[dict(id='1',nflTeam='CHI',nflGame='CHI|DET',score=3)],
+                      bench=[dict(id='2',gameStatus='Bye',nflTeam='MIA',score=0)])
+            (folder/'week-01.json').write_text(json.dumps(dict(**meta,week=1,final=True,teams=[club])))
+            (folder/'data').mkdir()
+            (folder/'data/nfl_schedule_2026.csv').write_text('week,mfl_team,home_away,opponent\n1,CHI,away,DET\n')
+            write_player_history(folder,meta,{1:{'1':0,'3':-1.5},2:{'1':45}},folder,{1:{'3':dict(week=1,total=-1.5,rows=[dict(event='Penalty',points=-1.5)])}})
+            players={k:v for f in (folder/'player-history').glob('*.json') for k,v in json.loads(f.read_text())['players'].items()}
+            self.assertEqual(players,{'1':[[0,'@DET',[]]],'2':[[None,'Bye',[]]],'3':[[-1.5,None,[['Penalty',-1.5]]]]})
+
     def test_published_weeks_and_lineup_results(self):
         folder=ROOT/'docs/bonus-games/matchups';index=json.loads((folder/'index.json').read_text())
         self.assertEqual(index['currentWeek'],min(17,index['publishedThroughWeek']+1))

@@ -16,6 +16,16 @@
  function displayPlayerName(value){const name=String(value??'').trim(),comma=name.indexOf(',');return comma<0?name:(name.slice(comma+1).trim()+' '+name.slice(0,comma).trim()).trim()}
  function sortedStarters(players){const rank=p=>{const i=positionOrder.indexOf(p.position);return i<0?99:i},name=p=>String(p.name||'').split(',').map(x=>x.trim());return [...players].sort((a,b)=>rank(a)-rank(b)||alphabet.compare(name(a)[0],name(b)[0])||alphabet.compare(name(a).slice(1).join(','),name(b).slice(1).join(','))||alphabet.compare(a.id,b.id))}
  function playerLive(p){return (p.seconds>0||p.gameStatus?.startsWith('Awaiting'))&&p.gameStatus!=='Pregame'&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&(!!p.gameStatus||p.seconds<3600)}
+ function usePlayerHistory(p,final,now){
+  return !final && Number(p.kickoff)*1000>now &&
+   (p.gameStatus==='Pregame'||(!p.gameStatus&&(p.nflGamePhase==='pregame'||playerToPlay(p))));
+ }
+ function playerNewsUrl(league,season,pid){
+  const leagueSite=league==='ADL'?'www46':'www43';
+  const news=new URL(`https://${leagueSite}.myfantasyleague.com/${season}/news_articles`);
+  news.search=new URLSearchParams({L:league==='ADL'?'60206':'22686',PLAYERS:pid,PROJSRC:'mfl'});
+  return news;
+ }
  function playerToPlay(p){return p.seconds>0&&(p.gameStatus==='Pregame'||(!p.gameStatus&&p.seconds>=3600))}
  function teamProgress(t){if(!Array.isArray(t.starters))return {completed:t.completed||0,playing:t.playing||0,yet:t.yet||0,seconds:t.seconds||0};return {completed:t.starters.filter(p=>p.gameStatus==='Final').length,playing:t.starters.filter(playerLive).length,yet:t.starters.filter(playerToPlay).length,seconds:t.starters.reduce((n,p)=>n+Number(p.seconds||0),0)}}
  function activityMarkup(t,clubs,split=false){const p=teamProgress(t);if(matchupDone([t])||(p.completed>0&&p.playing===0&&p.yet===0))return '<strong style="font:inherit;font-weight:700">FINAL</strong>';if(!matchupLive(clubs))return `<span>${p.completed} Completed</span><span>· ${p.yet} to Play</span>`;if(split)return `<span>${p.playing} Live ${unitOnFieldMarkup(t)} · ${clock((t.starters||[]).filter(playerLive).reduce((n,p)=>n+p.seconds,0))} rem.</span><span>${p.yet} to Play · ${clock((t.starters||[]).filter(playerToPlay).reduce((n,p)=>n+p.seconds,0))} rem.</span>`;return `<span>${p.playing} Live ${unitOnFieldMarkup(t)}</span><span>· ${p.yet} to Play</span><span>· ${clock(p.seconds)} rem.</span>`}
@@ -261,7 +271,7 @@
   };
   return {...data,teams:data.teams.map(t=>({...t,starters:(t.starters||[]).map(finish),bench:(t.bench||[]).map(finish)}))};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v1:'+DATA.league+':'+DATA.season;
@@ -521,7 +531,7 @@ const clubStyles={"Arizona Cardinals":{"abbr":"ARI","color":"#a40227"},"Atlanta 
  container.addEventListener('click',e=>{const a=e.target.closest('[data-live-ap]');if(a){e.preventDefault();e.stopPropagation();showLiveAp(a);}});
  apPopup.addEventListener('pointerenter',()=>clearTimeout(apTimer));apPopup.addEventListener('pointerleave',delayLiveAp);document.addEventListener('keydown',e=>{if(e.key==='Escape')hideLiveAp();});document.addEventListener('pointerdown',e=>{if(!apPopup.contains(e.target)&&!e.target.closest('[data-live-ap]'))hideLiveAp();});window.addEventListener('resize',hideLiveAp);window.addEventListener('scroll',e=>{if(!apPopup.contains(e.target))hideLiveAp();},true);
  function liveTeam(t,panel){const live=(seedWatch(snapshot)?snapshot:bonusView(snapshot))?.teams.find(row=>row.id===t.id),dot=live&&teamProgress(live).playing>0?'<span class="gm-live-status-dot" role="img" aria-label="Players live" title="Players live" style="display:inline-block;margin-left:3px;vertical-align:middle;color:var(--gm-live-blue,#2585e6)"></span>':'';return team(t).replace(/(<img\b[^>]*class="gm-conference-logo"[^>]*>)/,'$1'+dot).replace('data-team=','data-live-lineup=').replace('aria-describedby="bonus-team-popup"','aria-controls="bonus-live-lineup-popup"').replace(': show details',': show starting lineup').replace('<button ',`<button data-live-panel="${panel}" `)}
- function closeStats(){clearTimeout(statHideTimer);document.querySelectorAll('[data-live-stats][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));statPopup.hidden=true;statTarget=null}
+ function closeStats(){clearTimeout(historyTimer);clearTimeout(statHideTimer);document.querySelectorAll('[data-live-stats][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));statPopup.hidden=true;statTarget=null}
  function delayStatsClose(){clearTimeout(statHideTimer);statHideTimer=setTimeout(closeStats,180)}
  // Position-specific event ordering from CHI Weekly Projections (lib/scoring-order.ts).
  const orderedScoreEvents = (() => {
@@ -611,13 +621,108 @@ function teamStatRows(team,week){
    }
   });
  }
+ const historyRequests=new Map();
+ let historyTimer;
+ function bindWeeklyScores(body,weeks,p){
+  let active,detail,suppressHover=false;
+  function dismiss(){
+   active?.setAttribute('aria-expanded','false');
+   detail?.remove();
+   detail=active=null;
+  }
+  function reveal(button){
+   if(!button||active===button)return;
+   dismiss();
+   const week=Number(button.dataset.historyWeek);
+   const [score,opponent,events]=weeks[week-1];
+   const rows=orderedScoreEvents(events.map(([event,points])=>({event,points})),p.position);
+   const delta=Math.round((score-rows.reduce((sum,r)=>sum+r.points,0))*10)/10;
+   if(rows.length&&delta)rows.push({event:'Difference from MFL total',points:delta});
+   detail=document.createElement('section');
+   detail.className='gm-live-stat-popup';
+   detail.setAttribute('role','group');
+   detail.setAttribute('aria-label','Week '+week+' scoring details');
+   detail.style.cssText='display:block;position:fixed;z-index:1201;max-height:calc(100dvh - 24px);overflow:auto';
+   detail.innerHTML=`<header><strong>Week ${week} ${escape(opponent||'')} · ${score.toFixed(1)} points</strong><button type="button" aria-label="Close weekly breakdown" style="position:absolute;top:5px;right:8px;border:none;background:none;color:inherit;font-size:18px;cursor:pointer">×</button></header>${rows.length?`<table><thead><tr><th>Points</th><th>Event</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.points.toFixed(1)}</td><td>${escape(r.event)}</td></tr>`).join('')}</tbody><tfoot><tr><th>${score.toFixed(1)}</th><th>Total</th></tr></tfoot></table>${delta?'<p class="gm-live-stat-note">Archived events differ from the MFL score. The exact stat correction is unavailable.</p>':''}`:`<p>${score===0?'No scoring events reported.':'MFL event details unavailable.'}</p>`}`;
+   active=button;
+   active.setAttribute('aria-expanded','true');
+   body.append(detail);
+   const box=statPopup.getBoundingClientRect(),row=button.getBoundingClientRect(),rect=detail.getBoundingClientRect();
+   const right=box.right+rect.width+8<=innerWidth,left=box.left>=rect.width+8;
+   detail.style.left=(right?box.right:left?box.left-rect.width:Math.max(8,box.left))+'px';
+   const y=right||left?row.top-30:row.top>innerHeight/2?row.top-rect.height-4:row.bottom+4;
+   detail.style.top=Math.max(8,Math.min(y,innerHeight-rect.height-8))+'px';
+   detail.querySelector('button').onclick=e=>{e.stopPropagation();suppressHover=true;active.focus({preventScroll:true});dismiss()};
+  }
+  body.addEventListener('pointermove',()=>{suppressHover=false});
+  body.addEventListener('pointerover',e=>{
+   if(suppressHover||e.pointerType==='touch')return;
+   const button=e.target.closest('[data-history-week]');
+   if(button)reveal(button);
+   else if(!detail?.contains(e.target)&&!e.target.closest('[data-history-row]'))dismiss();
+  });
+  body.addEventListener('focusin',e=>reveal(e.target.closest('[data-history-week]')));
+  body.addEventListener('click',e=>reveal(e.target.closest('[data-history-week]')));
+  body.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&detail){e.stopPropagation();active.focus();dismiss()}
+  });
+  statPopup.onscroll=dismiss;
+ }
+
+ function showSeasonHistory(p,view,anchor){
+  const body=statPopup.querySelector('[data-season-history]');
+  const target=statTarget;
+  const url=new URL('../bonus-games/matchups/player-history/'+(Number(p.id)%64)+'.json',location.href);
+  url.searchParams.set('v',view.generatedAt||view.season);
+  if(!historyRequests.has(url.href)){
+   historyRequests.set(url.href,fetch(url).then(response=>{
+    if(!response.ok)throw Error('Missing history');
+    return response.json();
+   }));
+  }
+  const request=historyRequests.get(url.href);
+  request.then(history=>{
+   if(target!==statTarget||!body.isConnected)return;
+   if(history.league!==DATA.league||history.season!==view.season||history.through<view.week-1)throw Error('Stale history');
+   const weeks=Array.from({length:view.week-1},(_,index)=>history.players[p.id]?.[index]||[]);
+   const scores=weeks.map(row=>row[0]).filter(Number.isFinite);
+   const total=scores.reduce((sum,value)=>sum+value,0);
+   const max=Math.max(1,...scores.map(Math.abs));
+   const rows=weeks.map(([points,opponent],i)=>{
+    const valid=Number.isFinite(points);
+    const width=valid?100*Math.abs(points)/max:0;
+    return `<tr data-history-row><td style="text-align:left">${i+1}</td><td>${escape(opponent||'—')}</td><td><span style="display:block;width:${width}%;height:6px;border-radius:3px;background:${points<0?'#c45345':'#4286bd'}"></span></td><td style="text-align:right;font-weight:600">${valid?`<button type="button" data-history-week="${i+1}" aria-expanded="false" aria-label="Week ${i+1}, ${points.toFixed(1)} points, show breakdown" style="font:inherit;color:inherit;background:none;border:none;padding:2px 0;width:100%;text-align:right;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px">${points.toFixed(1)}</button>`:'—'}</td></tr>`;
+   }).join('');
+   body.innerHTML=rows?`<table aria-label="Weekly fantasy points" style="font-variant-numeric:tabular-nums"><colgroup><col style="width:45px"><col style="width:55px"><col><col style="width:56px"></colgroup><thead><tr><th style="text-align:left">Week</th><th title="Away games are marked with @">Opp.</th><th></th><th style="text-align:right">Points</th></tr></thead><tbody>${rows}</tbody></table>${scores.length?`<p style="text-align:right;font-size:12px;margin:7px 0"><b>${total.toFixed(1)}</b> total · <b>${(total/scores.length).toFixed(1)}</b> avg.</p>`:''}`:'No completed weeks yet.';
+   bindWeeklyScores(body,weeks,p);
+   positionStatsPopup(anchor);
+  }).catch(()=>{
+   if(historyRequests.get(url.href)===request)historyRequests.delete(url.href);
+   if(target===statTarget&&body.isConnected)body.textContent='Weekly scores temporarily unavailable.';
+  });
+ }
  function showStats(pid,context=null){
   const sourceSnapshot=context?.snapshot||snapshot;
   const club=context?.club||snapshot?.teams.find(t=>t.id===lineupTarget?.id),p=[...(club?.starters||[]),...(club?.bench||[])].find(p=>p.id===pid),anchor=context?.anchor||lineup.querySelector(`[data-live-stats="${pid}"]`);if(!p||!anchor){closeStats();return}
   clearTimeout(statHideTimer);clearTimeout(lineupHideTimer);document.querySelectorAll('[data-live-stats][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));for(const trigger of anchor.closest('tr')?.querySelectorAll('[data-live-stats]')||[anchor])if(trigger.dataset.liveStats===String(pid))trigger.setAttribute('aria-expanded','true');statTarget={id:pid,teamId:club.id};statPopup.dataset.playerId=pid;
   const rawDetails=p.scoringDetails?.week===sourceSnapshot.week?p.scoringDetails:null,d=matchingScoringDetails(p,sourceSnapshot.week),source=`https://api.myfantasyleague.com/${sourceSnapshot.season}/player?L=${DATA.league==='ADL'?'60206':'22686'}&P=${encodeURIComponent(pid)}`;
   const gameIsLive=playerLive(p)&&!/^Awaiting/i.test(p.gameStatus||'');
+  clearTimeout(historyTimer);
+  statPopup.onscroll=null;
+  const untilKickoff=Number(p.kickoff)*1000-Date.now();
+  if(context&&document.querySelector('main[data-gameday]')&&usePlayerHistory(p,sourceSnapshot.final,Date.now())){
+   const news=playerNewsUrl(DATA.league,sourceSnapshot.season,pid);
+   statPopup.innerHTML=`<header><div class="gm-live-stat-heading"><img class="gm-live-stat-photo" data-nfl-photo-id="${escape(pid)}" style="visibility:hidden" alt="${escape(displayPlayerName(p.name))}" width="40" height="54" onerror="this.style.visibility='hidden'"><div class="gm-live-stat-identity"><strong><span data-jersey-player="${escape(pid)}" style="color:var(--gm-muted)"></span>${escape(displayPlayerName(p.name))} ${escape(p.nflTeam)} ${escape(p.position)}</strong><span>${sourceSnapshot.season} · Weekly fantasy points</span><small>${escape(playerGameLabel(p))}</small><a data-player-news href="${escape(news.href)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:3px;font-size:12px;color:var(--gm-blue,#2365a4);font-weight:600">MFL player news ↗</a></div></div></header><div data-season-history>Loading weekly scores…</div><footer><a href="${escape(source)}" target="_blank" rel="noopener noreferrer">Player page on MFL ↗</a></footer>`;
+   statPopup.scrollTop=0;
+   showSeasonHistory(p,sourceSnapshot,anchor);
+   const target=statTarget;
+   historyTimer=setTimeout(()=>{
+    if(target!==statTarget||statPopup.hidden)return;
+    if(anchor.isConnected)showStats(pid,context);else closeStats();
+   },Math.min(untilKickoff+10,2147483647));
+  }else{
   statPopup.innerHTML=`<header><div class="gm-live-stat-heading"><img class="gm-live-stat-photo" data-nfl-photo-id="${escape(pid)}" style="visibility:hidden" alt="${escape(displayPlayerName(p.name))}" width="40" height="54" onerror="this.style.visibility='hidden'"><div class="gm-live-stat-identity"><strong><span data-jersey-player="${escape(pid)}" style="color:var(--gm-muted)"></span>${escape(displayPlayerName(p.name))} ${escape(p.nflTeam)} ${escape(p.position)}</strong><span>Week ${sourceSnapshot.week} · Scoring Details${gameIsLive?' · <span aria-hidden="true" style="color:#2563eb">●</span> Live':''}</span><div class="gm-live-stat-game" style="margin-top:5px;font-size:11px;line-height:1.4">${p.gameStatus==='Final'?`<span class="gm-final-nfl-line"><span class="gm-final-label">Final</span>${nflScoreMarkup(p,true)}</span>`:`${clock(p.seconds)} rem. <span class="gm-live-game-clock">[${escape(playerGameLabel(p))}]</span>${nflScoreMarkup(p,true)}`}</div></div><div class="gm-live-stat-total"><strong data-score-key="player:${pid}" data-score-value="${Number(p.score).toFixed(1)}">${Number(p.score).toFixed(1)}</strong><span>Points</span>${gameIsLive?`<div class="gm-live-stat-projected" style="display:grid;gap:2px;margin-top:5px"><strong style="font-size:13px;font-weight:600">${p.liveProjection==null?'—':Number(p.liveProjection).toFixed(1)}</strong><span style="font-size:9px">Proj. Points</span></div>`:''}</div></div>${d?.context?.map(text=>`<small>${escape(text)}</small>`).join('')||''}</header>${d?`<table aria-label="Player scoring events"><colgroup><col style="width:57px"><col></colgroup><thead><tr><th>Points</th><th>Event</th></tr></thead><tbody>${orderedScoreEvents(d.rows,p.position).map(r=>`<tr><td>${Number(r.points).toFixed(1)}</td><td>${escape(r.event)}</td></tr>`).join('')}</tbody><tfoot><tr><th>${Number(d.total).toFixed(1)}</th><th>Total</th></tr></tfoot></table>${Math.abs(d.total-p.score)>.05?'<p class="gm-live-stat-note">Scoring details are catching up to live Points.</p>':''}`:`<p class="gm-live-stat-note">${rawDetails?'MFL’s scoring breakdown is updating to match the current score.':p.score===0?'No scoring events reported yet.':'Detailed scoring is unavailable right now.'}</p>`}<footer>${d?.fetchedAt?`<span>MFL checked ${escape(stamp.format(new Date(d.fetchedAt)))}</span>`:''}<a href="${escape(source)}" target="_blank" rel="noopener noreferrer">Player page on MFL ↗</a></footer>`;
+  }
   showJerseyNumber(pid,p,sourceSnapshot.season);
   nflPhotoPromise.then(photos=>{const img=statPopup.querySelector('[data-nfl-photo-id]');if(img?.dataset.nflPhotoId===String(pid)&&photos[pid]){img.src=photos[pid].replace(/(\/image\/(?:private|upload)\/).*?(\/league\/)/,'$1f_auto,q_auto,w_160,h_160,c_fill$2');img.style.visibility='visible'}});positionStatsPopup(anchor);
  }

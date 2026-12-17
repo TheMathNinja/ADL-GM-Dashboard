@@ -58,7 +58,7 @@ def details_from_raw(text,rules,players,season,league_id,week,labels):
                     points=math.floor(points*10+.500000001)/10
                     total+=points;value=float(val);n=str(int(value)) if value.is_integer() else str(value)
                     rows.append(dict(points=points,event=n+' '+labels[code]))
-        result[pid]=dict(rows=rows,total=round(total,1),context=[],week=week,fetchedAt=stamp,sourceUpdatedAt=updated,source='MFL live raw stats + league scoring rules',sourceUrl=f'https://api.myfantasyleague.com/{season}/detailed?L={league_id}&W={week}&P={pid}&YEAR={season}')
+        result[pid]=dict(nflTeam=stats[pid].get('Team'),rows=rows,total=round(total,1),context=[],week=week,fetchedAt=stamp,sourceUpdatedAt=updated,source='MFL live raw stats + league scoring rules',sourceUrl=f'https://api.myfantasyleague.com/{season}/detailed?L={league_id}&W={week}&P={pid}&YEAR={season}')
     return result
 
 def fetch_raw_details(season,league_id,week,players,rules,labels):
