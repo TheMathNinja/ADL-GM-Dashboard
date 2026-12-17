@@ -439,3 +439,21 @@
 #bonus-design .wm-allowed dt {padding-right:10px;overflow-wrap:anywhere}
 #bonus-design .wm-allowed dd {text-align:right;font-weight:700;white-space:nowrap}
 #bonus-design .gm-live-stat-popup:has(> .wm-matchup) {width:258px;box-sizing:border-box}
+
+/* Starter summary: two grids share the same row heights. */
+#bonus-design .wm-stat-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));container-type:inline-size;text-align:center;font-variant-numeric:tabular-nums}
+#bonus-design .wm-stat-group{min-width:0}
+#bonus-design .wm-stat-title{background:light-dark(#edf1f6,#283748);color:var(--gm-ink);font-size:10px;line-height:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#bonus-design .wm-projected{border-left:1px solid light-dark(#ccd6df,#506278)}
+#bonus-design .wm-projected .wm-stat-title{background:light-dark(#e4f3f3,#183d42);color:light-dark(#185f65,#9adfdb)}
+#bonus-design .wm-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0;padding:10px 0 4px}
+#bonus-design .wm-stat-label,#bonus-design .wm-stat-value{display:block;white-space:nowrap}
+#bonus-design .wm-stat-label{color:var(--gm-muted);font-size:10px;line-height:16px}
+#bonus-design .wm-stat-value{font-size:12px;line-height:17px;font-weight:600}
+#bonus-design .wm-stat-value .wm-metric-rank{font-size:10px;font-weight:500}
+#bonus-design .wm-projected .wm-stat-value{font-style:italic}
+#bonus-design .wm-stat-comparison .gm-live-points{padding:0}
+@container (max-width:390px){
+ #bonus-design .wm-stat-value .wm-metric-rank{display:block;line-height:14px}
+ #bonus-design .wm-stat-value{min-height:31px}
+}

@@ -202,22 +202,43 @@
   return `<div class="wm-team"><div class="wm-team-heading">${seasonRank(t)}${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}<div><button type="button" class="wm-team-strength" data-wm-strength="${escape(t.id)}" data-wm-strength-name="${escape(t.name)}" aria-describedby="wm-strength-popup" aria-expanded="false">${escape(t.name)}<span class="wm-muted">${escape(String(t.record??'').replace(/^(\d+)-(\d+)-0$/, '$1-$2'))} · Elo ${t.elo==null?'—':Math.round(t.elo)}</span></button></div></div><div class="wm-numbers">${seriesMarkup??`<strong class="wm-score${actualMoneyLeader(t)?' wm-money-score-block':''}"><span class="wm-projection-anchor" data-score-key="team:${t.id}" data-score-value="${teamScore(t)}">${final?actualMoneyMarker(t):''}${teamScore(t)}${lineupDot(t)}${finalScoreRank(t,true)}</span><small>${final?'Final':'Points'}</small></strong>`}${progressMarkup(t,other)}${twoLeg&&!final?`<span>Proj. points ${fmt(roundProjection)}${roundProjection!=null?` (W${week} ${fmt(secondLegProjection)}${projectionRank(t,false,false)})`:''}</span>`:`<span>${final?'Pregame proj. '+fmt(projection)+projectionRank(t):'Proj. points '+fmt(t.projectedScore)+projectionRank(t)}</span>`}${!other&&!bye&&!twoLeg?'':bye?'<span class="wm-bye-label"><b>BYE</b></span>':`<span class="wm-win" style="color:light-dark(hsl(${hue} 65% 28%),hsl(${hue} 68% 72%))">${twoLeg?'Win probability':scoring?'Weekly win probability':final?'Pregame win':'Win probability'} <b>${shared().probabilityText(prob?.win,!final&&shared().matchupDone([t,other]))}</b>${shared().tieMarkup(prob)}</span>`}</div></div>`;
  }
  const lineupColumns='<colgroup><col style="width:36%"><col style="width:12%"><col style="width:24%"><col style="width:15%"><col style="width:13%"></colgroup>';
+ let lineupStats=null;
+ function projectedMetrics(team){
+  const total=data.final?team.pregameProjectedScore:team.projectedScore;
+  if(!Number.isFinite(total))return {};
+  const project=p=>({...p,score:data.final?(p.calibratedPregameProjection??p.pregameProjection??0):p.liveProjection});
+  const starters=team.starters.map(project),bench=(team.bench||[]).map(project);
+  if(!starters.every(p=>Number.isFinite(p.score)))return {};
+  // Never reuse the actual optimal lineup to choose projected starters.
+  const stats=shared().lineupEfficiency({starters,bench,score:total});
+  const best=!data.final&&Number.isFinite(team.projectedPotential)?team.projectedPotential:
+   bench.every(p=>Number.isFinite(p.score))?stats.potential:null;
+  const potential=best==null?null:Math.max(total,best);
+  return {...stats,potential,efficiency:potential>0?100*total/potential:null};
+ }
  function lineup(t){
   const players=shared().sortedStarters(t.starters||[]),bench=shared().sortedStarters(t.bench||[]),final=data.final,info=activeLineup(players);
-  const metrics=shared().finishedLineupMetrics(t);
-  const leagueMetrics=data.teams.map(team=>shared().finishedLineupMetrics(team));
-  const rankedMetric=(getValue,suffix='')=>{
+  lineupStats??=data.teams.map(team=>({id:team.id,actual:shared().finishedLineupMetrics(team),projected:projectedMetrics(team)}));
+  const current=lineupStats.find(row=>row.id===t.id);
+  const rankedMetric=(kind,getValue,suffix='')=>{
+   const metrics=current[kind],leagueMetrics=lineupStats.map(row=>row[kind]);
    const value=getValue(metrics);if(value==null||!Number.isFinite(value))return '—';
+   if(kind==='actual'&&!final&&value===0&&leagueMetrics.every(m=>getValue(m)===0))return fmt(value)+suffix;
    const rank=1+leagueMetrics.map(getValue).filter(v=>v!=null&&Number.isFinite(v)&&Math.round(v*1e6)>Math.round(value*1e6)).length;
    const ending=rank%100>=11&&rank%100<=13?'th':({1:'st',2:'nd',3:'rd'}[rank%10]||'th');
    return fmt(value)+suffix+' <span class="wm-metric-rank" style="color:'+rankInk(rank)+'" title="Weekly league rank; higher is better; equal values share a rank">('+rank+ending+')</span>';
   };
   const potentialButton=text=>'<button type="button" class="gm-live-points" data-live-stats="team-potential" aria-haspopup="dialog" aria-controls="bonus-live-stat-popup" aria-expanded="false">'+text+'</button>';
-  function metricPair(leftLabel,leftValue,rightLabel,rightValue){
-   return '<tr class="wm-metric-pair"><td colspan="5"><div class="wm-footer-pairs"><div class="wm-footer-metric"><span class="wm-footer-label">'+leftLabel+'</span><span class="wm-footer-value">'+leftValue+'</span></div><div class="wm-footer-metric"><span class="wm-footer-label">'+rightLabel+'</span><span class="wm-footer-value">'+rightValue+'</span></div></div></td></tr>';
+  function grid(kind,title){
+   const cell=(label,value)=>'<div><span class="wm-stat-label">'+label+'</span><span class="wm-stat-value">'+value+'</span></div>';
+   const link=text=>kind==='actual'?potentialButton(text):text;
+   return '<div class="wm-stat-group wm-'+kind+'" role="group" aria-label="'+title+'"><div class="wm-stat-title">'+title+'</div><div class="wm-stat-grid">'
+    +cell('Off/ST',rankedMetric(kind,m=>m.offense+m.special))
+    +cell('Def',rankedMetric(kind,m=>m.defense))
+    +cell(link('Potential'),link(rankedMetric(kind,m=>m.potential)))
+    +cell('Efficiency',rankedMetric(kind,m=>m.efficiency,'%'))+'</div></div>';
   }
-  const summary=metricPair('Offensive + ST Points',rankedMetric(m=>m.offense+m.special),'Defensive Points',rankedMetric(m=>m.defense))
-   +metricPair(potentialButton('Potential Points'),potentialButton(rankedMetric(m=>m.potential)),'Efficiency',rankedMetric(m=>m.efficiency,'%'));
+  const summary='<tr class="wm-metric-pair"><td colspan="5"><div class="wm-stat-comparison">'+grid('actual','Actual')+grid('projected','Projected')+'</div></td></tr>';
   const rows=players.map(p=>shared().playerRowMarkup(p,fmt,t,!final)).join('');
   const benchRows=bench.map(p=>shared().playerRowMarkup(p,fmt,t,!final)).join('');
   return `<section class="wm-lineup" data-lineup-team="${t.id}"><h3><button type="button" class="wm-team-strength" style="display:inline-flex;align-items:center;gap:8px;font:inherit" data-wm-strength="${escape(t.id)}" data-wm-strength-name="${escape(t.name)}" aria-describedby="wm-strength-popup" aria-expanded="false">${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}${escape(t.name)}</button></h3>${shared().lineupInfo(t,true)}<table class="gm-live-players" aria-label="${escape(t.name)} starting lineup">${lineupColumns}<thead><tr><th>Starter</th><th>Points</th><th>Mins Rem</th><th>FS Pregame Proj.</th><th>Proj. Pts.</th></tr></thead><tbody>${rows||'<tr><td colspan="5">MFL has not supplied a starting lineup yet.</td></tr>'}${Math.abs(t.scoreAdjustment||0)>.05?`<tr><td>Team scoring adjustment</td><td data-player-label="Points">${fmt(t.scoreAdjustment)}</td><td></td><td></td><td></td></tr>`:''}</tbody><tfoot><tr><th><button type="button" class="gm-live-points" data-live-stats="team-total" aria-haspopup="dialog" aria-expanded="false" aria-controls="bonus-live-stat-popup">Total Points</button></th><td data-player-label="Points" data-score-key="total:${t.id}" data-score-value="${teamScore(t)}"><button type="button" class="gm-live-points" data-live-stats="team-total" aria-haspopup="dialog" aria-expanded="false" aria-controls="bonus-live-stat-popup">${final?'<strong>':''}${teamScore(t)}${final?'</strong>':''}${finalScoreRank(t)}</button></td><td data-player-label="Mins Rem">${shared().clock(players.reduce((n,p)=>n+(p.seconds||0),0))}</td><td data-player-label="FS Pregame Proj.">${fmt(players.reduce((n,p)=>n+(p.pregameProjection||0),0))}</td><td data-player-label="Proj. Pts."><em>${fmt(t.projectedScore)}</em></td></tr>${summary}</tfoot></table><details class="wm-bench" data-bench-key="${week}:${t.id}" ${collapsedBenches.has(week+':'+t.id)?'':'open'}><summary><span class="wm-bench-arrow" aria-hidden="true">▸</span> Bench <small style="margin-left:4px;font-size:.8em;font-weight:400;color:var(--gm-muted)">${bench.length} ${bench.length===1?'player':'players'}</small></summary><table class="gm-live-players" aria-label="${escape(t.name)} bench">${lineupColumns}<thead><tr><th>Bench</th><th>Points</th><th>Mins Rem</th><th>FS Pregame Proj.</th><th>Proj. Pts.</th></tr></thead><tbody>${benchRows||'<tr><td colspan="5">No bench players supplied for this week.</td></tr>'}</tbody>${shared().benchTotal(bench)}</table></details>${shared().projectionNotes(players.concat(bench))}</section>`;
@@ -279,6 +300,7 @@
   }).join('')}</nav>`;
  }
  function draw(){
+  lineupStats=null;
   hideStakes();shared().closeStats();
   $('race-summary').hidden=true;
   $('status-dot').className='gm-dot '+(error?'preliminary':data?.final?'official':'live');$('status').textContent=busy?'Loading matchups…':error|| (data?((!data.final&&data.teams.some(teamLive))?'Live '+String.fromCodePoint(183)+' ':'')+'Updated '+new Date(data.fetchedAt).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'}):'');
