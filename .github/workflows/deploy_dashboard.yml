@@ -3,6 +3,10 @@ run-name: ${{ inputs.rebuild_ext_scores && 'Deploy GM Dashboard [EXT rebuild]' |
 on:
   workflow_dispatch:
     inputs:
+      stage_migration:
+        description: Publish a one-time shinyapps.io snapshot without the refresh token for migration
+        type: boolean
+        default: false
       rebuild_ext_scores:
         description: Rebuild EXT ranks from cached scores before deployment
         type: boolean
@@ -24,6 +28,11 @@ jobs:
       SHINYAPPS_TOKEN: ${{ secrets.SHINYAPPS_TOKEN }}
       SHINYAPPS_SECRET: ${{ secrets.SHINYAPPS_SECRET }}
       SHINYAPPS_APP_NAME: adl-ext-calculator
+      ADL_DEPLOY_TARGET: ${{ inputs.stage_migration && 'stage' || vars.ADL_DEPLOY_TARGET }}
+      POSIT_ACCOUNT: ${{ vars.POSIT_ACCOUNT }}
+      POSIT_EXT_CONTENT_ID: ${{ vars.POSIT_EXT_CONTENT_ID }}
+      POSIT_CLIENT_ID: ${{ secrets.POSIT_CLIENT_ID }}
+      POSIT_CLIENT_SECRET: ${{ secrets.POSIT_CLIENT_SECRET }}
       ADL_GITHUB_WORKFLOW_TOKEN: ${{ secrets.ADL_GITHUB_WORKFLOW_TOKEN }}
     steps:
       - name: Select football season including January playoffs
@@ -85,7 +94,7 @@ jobs:
             )
           }
 
-          min_rsconnect_version <- "1.10.1"
+          min_rsconnect_version <- "1.11.2"
           if (requireNamespace("rsconnect", quietly = TRUE) && packageVersion("rsconnect") < min_rsconnect_version) {
             message("Updating rsconnect from ", packageVersion("rsconnect"), " to at least ", min_rsconnect_version, ".")
             install.packages("rsconnect", dependencies = c("Depends", "Imports", "LinkingTo"))
@@ -106,6 +115,7 @@ jobs:
           Rscript tests/test_completed_season_ppg.R
           Rscript tests/test_pr_rank_popovers.R
           Rscript tests/test_ext_free_agents.R
+          Rscript tests/test_dashboard_targets.R
           Rscript tests/test_partial_robust_ppg.R
           node tests/test_pr_popover_position.js
       - name: Deploy reviewed dashboard snapshot

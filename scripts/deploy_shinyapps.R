@@ -7,34 +7,13 @@ options(repos = c(
   CRAN = "https://cloud.r-project.org"
 ))
 
-account <- Sys.getenv("SHINYAPPS_ACCOUNT", unset = "")
-token <- Sys.getenv("SHINYAPPS_TOKEN", unset = "")
-secret <- Sys.getenv("SHINYAPPS_SECRET", unset = "")
-app_name <- Sys.getenv("SHINYAPPS_APP_NAME", unset = "adl-ext-calculator")
-
-if (!nzchar(account) || !nzchar(token) || !nzchar(secret)) {
-  stop(
-    "Missing shinyapps.io credentials. Set SHINYAPPS_ACCOUNT, SHINYAPPS_TOKEN, ",
-    "and SHINYAPPS_SECRET before deploying.",
-    call. = FALSE
-  )
-}
+target <- Sys.getenv("ADL_DEPLOY_TARGET", "")
+if (!nzchar(target)) target <- "shinyapps"
+stopifnot(target %in% c("shinyapps", "stage", "preview", "cloud"))
 
 source("scripts/prepare_cap_manager.R", local = new.env(parent = globalenv()))
 source("R/ext_deploy_guard.R")
 assert_ext_deployable()
-
-rsconnect::setAccountInfo(
-  name = account,
-  token = token,
-  secret = secret
-)
-
-github_workflow_token <- Sys.getenv("ADL_GITHUB_WORKFLOW_TOKEN", unset = "")
-if (nzchar(github_workflow_token)) {
-  dir.create("secrets", showWarnings = FALSE, recursive = TRUE)
-  writeLines(github_workflow_token, file.path("secrets", "github_workflow_token.txt"))
-}
 
 app_files <- c(
   "app.R",
@@ -68,14 +47,5 @@ app_files <- c(
   list.files("www", full.names = TRUE, recursive = TRUE)
 )
 
-if (file.exists(file.path("secrets", "github_workflow_token.txt"))) {
-  app_files <- c(app_files, file.path("secrets", "github_workflow_token.txt"))
-}
-
-rsconnect::deployApp(
-  appDir = ".",
-  appName = app_name,
-  appTitle = "ADL GM Dashboard",
-  forceUpdate = TRUE,
-  appFiles = app_files
-)
+source("scripts/dashboard_targets.R")
+deploy_dashboard(target, app_files)
