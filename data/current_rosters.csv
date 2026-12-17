@@ -906,6 +906,7 @@ AFC,NEP,New England Patriots,17080,"Noel, Jaylin HOU WR","Noel, Jaylin",HOU,WR,A
 AFC,NEP,New England Patriots,17148,"Collins, Alfred SFO DT","Collins, Alfred",SFO,DT,Active,1.16,3,2025 4.01,,collins
 AFC,NEP,New England Patriots,15787,"Thornton, Tyquan KCC WR","Thornton, Tyquan",KCC,WR,Active,1.1,1,2026 UFA,,thornton
 AFC,NEP,New England Patriots,16654,"Elliss, Jonah DEN DE","Elliss, Jonah",DEN,DE,Active,1.1,2,2024 4.24,,elliss
+AFC,NEP,New England Patriots,17478,"Allen, Kaytron MIA RB","Allen, Kaytron",MIA,RB,Active,1.1,1,2026 UFA,,allen
 AFC,NEP,New England Patriots,15872,"Bryant, Coby CHI S","Bryant, Coby",CHI,S,INJURED_RESERVE,3.83,4,2026 UFA,,bryant
 AFC,NEP,New England Patriots,16206,"Wilson, Michael ARI WR","Wilson, Michael",ARI,WR,INJURED_RESERVE,12.21,3,2026 iEXT,,wilson
 AFC,NYJ,New York Jets,16264,"Benton, Keeanu PIT DT","Benton, Keeanu",PIT,DT,Active,3.7,1,2023 5.02^,,benton
@@ -1256,7 +1257,6 @@ AFC,JAC,Jacksonville Jaguars,17145,"Winston, Kevin TEN S","Winston, Kevin",TEN,S
 AFC,JAC,Jacksonville Jaguars,17182,"Sorrell, Barryn GBP DE","Sorrell, Barryn",GBP,DE,Active,1.03,3,2025 5.19,,sorrell
 AFC,JAC,Jacksonville Jaguars,12686,"Bosa, Joey FA DE","Bosa, Joey",FA,DE,Active,2.2,2,2025 UFA,,bosa
 AFC,JAC,Jacksonville Jaguars,16149,"Levis, Will NYJ QB","Levis, Will",NYJ,QB,Active,2.93,1,2023 1.14,,levis
-AFC,JAC,Jacksonville Jaguars,16222,"Kraft, Tucker GBP TE","Kraft, Tucker",GBP,TE,Active,3.7,1,2023 4.14^,,kraft
 AFC,JAC,Jacksonville Jaguars,16679,"Nubin, Tyler NYG S","Nubin, Tyler",NYG,S,Active,1.69,2,2024 2.12,,nubin
 AFC,JAC,Jacksonville Jaguars,13589,"Allen, Josh BUF QB","Allen, Josh",BUF,QB,Active,41.7,1,2026 EFT,,allen
 AFC,JAC,Jacksonville Jaguars,17551,"Bailey, David NYJ DE","Bailey, David",NYJ,DE,Active,3.52,4,2026 1.11,,bailey
@@ -1282,18 +1282,19 @@ AFC,JAC,Jacksonville Jaguars,15473,"McDuffie, Isaiah GBP LB","McDuffie, Isaiah",
 AFC,JAC,Jacksonville Jaguars,16291,"Adebawore, Adetomiwa IND DT","Adebawore, Adetomiwa",IND,DT,Active,1.1,1,2026 UFA,,adebawore
 AFC,JAC,Jacksonville Jaguars,16145,"McMillian, Ja'Quan DEN CB","McMillian, Ja'Quan",DEN,CB,Active,1.1,1,2026 UFA,,mcmillian
 AFC,JAC,Jacksonville Jaguars,17078,"Bech, Jack LVR WR","Bech, Jack",LVR,WR,Active,2.1,3,2025 2.05,,bech
-AFC,JAC,Jacksonville Jaguars,16513,"London, LaCale ATL DT","London, LaCale",ATL,DT,Active,1.1,1,2026 UFA,,london
 AFC,JAC,Jacksonville Jaguars,14217,"Barton, Cody TEN LB","Barton, Cody",TEN,LB,Active,2.1,1,2026 UFA,,barton
 AFC,JAC,Jacksonville Jaguars,17152,"Norman-Lott, Omarr KCC DT","Norman-Lott, Omarr",KCC,DT,Active,1.03,3,2025 5.17,,norman-lott
 AFC,JAC,Jacksonville Jaguars,14252,"Jackson, Michael CAR CB","Jackson, Michael",CAR,CB,Active,1.1,1,2025 R/F,,jackson
 AFC,JAC,Jacksonville Jaguars,16164,"Bigsby, Tank PHI RB","Bigsby, Tank",PHI,RB,Active,1.36,1,2023 3.14,,bigsby
+AFC,JAC,Jacksonville Jaguars,15797,"Dulcich, Greg MIA TE","Dulcich, Greg",MIA,TE,Active,1.1,1,2026 UFA,,dulcich
+AFC,JAC,Jacksonville Jaguars,16513,"London, LaCale ATL DT","London, LaCale",ATL,DT,Active,1.1,1,2026 UFA,,london
 AFC,JAC,Jacksonville Jaguars,13146,"Conner, James ARI RB","Conner, James",ARI,RB,INJURED_RESERVE,3.69,3,2026 B/R,,conner
 AFC,JAC,Jacksonville Jaguars,16733,"Bertrand, JD ATL LB","Bertrand, JD",ATL,LB,INJURED_RESERVE,1.13,2,2024 4.14,,bertrand
 AFC,JAC,Jacksonville Jaguars,17127,"Johnson, Will ARI CB","Johnson, Will",ARI,CB,INJURED_RESERVE,1.12,3,2025 4.05,,johnson
 AFC,JAC,Jacksonville Jaguars,13697,"Edmunds, Tremaine NYG LB","Edmunds, Tremaine",NYG,LB,INJURED_RESERVE,3.07,2,2025 UFA,,edmunds
 AFC,JAC,Jacksonville Jaguars,14956,"Sneed, L'Jarius KCC CB","Sneed, L'Jarius",KCC,CB,INJURED_RESERVE,1.1,1,2026 UFA,,sneed
 AFC,JAC,Jacksonville Jaguars,17086,"Royals, Jalen KCC WR","Royals, Jalen",KCC,WR,INJURED_RESERVE,1.2,3,2025 3.20,,royals
-AFC,JAC,Jacksonville Jaguars,15797,"Dulcich, Greg MIA TE","Dulcich, Greg",MIA,TE,Taxi,1.1,1,2026 UFA,,dulcich
+AFC,JAC,Jacksonville Jaguars,16222,"Kraft, Tucker GBP TE","Kraft, Tucker",GBP,TE,INJURED_RESERVE,3.7,1,2023 4.14^,,kraft
 AFC,TEN,Tennessee Titans,14940,"Highsmith, Alex PIT DE","Highsmith, Alex",PIT,DE,Active,10.7,2,2026 oEXT,,highsmith
 AFC,TEN,Tennessee Titans,16150,"Stroud, C.J. HOU QB","Stroud, C.J.",HOU,QB,Active,3.3,1,2023 1.12,,stroud
 AFC,TEN,Tennessee Titans,16303,"Herbig, Nick PIT DE","Herbig, Nick",PIT,DE,Active,1.23,1,2023 4.10,,herbig
@@ -1438,6 +1439,7 @@ AFC,KCC,Kansas City Chiefs,17169,"Stout, Upton SFO CB","Stout, Upton",SFO,CB,Act
 AFC,KCC,Kansas City Chiefs,16293,"Phillips, Clark CHI CB","Phillips, Clark",CHI,CB,Active,1.1,1,2026 UFA,,phillips
 AFC,KCC,Kansas City Chiefs,17653,"Masses, Hezekiah LVR CB","Masses, Hezekiah",LVR,CB,Active,1.1,1,2026 UFA,,masses
 AFC,KCC,Kansas City Chiefs,17350,"Huntington, Adin CLE DE","Huntington, Adin",CLE,DE,Active,1.1,1,2026 UFA,,huntington
+AFC,KCC,Kansas City Chiefs,13832,"Sanders, Jason NYJ PK","Sanders, Jason",NYJ,PK,Active,1.1,1,2026 UFA,,sanders
 AFC,KCC,Kansas City Chiefs,17032,"Dart, Jaxson NYG QB","Dart, Jaxson",NYG,QB,INJURED_RESERVE,2.35,3,2025 2.02,,dart
 AFC,KCC,Kansas City Chiefs,17672,"Gill-Howard, Skyler DET DT","Gill-Howard, Skyler",DET,DT,INJURED_RESERVE,1.1,1,2026 UFA,,gill-howard
 AFC,KCC,Kansas City Chiefs,17119,"Scourton, Nic CAR DE","Scourton, Nic",CAR,DE,INJURED_RESERVE,1.09,3,2025 4.11,,scourton
