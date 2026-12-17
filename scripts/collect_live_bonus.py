@@ -1,6 +1,6 @@
 from football_season import current_season
 import math
-from player_availability import status_code, unavailable_status, remaining_exposure, weekly_metadata
+from player_availability import status_code, unavailable_status, remaining_exposure, weekly_metadata, historical_metadata
 """Public MFL live-score relay; separate data branch, no forecast/result writes."""
 import argparse,base64,datetime as dt,gzip,hashlib,json,os,time,urllib.request,urllib.error
 import ssl
@@ -205,7 +205,10 @@ def player_projection(player,metadata,projections,games=None,ytd_ppg=None,calibr
     score=number(player.get('score',0));seconds=max(0,min(3600,int(player.get('gameSecondsRemaining',0))))
     game=(games or {}).get(meta.get('team'),{})
     seconds,game_status=game_clock(seconds,game)
-    if games and meta.get('team') not in games:seconds,game_status=0,'Bye'
+    from nfl_teams import MFL_TEAMS
+    # Unknown players and free agents have no scheduled club to check.
+    if games and meta.get('team') in MFL_TEAMS and meta['team'] not in games and not score:
+        seconds,game_status=0,'Bye'
     raw=projections.get(pid);pregame=None if raw in [None,''] else number(raw)
     source='Fantasy Sharks' if pregame is not None else 'Unavailable'
     if pregame is None and (ytd_ppg or {}).get(pid) not in [None,'']:
@@ -394,6 +397,7 @@ class Collector:
                   for pid,p in metadata.items() if p['injuryStatus']}
         detail_players={p['id']:positions[p['id']] for f in result.values() for p in many(f.get('players',{}).get('player')) if p['id'] in positions}
         details=self.scoring_details(week,detail_players)
+        metadata=historical_metadata(metadata,details,week)
         games=self.game_states(week)
         submitted=get_submissions(self,week)
         calibration=with_start_counts(load_calibration(self.league),self,week,live)

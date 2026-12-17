@@ -31,3 +31,22 @@ def weekly_metadata(collector,metadata,week):
         pid=row.get('id')
         if pid in result:result[pid].update(injuryStatus=status_code(row.get('status')),injuryDetails=row.get('details',''))
     return result
+
+def historical_metadata(metadata, details, week, existing=None):
+    """Prefer this week's MFL stat club. Preserve it through later transactions."""
+    from nfl_teams import MFL_TEAMS, mfl_team
+    existing = existing or {}
+    saved = {}
+    if existing.get('week') == week and existing.get('final'):
+        for team in existing.get('teams', []):
+            for player in team['starters'] + team['bench']:
+                if player.get('weeklyNFLTeam'):
+                    saved[player['id']] = player['weeklyNFLTeam']
+    result = {}
+    for pid, info in metadata.items():
+        detail = details.get(pid) or {}
+        team = mfl_team(detail.get('nflTeam')) if detail.get('week') == week else None
+        if team not in MFL_TEAMS:
+            team = saved.get(pid)
+        result[pid] = dict(info, team=team, weeklyNFLTeam=team) if team in MFL_TEAMS else info
+    return result

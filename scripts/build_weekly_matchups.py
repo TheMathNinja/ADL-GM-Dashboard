@@ -4,7 +4,7 @@ import argparse,copy,csv,datetime as dt,json
 from pathlib import Path
 import numpy as np
 from collect_live_bonus import Collector,many,franchises,weekly_opponents,player_projection
-from player_availability import weekly_metadata
+from player_availability import weekly_metadata, historical_metadata
 from lineup_submissions import get_submissions
 from fs_pregame_calibration import load_calibration
 from pooled_start_counts import with_start_counts
@@ -81,6 +81,20 @@ def update_optimal_archive(out, through, season):
     (out / f'optimal-{season}.json').write_text(json.dumps(archive, separators=(',', ':')))
 
 
+def weekly_roster_teams(root, season):
+    """Optional roster snapshots fill gaps when there was no stat event."""
+    source = root / 'data' / f'ext_roster_weekly_snapshots_{season}.csv'
+    teams = {}
+    if source.exists():
+        from nfl_teams import MFL_TEAMS, mfl_team
+        with source.open(encoding='utf-8-sig') as stream:
+            for row in csv.DictReader(stream):
+                team = mfl_team(row['player_team'])
+                if team in MFL_TEAMS and int(row['season']) == season:
+                    teams.setdefault(int(row['week']), {})[row['player_id']] = team
+    return teams
+
+
 def write_player_history(out, manifest, weekly, root, details, meta=None):
     """Combine league-wide scores with archived NFL opponents, independent of fantasy ownership."""
     through = manifest['publishedThroughWeek']
@@ -114,8 +128,10 @@ def write_player_history(out, manifest, weekly, root, details, meta=None):
                 opponent = ('@' if fixture['home_away'] == 'away' else '') + fixture['opponent']
             else:
                 opponent = None
-            score = points.get(pid, p.get('score'))
-            if p.get('gameStatus') == 'Bye' and not score:
+            # weeklyResults uses zero for some absences. Only a numeric
+            # playerScores row enters the same denominator as live YTD PPG.
+            score = points.get(pid)
+            if p.get('gameStatus') == 'Bye' and score is None:
                 score = None
                 opponent = 'Bye' if team and team != 'FA' else None
             old = previous.get(pid, [])
@@ -170,6 +186,7 @@ def build(league,root,payload=None):
                         for r in csv.DictReader(source) if int(r['season']) == season}
     weekly_scores = {}
     weekly_details = {}
+    saved_clubs = weekly_roster_teams(root, season)
     total={};count={};manifest=dict(league=league,season=season,currentWeek=current,publishedThroughWeek=through,weeks=list(range(1,current+1)),generatedAt=dt.datetime.now(dt.timezone.utc).isoformat())
     for week in range(1,current+1):
         final=week<=through
@@ -182,7 +199,7 @@ def build(league,root,payload=None):
             and all(t.get('optimalLineup', {}).get('points') == expected.get((week, t['id']))
                     and t.get('elo') == elo.get((week - 1, t['name']))
                     for t in existing['teams']))
-        if reusable and week<through and existing.get('final') and existing.get('season')==season and existing.get('modelId')==model['id'] and existing.get('lineupSchema')==4:
+        if reusable and week<through and existing.get('final') and existing.get('season')==season and existing.get('modelId')==model['id'] and existing.get('lineupSchema')==5:
             # Older published results are stable; always refresh the latest
             # completed week for Thursday corrections and the upcoming week.
             scores=collector.get('playerScores',f'&W={week}&COUNT=10000',ttl=300)
@@ -199,7 +216,7 @@ def build(league,root,payload=None):
             teams=[{**t,'name':names[t['id']]['name'],'logo':names[t['id']].get('logo',''),
                 'record':previous.get(t['id'],{}).get('record','0-0-0' if week==1 else '—'),
                 'elo':elo.get((week-1,names[t['id']]['name'])),'scoreAdjustment':0} for t in live['teams']]
-            data=dict(**manifest,lineupSchema=4,week=week,final=False,teams=teams,modelId=model['id'],
+            data=dict(**manifest,lineupSchema=5,week=week,final=False,teams=teams,modelId=model['id'],
                 liveProbabilityModel=live['liveProbabilityModel'],fetchedAt=live['fetchedAt'],
                 estimateBasis='Current MFL starting lineups and the shared live scoring model.')
             saved.write_text(json.dumps(data,separators=(',',':'),allow_nan=False),encoding='utf8')
@@ -221,6 +238,11 @@ def build(league,root,payload=None):
         details=collector.scoring_details(week,detail_players)
         weekly_details[week] = details
         week_meta=weekly_metadata(collector,meta,week)
+        if final:
+            week_meta=historical_metadata(week_meta,details,week,existing if existing.get('season')==season else {})
+            for pid, club in saved_clubs.get(week, {}).items():
+                if pid in week_meta and not week_meta[pid].get('weeklyNFLTeam'):
+                    week_meta[pid] = dict(week_meta[pid], team=club, weeklyNFLTeam=club)
         previous={t['id']:t for t in payload['weeks'].get(str(min(week-1,12)),[])}
         if final and league == 'ADL' and season >= 2026:
             from adl_optimal import apply_week
@@ -231,6 +253,10 @@ def build(league,root,payload=None):
             for p in players:
                 row=player_projection({**p,'score':p.get('score',0),'gameSecondsRemaining':0 if final else p.get('gameSecondsRemaining',3600)},week_meta,projections,games,ytd,week_cal,available)
                 row['scoringDetails']=details.get(p['id'])
+                if week_meta.get(p['id'],{}).get('weeklyNFLTeam'):
+                    row['weeklyNFLTeam']=week_meta[p['id']]['weeklyNFLTeam']
+                if row['gameStatus']=='Bye' and row['score']:
+                    raise ValueError(f"Scoring player on bye in week {week}: {p['id']}")
                 if final:row.update(gameStatus='Bye' if row['gameStatus']=='Bye' else 'Final',seconds=0,projectionSeconds=0,liveProjection=row['score'])
                 (starters if p.get("status")=="starter" else bench).append(row)
             t=dict(id=fid,name=names[fid]['name'],logo=names[fid].get('logo',''),record=previous.get(fid,{}).get('record','0-0-0' if week==1 else '—'),elo=elo.get((week-1,names[fid]['name'])),score=float(f.get('score',0)),starters=starters,bench=bench,opponentIds=opponents[fid],lineupCount=len(starters),lineupSubmittedAt=submitted.get(fid),lineupDefaulted=fid in submitted and submitted[fid] is None)
@@ -245,7 +271,7 @@ def build(league,root,payload=None):
             for t in pre:
                 t['score']=0
                 for p in t['starters']:
-                    bye=p.get('nflTeam') not in games
+                    bye=p.get('gameStatus')=='Bye'
                     p.update(score=0,seconds=0 if bye else 3600,projectionSeconds=0 if bye else 3600,gameStatus='Bye' if bye else 'Pregame',nflScoreboard=[])
                 from live_continuous_nig import projected_points
                 t['projectedScore']=sum(projected_points(p,model) for p in t['starters'])
@@ -254,7 +280,7 @@ def build(league,root,payload=None):
             for t,p in zip(teams,pre):
                 t['pregameProjectedScore']=p['projectedScore'];t['pregameMatchups']=p['liveMatchups']
                 if 'postseasonWin' in p:t['postseasonWin']=p['postseasonWin']
-        data=dict(**manifest,lineupSchema=4,week=week,final=final,teams=teams,modelId=model['id'],estimateBasis='Rebuilt pregame estimates use the current calibration and historical submitted starters; these are not archived pregame forecasts.' if final else 'Current MFL starting lineups and the shared live scoring model.',fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat())
+        data=dict(**manifest,lineupSchema=5,week=week,final=final,teams=teams,modelId=model['id'],estimateBasis='Rebuilt pregame estimates use the current calibration and historical submitted starters; these are not archived pregame forecasts.' if final else 'Current MFL starting lineups and the shared live scoring model.',fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat())
         if final and expected:
             for team in teams:
                 if abs(team['optimalLineup']['points'] - expected[week, team['id']]) > 1e-6:

@@ -8,7 +8,7 @@ foreach ($league in 'ADL', 'FAFL') {
     $source = if ($league -eq 'ADL') { $AdlRepository } else { $FaflRepository }
     $target = Join-Path $OutputDirectory "vercel-$league"
     $files = @(
-        'scripts/collect_live_bonus.py', 'scripts/player_availability.py',
+        'scripts/football_season.py', 'scripts/collect_live_bonus.py', 'scripts/player_availability.py',
         'scripts/lineup_submissions.py', 'scripts/nfl_live_calendar.py',
         'scripts/fs_pregame_calibration.py', 'scripts/pooled_start_counts.py',
         'scripts/live_unit_status.py', 'scripts/mfl_stat_details.py',
