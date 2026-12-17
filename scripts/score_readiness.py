@@ -137,6 +137,18 @@ def main():
             receipt.update(player_score_digest=evidence.get('digest'),
                            player_scores_captured_at=evidence.get('captured_at'),
                            player_scores_verified_at=evidence.get('verified_at'))
+            if receipt['process'] == 'corrections' and 'correction_report' in evidence:
+                receipt['correction_report'] = evidence['correction_report']
+                summary = os.environ.get('GITHUB_STEP_SUMMARY')
+                report = evidence['correction_report']
+                if summary:
+                    with open(summary, 'a', encoding='utf-8') as out:
+                        out.write(f"### Week {week} player scores vs preliminary\n")
+                        if report['status'] == 'verified':
+                            out.write(f"{report['total']} differences ({report['revised']} revised, "
+                                      f"{len(report['added'])} added, {len(report['removed'])} removed).\n")
+                        else:
+                            out.write("Comparison unavailable. Missing verified preliminary scores.\n")
             try:
                 from weekly_scoring_audit import collect
                 receipt['scoring_audit'] = collect(ROOT, league, season, week, evidence)

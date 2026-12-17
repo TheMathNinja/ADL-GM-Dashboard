@@ -48,6 +48,26 @@ class CorrectionsTest(unittest.TestCase):
             m.main()
             return api.call_args_list
 
+    def test_verified_report_uses_preliminary_even_on_retries(self):
+        initial = self.snap()
+        receipt = dict(initial, process='preliminary', status='success',
+                       player_score_digest=initial['digest'])
+        path = m.OFFICIAL.with_name('preliminary.json')
+        path.write_text(json.dumps(receipt))
+        self.assertEqual(m.changed_players(initial, initial), [])
+        final = m.snapshot({'week': '3', 'playerScore': [
+            {'id': '001', 'score': '11'}, {'id': '003', 'score': '0'}]}, 2026, '60206', 3)
+        saved = m.verified_changes(initial, final)
+        report = saved['correction_report']
+        self.assertEqual((report['total'], report['revised'], report['added'], report['removed']),
+                         (3, 1, ['003'], ['002']))
+        retry = {**final, **saved}
+        self.assertEqual(m.verified_changes(retry, final), saved)
+        self.assertEqual(m.verified_changes(retry, initial)['correction_report']['total'], 0)
+        for key, value in [('week', 4), ('league_id', '22686'), ('player_score_digest', 'bad')]:
+            path.write_text(json.dumps({**receipt, key: value}))
+            self.assertIsNone(m.verified_changes(initial, final)['correction_report']['changed_players'])
+
     def test_et_window_and_dst(self):
         for time, week in [
             ('2026-10-01T07:59:00+00:00', None), ('2026-10-01T08:00:00+00:00', 3),

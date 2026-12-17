@@ -133,6 +133,30 @@ def capture(season, league, week):
     print(f'Captured {len(current["scores"])} player scores before the refresh')
 
 
+def verified_changes(previous, current):
+    # Keep the preliminary reference across retries, late changes and reversions.
+    # Older checkouts only have the most recently processed scores. Trust those
+    # as preliminary only when the successful preliminary receipt matches.
+    path = OFFICIAL.with_name('preliminary.json')
+    receipt = json.loads(path.read_text()) if path.exists() else {}
+    reference = previous.get('preliminary') or previous
+    keys = ('season', 'league_id', 'week')
+    if (receipt.get('process') != 'preliminary' or receipt.get('status') != 'success'
+            or not reference.get('scores') or not reference.get('digest')
+            or reference['digest'] != receipt.get('player_score_digest')
+            or any(reference.get(k) != current[k] or receipt.get(k) != current[k] for k in keys)):
+        return {'correction_report': {'status': 'preliminary_unavailable', 'changed_players': None}}
+    old, new = reference['scores'], current['scores']
+    ids = changed_players(reference, current)
+    report = dict(status='verified', comparison_basis='preliminary_to_verified',
+                  preliminary_digest=reference['digest'], verified_digest=current['digest'],
+                  changed_players=ids, total=len(ids),
+                  revised=sum(pid in old and pid in new for pid in ids),
+                  added=sorted(new.keys() - old.keys()), removed=sorted(old.keys() - new.keys()))
+    return {'preliminary': {k: reference[k] for k in (*keys, 'digest', 'scores')},
+            'correction_report': report}
+
+
 def complete(season, league, week):
     # Never label an unprocessed correction as published. A score change during
     # the build prevents acknowledgement, and the next poll retries the worker.
@@ -141,6 +165,8 @@ def complete(season, league, week):
     if any(before.get(key) != current[key] for key in ('season','league_id','week','digest','scores')):
         raise ValueError('Player scores changed during the refresh; retry required')
     data = load_baseline(season, league)
+    if os.environ.get('REFRESH_PROCESS') == 'corrections':
+        current.update(verified_changes(data['weeks'].get(str(week), {}), current))
     data['weeks'][str(week)] = {**current,'captured_at':before.get('captured_at'),
                                'verified_at':datetime.now(timezone.utc).isoformat(),
                                'capture_run_id':before.get('capture_run_id','')}
@@ -178,15 +204,15 @@ def main():
     baseline = load_baseline(season, league)['weeks'].get(str(week))
     changes = changed_players(baseline, current)
     if changes == [] and official_complete(season, league, week):
-        print('No player scores changed and official refresh/MFL Bonus Games already verified')
+        print('No further changes since the last verified refresh. See the corrections receipt for the weekly total.')
         return
     # Standings need only reflect the SAME completed week, not a new week or
     # different W-L results. Reconcile feeds before publishing a correction.
     ready, reason = validate(mfl('leagueStandings', season, league, week),
                              mfl('weeklyResults', season, league, week), players,
                              week, now)
-    print(json.dumps(dict(week=week, league=league, changed_players=changes,
-                         comparison_basis='Thursday correction reconciliation, not proof of a post-correction MFL change',
+    print(json.dumps(dict(week=week, league=league, provisional_changed_players=changes,
+                         comparison_basis='Poll vs last processed scores. Weekly totals pending verified refresh.',
                          observed_at=now.isoformat(),
                          baseline_captured_at=(baseline or {}).get('captured_at'),
                          baseline_verified_at=(baseline or {}).get('verified_at'),
