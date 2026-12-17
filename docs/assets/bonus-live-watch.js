@@ -26,15 +26,19 @@
    `<a data-game-weather href="${escape(weather)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Game weather ↗</a>`:'Weather unavailable';
   const rates=Object.values(report.allowed).map(row=>row[p.position]?.[1]).filter(Number.isFinite);
   const average=rates.length===32?Number((rates.reduce((sum,v)=>sum+v,0)/32).toFixed(1)):null;
-  const tone=rank=>rank<=8?'tough':rank>=25?'easy':'';
-  const row=(label,value,color)=>`<dt>${label}</dt><dd class="${color}">${value}</dd>`;
+  // Reverse the standings gradient because #1 allows the fewest points.
+  const tone=rank=>{
+   const hue=120*(rank-1)/31;
+   return `light-dark(hsl(${hue} 65% 28%),hsl(${hue} 68% 72%))`;
+  };
+  const row=(label,value,color)=>`<dt>${label}</dt><dd style="color:${color}">${value}</dd>`;
   let allowed='Points allowed unavailable.';
   if(stats){
    const delta=stats[1]-average;
    allowed=`<dl class="wm-allowed">
     ${row('Total',`${stats[0].toFixed(1)} (#${stats[2]})`,tone(stats[2]))}
     ${row('Per game',`${stats[1].toFixed(1)} (#${stats[3]})`,tone(stats[3]))}
-    ${average===null?'':row(`vs. NFL avg. (${average.toFixed(1)})`,`${delta>0?'+':''}${delta.toFixed(1)} PPG`,delta>0?'easy':delta<0?'tough':'')}
+    ${average===null?'':row(`vs. NFL avg. (${average.toFixed(1)})`,`${delta>0?'+':''}${delta.toFixed(1)} PPG`,tone(stats[3]))}
    </dl>`;
   }
   return `<div class="wm-matchup">
