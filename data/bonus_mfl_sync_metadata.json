@@ -1,9 +1,9 @@
 {
-  "run_id": "48515127214",
-  "source_sha256": "0a03f6a4e61a5f4473f6d64362d5625f537661574e4b62e6633d6af0d0990855",
+  "run_id": "50018376226",
+  "source_sha256": "d68f59eee0624c4e056207484002b53f9b761d2c685601e2cd462f8d53429768",
   "league": "ADL",
   "season": 2026,
-  "week": 13,
+  "week": 14,
   "mode": "official",
   "status": "success",
   "due_weeks": [
@@ -1062,5 +1062,5 @@
       "missing_before": 0
     }
   ],
-  "verified_at": "2026-12-10T09:36:41.943Z"
+  "verified_at": "2026-12-17T09:23:15.273Z"
 }

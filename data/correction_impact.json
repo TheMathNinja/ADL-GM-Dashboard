@@ -1,82 +1,42 @@
 {
   "league": "ADL",
   "season": 2026,
-  "week": 13,
-  "run_id": "48515127214",
-  "score_revision": "f22a055b321757ee1d389e03e0b266f1fd09ffa72ae75295207cb2abc4f14f74",
+  "week": 14,
+  "run_id": "50018376226",
+  "score_revision": "e14e2bab7aff79b3de2bee9295d30f4fa568d3e62d263ced86c46edfef5339d7",
   "ext_pr": [
     {
-      "player_id": "15378",
-      "player": "Odafe Oweh",
+      "player_id": "16018",
+      "player": "Reed Blankenship",
+      "position": "S",
+      "old_score": 11.0,
+      "new_score": 10.5,
+      "old_rank": 27.5,
+      "new_rank": 29.0
+    },
+    {
+      "player_id": "16266",
+      "player": "Tuli Tuipulotu",
       "position": "DE",
-      "old_score": 2.0,
-      "new_score": 3.0,
-      "old_rank": 32.0,
-      "new_rank": 31.0
+      "old_score": 13.6,
+      "new_score": 16.6,
+      "old_rank": 11.0,
+      "new_rank": 10.0
     }
   ],
   "all_play": [
     {
-      "franchise_id": "0002",
-      "franchise": "New York Giants",
-      "old_wins": 16,
-      "new_wins": 19,
+      "franchise_id": "0018",
+      "franchise": "Miami Dolphins",
+      "old_wins": 8,
+      "new_wins": 9,
       "score_corrected": true
     },
     {
-      "franchise_id": "0008",
-      "franchise": "Minnesota Vikings",
-      "old_wins": 10.5,
-      "new_wins": 9.5,
-      "score_corrected": false
-    },
-    {
-      "franchise_id": "0010",
-      "franchise": "Carolina Panthers",
-      "old_wins": 10.5,
-      "new_wins": 9.5,
-      "score_corrected": false
-    },
-    {
-      "franchise_id": "0012",
-      "franchise": "Tampa Bay Buccaneers",
-      "old_wins": 12,
-      "new_wins": 11,
-      "score_corrected": false
-    },
-    {
-      "franchise_id": "0015",
-      "franchise": "San Francisco 49ers",
-      "old_wins": 23,
-      "new_wins": 22,
-      "score_corrected": true
-    },
-    {
-      "franchise_id": "0019",
-      "franchise": "New England Patriots",
+      "franchise_id": "0030",
+      "franchise": "Kansas City Chiefs",
       "old_wins": 9,
-      "new_wins": 12,
-      "score_corrected": true
-    },
-    {
-      "franchise_id": "0023",
-      "franchise": "Cleveland Browns",
-      "old_wins": 19,
-      "new_wins": 15.5,
-      "score_corrected": true
-    },
-    {
-      "franchise_id": "0027",
-      "franchise": "Jacksonville Jaguars",
-      "old_wins": 15,
-      "new_wins": 15.5,
-      "score_corrected": true
-    },
-    {
-      "franchise_id": "0032",
-      "franchise": "Los Angeles Chargers",
-      "old_wins": 22,
-      "new_wins": 23,
+      "new_wins": 8,
       "score_corrected": false
     }
   ],
