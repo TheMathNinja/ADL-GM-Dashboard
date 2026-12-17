@@ -428,3 +428,15 @@
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
 }
+
+/* Matchup labels need more room than the scoring breakdown's points column. */
+#bonus-design .wm-matchup {font-size:12px;line-height:1.4;text-align:left;white-space:normal}
+#bonus-design .wm-matchup>div {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;color:var(--gm-muted);font-size:11px}
+#bonus-design .wm-matchup strong {font-size:14px;color:var(--gm-text)}
+#bonus-design .wm-matchup>b {display:block;margin:9px 0 4px}
+#bonus-design .wm-allowed {display:grid;grid-template-columns:minmax(0,1fr) max-content;margin:0 0 8px;font-variant-numeric:tabular-nums}
+#bonus-design .wm-allowed>* {margin:0;padding:5px 0;border-top:1px solid var(--gm-line)}
+#bonus-design .wm-allowed dt {padding-right:10px;overflow-wrap:anywhere}
+#bonus-design .wm-allowed dd {text-align:right;font-weight:700;white-space:nowrap}
+#bonus-design .wm-allowed .easy {color:light-dark(#087348,#75e5b1)}
+#bonus-design .wm-allowed .tough {color:light-dark(#b23639,#ff999e)}

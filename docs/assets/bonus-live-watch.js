@@ -24,12 +24,25 @@
   const stats=report.allowed[team]?.[p.position];
   const forecast=weather==='Dome'?'Dome':/^https?:\/\/www\.weather\.com\/weather\/tenday\/l\/\w+$/.test(weather)?
    `<a data-game-weather href="${escape(weather)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Game weather ↗</a>`:'Weather unavailable';
-  const allowed=stats?`<table aria-label="Points allowed to ${position}"><thead><tr><th>Allowed to ${position}</th><th>Points</th><th>Rank</th></tr></thead>
-   <tbody><tr><td>Total</td><td>${stats[0].toFixed(1)}</td><td>#${stats[2]}</td></tr>
-   <tr><td>Per game</td><td>${stats[1].toFixed(1)}</td><td>#${stats[3]}</td></tr></tbody></table>
-   <p class="gm-muted">Through Week ${report.through} · #1 allows the most</p>`:'Points allowed unavailable.';
-  return `<header><strong>${escape(p.nflTeam)} ${opponent.startsWith('@')?'':'vs. '}${escape(opponent)}</strong><small>Week ${view.week}</small></header>
-   <div style="padding:10px"><b>${escape(team)} defense</b>${allowed}${forecast}</div>`;
+  const rates=Object.values(report.allowed).map(row=>row[p.position]?.[1]).filter(Number.isFinite);
+  const average=rates.length===32?Number((rates.reduce((sum,v)=>sum+v,0)/32).toFixed(1)):null;
+  const tone=rank=>rank<=8?'easy':rank>=25?'tough':'';
+  const row=(label,value,color)=>`<dt>${label}</dt><dd class="${color}">${value}</dd>`;
+  let allowed='Points allowed unavailable.';
+  if(stats){
+   const delta=stats[1]-average;
+   allowed=`<dl class="wm-allowed">
+    ${row('Total',`${stats[0].toFixed(1)} (#${stats[2]})`,tone(stats[2]))}
+    ${row('Per game',`${stats[1].toFixed(1)} (#${stats[3]})`,tone(stats[3]))}
+    ${average===null?'':row(`vs. NFL avg. (${average.toFixed(1)})`,`${delta>0?'+':''}${delta.toFixed(1)} PPG`,delta>0?'easy':delta<0?'tough':'')}
+   </dl>`;
+  }
+  return `<div class="wm-matchup">
+   <div><strong>${escape(p.nflTeam)} ${opponent.startsWith('@')?'':'vs. '}${escape(opponent)}</strong><span>Week ${view.week}</span></div>
+   <b>${escape(team)} points allowed to ${position}</b>
+   ${allowed}
+   <div><span>Through Week ${report.through}</span><span>${forecast}</span></div>
+  </div>`;
  }
  function usePlayerHistory(p,final,now){
   return !final && Number(p.kickoff)*1000>now &&
