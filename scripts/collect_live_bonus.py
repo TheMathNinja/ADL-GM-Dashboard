@@ -9,7 +9,7 @@ from http.client import IncompleteRead, RemoteDisconnected
 from lineup_submissions import get_submissions
 from nfl_live_calendar import active as calendar_active
 from pathlib import Path
-from fs_pregame_calibration import calibrated_projection,load_calibration
+from fs_pregame_calibration import calibrated_projection,load_calibration,model_a_week
 from pooled_start_counts import with_start_counts
 from live_unit_status import annotate_player,unit_summary,DEFINITION as UNIT_ON_FIELD_DEFINITION
 IDS={f'{i:04}' for i in range(1,33)}
@@ -230,6 +230,8 @@ def player_projection(player,metadata,projections,games=None,ytd_ppg=None,calibr
         pregame=calibrated=0.;source='Unavailable — '+('Bye' if game_status=='Bye' else injury_code(meta.get('injuryStatus')));applied=False
     projected=score+projection_seconds/3600*(calibrated if calibrated is not None else 0)
     result=dict(id=pid,name=meta.get('name',pid),position=meta.get('position',''),nflTeam=meta.get('team',''),injuryStatus=injury_code(meta.get('injuryStatus')),injuryDetails=meta.get('injuryDetails',''),score=score,seconds=seconds,projectionSeconds=projection_seconds,gameStatus=game_status,kickoff=game.get('kickoff'),nflGame=game.get('nflGame'),gameSide=game.get('gameSide',1),nflScoreboard=game.get('scoreboard',[]),pregameProjection=pregame,calibratedPregameProjection=calibrated,pregameCalibrationId=calibration.get('id') if applied else None,fsProjectionFeedAvailable=fs_feed_available,projectionSource=source,liveProjection=round(projected,6))
+    if applied and model_a_week(calibration, source, result['position'], pid, fs_feed_available, submitted_starter):
+        result['pregameCalibrationId'] = 'Model-A-2026-v1'
     if start_counts is not None:result.update(pooledStarts=start_counts,pooledStartsContext=calibration.get('_startCountsContext'))
     model=(calibration or {}).get('conditionalLiveModel')
     if model and model.get('shape')=='ContinuousNIG':

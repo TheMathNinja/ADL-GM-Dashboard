@@ -11,11 +11,45 @@ def load_calibration(league):
         calibration['conditionalLiveModel']={k:v for k,v in model[league].items() if k!='pregameCalibration'}
     return calibration
 
+def model_a_week(calibration, source, position, player_id, feed_available, starter):
+    if not (calibration and starter and feed_available and source == 'YTD PPG'):
+        return None
+    if str(player_id) in calibration.get('playerYTDOverrides', {}):
+        return None
+    context = calibration.get('_startCountsContext') or {}
+    if str(context.get('season')) != '2026':
+        return None
+    week = int(context['week'])
+    # Use the latest published fit for subsequent weeks until the next refit.
+    fit = calibration.get('modelAWeeks', {}).get(str(202600 + min(15, week)))
+    return fit if fit and position in fit['positions'] else None
+
+
+def model_a_projection(value, position, counts, fit):
+    if counts is None:
+        raise ValueError('Model A requires ADL and FAFL starts')
+    starts = [int(counts.get(lg, 0)) for lg in ('ADL', 'FAFL')]
+    if min(starts) < 0:
+        raise ValueError('Negative submitted start count')
+    features = [1., max(0., value)] + [count >= k for count in starts for k in (1, 2)]
+    narrow, broad = fit['positions'][position]
+    def predict(weights):
+        return max(0., sum(x * b for x, b in zip(features, weights, strict=True)))
+    result = (predict(narrow) + predict(broad)) / 2
+    if position in ('DT', 'DE'):
+        offset, slope = fit['dl']
+        result = max(0., offset + slope * result)
+    return result
+
+
 def calibrated_projection(raw,position,source,calibration=None,fs_feed_available=True,submitted_starter=True,start_counts=None,player_id=None):
     if raw is None:return None
     value=float(raw)
     if not math.isfinite(value):raise ValueError('Nonfinite pregame projection')
     if not calibration:return value
+    fit = model_a_week(calibration, source, position, player_id, fs_feed_available, submitted_starter)
+    if fit:
+        return model_a_projection(value, position, start_counts, fit)
     override_key='playerFSOverrides' if source=='Fantasy Sharks' else 'playerYTDOverrides' if source=='YTD PPG' else None
     spec=calibration.get(override_key,{}).get(str(player_id)) if override_key else None
     unified_key='unifiedFSPositions' if source=='Fantasy Sharks' else ('unifiedYTDPositions' if fs_feed_available else 'unifiedYTDGeneralPositions') if source=='YTD PPG' else None
