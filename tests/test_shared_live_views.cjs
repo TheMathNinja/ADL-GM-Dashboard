@@ -37,3 +37,14 @@ const byeProgress=vm.runInNewContext(progressCode+'progressMarkup({id:"0001"},nu
 });
 assert(byeProgress.includes('data-wm-progress="0001">0001'));
 console.log('Shared snapshot, probability, bye, overtime, acronym and Bonus-horizon contracts passed');
+
+// A rolling collector can still publish the previous fit under the same simulator ID.
+{
+ const fit={candidateBWeeks:{202608:{RB:{weights:[1,2]}}},modelAWeeks:{202608:{dl:[1,2]}}};
+ const release={...data,liveProbabilityModel:{id:'v5',pregameCalibration:fit}};
+ const incoming=cal=>({...live,fetchedAt:'2026-10-30T02:00:00Z',liveProbabilityModel:{id:'v5',pregameCalibration:cal}});
+ assert(!c.canOverlay(release,incoming({})));
+ assert(!c.canOverlay(release,incoming({...fit,modelAWeeks:{}})));
+ assert(!c.canOverlay(release,incoming({...fit,candidateBWeeks:{202608:{RB:{weights:[1,3]}}}})));
+ assert(c.canOverlay(release,incoming(JSON.parse(JSON.stringify(fit)))));
+}
