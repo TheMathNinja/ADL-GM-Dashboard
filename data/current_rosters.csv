@@ -133,11 +133,11 @@ NFC,PHI,Philadelphia Eagles,13268,"Anzalone, Alex TBB LB","Anzalone, Alex",TBB,L
 NFC,PHI,Philadelphia Eagles,11222,"Allen, Keenan SFO WR","Allen, Keenan",SFO,WR,Active,2,1,2026 UFA,,allen
 NFC,PHI,Philadelphia Eagles,15799,"Ferguson, Jake DAL TE","Ferguson, Jake",DAL,TE,Active,1.1,1,2026 UFA,,ferguson
 NFC,PHI,Philadelphia Eagles,14905,"Henderson, CJ ATL CB","Henderson, CJ",ATL,CB,Active,2.1,1,2026 UFA,,henderson
+NFC,PHI,Philadelphia Eagles,16216,"Washington, Darnell PIT TE","Washington, Darnell",PIT,TE,Active,1.1,1,2026 R/F,,washington
 NFC,PHI,Philadelphia Eagles,17083,"Higgins, Jayden HOU WR","Higgins, Jayden",HOU,WR,INJURED_RESERVE,3.19,3,2025 1.12,,higgins
 NFC,PHI,Philadelphia Eagles,16184,"Reed, Jayden GBP WR","Reed, Jayden",GBP,WR,INJURED_RESERVE,1.75,1,2023 2.13,,reed
 NFC,PHI,Philadelphia Eagles,17472,"Love, Jeremiyah ARI RB","Love, Jeremiyah",ARI,RB,INJURED_RESERVE,9.73,4,2026 1.02,,love
 NFC,PHI,Philadelphia Eagles,17613,"Halton, Gracen SFO DT","Halton, Gracen",SFO,DT,INJURED_RESERVE,0.98,4,2026 5.18,,halton
-NFC,PHI,Philadelphia Eagles,16216,"Washington, Darnell PIT TE","Washington, Darnell",PIT,TE,Taxi,1.1,1,2026 R/F,,washington
 NFC,WAS,Washington Commanders,14782,"Love, Jordan GBP QB","Love, Jordan",GBP,QB,Active,11.53,1,2023 iEXT,,love
 NFC,WAS,Washington Commanders,16190,"Flowers, Zay BAL WR","Flowers, Zay",BAL,WR,Active,3.8,1,2023 1.10,,flowers
 NFC,WAS,Washington Commanders,16223,"Anderson, Will HOU DE","Anderson, Will",HOU,DE,Active,3.53,1,2023 1.11+,,anderson
@@ -1064,7 +1064,6 @@ AFC,CLE,Cleveland Browns,15822,"Lloyd, Devin CAR LB","Lloyd, Devin",CAR,LB,Activ
 AFC,CLE,Cleveland Browns,15380,"Campbell, Tyson CLE CB","Campbell, Tyson",CLE,CB,Active,5.1,1,2026 UFA,,campbell
 AFC,CLE,Cleveland Browns,15712,"Allgeier, Tyler ARI RB","Allgeier, Tyler",ARI,RB,Active,4.37,2,2026 UFA,,allgeier
 AFC,CLE,Cleveland Browns,7836,"Rodgers, Aaron FA QB","Rodgers, Aaron",FA,QB,Active,2.2,1,2026 UFA,,rodgers
-AFC,CLE,Cleveland Browns,15875,"Belton, Dane NYJ S","Belton, Dane",NYJ,S,Active,1.1,1,2026 UFA,,belton
 AFC,CLE,Cleveland Browns,15819,"Wyatt, Devonte GBP DT","Wyatt, Devonte",GBP,DT,Active,2.05,2,2025 iEXT,,wyatt
 AFC,CLE,Cleveland Browns,17657,"Green, Taylen CLE QB","Green, Taylen",CLE,QB,Active,0.98,4,2026 5.18,,green
 AFC,CLE,Cleveland Browns,11222,"Allen, Keenan SFO WR","Allen, Keenan",SFO,WR,Active,2,1,2026 UFA,,allen
@@ -1090,9 +1089,9 @@ AFC,CLE,Cleveland Browns,15263,"Mitchell, Elijah PHI RB","Mitchell, Elijah",PHI,
 AFC,CLE,Cleveland Browns,17274,"Kiner, Corey NEP RB","Kiner, Corey",NEP,RB,Active,1.2,1,2026 UFA,,kiner
 AFC,CLE,Cleveland Browns,17526,"Virgil, Reggie ARI WR","Virgil, Reggie",ARI,WR,Active,2.2,1,2026 UFA,,virgil
 AFC,CLE,Cleveland Browns,13844,"Cooke, Logan JAC PN","Cooke, Logan",JAC,PN,Active,1.1,1,2026 UFA,,cooke
+AFC,CLE,Cleveland Browns,13714,"James, Derwin LAC S","James, Derwin",LAC,S,Active,6.04,2,2025 iEXT,,james
 AFC,CLE,Cleveland Browns,15351,"Owusu-Koramoah, Jeremiah CLE LB","Owusu-Koramoah, Jeremiah",CLE,LB,INJURED_RESERVE,2.01,2,2026 UFA,,owusu-koramoah
 AFC,CLE,Cleveland Browns,14171,"Burns, Brian NYG DE","Burns, Brian",NYG,DE,INJURED_RESERVE,24.31,4,2025 iEXT,,burns
-AFC,CLE,Cleveland Browns,13714,"James, Derwin LAC S","James, Derwin",LAC,S,INJURED_RESERVE,6.04,2,2025 iEXT,,james
 AFC,CLE,Cleveland Browns,15757,"Robinson, Wan'Dale TEN WR","Robinson, Wan'Dale",TEN,WR,INJURED_RESERVE,6.94,2,2026 UFA,,robinson
 AFC,PIT,Pittsburgh Steelers,15284,"Waddle, Jaylen DEN WR","Waddle, Jaylen",DEN,WR,Active,24.02,2,2026 oEXT,,waddle
 AFC,PIT,Pittsburgh Steelers,15834,"Hamilton, Kyle BAL S","Hamilton, Kyle",BAL,S,Active,7.8,3,2026 oEXT,,hamilton
