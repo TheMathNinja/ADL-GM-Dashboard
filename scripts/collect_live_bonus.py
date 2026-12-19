@@ -579,6 +579,30 @@ def scheduled_forecast(collector, root):
         print('Vercel Gameday forecast unavailable; running the full collector:', type(error).__name__, flush=True)
         return collector.collect()
 
+def fresh_forecast(snapshot, league, season, minimum, now):
+    # A manual scores-only refresh also advances watch-state.json.
+    age = now - dt.datetime.fromisoformat(snapshot['fetchedAt'])
+    return (snapshot['league'] == league and snapshot['season'] == season
+            and minimum <= snapshot['week'] <= 17
+            and dt.timedelta() <= age < dt.timedelta(minutes=55)
+            and (snapshot['week'] > 12 or not snapshot.get('liveBonusProbabilityUnavailable'))
+            and usable_forecast(snapshot))
+
+
+def single_refresh(collector, root):
+    """One delayed re-collection on a transient read failure, never retry publish."""
+    try:
+        return scheduled_forecast(collector, root)
+    except MFLReadExhausted as error:
+        cause = error.__cause__
+        if (not transient_public_read(cause) or getattr(cause, 'code', None) == 429
+                or getattr(collector, '_mfl_resume_at', None) is not None):
+            raise
+        print('Transient MFL read exhausted. Checking forecast again in 60 seconds.', flush=True)
+        time.sleep(60)
+    return scheduled_forecast(collector, root)
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--league',choices=['ADL','FAFL'],required=True);p.add_argument('--once',action='store_true');p.add_argument('--dry-run',action='store_true');p.add_argument('--preview-week',type=int);p.add_argument('--rollover-after-week',type=int);p.add_argument('--source-run');a=p.parse_args();now=dt.datetime.now(dt.timezone.utc)
     if a.rollover_after_week is not None and (not a.once or not a.source_run):p.error('Rollover requires --once and --source-run')
@@ -598,7 +622,12 @@ def main():
         now=dt.datetime.now(dt.timezone.utc)
         if window(now) or a.once:
             try:
-                data=collector.collect() if a.dry_run or a.rollover_after_week is not None else scheduled_forecast(collector,root)
+                if a.dry_run or a.rollover_after_week is not None:
+                    data = collector.collect()
+                elif a.once and os.environ.get('GITHUB_EVENT_NAME') == 'schedule':
+                    data = single_refresh(collector, root)
+                else:
+                    data = scheduled_forecast(collector, root)
                 if correction_minimum>1:
                     data.update(officialCorrectionWeek=receipt.get('week',0),officialCorrectionAt=receipt.get('completed_at',''))
                 if a.dry_run:

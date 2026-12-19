@@ -15,6 +15,40 @@ import collect_live_bonus as c
 
 
 class RolloverTests(unittest.TestCase):
+
+    def test_scheduled_mfl_timeout_retries_before_publish_only_once(self):
+        collector=c.Collector('ADL',2026)
+        error=c.MFLReadExhausted('liveScoring')
+        error.__cause__=TimeoutError()
+        with patch.object(c,'scheduled_forecast',side_effect=[error,{'week':15}]) as fetch, patch.object(c.time,'sleep') as wait:
+            self.assertEqual(c.single_refresh(collector,Path('.')),{'week':15})
+            self.assertEqual(fetch.call_count,2)
+            wait.assert_called_once_with(60)
+        with patch.object(c,'scheduled_forecast',side_effect=error) as fetch, patch.object(c.time,'sleep'):
+            with self.assertRaises(c.MFLReadExhausted):
+                c.single_refresh(collector,Path('.'))
+            self.assertEqual(fetch.call_count,2)
+
+    def test_no_retry_on_rate_limit_or_denial(self):
+        for code in (403,429):
+            error=c.MFLReadExhausted('liveScoring')
+            error.__cause__=c.urllib.error.HTTPError('url',code,'error',{},None)
+            with patch.object(c,'scheduled_forecast',side_effect=error) as fetch, patch.object(c.time,'sleep') as wait:
+                with self.assertRaises(c.MFLReadExhausted):
+                    c.single_refresh(c.Collector('FAFL',2026),Path('.'))
+                self.assertEqual(fetch.call_count,1)
+                wait.assert_not_called()
+
+    def test_backup_requires_complete_forecast_not_new_scores_only(self):
+        now=dt.datetime.now(dt.timezone.utc)
+        snapshot=dict(league='ADL',season=2026,week=15,fetchedAt=now.isoformat(),forecastsPending=True)
+        self.assertFalse(c.fresh_forecast(snapshot,'ADL',2026,15,now))
+        with patch.object(c,'usable_forecast',return_value=True):
+            snapshot['forecastsPending']=False
+            self.assertTrue(c.fresh_forecast(snapshot,'ADL',2026,15,now))
+            self.assertFalse(c.fresh_forecast(snapshot,'FAFL',2026,15,now))
+            self.assertFalse(c.fresh_forecast(snapshot,'ADL',2026,15,now+dt.timedelta(minutes=55)))
+            self.assertFalse(c.fresh_forecast(snapshot,'ADL',2026,15,now-dt.timedelta(minutes=1)))
     def test_watch_uses_monday_eastern_scoreboard_after_utc_midnight(self):
         import nfl_live_calendar as calendar
         now = dt.datetime(2026, 12, 8, 1, 32, tzinfo=dt.timezone.utc)

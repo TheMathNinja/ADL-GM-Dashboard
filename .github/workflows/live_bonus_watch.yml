@@ -60,7 +60,7 @@ jobs:
           python3 - <<'PY'
           import datetime as dt, json, os, sys, urllib.request
           sys.path.insert(0, 'scripts')
-          from collect_live_bonus import near_window, published_postseason_week
+          from collect_live_bonus import near_window, published_postseason_week, fresh_forecast
           from pathlib import Path
           now = dt.datetime.now(dt.timezone.utc)
           near = near_window(now)
@@ -71,15 +71,13 @@ jobs:
               league = repo.split('/')[-1].split('-')[0]
               try:
                   with urllib.request.urlopen(
-                      f'https://raw.githubusercontent.com/{repo}/live-bonus-watch/watch-state.json?slot={int(now.timestamp())}',
+                      f'https://raw.githubusercontent.com/{repo}/live-bonus-watch/live.json?slot={int(now.timestamp())}',
                       timeout=10,
                   ) as response:
                       marker = json.load(response)
                   season = int(os.environ['CURRENT_SEASON'])
                   expected = published_postseason_week(Path.cwd(), league, season)
-                  age = now - dt.datetime.fromisoformat(marker['fetchedAt'])
-                  single_pass = not (marker['league'] == league and marker['season'] == season
-                                     and marker['week'] >= expected and age < dt.timedelta(minutes=55))
+                  single_pass = not fresh_forecast(marker, league, season, expected, now)
               except (OSError, ValueError, KeyError, TypeError):
                   pass
           ready = (os.environ['WATCH_ONCE'] == 'true' or os.environ['DRY_RUN'] == 'true'
