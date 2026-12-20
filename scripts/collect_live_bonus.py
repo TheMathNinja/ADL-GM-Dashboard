@@ -322,10 +322,38 @@ class Collector:
         except Exception as error:
             print('Player scoring details unavailable; retaining last known details:',type(error).__name__,flush=True)
             return self.cache.get(key,(0,{}))[1]
+    def restore_finals(self, week, games):
+        """Retain verified results only. An expired live clock must never be replayed."""
+        finals = self.cache.setdefault(('confirmed-finals', self.season, week), (0, {}))[1]
+        path = Path(__file__).resolve().parents[1]/'docs'/'nfl-confirmed-finals'/f'{self.season}-{week}.json'
+        if path.is_file():
+            try:
+                report = json.loads(path.read_text())
+                if (report['season'], report['week']) == (self.season, week):
+                    for row in report['games']:
+                        board = row['scoreboard']
+                        if len(board) != 2 or '|'.join(sorted(x['team'] for x in board)) != row['game']:
+                            continue
+                        scores = [x['score'] for x in board]
+                        if not all(isinstance(x, int) and x >= 0 for x in scores):
+                            continue
+                        info = dict(kickoff=int(row['kickoff']), scores=scores, scoreboard=board,
+                                    completed=True, state='post', period=int(row.get('period', 4)), clock=0)
+                        if game_clock(0, info)[1] == 'Final':
+                            finals.setdefault(row['game'], info)
+            except (OSError, KeyError, ValueError, TypeError):
+                print('Invalid NFL final record', flush=True)
+        for game in games.values():
+            key = game['nflGame']
+            if game.get('scoreboard') and game_clock(0, game)[1] == 'Final':
+                finals[key] = {k:v for k,v in game.items() if k not in ('gameSide','nflGame')}
+            elif key in finals and abs(game['kickoff']-finals[key]['kickoff']) <= 3600:
+                game.update(finals[key], kickoff=game['kickoff'])
+        return games
+
     def game_states(self,week):
         # MFL exposes total game seconds but no explicit quarter/OT flag. The
         # public NFL scoreboard supplies that metadata for the same NFL games.
-        games={}
         games={}
         try:
             schedule=self.get('nflSchedule','&W='+str(week))
@@ -336,12 +364,36 @@ class Collector:
             key=('nfl-game-states',week);now=time.time()
             if key in self.cache and now-self.cache[key][0]<45:return self.cache[key][1]
             url='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+str(self.season)+'&week='+str(week)+'&seasontype=2'
-            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'GM-Dashboard-Live-Bonus-Watch/1.0'}),timeout=12) as r:data=json.load(r)
+            def events_for(endpoint, timeout):
+                request = urllib.request.Request(endpoint, headers={'User-Agent':'GM-Dashboard-Live-Bonus-Watch/1.0'})
+                with urllib.request.urlopen(request, timeout=timeout) as response:
+                    raw = response.read()
+                if raw.startswith(b'\x1f\x8b'):
+                    raw = gzip.decompress(raw)
+                return json.loads(raw)['events']
+
+            try:
+                events = events_for(url, 8)
+            except (OSError, ValueError, KeyError, IncompleteRead):
+                events = []
+            # A missing weekly feed must not imply OT for a game from another day.
+            # The zero clock selects dates to check, never establishes a final.
+            if not events:
+                from zoneinfo import ZoneInfo
+                eastern = ZoneInfo('America/New_York')
+                dates = {dt.datetime.fromtimestamp(int(m['kickoff']), eastern).strftime('%Y%m%d')
+                         for m in matches if str(m.get('gameSecondsRemaining')) == '0'}
+                for day in sorted(dates, reverse=True):
+                    try:
+                        events.extend(events_for(url.split('?')[0]+'?dates='+day, 3))
+                    except (OSError, ValueError, KeyError, IncompleteRead):
+                        continue
             scoreboard_checked_at=dt.datetime.now(dt.timezone.utc).isoformat()
             from nfl_teams import TEAM_ALIASES
             aliases=TEAM_ALIASES
-            for event in data.get('events',[]):
+            for event in events:
                 if int(event.get('season',{}).get('year',0))!=self.season:continue
+                if int(event.get('week',{}).get('number',week))!=week:continue
                 for competition in event.get('competitions',[]):
                     ids=[aliases.get(t['team']['abbreviation'],t['team']['abbreviation']) for t in competition.get('competitors',[])]
                     matching=next((m for m in matches if set(ids)=={t['id'] for t in many(m.get('team'))}),None)
@@ -353,10 +405,12 @@ class Collector:
                     info['scoreboard']=nfl_scoreboard(competition,aliases)
                     info['scoreboardCheckedAt']=scoreboard_checked_at
                     for tid in ids:games[tid]={**games.get(tid,{}),**info}
-            self.cache[key]=(now,games);return games
+            self.restore_finals(week, games)
+            if events:self.cache[key]=(now,games)
+            return games
         except Exception as error:
             print('NFL period metadata unavailable; retaining MFL game clocks:',type(error).__name__,flush=True)
-            return games
+            return self.restore_finals(week, games)
     def prior_ytd_ppg(self,week):
         # Never include a partially played forecast week in the fallback.
         total={};count={}

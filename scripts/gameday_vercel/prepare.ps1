@@ -19,6 +19,9 @@ foreach ($league in 'ADL', 'FAFL') {
         'docs/playoff-picture/bracket-data.json'
     )
     if ($league -eq 'ADL') { $files += 'scripts/adl_optimal.py' }
+    foreach ($record in Get-ChildItem -Path (Join-Path $source 'docs/nfl-confirmed-finals/*.json')) {
+        $files += 'docs/nfl-confirmed-finals/' + $record.Name
+    }
     foreach ($file in $files) {
         $dest = Join-Path $target $file
         New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null

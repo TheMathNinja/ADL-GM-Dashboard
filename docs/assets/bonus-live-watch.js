@@ -319,16 +319,34 @@
   if(!verified.size)return data;
   const finish=player=>{
    if(player.gameStatus==='Final'||player.gameStatus==='Bye')return player;
+   if(data.publicationGeneratedAt&&!player.gameStatus?.startsWith('Awaiting'))return player;
    const game=verified.get(player.nflGame);
-   if(!game||!Number.isFinite(player.kickoff)||Math.abs(player.kickoff-game.kickoff)>3600)return player;
-   return {...player,gameStatus:'Final',seconds:0,projectionSeconds:0,nflGamePhase:'final',unitOnField:false,nflScoreboard:game.scoreboard};
+   if(!game||!Number.isFinite(game.kickoff)||!Number.isFinite(player.kickoff)||Math.abs(player.kickoff-game.kickoff)>3600)return player;
+   return {...player,gameStatus:'Final',seconds:0,projectionSeconds:0,liveProjection:player.score,nflGamePhase:'final',unitOnField:false,nflScoreboard:game.scoreboard};
   };
-  return {...data,teams:data.teams.map(t=>({...t,starters:(t.starters||[]).map(finish),bench:(t.bench||[]).map(finish)}))};
+  const affected=new Set();
+  let changed=false;
+  const corrected=data.teams.map(t=>{
+   const starters=(t.starters||[]).map(finish),bench=(t.bench||[]).map(finish);
+   const update=starters.some((p,i)=>p!==t.starters[i]);
+   if(!update&&!bench.some((p,i)=>p!==t.bench[i]))return t;
+   changed=true;
+   if(update)affected.add(t.id);
+   return {...t,starters,bench,projectedPotential:null,
+    projectedScore:update?starters.reduce((sum,p)=>sum+p.liveProjection,0):t.projectedScore};
+  });
+  if(!changed)return data;
+  // Suppress odds that depended on fictitious overtime until the server resimulates.
+  return {...data,teams:corrected.map(t=>{
+   const impacted=affected.has(t.id)||(t.opponentIds||[]).some(id=>affected.has(id));
+   const series=Object.keys(t.postseasonWin?.banked||{}).some(id=>affected.has(id));
+   return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
+  })};
  }
  if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={matchupMarkup,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
- const snapshotKey='gameday:snapshot:v2:'+DATA.league+':'+DATA.season;
+ const snapshotKey='gameday:snapshot:v3:'+DATA.league+':'+DATA.season;
  function restoreSnapshot(){
   if(!gameday)return null;
   try{
@@ -355,9 +373,9 @@
 
  let nflTeamContract, nflFinalFeed, recordedNflFinals;
  async function reconcileNflFinals(data){
-  if(data.publicationGeneratedAt)return data;
+  // Published forecasts can also lose their NFL scoreboard during an outage.
   const now=Date.now(),stale=now-Date.parse(data.fetchedAt)>90000;
-  if(!data.teams?.some(t=>[...(t.starters||[]),...(t.bench||[])].some(p=>p.nflGame&&(p.gameStatus?.startsWith('Awaiting')||(stale&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&p.kickoff>0&&p.kickoff*1000<=now)))))return data;
+  if(!data.teams?.some(t=>[...(t.starters||[]),...(t.bench||[])].some(p=>p.nflGame&&(p.gameStatus?.startsWith('Awaiting')||(!data.publicationGeneratedAt&&stale&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&p.kickoff>0&&p.kickoff*1000<=now)))))return data;
   const get=async url=>{
    const response=await fetch(url,{signal:AbortSignal.timeout(4500)});
    if(!response.ok)throw Error('NFL final lookup unavailable');
@@ -408,7 +426,14 @@
  async function acceptSnapshot(data){
   if(gameday&&!completeGamedayForecast(data))throw Error('Incomplete forecast; keeping the last complete lineup and projections.');
   if(gameday&&snapshot?.week===data.week&&Date.parse(snapshot.fetchedAt)>Date.parse(data.fetchedAt))return;
-  snapshot=await reconcileNflFinals(data);
+  let resolved=await reconcileNflFinals(data);
+  if(gameday&&resolved!==data&&!completeGamedayForecast(resolved)){
+   try{
+    const fresh=await readGamedayForecast(data);
+    if(completeGamedayForecast(fresh,data))resolved=await reconcileNflFinals(fresh);
+   }catch{note('Confirmed NFL final',data,'Waiting for corrected forecast probabilities');}
+  }
+  snapshot=resolved;
   if(!gameday&&seedWatch(snapshot)&&(snapshot.liveSeedWatchBasis!=='all-play-within-branch'||!snapshot.liveSeedWatch)){
    snapshot={...snapshot,liveSeedWatch:null};
    const saved=await readSeedForecast(snapshot);

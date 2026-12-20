@@ -1,0 +1,60 @@
+{
+  "season": 2026,
+  "week": 15,
+  "games": [
+    {
+      "game": "LAC|SFO",
+      "kickoff": 1797556500,
+      "period": 4,
+      "scoreboard": [
+        {
+          "team": "SFO",
+          "score": 31,
+          "possession": false
+        },
+        {
+          "team": "LAC",
+          "score": 21,
+          "possession": false
+        }
+      ],
+      "source": "https://www.espn.com/nfl/game/_/gameId/401873124"
+    },
+    {
+      "game": "PHI|SEA",
+      "kickoff": 1797717600,
+      "period": 4,
+      "scoreboard": [
+        {
+          "team": "SEA",
+          "score": 25,
+          "possession": false
+        },
+        {
+          "team": "PHI",
+          "score": 17,
+          "possession": false
+        }
+      ],
+      "source": "https://www.espn.com/nfl/game/_/gameId/401873125"
+    },
+    {
+      "game": "BUF|CHI",
+      "kickoff": 1797729600,
+      "period": 4,
+      "scoreboard": [
+        {
+          "team": "CHI",
+          "score": 28,
+          "possession": false
+        },
+        {
+          "team": "BUF",
+          "score": 34,
+          "possession": false
+        }
+      ],
+      "source": "https://www.espn.com/nfl/game/_/gameId/401873126"
+    }
+  ]
+}
