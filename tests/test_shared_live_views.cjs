@@ -48,3 +48,15 @@ console.log('Shared snapshot, probability, bye, overtime, acronym and Bonus-hori
  assert(!c.canOverlay(release,incoming({...fit,candidateBWeeks:{202608:{RB:{weights:[1,3]}}}})));
  assert(c.canOverlay(release,incoming(JSON.parse(JSON.stringify(fit)))));
 }
+
+{
+ const now=Date.parse('2026-12-21T05:00:00Z');
+ const score=(minutes,status)=>({fetchedAt:new Date(now-minutes*60000).toISOString(),
+  teams:[{starters:[{gameStatus:status,kickoff:now/1000-3600}]}]});
+ assert(c.recentScore(score(1,'3Q 12:00'),now));
+ assert(!c.recentScore(score(6,'3Q 12:00'),now));
+ assert(!c.recentScore(score(70,'Pregame'),now),'a kickoff passed since the preview');
+ assert(c.recentScore(score(70,'Final'),now),'settled results are useful between games');
+ assert(!c.recentScore(score(1440,'Final'),now));
+ assert(!c.recentScore({fetchedAt:'bad'},now));
+}

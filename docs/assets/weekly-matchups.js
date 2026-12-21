@@ -315,6 +315,17 @@
   }
   const controls=`<div class="wm-toolbar"><label><select id="matchup-week" aria-label="Matchup week">${(manifest?.weeks||[]).map(w=>`<option value="${w}" ${w===week?'selected':''}>Week ${w}${w===manifest.currentWeek?' · Current':''}</option>`).reverse().join('')}</select></label><span class="wm-muted">Click a matchup to see full lineups.</span><button class="gm-live-refresh" type="button" data-wm-refresh ${busy||liveService()?.getBusy()?'disabled':''}>${busy?'Loading…':'Refresh'}</button></div>`;
   if(toolbar!==panel)toolbar.innerHTML=controls;
+  // The weekly file supplies matchup context even when its scores are days old.
+  // Never render its stale scores in either the mini cards or the lineups.
+  if(data&&isLiveWeek()&&!liveService().recentScore(data)){
+   const waiting=busy||liveService().getBusy();
+   const message=waiting?'Loading latest scores…':'Recent scores unavailable. Please refresh to try again.';
+   $('status').textContent=message;
+   $('status-dot').className='gm-dot preliminary';
+   $('status-dot').parentElement.classList.remove('gm-live-update');
+   panel.innerHTML=(toolbar===panel?controls:'')+'<p class="wm-muted" role="status">'+escape(message)+'</p>';
+   return;
+  }
   panel.innerHTML=`${toolbar===panel?controls:''}${error?`<p role="alert">${escape(error)}</p>`:''}${miniMatchups()}<div class="wm-grid">${data?gamedayEntries().map(({clubs,bye})=>{if(bye)return byeCard(clubs);const [a,b]=clubs,duel=clubs.length===2,postseason=scoreEvent(clubs),key=matchupKey(clubs),game=postseasonGameday()?(postseasonGame(postseasonBracket?.games||[],week,clubs)||(postseasonBracket?.games||[]).find(g=>g.week===week&&g.category==='ladder'&&g.teams.length===3&&duel&&clubs.every(t=>g.teams.some(p=>p.name===t.name)))):null,roundTitle=postseasonGameday()&&mixedByeCard(postseasonBracket?.games||[],week,clubs)?'Byes':game?.category==='ladder'?game.title.replace(/^Consolation Game (\d+)$/,'Consolation Ladder Game $1'):game?.title,caption=data.final?'Results':shared().matchupCaption(clubs,data),liveIndicator=caption.match(/<span class="gm-live-live-key">.*<\/span>$/)?.[0]||'',statusCaption=caption.replace(liveIndicator,'').trim();return `<details class="wm-card" data-wm-match="${key}" data-wm-started="${data.final||shared().weekStarted(data)}" ${expanded.has(week+':'+key)?'open':''}><summary><div class="wm-caption"><span>${roundTitle?'<strong>'+escape(roundTitle)+'</strong><br>':''}Week ${week} · ${statusCaption}</span><span class="wm-caption-center">${duel?goldStar(a,b):''}<span data-wm-kickoff="${key}">${kickoffMarkup(...clubs)}</span></span><span class="wm-caption-actions">${liveIndicator}</span></div><div class="wm-preview${duel?'':' wm-multi-preview'}">${duel?`${cardTeam(a,b,false,postseason)}<span class="wm-vs">vs.</span>${cardTeam(b,a,false,postseason)}`:clubs.map(t=>cardTeam(t,null,false,postseason)).join('')}</div>${duel?matchupStakes(a,b):''}</summary><div class="wm-lineups">${clubs.map(lineup).join('')}</div></details>`}).join(''):busy?'<p>Loading matchups…</p>':'<p>Matchups are unavailable. Use Refresh to try again.</p>'}</div>`;
   $('footer').textContent=data?.final?'Pregame estimates use the current calibration and historical starting lineups. Record and Elo are entering the selected week.':'Projections and probabilities use the same player model as Live Bonus Game Watch. MFL starting lineups can change before kickoff.';
   if(data&&isLiveWeek()){
@@ -351,7 +362,14 @@
      if(standings.league===DATA.league&&standings.season===DATA.season)refreshedStandings=standings;
     }catch{/* Standings can publish separately from the matchup preview. */}
    }
-   if(seq!==request)return;cache.set(chosen,d);data=d;if(isLiveWeek()){applyLive();await liveService().refresh(force||!liveService().getSnapshot(),force,!force,data);applyLive();}
+   if(seq!==request)return;cache.set(chosen,d);data=d;
+   if(isLiveWeek()){
+    await liveService().restoreLatest(data);
+    if(seq!==request)return;
+    applyLive();
+    await liveService().refresh(force||!liveService().getSnapshot(),force,!force,data);
+    if(seq===request)applyLive();
+   }
   }catch(e){if(seq===request)error=String(e.message||e)}finally{if(seq===request){busy=false;draw()}}
  }
  let publicationChecking=false;

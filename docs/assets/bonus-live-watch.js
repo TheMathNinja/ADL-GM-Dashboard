@@ -222,6 +222,16 @@
    return !Number.isFinite(week)||equal(fits[week],incoming?.[key]?.[week]);
   });
  }
+ // A settled Sunday snapshot can stay useful overnight. Once play is in
+ // progress, only a recent read is safe to show while the next one loads.
+ function recentScore(data,now=Date.now()){
+  const age=now-Date.parse(data?.fetchedAt);
+  if(!Number.isFinite(age)||age< -60000||age>6*3600000)return false;
+  if(age<=5*60000)return true;
+  return !data.teams.some(t=>(t.starters||[]).some(p=>
+   p.gameStatus!=='Bye'&&p.gameStatus!=='Final'&&p.kickoff>0&&p.kickoff*1000<=now&&
+   !playerUnavailableForLiveDisplay(p)));
+ }
  function completeGamedayForecast(data,base=null){
   if(!sameCalibration(base,data))return false;
   return !data?.forecastsPending&&!data?.liveProbabilityUnavailable&&!!data?.liveProbabilityModel&&
@@ -343,18 +353,45 @@
    return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
   })};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={matchupMarkup,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={matchupMarkup,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v3:'+DATA.league+':'+DATA.season;
- function restoreSnapshot(){
-  if(!gameday)return null;
-  try{
-   const saved=JSON.parse(sessionStorage.getItem(snapshotKey)),age=Date.now()-Date.parse(saved?.fetchedAt);
-   return saved?.league===DATA.league&&saved.season===DATA.season&&Number.isInteger(saved.week)&&completeGamedayForecast(saved)&&age>=0&&age<86400000?saved:null;
-  }catch{return null}
+ // Keep one complete result per league and season. A read/write transaction
+ // prevents a slower tab from overwriting a newer score in another tab.
+ function sharedScore(write){
+  return new Promise(resolve=>{
+   const open=indexedDB.open('gameday-scores',1);
+   open.onupgradeneeded=()=>open.result.createObjectStore('latest');
+   open.onerror=open.onblocked=()=>resolve(null);
+   open.onsuccess=()=>{
+    const db=open.result;
+    try{
+     const tx=db.transaction('latest',write?'readwrite':'readonly');
+     const store=tx.objectStore('latest'),read=store.get(snapshotKey);
+     tx.onabort=()=>resolve(null);
+     tx.oncomplete=()=>resolve(read.result);
+     read.onsuccess=()=>{
+      if(write&&!(Date.parse(read.result?.fetchedAt)>=Date.parse(write.fetchedAt)))store.put(write,snapshotKey);
+     };
+    }catch{resolve(null)}finally{db.close()}
+   };
+  }).catch(()=>null);
  }
- let snapshot=restoreSnapshot(),busy=false,error='',lastAttempt=-1,view='current',refreshNotice='';
+ const savedScore=gameday?sharedScore():Promise.resolve(null);
+ let snapshot=null,busy=false,error='',lastAttempt=-1,view='current',refreshNotice='';
+ async function restoreLatest(base){
+  if(!gameday)return;
+  const saved=await Promise.race([savedScore,new Promise(resolve=>setTimeout(resolve,300))]);
+  if(window.WeeklyMatchups?.refreshContext?.()!==base)return;
+  let tab;
+  try{tab=JSON.parse(sessionStorage.getItem(snapshotKey))}catch{}
+  const valid=item=>canOverlay(base,item)&&completeGamedayForecast(item,base)&&recentScore(item);
+  if(snapshot&&!valid(snapshot))snapshot=null;
+  for(const item of [tab,saved]){
+   if(valid(item)&&(!snapshot||Date.parse(item.fetchedAt)>Date.parse(snapshot.fetchedAt)))snapshot=item;
+  }
+ }
  const diagnosticKey='gameday:diagnostics:v1:'+DATA.league+':'+DATA.season;
  let diagnosticEntries=[];
  if(gameday)try{const saved=JSON.parse(sessionStorage.getItem(diagnosticKey));if(Array.isArray(saved))diagnosticEntries=saved.slice(-64)}catch{}
@@ -443,7 +480,10 @@
   if(!gameday&&$('bonus-live-tab'))$('bonus-live-tab').textContent=seedWatch(snapshot)?'Live Playoff Seed Watch':'Live Bonus Game Watch';
   data=snapshot;
   note('Snapshot accepted',data,data.forecastsPending?'Forecasts pending':'Forecasts available');
-  if(gameday)try{sessionStorage.setItem(snapshotKey,JSON.stringify(data))}catch{/* Storage may be disabled or full. */}
+  if(gameday&&completeGamedayForecast(data)){
+   sharedScore(data);
+   try{sessionStorage.setItem(snapshotKey,JSON.stringify(data))}catch{/* Storage may be disabled or full. */}
+  }
  }
  let lineupTarget=null,lineupHideTimer;const expandedBenches=new Set();
  const nflPhotoPromise=fetch('https://raw.githubusercontent.com/TheMathNinja/ADL-GM-Dashboard/main/docs/assets/nfl-player-photo-urls.json?v=20261112-clear-headshots',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Photo directory unavailable');return r.json()}).catch(()=>({}));
@@ -907,6 +947,10 @@ function teamStatRows(team,week){
   const shown=displaySnapshot,notice=shown?.fetchedAt===snapshot?.fetchedAt?refreshNotice:'';
   const age=shown?Date.now()-Date.parse(shown.fetchedAt):Infinity,stale=watchActive()&&age>150000;
   $('status-dot').className='gm-dot '+(error||stale?'preliminary':shown?'live':'');$('status').textContent=error?(shown?'Could not load newer scores · showing last update':'Live feed unavailable'):busy?'Refreshing MFL lineups and scores…':notice&&(!shown||stale)?notice+(stale?' · Waiting for newer scores':''):shown?(stale?'Waiting for newer scores · ':'')+(stale?'Updated ':'Live '+String.fromCodePoint(183)+' Updated ')+stamp.format(new Date(shown.fetchedAt)):'Loading live scores…';$('status').setAttribute('aria-live','polite');
+  if(gameday&&shown&&(busy||error||age>150000)){
+   $('status').textContent='Last update '+stamp.format(new Date(shown.fetchedAt))+
+    (busy?' · Refreshing…':error?' · Refresh failed':'');
+  }
   const showLiveStatus=$('status').textContent.startsWith('Live ');
   $('status-dot').parentElement.classList.toggle('gm-live-update',showLiveStatus);
   if(showLiveStatus){
@@ -996,7 +1040,7 @@ function teamStatRows(team,week){
     // the public contents API only when that copy is stale or moves backward.
     note('Requesting alternate snapshot',data,stalledKickoff(data)?'Pregame clock after kickoff':'Snapshot timestamp');
     try{const latest=await fetch(`https://api.github.com/repos/TheMathNinja/${DATA.league}-GM-Dashboard/contents/${snapshotFile}?ref=live-bonus-watch&check=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(15000)});if(!latest.ok){note('Alternate snapshot HTTP error',null,String(latest.status));throw Error('Newest score check unavailable');}let candidate=await latest.json();if(candidate.encoding==='base64'&&candidate.content)candidate=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(candidate.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));note('Alternate snapshot received',candidate);if(Date.parse(candidate.fetchedAt)>=Date.parse(data.fetchedAt))data=candidate;else note('Alternate snapshot skipped',candidate,'Older than published snapshot');}catch(e){note('Alternate check failed',null,e.name);error=String(e.message||e)}
-   }if(gameday&&(!completeGamedayForecast(data,matchup??window.WeeklyMatchups?.refreshContext?.())||(watchActive()&&Date.now()-Date.parse(data.fetchedAt)>90000))){
+   }if(gameday&&(!recentScore(data)||!completeGamedayForecast(data,matchup??window.WeeklyMatchups?.refreshContext?.())||(watchActive()&&Date.now()-Date.parse(data.fetchedAt)>90000))){
     const context=matchup??window.WeeklyMatchups?.refreshContext?.();
     if(context&&!context.final){
      note('Published forecast incomplete or stale; requesting complete forecast',data);
@@ -1023,7 +1067,7 @@ function teamStatRows(team,week){
   }finally{if(snapshot)snapshot=await reconcileNflFinals(snapshot).catch(()=>snapshot);busy=false;draw();announce()}
  }
  function renderLive(){draw();if(!snapshot)refresh(true);else refresh(false)}
- window.BonusLiveWatch={render:renderLive,leave,refresh,paintStatus,getSnapshot:()=>snapshot,getBusy:()=>busy,note,overlayIssue,inWindow:watchActive};
+ window.BonusLiveWatch={recentScore,restoreLatest,render:renderLive,leave,refresh,paintStatus,getSnapshot:()=>snapshot,getBusy:()=>busy,note,overlayIssue,inWindow:watchActive};
  container.addEventListener('change',e=>{const panel=e.target.dataset.portraitLiveSort,key=e.target.value;if(panel&&key)$('live-'+panel+'-head').querySelector('[data-live-sort="'+key+'"]').click();});
  document.addEventListener('click',e=>{if(gameday||state.race!=='Live')return;const b=e.target.closest('[data-live-refresh],[data-live-sort],[data-live-view],[data-live-lineup]');if(!b)return;if(b.hasAttribute('data-live-view')){view=b.dataset.liveView;draw()}else if(b.hasAttribute('data-live-lineup')){showLineup(b.dataset.liveLineup,b.dataset.livePanel)}else if(b.hasAttribute('data-live-refresh'))refresh(true,!seedWatch(snapshot));else{const cfg=(seedWatch(snapshot)?seedSorts:sorts)[b.dataset.livePanel],key=b.dataset.liveSort;cfg.dir=key===cfg.key?-cfg.dir:key==='rank'||key==='name'?1:-1;cfg.key=key;draw()}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeLiveTab())refresh(false,false,true)});
