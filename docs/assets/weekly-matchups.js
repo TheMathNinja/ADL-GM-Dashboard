@@ -75,8 +75,8 @@
  const shared=()=>window.BonusLiveLineup;
  const liveService=()=>window.BonusLiveWatch;
  const isLiveWeek=()=>week===manifest?.currentWeek&&!data?.final;
- function applyLive(){
-  const service=liveService(),live=service?.getSnapshot();
+ function applyLive(candidate){
+  const service=liveService(),live=candidate??service?.getSnapshot();
   if(!isLiveWeek()||!live)return false;
   if(!shared().canOverlay(data,live)){
    service.note?.('Matchup overlay skipped',live,service.overlayIssue?.(data,live));
@@ -340,27 +340,24 @@
   const seq=++request;busy=true;error='';draw();
   try{
    if(!manifest||force){const m=await getJSON(matchupUrl('index.json?v='+Date.now()));if(seq!==request)return;if(m.league!==DATA.league||m.season!==DATA.season)throw Error('Wrong matchup season');if(!week||!m.weeks.includes(week)||week===manifest?.currentWeek)week=m.currentWeek;manifest=m}
-   try{stakes=await getJSON(matchupUrl('stakes.json?v='+Date.now()))}catch{/* Unarchived stakes remain explicitly unavailable. */}
+   const chosen=week;
+   const needBracket=postseasonGameday()&&(!postseasonBracket?.games?.some(g=>g.week===chosen)||force);
+   const needStandings=rankingWeek(chosen)>0&&!standingsForWeek(DATA,chosen)&&!standingsForWeek(refreshedStandings,chosen);
+   const [matchup,bracket,standings,latestStakes]=await Promise.all([
+    (!force&&cache.get(chosen))||getJSON(matchupUrl(`week-${String(chosen).padStart(2,'0')}.json?v=${Date.now()}`)),
+    needBracket?getJSON(new URL('../playoff-picture/bracket-data.json?v='+Date.now(),location.href)).catch(()=>null):null,
+    needStandings?getJSON('../bonus-games/snapshots.json?v='+Date.now()).catch(()=>null):null,
+    chosen<=12?getJSON(matchupUrl('stakes.json?v='+Date.now())).catch(()=>null):null
+   ]);
    if(seq!==request)return;
-   const chosen=week;let d=!force&&cache.get(chosen);if(!d)d=await getJSON(matchupUrl(`week-${String(chosen).padStart(2,'0')}.json?v=${Date.now()}`));
-   if(postseasonGameday()&&(!postseasonBracket?.games?.some(g=>g.week===chosen)||force)){
-    try{
-     const bracket=await getJSON(new URL('../playoff-picture/bracket-data.json?v='+Date.now(),location.href));
-     if(seq!==request)return;
-     if(bracket.league===DATA.league&&bracket.season===DATA.season)postseasonBracket=bracket;
-    }catch{/* Do not show league-wide rank in place of unverified postseason membership. */}
-   }
+   if(latestStakes)stakes=latestStakes;
+   if(bracket?.league===DATA.league&&bracket.season===DATA.season)postseasonBracket=bracket;
+   if(standings?.league===DATA.league&&standings.season===DATA.season)refreshedStandings=standings;
+   let d=matchup;
    if(seq!==request)return;if(d.week!==chosen||d.league!==DATA.league||d.season!==DATA.season)throw Error('Wrong matchup week');if(chosen===manifest.currentWeek&&Date.parse(d.generatedAt)<Date.parse(manifest.generatedAt))throw Error('The corrected matchup publication is still updating; keeping the previous results.');
    if(d.final&&d.season===2026&&chosen<=7&&d.teams.some(t=>!t.optimalLineup)){
     archivedOptimal??=getJSON(matchupUrl('optimal-2026.json')).catch(()=>{archivedOptimal=null;return null;});
     d=withOfficialLineups(d,(await archivedOptimal)?.[chosen]);
-   }
-   if(rankingWeek(chosen)>0&&!standingsForWeek(DATA,chosen)&&!standingsForWeek(refreshedStandings,chosen)){
-    try{
-     const standings=await getJSON('../bonus-games/snapshots.json?v='+Date.now());
-     if(seq!==request)return;
-     if(standings.league===DATA.league&&standings.season===DATA.season)refreshedStandings=standings;
-    }catch{/* Standings can publish separately from the matchup preview. */}
    }
    if(seq!==request)return;cache.set(chosen,d);data=d;
    if(isLiveWeek()){
@@ -406,7 +403,13 @@
  toolbar.addEventListener('change',e=>{if(e.target.id==='matchup-week'){week=Number(e.target.value);data=null;load()}});
  toolbar.addEventListener('click',e=>{if(e.target.closest('[data-wm-refresh]'))load(true)});
  panel.addEventListener('toggle',e=>{const key=e.target.dataset?.wmMatch;if(key){const id=week+':'+key;if(e.target.open)expanded.add(id);else expanded.delete(id)}},true);
- window.WeeklyMatchups={refreshContext:()=>isLiveWeek()?data:null,strengthContext:()=>({week,publishedThroughWeek:manifest?.publishedThroughWeek,teams:data?.teams||[],bracketTeams:(postseasonBracket?.games||[]).filter(g=>g.week===week).flatMap(g=>g.teams)}),isLiveWeek,render(){checkPublication();applyLive();draw();if(!data&&!busy)load();else if(isLiveWeek())liveService().refresh(!liveService().getSnapshot())}};
+ function previewScore(candidate){
+  if(!data||!isLiveWeek()||Date.parse(candidate.fetchedAt)<=Date.parse(data.fetchedAt))return;
+  if(!applyLive(candidate))return false;
+  draw();
+  return true;
+ }
+ window.WeeklyMatchups={previewScore,refreshContext:()=>isLiveWeek()?data:null,strengthContext:()=>({week,publishedThroughWeek:manifest?.publishedThroughWeek,teams:data?.teams||[],bracketTeams:(postseasonBracket?.games||[]).filter(g=>g.week===week).flatMap(g=>g.teams)}),isLiveWeek,render(){checkPublication();applyLive();draw();if(!data&&!busy)load();else if(isLiveWeek())liveService().refresh(!liveService().getSnapshot())}};
  setInterval(updateKickoffs,1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateKickoffs()});
  document.addEventListener('bonus-live-update',()=>{if(isLiveWeek()){applyLive();draw()}});

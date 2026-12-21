@@ -1024,25 +1024,43 @@ function teamStatRows(team,week){
   const fresh=Date.parse(latest.lineupsCheckedAt??latest.manualFreshAt??latest.fetchedAt);
   return Number.isFinite(fresh)&&now-fresh>=60*60000?matchup:null;
  }
+ // Start the first public score read alongside the matchup manifest.
+ // Consume it once, leaving manual refresh and subsequent polling independent.
+ const firstReadAt=Date.now();
+ let firstRead=gameday?fetch('https://raw.githubusercontent.com/TheMathNinja/'+DATA.league+
+  '-GM-Dashboard/live-bonus-watch/gameday.json?refresh='+firstReadAt,
+  {cache:'no-store',signal:AbortSignal.timeout(6000)}).catch(()=>null):null;
+ function previewScore(candidate,base){
+  if(!base||!canOverlay(base,candidate)||!completeGamedayForecast(candidate,base)||
+     !recentScore(candidate)||stalledKickoff(candidate))return;
+  if(candidate.teams.some(t=>[...t.starters,...(t.bench||[])].some(p=>p.nflGame&&p.gameStatus?.startsWith('Awaiting'))))return;
+  if(window.WeeklyMatchups?.previewScore?.(candidate))sharedScore(candidate);
+ }
  async function refresh(force=false,full=false,pregamePoll=false,matchup=null){
   if(busy||(!force&&!watchActive()&&!pregamePoll)||!activeLiveTab())return;const minute=Math.floor(Date.now()/60000);if(!force&&minute===lastAttempt)return;lastAttempt=minute;busy=true;error='';refreshNotice='';draw();announce();
   try{if(full&&(matchup||snapshot)){
    const sameWeek=snapshot&&matchup&&sameCalibration(matchup,snapshot)&&snapshot.league===matchup.league&&snapshot.season===matchup.season&&snapshot.week===matchup.week;
    const base=matchup&&(!sameWeek||Date.parse(matchup.fetchedAt)>Date.parse(snapshot.fetchedAt))?matchup:snapshot;
-   note('Requesting MFL refresh',base);await acceptSnapshot(await (gameday?readGamedayForecast(base):readMflRefresh(base)));error='';refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(snapshot.fetchedAt));return;}const snapshotFile=gameday?'gameday.json':'live.json';const url=`https://raw.githubusercontent.com/TheMathNinja/${DATA.league}-GM-Dashboard/live-bonus-watch/${snapshotFile}?${force?'refresh='+Date.now()+'-'+Math.random().toString(36).slice(2):'minute='+minute}`;note('Requesting published snapshot',null,force?'manual':'poll');const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok){
+   note('Requesting MFL refresh',base);await acceptSnapshot(await (gameday?readGamedayForecast(base):readMflRefresh(base)));error='';refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(snapshot.fetchedAt));return;}const snapshotFile=gameday?'gameday.json':'live.json';const url=`https://raw.githubusercontent.com/TheMathNinja/${DATA.league}-GM-Dashboard/live-bonus-watch/${snapshotFile}?${force?'refresh='+Date.now()+'-'+Math.random().toString(36).slice(2):'minute='+minute}`;note('Requesting published snapshot',null,force?'manual':'poll');const pending=firstRead;
+   firstRead=null;
+   const r=pending&&Date.now()-firstReadAt<20000?((await pending)||{ok:false}):await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   if(!r.ok){
     if(gameday){
      const context=matchup??window.WeeklyMatchups?.refreshContext?.();
      if(context&&!context.final){await acceptSnapshot(await readGamedayForecast(context));error='';return;}
     }
     note('Published snapshot HTTP error',null,String(r.status));throw Error('Live snapshot unavailable');
-   }let data=await r.json();note('Published snapshot received',data);if(stalledKickoff(data)||((force||watchActive())&&Date.now()-Date.parse(data.fetchedAt)>90000)||(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))){
+   }let data=await r.json();note('Published snapshot received',data);
+   if(gameday&&!full)previewScore(data,matchup??window.WeeklyMatchups?.refreshContext?.());
+   if(stalledKickoff(data)||((force||watchActive())&&Date.now()-Date.parse(data.fetchedAt)>90000)||(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))){
     // Raw branch URLs can serve an older CDN copy despite cache-busting. Use
     // the public contents API only when that copy is stale or moves backward.
     note('Requesting alternate snapshot',data,stalledKickoff(data)?'Pregame clock after kickoff':'Snapshot timestamp');
-    try{const latest=await fetch(`https://api.github.com/repos/TheMathNinja/${DATA.league}-GM-Dashboard/contents/${snapshotFile}?ref=live-bonus-watch&check=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(15000)});if(!latest.ok){note('Alternate snapshot HTTP error',null,String(latest.status));throw Error('Newest score check unavailable');}let candidate=await latest.json();if(candidate.encoding==='base64'&&candidate.content)candidate=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(candidate.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));note('Alternate snapshot received',candidate);if(Date.parse(candidate.fetchedAt)>=Date.parse(data.fetchedAt))data=candidate;else note('Alternate snapshot skipped',candidate,'Older than published snapshot');}catch(e){note('Alternate check failed',null,e.name);error=String(e.message||e)}
+    try{const latest=await fetch(`https://api.github.com/repos/TheMathNinja/${DATA.league}-GM-Dashboard/contents/${snapshotFile}?ref=live-bonus-watch&check=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(gameday&&pending?2500:15000)});if(!latest.ok){note('Alternate snapshot HTTP error',null,String(latest.status));throw Error('Newest score check unavailable');}let candidate=await latest.json();if(candidate.encoding==='base64'&&candidate.content)candidate=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(candidate.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));note('Alternate snapshot received',candidate);if(Date.parse(candidate.fetchedAt)>=Date.parse(data.fetchedAt))data=candidate;else note('Alternate snapshot skipped',candidate,'Older than published snapshot');}catch(e){note('Alternate check failed',null,e.name);error=String(e.message||e)}
    }if(gameday&&(!recentScore(data)||!completeGamedayForecast(data,matchup??window.WeeklyMatchups?.refreshContext?.())||(watchActive()&&Date.now()-Date.parse(data.fetchedAt)>90000))){
     const context=matchup??window.WeeklyMatchups?.refreshContext?.();
     if(context&&!context.final){
+     if(!full)previewScore(data,context);
      note('Published forecast incomplete or stale; requesting complete forecast',data);
      try{await acceptSnapshot(await readGamedayForecast(context));error='';return;}
      catch(directError){if(!completeGamedayForecast(data,matchup??window.WeeklyMatchups?.refreshContext?.()))throw directError;}
