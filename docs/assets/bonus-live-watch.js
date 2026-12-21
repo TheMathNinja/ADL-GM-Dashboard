@@ -16,6 +16,11 @@
  function displayPlayerName(value){const name=String(value??'').trim(),comma=name.indexOf(',');return comma<0?name:(name.slice(comma+1).trim()+' '+name.slice(0,comma).trim()).trim()}
  function sortedStarters(players){const rank=p=>{const i=positionOrder.indexOf(p.position);return i<0?99:i},name=p=>String(p.name||'').split(',').map(x=>x.trim());return [...players].sort((a,b)=>rank(a)-rank(b)||alphabet.compare(name(a)[0],name(b)[0])||alphabet.compare(name(a).slice(1).join(','),name(b).slice(1).join(','))||alphabet.compare(a.id,b.id))}
  function playerLive(p){return (p.seconds>0||p.gameStatus?.startsWith('Awaiting'))&&p.gameStatus!=='Pregame'&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&(!!p.gameStatus||p.seconds<3600)}
+ function currentOpponent(p,view,report){
+  const code=report?.games?.[view.week]?.[p.nflTeam]?.[0];
+  if(!code)return null;
+  return {code,label:code.startsWith('@')?code:'vs. '+code};
+ }
  function matchupMarkup(p,view,report){
   const game=report.games[view.week]?.[p.nflTeam];
   if(!game)return 'No matchup available.';
@@ -353,7 +358,7 @@
    return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
   })};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={matchupMarkup,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v3:'+DATA.league+':'+DATA.season;
@@ -791,8 +796,40 @@ function teamStatRows(team,week){
   statPopup.onscroll=dismiss;
  }
 
+ function pregameReport(view){
+   const url=new URL('../bonus-games/matchups/pregame.json?rank=fewest',location.href);
+   url.searchParams.set('week',view.week);
+   if(!historyRequests.has(url.href)){
+    historyRequests.set(url.href,fetch(url).then(r=>{
+     if(!r.ok)throw Error('Missing matchup');
+     return r.json();
+    }));
+   }
+   const request=historyRequests.get(url.href);
+   return request.then(report=>{
+    if(report.league!==DATA.league||report.season!==view.season)throw Error('Wrong league or season');
+    return report;
+   }).catch(error=>{
+    if(historyRequests.get(url.href)===request)historyRequests.delete(url.href);
+    throw error;
+   });
+ }
  function showSeasonHistory(p,view,anchor){
   const body=statPopup.querySelector('[data-season-history]');
+  const heading=statPopup.querySelector('[data-current-opponent]');
+  let opponent=null;
+  function updateOpponent(){
+   if(!opponent||!body.isConnected)return;
+   heading.textContent=opponent.label;
+   const cell=body.querySelector('[data-week-opponent]');
+   if(cell)cell.textContent=opponent.code;
+  }
+  pregameReport(view).then(report=>{
+   if(target!==statTarget)return;
+   opponent=currentOpponent(p,view,report);
+   updateOpponent();
+   positionStatsPopup(anchor);
+  }).catch(()=>{/* Keep the week label and completed scores if the schedule is unavailable. */});
   const target=statTarget;
   const url=new URL('../bonus-games/matchups/player-history/'+(Number(p.id)%64)+'.json',location.href);
   url.searchParams.set('v',view.generatedAt||view.season);
@@ -817,7 +854,9 @@ function teamStatRows(team,week){
    }).join('');
    const ranks=history.through===view.week-1&&history.ranks?.[p.id];
    const rank=i=>ranks?.[0]===p.position?` (${escape(p.position)}${ranks[i]})`:'';
-   body.innerHTML=rows?`<table aria-label="Weekly fantasy points" style="font-variant-numeric:tabular-nums"><colgroup><col style="width:45px"><col style="width:55px"><col><col style="width:56px"></colgroup><thead><tr><th style="text-align:left">Week</th><th title="Away games are marked with @">Opp.</th><th></th><th style="text-align:right">Points</th></tr></thead><tbody>${rows}</tbody></table>${scores.length?`<p style="text-align:right;font-size:12px;margin:7px 0"><b>${total.toFixed(1)}</b> total${rank(1)} · <b>${(total/scores.length).toFixed(1)}</b> avg.${rank(2)}</p>`:''}`:'No completed weeks yet.';
+   const upcoming=`<tr data-current-week style="font-weight:600;color:var(--gm-blue,#2365a4)"><td style="text-align:left">${view.week}</td><td data-week-opponent>—</td><td style="text-align:center;font-size:12px">Pregame</td><td style="text-align:right">—</td></tr>`;
+   body.innerHTML=`<table aria-label="Weekly fantasy points" style="font-variant-numeric:tabular-nums"><colgroup><col style="width:45px"><col style="width:55px"><col><col style="width:56px"></colgroup><thead><tr><th style="text-align:left">Week</th><th title="Away games are marked with @">Opp.</th><th></th><th style="text-align:right">Points</th></tr></thead><tbody>${rows}${upcoming}</tbody></table>${scores.length?`<p style="text-align:right;font-size:12px;margin:7px 0"><b>${total.toFixed(1)}</b> total${rank(1)} · <b>${(total/scores.length).toFixed(1)}</b> avg.${rank(2)}</p>`:''}`;
+   updateOpponent();
    bindWeeklyScores(body,weeks,p);
    positionStatsPopup(anchor);
   }).catch(()=>{
@@ -840,29 +879,18 @@ function teamStatRows(team,week){
    historyTimer=setTimeout(closeStats,Math.min(untilKickoff+10,2147483647));
    statPopup.textContent='Loading matchup…';
    positionStatsPopup(anchor);
-   const url=new URL('../bonus-games/matchups/pregame.json?rank=fewest',location.href);
-   url.searchParams.set('week',sourceSnapshot.week);
-   if(!historyRequests.has(url.href)){
-    historyRequests.set(url.href,fetch(url).then(r=>{
-     if(!r.ok)throw Error('Missing matchup');
-     return r.json();
-    }));
-   }
-   const request=historyRequests.get(url.href);
-   request.then(report=>{
+   pregameReport(sourceSnapshot).then(report=>{
     if(target!==statTarget)return;
-    if(report.league!==DATA.league||report.season!==sourceSnapshot.season)throw Error('Wrong league or season');
     statPopup.innerHTML=matchupMarkup(p,sourceSnapshot,report);
     positionStatsPopup(anchor);
    }).catch(()=>{
-    if(historyRequests.get(url.href)===request)historyRequests.delete(url.href);
     if(target===statTarget)statPopup.textContent='Matchup temporarily unavailable.';
    });
    return;
   }
   if(context&&document.querySelector('main[data-gameday]')&&usePlayerHistory(p,sourceSnapshot.final,Date.now())){
    const news=playerNewsUrl(DATA.league,sourceSnapshot.season,pid);
-   statPopup.innerHTML=`<header><div class="gm-live-stat-heading"><img class="gm-live-stat-photo" data-nfl-photo-id="${escape(pid)}" style="visibility:hidden" alt="${escape(displayPlayerName(p.name))}" width="40" height="54" onerror="this.style.visibility='hidden'"><div class="gm-live-stat-identity"><strong><span data-jersey-player="${escape(pid)}" style="color:var(--gm-muted)"></span>${escape(displayPlayerName(p.name))} ${escape(p.nflTeam)} ${escape(p.position)}</strong><span>${sourceSnapshot.season} · Weekly fantasy points</span><small>${escape(playerGameLabel(p))}</small><a data-player-news href="${escape(news.href)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:3px;font-size:12px;color:var(--gm-blue,#2365a4);font-weight:600">MFL player news ↗</a></div></div></header><div data-season-history>Loading weekly scores…</div><footer><a href="${escape(source)}" target="_blank" rel="noopener noreferrer">Player page on MFL ↗</a></footer>`;
+   statPopup.innerHTML=`<header><div class="gm-live-stat-heading"><img class="gm-live-stat-photo" data-nfl-photo-id="${escape(pid)}" style="visibility:hidden" alt="${escape(displayPlayerName(p.name))}" width="40" height="54" onerror="this.style.visibility='hidden'"><div class="gm-live-stat-identity"><strong><span data-jersey-player="${escape(pid)}" style="color:var(--gm-muted)"></span>${escape(displayPlayerName(p.name))} ${escape(p.nflTeam)} ${escape(p.position)}</strong><span>${sourceSnapshot.season} · <span data-current-opponent style="display:inline">Week ${sourceSnapshot.week}</span></span><small>${escape(playerGameLabel(p))}</small><a data-player-news href="${escape(news.href)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:3px;font-size:12px;color:var(--gm-blue,#2365a4);font-weight:600">MFL player news ↗</a></div></div></header><div data-season-history>Loading weekly scores…</div><footer><a href="${escape(source)}" target="_blank" rel="noopener noreferrer">Player page on MFL ↗</a></footer>`;
    statPopup.scrollTop=0;
    showSeasonHistory(p,sourceSnapshot,anchor);
    const target=statTarget;

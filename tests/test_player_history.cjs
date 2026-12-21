@@ -16,3 +16,9 @@ for (const [league,[server,id]] of Object.entries(spec.news)) {
   assert.equal(link.searchParams.get('L'),id);
   assert.equal(link.searchParams.get('PLAYERS'),'12345');
 }
+
+const {currentOpponent}=globalThis.BonusLiveWatchCore;
+const report={games:{15:{KCC:['NEP'],NEP:['@KCC']}}};
+assert.deepEqual(currentOpponent({nflTeam:'KCC'},{week:15},report),{code:'NEP',label:'vs. NEP'});
+assert.deepEqual(currentOpponent({nflTeam:'NEP'},{week:15},report),{code:'@KCC',label:'@KCC'});
+assert.equal(currentOpponent({nflTeam:'KCC'},{week:16},report),null);
