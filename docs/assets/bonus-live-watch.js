@@ -16,6 +16,13 @@
  function displayPlayerName(value){const name=String(value??'').trim(),comma=name.indexOf(',');return comma<0?name:(name.slice(comma+1).trim()+' '+name.slice(0,comma).trim()).trim()}
  function sortedStarters(players){const rank=p=>{const i=positionOrder.indexOf(p.position);return i<0?99:i},name=p=>String(p.name||'').split(',').map(x=>x.trim());return [...players].sort((a,b)=>rank(a)-rank(b)||alphabet.compare(name(a)[0],name(b)[0])||alphabet.compare(name(a).slice(1).join(','),name(b).slice(1).join(','))||alphabet.compare(a.id,b.id))}
  function playerLive(p){return (p.seconds>0||p.gameStatus?.startsWith('Awaiting'))&&p.gameStatus!=='Pregame'&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&(!!p.gameStatus||p.seconds<3600)}
+ // Join the history popup to the score region so crossing into it never
+ // enters the adjacent Mins Rem trigger, even at fractional browser zoom.
+ function historyPopupLeft(bounds,matchupLeft,width,viewport){
+  const edge=Math.floor(Math.min(bounds.right,matchupLeft))-1;
+  const left=edge+width<=viewport-8?edge:bounds.left-width+1;
+  return Math.max(8,Math.min(left,viewport-width-8));
+ }
  function currentOpponent(p,view,report){
   const code=report?.games?.[view.week]?.[p.nflTeam]?.[0];
   if(!code)return null;
@@ -358,7 +365,7 @@
    return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
   })};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={historyPopupLeft,matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v3:'+DATA.league+':'+DATA.season;
@@ -940,7 +947,20 @@ function teamStatRows(team,week){
   statPopup.innerHTML=totalHeader+'<table aria-label="Team scoring breakdown"><thead><tr><th>Points</th><th>Team stat line</th></tr></thead>'+(body||'<tbody><tr><td colspan="2">No scoring events reported yet.</td></tr></tbody>')+'<tfoot><tr><th>'+Number(club.score).toFixed(1)+'</th><th>Total Points</th></tr></tfoot></table>'+(missing.length?'<p class="gm-live-stat-note">Awaiting detail for '+missing.map(p=>escape(displayPlayerName(p.name))).join(', ')+'.</p>':'');
   positionStatsPopup(anchor);
  }
- function positionStatsPopup(anchor){statPopup.style.maxHeight='calc(100vh - 16px)';statPopup.style.overflowY='auto';statPopup.hidden=false;const cells=!anchor.dataset.matchup&&anchor.closest('tr')?.cells,nameBox=cells?.[0]?.getBoundingClientRect(),scoreBox=cells?.[1]?.getBoundingClientRect(),a=nameBox&&scoreBox?{left:Math.min(nameBox.left,scoreBox.left),right:Math.max(nameBox.right,scoreBox.right),top:Math.min(nameBox.top,scoreBox.top)}:anchor.getBoundingClientRect(),b=statPopup.getBoundingClientRect();statPopup.style.left=Math.max(8,Math.min(a.right+7+b.width<=innerWidth-8?a.right+7:a.left-b.width-7,innerWidth-b.width-8))+'px';statPopup.style.top=Math.max(8,Math.min(a.top-8,innerHeight-b.height-8))+'px';
+ function positionStatsPopup(anchor){
+  statPopup.style.maxHeight='calc(100vh - 16px)';
+  statPopup.style.overflowY='auto';
+  statPopup.hidden=false;
+  const cells=!anchor.dataset.matchup&&anchor.closest('tr')?.cells;
+  const name=cells?.[0]?.getBoundingClientRect(),score=cells?.[1]?.getBoundingClientRect();
+  const a=name&&score?{left:Math.min(name.left,score.left),right:Math.max(name.right,score.right),top:Math.min(name.top,score.top)}:anchor.getBoundingClientRect();
+  const b=statPopup.getBoundingClientRect();
+  const matchup=cells?.[2]?.matches('[data-matchup]')?cells[2].getBoundingClientRect():null;
+  const left=matchup&&statPopup.querySelector('[data-season-history]')?
+   historyPopupLeft(a,matchup.left,b.width,innerWidth):
+   Math.max(8,Math.min(a.right+7+b.width<=innerWidth-8?a.right+7:a.left-b.width-7,innerWidth-b.width-8));
+  statPopup.style.left=left+'px';
+  statPopup.style.top=Math.max(8,Math.min(a.top-8,innerHeight-b.height-8))+'px';
  }
  function closeLineup(){closeStats();clearTimeout(lineupHideTimer);container.querySelectorAll('[data-live-lineup][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));lineup.hidden=true;lineupTarget=null}
  function delayLineupClose(){clearTimeout(lineupHideTimer);lineupHideTimer=setTimeout(closeLineup,180)}

@@ -22,3 +22,10 @@ const report={games:{15:{KCC:['NEP'],NEP:['@KCC']}}};
 assert.deepEqual(currentOpponent({nflTeam:'KCC'},{week:15},report),{code:'NEP',label:'vs. NEP'});
 assert.deepEqual(currentOpponent({nflTeam:'NEP'},{week:15},report),{code:'@KCC',label:'@KCC'});
 assert.equal(currentOpponent({nflTeam:'KCC'},{week:16},report),null);
+
+const {historyPopupLeft}=globalThis.BonusLiveWatchCore;
+for(const [left,right,next,width] of [[20,300.75,300.5,1280],[12,270,273,820],[710,990,990,1200],[10,246,245,390]]){
+ const x=historyPopupLeft({left,right},next,310,width);
+ assert(x<=next && x<=right && x+310>=left,'no competing trigger or gap before player history');
+ assert(x>=8 && x+310<=width-8,'stay inside the viewport');
+}
