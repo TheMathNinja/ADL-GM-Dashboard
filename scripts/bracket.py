@@ -5,6 +5,7 @@ qualification stays owned by the existing forecast, with postseason progression 
 """
 from football_season import current_season
 from pathlib import Path
+from hashlib import sha256
 import argparse, csv, html, io, json, math, re, urllib.request
 import numpy as np
 import openpyxl
@@ -240,10 +241,14 @@ def main():
     template=(ROOT/'scripts/templates/bracket.html').read_text(encoding='utf8');text=template.replace('__DATA__',json.dumps(data,allow_nan=False).replace('</','<\\/')).replace('__LEAGUE__',league).replace('__SEASON__',str(year))
     archive=f'bracket-week-{completed+1:02}.html'
     (out/archive).write_text(text,encoding='utf8')
+    # Invalidate cached frames whenever the rendered bracket changes.
+    version=sha256((out/archive).read_bytes()).hexdigest()[:12]
+    frame=re.compile(r'src="(?:bracket\.html|'+re.escape(archive)+r')(?:\?[^"]*)?"')
     for report in out.glob('*.html'):
         if report.name.startswith('bracket'):continue
         content=report.read_text(encoding='utf8')
-        if 'src="bracket.html"' in content:report.write_text(content.replace('src="bracket.html"',f'src="{archive}?v=series-divider-2"'),encoding='utf8')
+        updated=frame.sub(f'src="{archive}?v={version}"',content)
+        if updated!=content:report.write_text(updated,encoding='utf8')
     (out/'bracket.html').write_text(text,encoding='utf8');(out/'bracket-data.json').write_text(json.dumps(data,indent=2,allow_nan=False),encoding='utf8')
     print(f'{league}: built {len(games)} games from completed Week {completed}; points scale {scale:.3f}')
 if __name__=='__main__':main()
