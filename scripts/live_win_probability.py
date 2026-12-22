@@ -105,11 +105,17 @@ def attach_h2h_probabilities(teams,model,draws=20000):
     evidence=[(t['id'],t['score'],t.get('opponentIds',[]),[(p['id'],p['seconds'],p.get('projectionSeconds',p['seconds']),p.get('gameStatus'),p.get('pregameProjection'),p.get('calibratedPregameProjection'),p.get('nflGame'),p.get('gameSide'),p.get('score'),p.get('nflScoreboard')) for p in t.get('starters',[])]) for t in snapshot['teams']]
     seed=int.from_bytes(hashlib.sha256(json.dumps(evidence,sort_keys=True).encode()).digest()[:8],'big')
     samples=simulate(snapshot['teams'],model,draws,seed)
+    finished={t['id'] for t in snapshot['teams'] if t.get('starters') and
+              all(p.get('gameStatus') in ('Final','Bye') for p in t['starters'])}
     teams={t['id']:t for t in snapshot['teams']}
     for t in snapshot['teams']:
         t['liveMatchups']={}
         for other in t.get('opponentIds',[]):
             if other not in samples:continue
+            if t["id"] in finished and other in finished:
+                margin=round(t["score"]*10)-round(teams[other]["score"]*10)
+                t["liveMatchups"][other]=dict(win=float(margin>0),tie=float(margin==0),loss=float(margin<0))
+                continue
             # League scoring precision is 0.1 points. Compare rounded final totals.
             diff=np.rint(samples[t['id']]*10)-np.rint(samples[other]*10)
             t['liveMatchups'][other]=dict(win=float(np.mean(diff>0)),tie=float(np.mean(diff==0)),loss=float(np.mean(diff<0)))

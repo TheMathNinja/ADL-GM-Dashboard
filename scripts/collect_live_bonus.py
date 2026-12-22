@@ -272,6 +272,76 @@ def legal_potential(candidates,rules,decimals=1):
         if count not in states:raise ValueError('Invalid lineup constraints')
         total+=states[count][1]
     return round(total,decimals)
+
+LOCK_FIELDS = ('pregameProjection','calibratedPregameProjection','projectionSource',
+               'pregameCalibrationId','fsProjectionFeedAvailable','pooledStarts',
+               'pooledStartsContext','injuryStatus','injuryDetails')
+
+
+def prior_lineups(snapshot, league, season, week):
+    if not snapshot or (snapshot.get('league'),snapshot.get('season'),snapshot.get('week')) != (league,season,week):
+        return {}
+    return {(t['id'], p['id']):(group == 'starters',p) for t in snapshot['teams']
+            for group in ('starters','bench') for p in t.get(group,[])}
+
+
+def locked_week(games, prior, result):
+    # Require confirmed starts for every scheduled game, including games without starters.
+    if not games or not prior or not all(g.get('state') == 'in' or
+            (g.get('state') == 'post' and g.get('completed')) for g in games.values()):
+        return False
+    for fid, club in result.items():
+        for row in many(club.get('players',{}).get('player')):
+            entry = prior.get((fid,row['id']))
+            if not entry:
+                if str(row.get('status','')).lower() == 'starter':
+                    return False
+                continue
+            p = entry[1]
+            if 'rosterStatus' not in p or p.get('gameStatus') == 'Pregame':
+                return False
+            if p.get('nflGame') and (not p.get('kickoffLocked') or
+                    games.get(p['nflTeam'],{}).get('kickoff') != p.get('kickoff')):
+                return False
+    return True
+
+
+def lock_player(projected, status, starter, prior, games, model):
+    game = games.get(projected.get('nflTeam'),{})
+    started = game.get('state') == 'in' or (game.get('state') == 'post' and game.get('completed'))
+    if not started and not game.get('state'):
+        started = projected['gameStatus'] not in ('Pregame','Bye') and bool(game.get('kickoff')) and game['kickoff'] <= time.time()
+    projected['rosterStatus'] = status
+    if not started:
+        return status, starter
+    projected['kickoffLocked'] = True
+    if not prior:
+        return status, starter
+    was_starter, old = prior
+    if old.get('nflGame') != projected.get('nflGame') or old.get('kickoff') != projected.get('kickoff'):
+        return status, starter
+    if old.get('kickoffLocked'):
+        status, starter = old.get('rosterStatus',status), was_starter
+        projected['rosterStatus'] = status
+    elif was_starter != starter or old.get('gameStatus') != 'Pregame':
+        # A last-minute substitution must use the lineup first confirmed at kickoff.
+        return status, starter
+    if not old.get('kickoffLocked') and old.get('projectionSource') == 'Unavailable' and projected.get('pregameProjection') is not None:
+        return status, starter
+    for field in LOCK_FIELDS:
+        if field in old:
+            projected[field] = old[field]
+    projected['projectionSeconds'] = (0 if unavailable_status(projected.get('injuryStatus'))
+        else 600 if projected['gameStatus'].startswith('Awaiting') else projected['seconds'])
+    if model and model.get('shape') == 'ContinuousNIG':
+        from live_continuous_nig import projected_points
+        projected['liveProjection'] = round(projected_points(projected,model),6)
+    else:
+        projected['liveProjection'] = round(projected['score']+projected['projectionSeconds']/3600*
+                                             (projected.get('calibratedPregameProjection') or 0),6)
+    return status, starter
+
+
 class Collector:
     read_timeouts=(8,12,25)
     request_spacing=0
@@ -324,11 +394,15 @@ class Collector:
             raise ValueError('MFL '+kind+' unavailable')
         self.cache[key]=(time.time(),data[kind]);return data[kind]
     def scoring_details(self,week,players):
-        from mfl_stat_details import fetch_raw_details
+        from mfl_stat_details import fetch_raw_details, details_from_raw
         key=('scoring-details',week,tuple(sorted(players.items())));now=time.time()
         if key in self.cache and now-self.cache[key][0]<50:return self.cache[key][1]
         try:
-            rules=self.get('rules',ttl=3600);labels=json.loads((__import__('pathlib').Path(__file__).resolve().parents[1]/'data/mfl_stat_labels.json').read_text());data=fetch_raw_details(self.season,self.lid,week,players,rules,labels);self.cache[key]=(now,data);return data
+            rules=self.get('rules',ttl=3600);labels=json.loads((__import__('pathlib').Path(__file__).resolve().parents[1]/'data/mfl_stat_labels.json').read_text())
+            shared=getattr(self,'nfl_inputs',{}).get('raw')
+            data=(details_from_raw(shared,rules,players,self.season,self.lid,week,labels) if shared
+                  else fetch_raw_details(self.season,self.lid,week,players,rules,labels))
+            self.cache[key]=(now,data);return data
         except Exception as error:
             print('Player scoring details unavailable; retaining last known details:',type(error).__name__,flush=True)
             return self.cache.get(key,(0,{}))[1]
@@ -372,7 +446,7 @@ class Collector:
                 ids=sorted(t['id'] for t in many(m.get('team')))
                 for tid in ids:games[tid]=dict(kickoff=int(m['kickoff']),nflGame='|'.join(ids),gameSide=1 if tid==ids[0] else -1)
             key=('nfl-game-states',week);now=time.time()
-            if key in self.cache and now-self.cache[key][0]<45:return self.cache[key][1]
+            if not getattr(self,'nfl_inputs',{}).get('events') and key in self.cache and now-self.cache[key][0]<45:return self.cache[key][1]
             url='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+str(self.season)+'&week='+str(week)+'&seasontype=2'
             def events_for(endpoint, timeout):
                 request = urllib.request.Request(endpoint, headers={'User-Agent':'GM-Dashboard-Live-Bonus-Watch/1.0'})
@@ -383,7 +457,7 @@ class Collector:
                 return json.loads(raw)['events']
 
             try:
-                events = events_for(url, 8)
+                events = getattr(self,'nfl_inputs',{}).get('events') or events_for(url, 8)
             except (OSError, ValueError, KeyError, IncompleteRead):
                 events = []
             # A missing weekly feed must not imply OT for a game from another day.
@@ -459,12 +533,27 @@ class Collector:
                 apply_week(franchises(feed).values(), {p['id']: p for p in many(prior_players['player'])})
             result=franchises(feed);previous.append(dict(week=w,teams=[dict(id=fid,score=number(f['score']),potential=number(f['opt_pts']) if f.get('opt_pts') not in [None,''] else None) for fid,f in sorted(result.items())]))
         details={}
-        result=franchises(live);opponents=weekly_opponents(live);rules=self.get('league',ttl=3600)['starters'];players=self.get('players','&DETAILS=1',ttl=21600);metadata={p['id']:p for p in many(players.get('player'))};positions={pid:p['position'] for pid,p in metadata.items()};rosters=self.get('rosters',ttl=300);status={(f['id'],p['id']):str(p.get('status','ROSTER')).upper() for f in many(rosters.get('franchise')) for p in many(f.get('player'))};teams=[]
-        fs=self.get('projectedScores','&W='+str(week),ttl=300)
+        result=franchises(live);opponents=weekly_opponents(live);rules=self.get('league',ttl=3600)['starters'];players=self.get('players','&DETAILS=1',ttl=21600);metadata={p['id']:p for p in many(players.get('player'))};positions={pid:p['position'] for pid,p in metadata.items()}
+        teams=[]
+        games=self.game_states(week)
+        base=getattr(self,'kickoff_snapshot',None)
+        prior=prior_lineups(base,self.league,self.season,week)
+        closed=locked_week(games,prior,result)
+        if closed:
+            status={key:entry[1]['rosterStatus'] for key,entry in prior.items()}
+            fs={}
+            submitted={t['id']:t['lineupSubmittedAt'] for t in base['teams']
+                       if t.get('lineupSubmittedAt') or t.get('lineupDefaulted')}
+        else:
+            rosters=self.get('rosters',ttl=300)
+            status={(f['id'],p['id']):str(p.get('status','ROSTER')).upper()
+                    for f in many(rosters.get('franchise')) for p in many(f.get('player'))}
+            fs=self.get('projectedScores','&W='+str(week),ttl=900)
+            submitted=get_submissions(self,week)
         if int(fs.get('week',week))!=week:raise ValueError('Wrong projection week')
         projections={p['id']:p.get('score') for p in many(fs.get('playerScore'))}
         fs_feed_available=sum(value not in [None,''] for value in projections.values())>=100
-        ytd_ppg=self.prior_ytd_ppg(week)
+        ytd_ppg={} if closed else self.prior_ytd_ppg(week)
         metadata=weekly_metadata(self,metadata,week)
         injuries_checked_at=dt.datetime.now(dt.timezone.utc).isoformat()
         injuries={pid: dict(status=p['injuryStatus'], details=p['injuryDetails'])
@@ -472,17 +561,29 @@ class Collector:
         detail_players={p['id']:positions[p['id']] for f in result.values() for p in many(f.get('players',{}).get('player')) if p['id'] in positions}
         details=self.scoring_details(week,detail_players)
         metadata=historical_metadata(metadata,details,week)
-        games=self.game_states(week)
-        submitted=get_submissions(self,week)
-        calibration=with_start_counts(load_calibration(self.league),self,week,live)
+        calibration=load_calibration(self.league)
+        if closed:
+            # The complete calibrated inputs already include kickoff start counts.
+            calibration={'conditionalLiveModel':calibration.get('conditionalLiveModel')}
+        else:
+            calibration=with_start_counts(calibration,self,week,live)
         for fid,f in sorted(result.items()):
             candidates=[];projected_candidates=[];starters=[];bench=[];unknown=False;potential_complete=True
             for p in many(f.get('players',{}).get('player')):
                 current,score_source,score_updated=current_player_score(p,details.get(p['id']))
                 projected=player_projection({**p,'score':current},metadata,projections,games,ytd_ppg,calibration,fs_feed_available)
                 projected.update(scoreSource=score_source,scoreUpdatedAt=score_updated,mflReportedScore=number(p.get('score',0)))
-                state=status.get((fid,p['id']))
-                if str(p.get('status','')).lower()=='starter':
+                key=(fid,p['id'])
+                state,starter=lock_player(projected,status.get(key),str(p.get('status','')).lower()=='starter',
+                                          prior.get(key),games,calibration.get('conditionalLiveModel'))
+                if closed and not projected.get('nflGame') and key in prior:
+                    old=prior[key][1]
+                    for field in LOCK_FIELDS:
+                        if field in old:
+                            projected[field]=old[field]
+                    projected['projectionSeconds']=0
+                    projected['liveProjection']=projected['score']
+                if starter:
                     starters.append(projected)
                     record_clock_observation(clock_diagnostics,projected,p.get('gameSecondsRemaining'),games.get(projected.get('nflTeam'),{}))
                 elif state is not None:bench.append(projected)
@@ -498,7 +599,11 @@ class Collector:
             teams.append(dict(id=fid,lineupSubmittedAt=submitted.get(fid),lineupDefaulted=fid in submitted and submitted[fid] is None,score=score,mflReportedScore=number(f['score']),potential=potential,potentialComplete=potential_complete and not unknown,projectedScore=projected_score,projectedPotential=projected_potential,starters=starters,bench=bench,opponentIds=opponents[fid],**starter_progress(starters),**unit_summary(starters)))
         for t in teams:
             for p in t.get('starters',[])+t.get('bench',[]):p['scoringDetails']=details.get(p['id'])
-        snapshot=dict(league=self.league,season=self.season,week=week,sourceWeek=sourceweek,complete=sourceweek>17,bonusComplete=sourceweek>12,clockDiagnostics=clock_diagnostics,fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat(),source='MFL fresh live raw stats with liveScoring fallback',teams=teams,injuries=injuries,injuriesCheckedAt=injuries_checked_at,completed=previous,provisional=True,unitOnFieldDefinition=UNIT_ON_FIELD_DEFINITION)
+        present={(fid,p['id']) for fid,f in result.items() for p in many(f.get('players',{}).get('player'))}
+        if any(locked and old.get('kickoffLocked') and (fid,pid) not in present
+               for (fid,pid),(locked,old) in prior.items()):
+            raise ValueError('Locked starter missing from live scoring')
+        snapshot=dict(kickoffPolicy='kickoff-v1',metadataPaused=closed,league=self.league,season=self.season,week=week,sourceWeek=sourceweek,complete=sourceweek>17,bonusComplete=sourceweek>12,clockDiagnostics=clock_diagnostics,fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat(),source='MFL fresh live raw stats with liveScoring fallback',teams=teams,injuries=injuries,injuriesCheckedAt=injuries_checked_at,completed=previous,provisional=True,unitOnFieldDefinition=UNIT_ON_FIELD_DEFINITION)
         try:
             from live_win_probability import add_probabilities,load_model
             return add_probabilities(snapshot,load_model(self.league)) if include_bonus else add_probabilities(snapshot,load_model(self.league),include_bonus=False,postseason_context=postseason_context)
@@ -643,11 +748,14 @@ def scheduled_forecast(collector, root):
             add_probabilities(snapshot, model)
             if any(team['liveMatchups'] != odds[team['id']] for team in snapshot['teams']):
                 raise ValueError('Vercel and official probability replay differ')
+        collector.kickoff_snapshot=snapshot
         print('Using verified Vercel Gameday forecast.', flush=True)
         return snapshot
     except (OSError, ValueError, KeyError, TypeError) as error:
         print('Vercel Gameday forecast unavailable; running the full collector:', type(error).__name__, flush=True)
-        return collector.collect()
+        data=collector.collect()
+        collector.kickoff_snapshot=data
+        return data
 
 def fresh_forecast(snapshot, league, season, minimum, now):
     # A manual scores-only refresh also advances watch-state.json.

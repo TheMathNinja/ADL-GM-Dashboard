@@ -1,6 +1,9 @@
 """Vercel entry point for a read-only Gameday forecast preview."""
 import json
 import math
+import gzip
+import hmac
+import os
 from concurrent.futures import ThreadPoolExecutor, wait
 import sys
 from pathlib import Path
@@ -60,8 +63,7 @@ def prepare_inputs(active, week):
     feeds = [
         ("league", "", 3600),
         ("players", "&DETAILS=1", 21600),
-        ("rosters", "", 300),
-        ("projectedScores", f"&W={week}", 300),
+
     ]
     for prior in range(1, week):
         feeds.extend((
@@ -108,9 +110,78 @@ def age(stamp):
     return (datetime.now(timezone.utc) - datetime.fromisoformat(stamp)).total_seconds()
 
 
-def cached_inputs(version):
+# Only the two public NFL inputs are shared. League scoring, lineups and
+# credentials never enter this payload. Keep direct upstream fallbacks.
+feed_lock = Lock()
+feed_cache = None
+
+
+def upstream_inputs(season, week):
+    def read(url):
+        with urlopen(Request(url,headers={"User-Agent":"GM-Dashboard-Live-Bonus-Watch/1.0"}),timeout=3) as r:
+            body = r.read()
+        return gzip.decompress(body) if body.startswith(b"\x1f\x8b") else body
+
+    urls = {"raw":f"https://api.myfantasyleague.com/fflnetdynamic{season}/live_stats_idp_{week:02d}.txt",
+            "events":f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&week={week}&seasontype=2"}
+    result = dict(season=season,week=week,checked=datetime.now(timezone.utc).isoformat())
+    jobs = {k:workers.submit(read,v) for k,v in urls.items()}
+    done,_ = wait(jobs.values(),timeout=3.5)
+    for k,j in jobs.items():
+        if j not in done or j.exception():
+            continue
+        try:
+            if k=="raw":
+                text=j.result().decode("utf8",errors="replace")
+                _,stamp=raw_stats(text)
+                if stamp and -10 <= age(stamp) <= 60:
+                    result[k]=text
+            else:
+                events=json.loads(j.result())["events"]
+                if events:
+                    result[k]=events
+        except (ValueError,KeyError,TypeError):
+            continue
+    return result
+
+
+def shared_inputs(season, week):
+    global feed_cache
+    with feed_lock:
+        if feed_cache and (feed_cache["season"],feed_cache["week"])==(season,week) and 0<=age(feed_cache["checked"])<20:
+            return feed_cache
+        if LEAGUE=="ADL":
+            data=upstream_inputs(season,week)
+        else:
+            token=os.environ.get("GAMEDAY_SHARED_FEEDS")
+            if not token:
+                return {}
+            req=Request(f"https://adl-gameday-forecast.vercel.app/api/forecast?feeds={season}&week={week}",
+                        headers={"X-Gameday-Feed":token})
+            try:
+                with urlopen(req,timeout=4) as response:
+                    data=json.load(response)
+                if (data["season"],data["week"])!=(season,week) or not -3<=age(data["checked"])<20:
+                    return {}
+            except (OSError,ValueError,KeyError,TypeError):
+                return {}
+        feed_cache=data
+        return data
+
+
+def previous_inputs(version):
     season, week, generated = version
-    if last_success and last_success[0] == version and monotonic() - last_success[1] < 120:
+    if last_success and last_success[0]==version and monotonic()-last_success[1]<100:
+        return json.loads(last_success[2])
+    try:
+        return cached_inputs(version, locks_only=True)
+    except (OSError,ValueError,KeyError,TypeError):
+        return None
+
+
+def cached_inputs(version, locks_only=False):
+    season, week, generated = version
+    if not locks_only and last_success and last_success[0] == version and monotonic() - last_success[1] < 120:
         base = json.loads(last_success[2])
     else:
         url = f"https://raw.githubusercontent.com/TheMathNinja/{LEAGUE}-GM-Dashboard/live-bonus-watch/gameday.json"
@@ -118,7 +189,7 @@ def cached_inputs(version):
             base = json.load(response)
     validate(base, season, week)
     origin = base.get("inputsAsOf", base["fetchedAt"])
-    if (not 0 <= age(origin) <= 1800 or origin < generated or
+    if (not 0 <= age(origin) <= (8*86400 if locks_only else 1800) or origin < generated or
             base.get("publicationGeneratedAt", generated) != generated or
             base["liveProbabilityModel"]["parameters"] != load_model(LEAGUE)):
         raise ValueError("Cached forecast is expired or incompatible")
@@ -136,7 +207,9 @@ def scoreboard(base):
             if kind != "nflSchedule":
                 raise ValueError(kind)
             return {"matchup": matches}
-    return Scheduled(LEAGUE, base["season"]).game_states(base["week"])
+    reader=Scheduled(LEAGUE,base["season"])
+    reader.nfl_inputs=shared_inputs(base["season"],base["week"])
+    return reader.game_states(base["week"])
 
 
 def raw_details(base, lid):
@@ -146,8 +219,10 @@ def raw_details(base, lid):
         raise ValueError("Wrong scoring rules")
     players = {p["id"]:p["position"] for t in base["teams"] for p in t["starters"] + t["bench"]}
     url = f"https://api.myfantasyleague.com/fflnetdynamic{season}/live_stats_idp_{week:02d}.txt"
-    with urlopen(url, timeout=5) as response:
-        text = response.read().decode("utf8", errors="replace")
+    text=shared_inputs(season,week).get("raw")
+    if not text:
+        with urlopen(url, timeout=5) as response:
+            text = response.read().decode("utf8", errors="replace")
     _, stamp = raw_stats(text)
     if not stamp or not -10 <= age(stamp) <= 60:
         raise ValueError("Delayed raw stats")
@@ -172,6 +247,7 @@ def rebuild(base, games, live, details, context):
     diag = dict(clockPolicy="ESPN-first-v1", games={}, mflCheckedAt=now)
     snapshot = {k:base[k] for k in ("league","season","week","sourceWeek","complete",
         "bonusComplete","injuries","injuriesCheckedAt","completed","unitOnFieldDefinition","inputsAsOf")}
+    snapshot.update(kickoffPolicy="kickoff-v1",metadataPaused=base.get("metadataPaused",False))
     snapshot.update(teams=deepcopy(base["teams"]), provisional=True, clockDiagnostics=diag,
                     source="MFL live scores with cached forecast inputs", fetchedAt=now)
     if not clubs:
@@ -208,6 +284,8 @@ def rebuild(base, games, live, details, context):
                 p["projectionSeconds"] = (0 if unavailable_status(p.get("injuryStatus"))
                     else 600 if p["gameStatus"].startswith("Awaiting") else p["seconds"])
                 annotate_player(p, game)
+            if p.get("nflGame") and (p["gameStatus"]=="Final" or valid_espn_clock(game)):
+                p["kickoffLocked"]=True
             if row or detail:
                 if row and row.get("score") in (None, ""):
                     raise ValueError("Missing live points")
@@ -245,8 +323,16 @@ def full_refresh(active, week, context):
     for key in list(active.cache):
         if key[0] == "scoring-details":
             del active.cache[key]
+    old=workers.submit(previous_inputs,active.version)
+    feeds=workers.submit(shared_inputs,active.season,week)
     prepare_inputs(active, week)
-    return active.collect(requested_week=week, include_bonus=False, postseason_context=context)
+    active.kickoff_snapshot=old.result()
+    active.nfl_inputs=feeds.result()
+    if active.nfl_inputs and age(active.nfl_inputs["checked"])>30:
+        active.nfl_inputs={}
+    snapshot=active.collect(requested_week=week, include_bonus=False, postseason_context=context)
+    snapshot["nflInputs"]={key:active.nfl_inputs["checked"] for key in ("events","raw") if key in active.nfl_inputs}
+    return snapshot
 
 
 def refresh(version, active, context):
@@ -260,7 +346,7 @@ def refresh(version, active, context):
             raise ValueError("Full refresh took too long")
         return result
     except Exception as exc:
-        print("Checking cached inputs:", type(exc).__name__, flush=True)
+        print("Checking cached inputs:", type(exc).__name__, str(exc)[:120] if isinstance(exc,ValueError) else "", flush=True)
         try:
             return recover(version, context)
         except Exception:
@@ -284,6 +370,7 @@ def forecast(requested_week):
                 return last_success[2]
             if collector is None or collector[0] != version:
                 active = Collector(LEAGUE, season, minimum_week=week)
+                active.version=version
                 postseason_context = None
                 if week in (14, 15, 16):
                     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -313,6 +400,20 @@ def forecast(requested_week):
 
 def app(environ, start_response):
     query = parse_qs(environ.get("QUERY_STRING", ""))
+    if environ.get("REQUEST_METHOD")=="GET" and "feeds" in query:
+        token=os.environ.get("GAMEDAY_SHARED_FEEDS","")
+        if not token or LEAGUE!="ADL" or not hmac.compare_digest(
+                environ.get("HTTP_X_GAMEDAY_FEED","").encode(),token.encode()):
+            start_response("404 Not Found",[("Cache-Control","no-store")])
+            return [b""]
+        current=read_publication()
+        season,week=current["season"],current["currentWeek"]
+        if query!={"feeds":[str(season)],"week":[str(week)]}:
+            start_response("409 Conflict",[("Cache-Control","no-store")])
+            return [b""]
+        body=json.dumps(shared_inputs(season,week),separators=(",",":")).encode()
+        start_response("200 OK",[("Content-Type","application/json"),("Cache-Control","private, no-store")])
+        return [body]
     if environ.get("REQUEST_METHOD") != "GET":
         status, payload = "405 Method Not Allowed", b'{"error":"Read-only endpoint"}'
     elif environ.get("PATH_INFO") != "/api/forecast":
