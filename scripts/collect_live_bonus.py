@@ -134,18 +134,26 @@ def nfl_scoreboard(competition,aliases):
     return result
 
 
+def valid_espn_clock(game):
+    period, clock = game.get('period'), game.get('clock')
+    return (game.get('state') == 'in' and not game.get('completed')
+            and type(period) is int and 1 <= period <= 5
+            and type(clock) in (int, float) and 0 <= clock <= (600 if period == 5 else 900))
+
+
 def game_clock(seconds,game=None):
     game=game or {};seconds=max(0,min(3600,int(seconds)))
-    period=int(game.get('period',0));state=game.get('state','')
+    period=game.get('period') or 0;state=game.get('state','')
     scores=game.get('scores',[])
     known=len(scores)==2 and all(x is not None for x in scores)
     # A confirmed final may retain time on a walk-off OT clock. Final OT ties are legal.
     if game.get('completed') and state=='post' and known and (scores[0]!=scores[1] or period>4):return 0,'Final'
-    if period>4 and state=='in':
+    if valid_espn_clock(game) and period==5:
         remaining=max(0,int(float(game['clock'])))
         if remaining==0:return 0,'Awaiting final status'
         return remaining,'OT '+str(remaining//60)+':'+str(remaining%60).zfill(2)
-    if seconds in (0,3600) and state=='in' and 1<=period<=4 and isinstance(game.get('clock'),(int,float)) and 0<=game['clock']<=900:
+    # All players in a verified NFL game share one clock, even when MFL still reports mid-quarter time.
+    if valid_espn_clock(game):
         quarter_clock=int(game['clock'])
         remaining=(4-period)*900+quarter_clock
         if game.get('halftime'):return remaining,'Halftime'
@@ -169,6 +177,8 @@ def record_clock_observation(diagnostics, player, raw_seconds, game):
     chosen = (player['seconds'], player['gameStatus'])
     if player['gameStatus']=='Bye':
         source='MFL schedule'
+    elif valid_espn_clock(game):
+        source='ESPN clock'
     elif chosen != game_clock(raw or 0) and game.get('state'):
         source='NFL scoreboard'
     elif raw is not None:
@@ -401,7 +411,13 @@ class Collector:
                     kickoff=dt.datetime.fromisoformat(competition['date'].replace('Z','+00:00')).timestamp()
                     if abs(kickoff-int(matching['kickoff']))>3600:continue
                     status=competition.get('status',event.get('status',{}));kind=status.get('type',{})
-                    info=dict(period=int(status.get('period',0)),clock=float(status.get('clock',-1)),state=kind.get('state',''),completed=kind.get('completed') is True,scores=[float(t['score']) if t.get('score') not in [None,''] else None for t in competition.get('competitors',[])],halftime=kind.get('name')=='STATUS_HALFTIME',kickoff=int(matching['kickoff']))
+                    try:
+                        period = int(status.get('period',0))
+                        clock = float(status.get('clock',-1))
+                    except (ValueError, TypeError, OverflowError):
+                        continue
+                    if not math.isfinite(clock):clock=-1
+                    info=dict(period=period,clock=clock,state=kind.get('state',''),completed=kind.get('completed') is True,scores=[float(t['score']) if t.get('score') not in [None,''] else None for t in competition.get('competitors',[])],halftime=kind.get('name')=='STATUS_HALFTIME',kickoff=int(matching['kickoff']))
                     info['scoreboard']=nfl_scoreboard(competition,aliases)
                     info['scoreboardCheckedAt']=scoreboard_checked_at
                     for tid in ids:games[tid]={**games.get(tid,{}),**info}
@@ -432,7 +448,7 @@ class Collector:
         week=min(sourceweek,17)
         if not 1<=week<=17:raise ValueError('No supported live week')
         if sourceweek>17:live=self.get('liveScoring','&DETAILS=1&W=17')
-        clock_diagnostics=dict(mflCheckedAt=dt.datetime.now(dt.timezone.utc).isoformat(),games={})
+        clock_diagnostics=dict(clockPolicy='ESPN-first-v1',mflCheckedAt=dt.datetime.now(dt.timezone.utc).isoformat(),games={})
         previous=[]
         for w in range(1,week):
             feed=self.get('weeklyResults','&W='+str(w),ttl=1200)

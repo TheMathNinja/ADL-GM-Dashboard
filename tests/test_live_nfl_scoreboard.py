@@ -24,5 +24,5 @@ class NflScoreboardTests(unittest.TestCase):
  def test_player_carries_scoreboard_without_changing_points(self):
   board=nfl_scoreboard(self.game(),{'KC':'KCC'})
   p=player_projection(dict(id='1',score=8,gameSecondsRemaining=900),{'1':dict(team='KCC')},{'1':20},{'KCC':dict(state='in',period=4,clock=400,scoreboard=board)})
-  self.assertEqual(p['nflScoreboard'],board);self.assertEqual(p['score'],8);self.assertEqual(p['liveProjection'],13)
+  self.assertEqual(p['nflScoreboard'],board);self.assertEqual(p['score'],8);self.assertEqual(p['seconds'],400);self.assertAlmostEqual(p['liveProjection'],8+20*400/3600,places=6)
 if __name__=='__main__':unittest.main()
