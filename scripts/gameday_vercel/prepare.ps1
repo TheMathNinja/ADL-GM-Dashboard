@@ -13,7 +13,7 @@ foreach ($league in 'ADL', 'FAFL') {
         'scripts/fs_pregame_calibration.py', 'scripts/pooled_start_counts.py',
         'scripts/live_unit_status.py', 'scripts/mfl_stat_details.py',
         'scripts/nfl_teams.py', 'scripts/live_continuous_nig.py',
-        'scripts/live_win_probability.py', 'data/mfl_stat_labels.json',
+        'scripts/live_win_probability.py', 'data/mfl_stat_labels.json', 'data/recovery_rules.json',
         'data/live_win_probability.json', 'config/nfl_teams.json',
         'docs/bonus-games/matchups/index.json', 'docs/bonus-games/snapshots.json',
         'docs/playoff-picture/bracket-data.json'

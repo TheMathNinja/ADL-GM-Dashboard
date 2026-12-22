@@ -1,7 +1,7 @@
 """Vercel entry point for a read-only Gameday forecast preview."""
 import json
 import math
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 import sys
 from pathlib import Path
 from threading import Lock
@@ -12,6 +12,15 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from collect_live_bonus import Collector
+from datetime import datetime, timezone
+from copy import deepcopy
+from collect_live_bonus import (franchises, many, current_player_score, game_clock,
+    valid_espn_clock, starter_progress, record_clock_observation, unavailable_status)
+from live_unit_status import annotate_player, unit_summary
+from live_continuous_nig import projected_points
+from live_win_probability import load_model, add_probabilities
+from mfl_stat_details import details_from_raw, raw_stats
+
 
 seed_manifest = json.loads((ROOT / "docs/bonus-games/matchups/index.json").read_text(encoding="utf-8"))
 LEAGUE = seed_manifest["league"]
@@ -90,6 +99,176 @@ def validate(snapshot, season, week):
         raise ValueError("Missing deciding-leg probabilities")
 
 
+# One full refresh per worker. A slow metadata read must not hold the live route.
+workers = ThreadPoolExecutor(max_workers=6)
+pending = None
+
+
+def age(stamp):
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(stamp)).total_seconds()
+
+
+def cached_inputs(version):
+    season, week, generated = version
+    if last_success and last_success[0] == version and monotonic() - last_success[1] < 120:
+        base = json.loads(last_success[2])
+    else:
+        url = f"https://raw.githubusercontent.com/TheMathNinja/{LEAGUE}-GM-Dashboard/live-bonus-watch/gameday.json"
+        with urlopen(Request(url, headers={"Cache-Control":"no-cache"}), timeout=4) as response:
+            base = json.load(response)
+    validate(base, season, week)
+    origin = base.get("inputsAsOf", base["fetchedAt"])
+    if (not 0 <= age(origin) <= 1800 or origin < generated or
+            base.get("publicationGeneratedAt", generated) != generated or
+            base["liveProbabilityModel"]["parameters"] != load_model(LEAGUE)):
+        raise ValueError("Cached forecast is expired or incompatible")
+    base["inputsAsOf"] = origin
+    return base
+
+
+def scoreboard(base):
+    # Recover only the schedule from the snapshot. Never reuse an old game clock.
+    matches = [{"kickoff": row["kickoff"], "team": [{"id": x} for x in key.split("|")]}
+               for key, row in base["clockDiagnostics"]["games"].items()
+               if row.get("kickoff") and "|" in key]
+    class Scheduled(Collector):
+        def get(self, kind, *args, **kwargs):
+            if kind != "nflSchedule":
+                raise ValueError(kind)
+            return {"matchup": matches}
+    return Scheduled(LEAGUE, base["season"]).game_states(base["week"])
+
+
+def raw_details(base, lid):
+    season, week = base["season"], base["week"]
+    rules = json.loads((ROOT / "data" / "recovery_rules.json").read_text())
+    if (rules["season"], rules["league"]) != (season, LEAGUE):
+        raise ValueError("Wrong scoring rules")
+    players = {p["id"]:p["position"] for t in base["teams"] for p in t["starters"] + t["bench"]}
+    url = f"https://api.myfantasyleague.com/fflnetdynamic{season}/live_stats_idp_{week:02d}.txt"
+    with urlopen(url, timeout=5) as response:
+        text = response.read().decode("utf8", errors="replace")
+    _, stamp = raw_stats(text)
+    if not stamp or not -10 <= age(stamp) <= 60:
+        raise ValueError("Delayed raw stats")
+    labels = json.loads((ROOT / "data/mfl_stat_labels.json").read_text())
+    return details_from_raw(text, rules["rules"], players, season, lid, week, labels)
+
+
+def rebuild(base, games, live, details, context):
+    week = base["week"]
+    model = load_model(LEAGUE)
+    now = datetime.now(timezone.utc).isoformat()
+    clubs = franchises(live) if live else {}
+    if live and int(live["week"]) != week:
+        raise ValueError("Wrong live week")
+    stamps = {p["sourceUpdatedAt"] for p in details.values()}
+    if len(stamps) != 1 or not -10 <= age(next(iter(stamps))) <= 60:
+        details = {}
+    if details and next(iter(stamps)) < base["fetchedAt"]:
+        details = {}
+    if not clubs and not details:
+        raise ValueError("No fresh scoring source")
+    diag = dict(clockPolicy="ESPN-first-v1", games={}, mflCheckedAt=now)
+    snapshot = {k:base[k] for k in ("league","season","week","sourceWeek","complete",
+        "bonusComplete","injuries","injuriesCheckedAt","completed","unitOnFieldDefinition","inputsAsOf")}
+    snapshot.update(teams=deepcopy(base["teams"]), provisional=True, clockDiagnostics=diag,
+                    source="MFL live scores with cached forecast inputs", fetchedAt=now)
+    if not clubs:
+        stamp = next(iter(stamps))
+        if stamp <= base["fetchedAt"]:
+            raise ValueError("No newer raw scoring report")
+        snapshot["fetchedAt"] = stamp
+    for team in snapshot["teams"]:
+        club = clubs.get(team["id"], {})
+        rows = {p["id"]:p for p in many(club.get("players",{}).get("player"))}
+        starters = team["starters"]
+        ids = {p["id"] for p in starters}
+        if clubs and ids != {i for i,r in rows.items() if r.get("status","").lower()=="starter"}:
+            raise ValueError("Lineup changed; full refresh required")
+        for p in starters + team["bench"]:
+            pid = p["id"]
+            if p["gameStatus"] == "Bye" or (not p.get("nflGame") and pid not in ids and pid not in rows):
+                continue
+            row, detail = rows.get(pid), details.get(pid)
+            game = games.get(p["nflTeam"], {})
+            seconds = int(row["gameSecondsRemaining"]) if row else None
+            if p["gameStatus"] != "Final":
+                if not row and (p["gameStatus"] == "Pregame" or not
+                        (valid_espn_clock(game) or game.get("completed"))):
+                    raise ValueError("Unverified lineup or clock")
+                if not row and not detail and p["score"] != 0:
+                    raise ValueError("Missing scoring record")
+                p["seconds"], p["gameStatus"] = game_clock(seconds or 0, game)
+                if (not detail and row and valid_espn_clock(game) and
+                        abs(seconds - p["seconds"]) > 120 and pid in ids and
+                        p["gameStatus"] != "Final"):
+                    raise ValueError("Unconfirmed score and clock divergence")
+                p["nflScoreboard"] = game.get("scoreboard", [])
+                p["projectionSeconds"] = (0 if unavailable_status(p.get("injuryStatus"))
+                    else 600 if p["gameStatus"].startswith("Awaiting") else p["seconds"])
+                annotate_player(p, game)
+            if row or detail:
+                if row and row.get("score") in (None, ""):
+                    raise ValueError("Missing live points")
+                score, source, stamp = current_player_score(row or {}, detail)
+                if not row and not stamp:
+                    raise ValueError("Unverified raw points")
+                p.update(score=score, scoreSource=source, scoreUpdatedAt=stamp,
+                         scoringDetails=detail, mflReportedScore=float(row["score"]) if row else None)
+            p["liveProjection"] = round(projected_points(p, model), 6)
+            if pid in ids:
+                record_clock_observation(diag,p,seconds,game)
+        team.pop("postseasonWin", None)
+        team.update(score=round(sum(p["score"] for p in starters),1),
+                    projectedScore=round(sum(p["liveProjection"] for p in starters),6),
+                    mflReportedScore=float(club["score"]) if club else None,
+                    potential=None, projectedPotential=None, potentialComplete=False,
+                    liveMatchups={}, **starter_progress(starters), **unit_summary(starters))
+    return add_probabilities(snapshot, model, include_bonus=False, postseason_context=context)
+
+
+def recover(version, context):
+    base = cached_inputs(version)
+    reader = Collector(LEAGUE, base["season"])
+    reader.read_timeouts = (4,)
+    jobs = [workers.submit(scoreboard, base),
+            workers.submit(reader.get, "liveScoring", f"&DETAILS=1&W={base['week']}"),
+            workers.submit(raw_details, base, reader.lid)]
+    done, _ = wait(jobs,timeout=6)
+    games, live, details = [j.result() if j in done and not j.exception() else {} for j in jobs]
+    return rebuild(base, games, live, details, context)
+
+
+def full_refresh(active, week, context):
+    # Live stats must bypass the metadata TTL even on consecutive requests.
+    for key in list(active.cache):
+        if key[0] == "scoring-details":
+            del active.cache[key]
+    prepare_inputs(active, week)
+    return active.collect(requested_week=week, include_bonus=False, postseason_context=context)
+
+
+def refresh(version, active, context):
+    global pending
+    if pending is None or pending[1].done() or pending[0] != version:
+        pending = version, workers.submit(full_refresh, active, version[1], context)
+    job = pending[1]
+    try:
+        result = job.result(timeout=6)
+        if age(result["clockDiagnostics"]["mflCheckedAt"]) > 30:
+            raise ValueError("Full refresh took too long")
+        return result
+    except Exception as exc:
+        print("Checking cached inputs:", type(exc).__name__, flush=True)
+        try:
+            return recover(version, context)
+        except Exception:
+            if job.done() and not job.exception() and age(job.result()["clockDiagnostics"]["mflCheckedAt"]) <= 30:
+                return job.result()
+            raise
+
+
 def forecast(requested_week):
     global collector, last_success, last_failure
     with lock:
@@ -117,11 +296,10 @@ def forecast(requested_week):
                     postseason_context = bracket, standings
                 collector = version, active, postseason_context
             _, active, postseason_context = collector
-            for key in list(active.cache):
-                if key[0] in {"rosters", "projectedScores", "scoring-details"}:
-                    del active.cache[key]
-            prepare_inputs(active, week)
-            snapshot = active.collect(requested_week=week, include_bonus=False, postseason_context=postseason_context)
+            snapshot = refresh(version, active, postseason_context)
+            if last_success and last_success[0] == version and snapshot["fetchedAt"] < json.loads(last_success[2])["fetchedAt"]:
+                raise ValueError("Forecast predates last successful refresh")
+            snapshot["refreshPolicy"] = "coherent-v1"
             validate(snapshot, season, week)
             snapshot["publicationGeneratedAt"] = current["generatedAt"]
             payload = json.dumps(snapshot, allow_nan=False, separators=(",", ":")).encode()
