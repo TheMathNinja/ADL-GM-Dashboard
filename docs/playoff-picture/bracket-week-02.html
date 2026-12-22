@@ -59,7 +59,7 @@ function championship(){
   return '<div class="wild-card-overview">'+['NFC','AFC'].map(conference=>{
    const title=week<=14?'Wild Card Round':week===15?'Divisional Round':'Championship';
    const cards=games(week,'championship',conference).map(g=>card(g,{aggregate:week<=14})).join('');
-   const placement=week>=15?placementForWeek(15,conference)+(week===16?placementForWeek(16,conference):''):'';
+   const placement=week>=15?(week===16?placementForWeek(16,conference):'')+placementForWeek(15,conference):'';
    return round(conference+' '+title,week<=14?'Weeks 13–14':'Week '+week,cards+placement);
   }).join('')+'</div>';
  }
