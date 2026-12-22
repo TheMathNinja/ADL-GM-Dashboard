@@ -29,6 +29,11 @@ def request(endpoint, query='', value=None):
 def get(query):
     return request(ENDPOINT, query)
 
+if os.environ.get('CHI_ROLLOVER_ONLY') == 'true':
+    from chi_rollover import ensure_week
+    ensure_week(request)
+    raise SystemExit(0)
+
 targets=get('&targets=all')
 older=get('').get('snapshot') or {}
 already=get('&view=shared').get('snapshot') or {}

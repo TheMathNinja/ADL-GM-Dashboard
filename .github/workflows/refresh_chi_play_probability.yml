@@ -3,7 +3,14 @@ on:
   schedule:
     - cron: '0 7,19 * * *'
       timezone: America/New_York
+    - cron: '10 0 * * 2'
+      timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      rollover_only:
+        type: boolean
+        description: Only initialize a missing shared week
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -19,6 +26,7 @@ jobs:
           persist-credentials: false
       - name: Refresh the private snapshot
         env:
+          CHI_ROLLOVER_ONLY: ${{ github.event.schedule == '10 0 * * 2' || inputs.rollover_only }}
           CHI_SITE_SERVICE_TOKEN: ${{ secrets.CHI_SITE_SERVICE_TOKEN }}
         run: |
           for attempt in 1 2; do
