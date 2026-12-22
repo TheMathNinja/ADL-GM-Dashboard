@@ -30,3 +30,44 @@ class RosterCheck(unittest.TestCase):
         self.clubs.pop()
         with self.assertRaises(ValueError):
             self.check()
+
+
+class ReadRecovery(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        from scripts import check_ext_rosters as checker
+        self.fetch = checker.fetch
+        self.open = self.enterContext(patch.object(checker, 'urlopen'))
+        self.sleep = self.enterContext(patch.object(checker.time, 'sleep'))
+
+    def test_timeout_and_gateway(self):
+        from io import BytesIO
+        from urllib.error import HTTPError, URLError
+        self.open.side_effect = [URLError(TimeoutError()), HTTPError('', 503, '', {}, None),
+                                 BytesIO(b'{"league":{"id":"60206"}}')]
+        self.assertEqual(self.fetch(2026, 'league')['league']['id'], '60206')
+        self.assertIn('www46.myfantasyleague.com', self.open.call_args_list[1].args[0])
+        self.assertEqual(self.sleep.call_count, 2)
+
+    def test_exhaustion(self):
+        self.open.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            self.fetch(2026, 'rosters')
+        self.assertEqual(self.open.call_count, 4)
+        self.assertEqual(self.sleep.call_count, 3)
+
+    def test_denials_and_backoff(self):
+        from urllib.error import HTTPError
+        for code in (401, 403, 429, 503):
+            headers = {'Retry-After': '120'} if code == 503 else {}
+            self.open.side_effect = HTTPError('', code, '', headers, None)
+            with self.assertRaises(HTTPError):
+                self.fetch(2026, 'rosters')
+        self.sleep.assert_not_called()
+
+    def test_wrong_league(self):
+        from io import BytesIO
+        self.open.return_value = BytesIO(b'{"league":{"id":"22686"}}')
+        with self.assertRaises(ValueError):
+            self.fetch(2026, 'league')
+        self.sleep.assert_not_called()
