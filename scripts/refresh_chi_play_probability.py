@@ -40,12 +40,16 @@ already=get('&view=shared').get('snapshot') or {}
 now=dt.datetime.now(dt.timezone.utc)
 week=targets['week']
 by_id={str(p['id']):p for p in targets['players']}
+if not by_id or len(by_id)!=len(targets['players']) or not targets.get('sourceUpdatedAt'):
+    raise RuntimeError('Missing or duplicate official injury targets')
 reviewed={}
 def normalized(v):
     return {'Q':'QUESTIONABLE','D':'DOUBTFUL','O':'OUT'}.get(str(v).upper(),str(v).upper())
 
 previous_shared=[x for x in (already.get('players') or {}).values() if x.get('source')=='News-based estimate']
-for item in [*(older.get('players') or []),*previous_shared]:
+def same_week(snapshot):
+    return snapshot.get('season')==targets['season'] and snapshot.get('week')==week
+for item in [*(older.get('players') or [] if same_week(older) else []),*(previous_shared if same_week(already) else [])]:
     player=by_id.get(str(item['id']))
     if not player or player['state']!='estimate-unavailable':
         continue
@@ -61,8 +65,9 @@ for item in [*(older.get('players') or []),*previous_shared]:
     reviewed[str(item['id'])].update(status=player['injury'],percent=item['percent'],reviewedAt=prior,rationale=rationale,sources=item['sources'])
 source_url=f'https://www.nfl.com/injuries/league/{targets["season"]}/reg{week}'
 with urllib.request.urlopen(urllib.request.Request(source_url,headers={'User-Agent':'CHI-Tools-Runner/1.0'}),timeout=30) as response:
-    source=response.read().decode('utf-8')
-assert re.search(r'Injuries\s*-\s*WEEK\s*'+str(week)+r'\b',source,re.I)
+    from chi_injury_report import practice_source, verify_shared
+    report=practice_source(response.read().decode('utf-8'),response.geturl(),targets['season'],week)
+    source=report or ''
 def name_key(value):
     value=' '.join(reversed(value.split(',',1))) if ',' in value else value
     value=unicodedata.normalize('NFKD',value.lower())
@@ -77,7 +82,10 @@ for label,table in re.findall(r'<div class="d3-o-section-sub-title"><span>([^<]+
         if len(cells)==5:
             nfl_rows[(teams[label],name_key(cells[0]))].append(cells)
 from chi_injury_report import validate_sparse_report
-validate_sparse_report(source, teams, nfl_rows)
+if report is None:
+    print('NFL redirected to the previous week. Refreshing current official data without prior-week practice rows.')
+else:
+    validate_sparse_report(source, teams, nfl_rows)
 ratings={
     'Full Participation in Practice': (90,40),
     'Limited Participation in Practice': (75,20),
@@ -102,6 +110,11 @@ for id,p in by_id.items():
 
 batch=dict(version=1,season=targets['season'],week=week,generatedAt=now.isoformat(),players=list(reviewed.values()))
 try:
+    if not reviewed and already.get('players'):
+        # The service rejects empty replacement reviews. Only accept a current readback.
+        verify_shared(targets,already,request('play-probabilities','&week='+str(week)+'&view=shared'),already['generatedAt'])
+        print(f'Verified existing Week {week} coverage on both paths without replacing reviews.')
+        raise SystemExit(0)
     reply=request(ENDPOINT,value=batch)
 except urllib.error.HTTPError as error:
     if error.code not in (400,409,429,502,503,504):
@@ -111,11 +124,7 @@ except urllib.error.HTTPError as error:
     reply={}
 shared=get('&view=shared').get('snapshot')
 feed=request('play-probabilities','&week='+str(week)+'&view=shared')
-if not shared or shared != feed.get('shared') or shared.get('generatedAt') != batch['generatedAt']:
-    raise RuntimeError('This run could not verify its publication on both read paths')
+verify_shared(targets,shared,feed,batch['generatedAt'])
 players=shared['players']
-missing=len(set(by_id)-players.keys())
-if missing or any(row.get('percent') is not None and not row.get('updatedAt') for row in players.values()):
-    raise RuntimeError(f'Incomplete publication, missing current inventory IDs: {missing}')
 counts=collections.Counter(row['state'] for row in players.values())
 print(f'Verified Week {week} on both read paths. Coverage: {dict(counts)}')
