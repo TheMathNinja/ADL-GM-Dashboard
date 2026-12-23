@@ -106,6 +106,7 @@ jobs:
 
       - name: Verify EXT publication regression cases
         run: |
+          Rscript tests/test_cap_pending_salary.R
           Rscript tests/test_cap_mfl_retry.R
           Rscript tests/test_cap_manager.R
           Rscript tests/test_cap_manager_session.R

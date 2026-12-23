@@ -305,3 +305,35 @@ cap_free_agent_pool <- function(availability,metadata,roster) {
 
 cap_fetch_free_agents <- function(season,roster) cap_free_agent_pool(cap_mfl("freeAgents",season),cap_mfl("players",season),roster)
 
+
+# A pending MFL salary can delay cap calculations without blocking other modules.
+# Preserve the complete previous file and its original refresh time.
+cap_prepare_snapshot <- function(fetch, season, path="data/cap_manager.json") {
+  value <- tryCatch(fetch(), cap_roster_salary_pending=identity)
+  if (inherits(value, "cap_roster_salary_pending")) {
+    saved <- cap_load_cache(path, season)
+    roster <- saved$roster
+    teams <- saved$teams$franchise
+    stamp <- saved$refreshed_at
+    if (!is.data.frame(roster) || !nrow(roster) ||
+        !all(c("conference","player_id","franchise","prev_salary") %in% names(roster)) ||
+        anyNA(roster[c("conference","player_id","franchise")]) ||
+        anyDuplicated(roster[c("conference","player_id")]) ||
+        !is.numeric(roster$prev_salary) || any(!is.finite(roster$prev_salary) | roster$prev_salary <= 0) ||
+        length(teams)!=32L || anyNA(teams) || anyDuplicated(teams) ||
+        !setequal(teams, roster$franchise) ||
+        !isTRUE(saved$next_season$year == season + 1L) ||
+        !is.character(stamp) || length(stamp)!=1L ||
+        !isTRUE(as.POSIXct(stamp, format="%Y-%m-%d %H:%M:%S", tz="UTC") <= Sys.time())) stop(value)
+    message(conditionMessage(value), ". Retained Salary Cap Manager snapshot from ",stamp," UTC.")
+    summary <- Sys.getenv("GITHUB_STEP_SUMMARY")
+    if (nzchar(summary)) cat("Salary Cap Manager retained the snapshot from ",stamp,
+      " UTC pending MFL salary correction. No salary was inferred or changed.\n",
+      file=summary, append=TRUE, sep="")
+    return(FALSE)
+  }
+  if (is.null(value$next_season)) stop("Next-season cap refresh failed: ",value$next_season_error)
+  jsonlite::write_json(value,path,auto_unbox=TRUE,digits=NA,pretty=FALSE,na="null")
+  message("Saved Salary Cap Manager snapshot: ",value$refreshed_at," UTC")
+  TRUE
+}
