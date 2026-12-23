@@ -21,7 +21,8 @@ class Renewal(unittest.TestCase):
                         ADL_LEAGUE_OFFICE_VERIFY_TEST_LEAGUE='false'), \
                 patch.object(sessions.urllib.request, 'build_opener', side_effect=[login, office]), \
                 patch.object(sessions.urllib.request, 'urlopen', side_effect=[
-                    io.BytesIO(b'{"ok":true}'), io.BytesIO(b'{"ok":true}')]) as upload:
+                    io.BytesIO(b'{"ok":true,"league":"ADL","trades":0,"roster":0}'),
+                    io.BytesIO(b'{"ok":true,"league":"FAFL","trades":0,"roster":0}')]) as upload:
             sessions.run()
         requests = [call.args[0] for call in upload.call_args_list]
         self.assertEqual({json.loads(req.data)['league'] for req in requests}, {'ADL', 'FAFL'})
@@ -29,3 +30,49 @@ class Renewal(unittest.TestCase):
             self.assertEqual(req.get_header('User-agent'), 'CHI-Team-Tools/2.0')
             self.assertFalse(req.has_header('Cookie'))
             self.assertNotIn(b'secret', req.data)
+
+    @patch.object(sessions.time,'sleep')
+    def test_outage_in_either_league(self,sleep):
+        for first in ('ADL','FAFL'):
+            events=[]
+            def refresh(league,lid,recovery):
+                events.append((league,recovery))
+                if league==first and not recovery:
+                    raise sessions.TemporaryExportFailure()
+            self.assertEqual(sessions.refresh_leagues(refresh),[])
+            self.assertEqual(events,[('ADL',False),('FAFL',False),(first,True)])
+        self.assertEqual(sleep.call_count,2)
+        sleep.assert_called_with(45)
+
+    @patch.object(sessions.time,'sleep')
+    def test_persistent_failure_is_visible(self,sleep):
+        refresh=Mock(side_effect=sessions.TemporaryExportFailure)
+        self.assertEqual(sessions.refresh_leagues(refresh),['ADL','FAFL'])
+        self.assertEqual(refresh.call_count,4)
+        sleep.assert_called_once_with(45)
+
+    @patch.object(sessions.time,'sleep')
+    def test_transient_get_only(self,sleep):
+        u=sessions.urllib
+        req=u.request.Request('https://example.org')
+        op=Mock(side_effect=u.error.URLError(TimeoutError()))
+        with self.assertRaises(sessions.TemporaryExportFailure):
+            sessions.read_with_retry(op,req,30)
+        self.assertEqual(op.call_count,3)
+        with self.assertRaises(sessions.TemporaryExportFailure):
+            sessions.read_with_retry(op,req,30,recovery=True)
+        self.assertEqual(op.call_count,4)
+        for error in [u.error.HTTPError(req.full_url,403,'denied',{},None),
+                      u.error.HTTPError(req.full_url,503,'busy',{'Retry-After':'300'},None),
+                      u.error.URLError(sessions.ssl.SSLCertVerificationError())]:
+            op=Mock(side_effect=error)
+            with self.assertRaises(RuntimeError) as caught:
+                sessions.read_with_retry(op,req,30)
+            self.assertNotIsInstance(caught.exception,sessions.TemporaryExportFailure)
+            op.assert_called_once()
+        post=u.request.Request(req.full_url,data=b'test')
+        op=Mock(side_effect=TimeoutError())
+        with self.assertRaises(RuntimeError) as caught:
+            sessions.read_with_retry(op,post,30)
+        self.assertNotIsInstance(caught.exception,sessions.TemporaryExportFailure)
+        op.assert_called_once()

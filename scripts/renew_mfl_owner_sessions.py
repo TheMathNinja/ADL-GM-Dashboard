@@ -4,9 +4,11 @@ No local snapshots, workflow artifacts, credentials or raw responses are logged.
 """
 import datetime
 import http.cookiejar
+import http.client
 import json
 import os
 import sys
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -74,19 +76,52 @@ def publish_office_session(cookie, issued_at, get_export):
         except (ValueError, RuntimeError, KeyError, TypeError):
             print('::warning::ADL daily MFL contact check incomplete. It will retry at the next renewal.')
 
-def read_with_retry(open_fn,request,timeout,stage='HTTP request'):
-    for attempt in range(len(RETRY_DELAYS)+1):
+class TemporaryExportFailure(RuntimeError):
+    """Exhausted read-only MFL export. Never applies to a publication."""
+
+
+def read_with_retry(open_fn,request,timeout,stage='HTTP request',*,recovery=False):
+    read = request.get_method() == 'GET'
+    delays = RETRY_DELAYS if read and not recovery else ()
+    for attempt in range(len(delays)+1):
         try:
-            with open_fn(request,timeout=timeout) as response:return response.read()
+            with open_fn(request,timeout=timeout) as response:
+                return response.read()
         except urllib.error.HTTPError as exc:
-            if exc.code not in [408,429] and not 500<=exc.code<600:
+            exc.close()
+            if (exc.code not in (408,500,502,503,504,520,521,522,524)
+                    or (exc.headers or {}).get('Retry-After') is not None):
                 raise RuntimeError(stage+' returned HTTP '+str(exc.code)) from None
-            error=exc
-        except (TimeoutError,urllib.error.URLError,OSError) as exc:error=exc
-        if attempt==len(RETRY_DELAYS):
-            reason='HTTP '+str(error.code) if isinstance(error,urllib.error.HTTPError) else type(error).__name__
-            raise RuntimeError(stage+' failed after '+str(attempt+1)+' attempts ('+reason+')') from None
-        time.sleep(RETRY_DELAYS[attempt])
+            reason='HTTP '+str(exc.code)
+        except (OSError,http.client.IncompleteRead) as exc:
+            cause=getattr(exc,'reason',exc)
+            if isinstance(cause,ssl.SSLCertVerificationError):
+                raise RuntimeError(stage+' certificate verification failed') from None
+            reason=type(cause).__name__
+        if attempt==len(delays):
+            failure=TemporaryExportFailure if read else RuntimeError
+            raise failure(f'{stage} failed after {attempt+1} attempts ({reason})') from None
+        time.sleep(delays[attempt])
+
+
+def refresh_leagues(refresh):
+    deferred=[]
+    for league,lid in [('ADL','60206'),('FAFL','22686')]:
+        try:
+            refresh(league,lid,False)
+        except TemporaryExportFailure:
+            print(league+': transient MFL export failure. Deferring read-only recovery.')
+            deferred.append((league,lid))
+    if deferred:
+        time.sleep(45)
+    failed=[]
+    for league,lid in deferred:
+        try:
+            refresh(league,lid,True)
+        except TemporaryExportFailure:
+            failed.append(league)
+    return failed
+
 
 def many(x):
     return [] if not x else x if isinstance(x,list) else [x]
@@ -137,7 +172,7 @@ def run():
     cookie_header='MFL_USER_ID='+urllib.parse.quote(urllib.parse.unquote(cookie),safe='')
     issued_at=int(time.time()*1000)
     verified_cookies={}
-    def get(kind,league):
+    def get(kind,league,recovery=False):
         params={'TYPE':kind,'L':league,'JSON':'1'}
         if kind=='pendingTrades':params['FRANCHISE_ID']='0005'
         variants=[cookie_header,'MFL_USER_ID='+urllib.parse.unquote(cookie)]
@@ -148,7 +183,7 @@ def run():
             for header in dict.fromkeys(variants):
                 if '\r' in header or '\n' in header:raise RuntimeError('Invalid MFL session header')
                 request=urllib.request.Request(url,headers={'Cookie':header})
-                result=json.loads(read_with_retry(opener.open,request,30,'MFL '+kind+' '+league))
+                result=json.loads(read_with_retry(opener.open,request,30,'MFL '+kind+' '+league,recovery=recovery))
                 if not result.get('error'):break
             if not result.get('error'):break
         if result.get('error'):
@@ -161,8 +196,9 @@ def run():
             if 'pendingTrades' not in result:raise RuntimeError('Unexpected MFL pending-trade response')
             verified_cookies[league]=header.removeprefix('MFL_USER_ID=')
         return result
-    for league,lid in [('ADL','60206'),('FAFL','22686')]:
-        pending=get('pendingTrades',lid);raw=get('rosters',lid)
+    def refresh(league,lid,recovery):
+        pending=get('pendingTrades',lid,recovery)
+        raw=get('rosters',lid,recovery)
         node=pending['pendingTrades'] or {}
         trades=normalize_trades(node)
         roster=[]
@@ -176,13 +212,19 @@ def run():
         # A separate opener prevents MFL cookies from accompanying the Site upload.
         req=urllib.request.Request(SITE+'/api/trade-sync',data=json.dumps(snapshot,allow_nan=False).encode(),headers={'Content-Type':'application/json','User-Agent': 'CHI-Team-Tools/2.0', 'OAI-Sites-Authorization':'Bearer '+token},method='POST')
         result=json.loads(read_with_retry(urllib.request.urlopen,req,45,league+' private trade publication'))
-        if not result.get('ok'):raise RuntimeError('Private Site rejected snapshot')
+        if (result.get('ok') is not True or result.get('skipped') or result.get('league')!=league
+                or result.get('trades')!=len(trades) or result.get('roster')!=len(roster)):
+            raise RuntimeError(league+' private snapshot acknowledgement mismatch')
         print(league+': private CHI trade snapshot updated.')
 
+    failed=refresh_leagues(refresh)
     if os.environ.get('ADL_LEAGUE_OFFICE_VERIFY_TEST_LEAGUE') == 'true':
         get('pendingTrades','18070')
         print('ADL test league 18070: authenticated MFL access verified.')
-    publish_office_session(verified_cookies['60206'],issued_at,get)
+    if 'ADL' not in failed:
+        publish_office_session(verified_cookies['60206'],issued_at,get)
+    if failed:
+        raise RuntimeError('MFL export still unavailable after delayed recovery for '+', '.join(failed))
 
 if __name__=='__main__':
     try:run()
