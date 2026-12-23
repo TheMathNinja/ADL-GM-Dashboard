@@ -6,7 +6,7 @@ import socket
 import time
 from http.client import IncompleteRead
 from urllib.error import HTTPError, URLError
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -46,14 +46,34 @@ def changed(rows, league, rosters):
         raise ValueError("Incomplete MFL franchise list")
     statuses = {"ROSTER": "Active", "ACTIVE_ROSTER": "Active", "TAXI_SQUAD": "Taxi"}
     live = {}
+    pending = 0
     for club in clubs:
         if not club["player"]:
             raise ValueError("Empty MFL roster")
+        included = 0
         for p in club["player"]:
+            # Match normalize_rosters in R/roster_source.R. The EXT cache excludes
+            # pending terms. A later complete row becomes a detectable addition.
+            salary, years = p.get("salary"), p.get("contractYear")
+            try:
+                amount = None if salary is None or not str(salary).strip() else Decimal(str(salary))
+                term = None if years is None or not str(years).strip() else int(str(years))
+            except (InvalidOperation, ValueError):
+                raise ValueError("Malformed MFL contract terms") from None
+            if amount is not None and not amount.is_finite():
+                raise ValueError("Non-finite MFL salary")
+            if amount is None or term is None:
+                pending += 1
+                continue
+            included += 1
             status = p["status"]
             live[teams[club["id"]], p["id"]] = (
-                Decimal(p["salary"]), int(p["contractYear"]), p.get("contractInfo", "").strip(),
+                amount, term, p.get("contractInfo", "").strip(),
                 statuses.get(status, status))
+        if not included:
+            raise ValueError("No complete MFL contracts for a franchise")
+    if pending:
+        print(f"EXT excludes {pending} pending MFL contracts. Next comparison will recheck them.")
     saved = {(r["franchise_name"], r["player_id"]): (
         Decimal(r["prev_salary"]), int(r["prev_years"]), r["contract"].strip(), r["roster_status"])
         for r in rows}

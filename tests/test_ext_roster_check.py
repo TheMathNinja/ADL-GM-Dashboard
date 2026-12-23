@@ -71,3 +71,35 @@ class ReadRecovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.fetch(2026, 'league')
         self.sleep.assert_not_called()
+
+
+class PendingTerms(unittest.TestCase):
+    def setUp(self):
+        self.case = RosterCheck()
+        self.case.setUp()
+        self.player = dict(id="14247", salary="", contractYear="1", status="ROSTER")
+        self.case.clubs[0]["player"].append(self.player)
+
+    def test_pending_then_corrected(self):
+        for salary, years in [("", "1"), ("  ", "1"), (None, "1"), ("2.10", ""), ("2.10", None)]:
+            self.player.update(salary=salary, contractYear=years)
+            self.assertFalse(self.case.check())
+        self.player.update(salary="2.10", contractYear="1")
+        self.assertTrue(self.case.check())
+
+    def test_other_copy_still_compared(self):
+        self.case.clubs[17]["player"][0]["id"] = "14247"
+        self.case.rows[17]["player_id"] = "14247"
+        self.assertFalse(self.case.check())
+        self.case.clubs[17]["player"][0]["salary"] = "5.47"
+        self.assertTrue(self.case.check())
+
+    def test_invalid_and_incomplete_feeds_fail(self):
+        for bad in ("NaN", "Infinity", "unknown"):
+            self.player["salary"] = bad
+            with self.assertRaises(ValueError):
+                self.case.check()
+        self.player["salary"] = ""
+        self.case.clubs[0]["player"] = [self.player]
+        with self.assertRaises(ValueError):
+            self.case.check()
