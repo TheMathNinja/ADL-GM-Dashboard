@@ -1,4 +1,8 @@
 """Authoritative MFL lineup submission times, independent of score refresh times."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import datetime as dt
 from html import unescape
 from pathlib import Path
@@ -39,7 +43,7 @@ def get_submissions(collector,week):
     url=f'https://{HOSTS[collector.league]}/{collector.season}/options?L={IDS[collector.league]}&O=06&W={week}'
     try:
         req=urllib.request.Request(url,headers={'User-Agent':'GM-Dashboard-Lineup-Submission-Times/1.0'})
-        with urllib.request.urlopen(req,timeout=25) as response:html=response.read().decode('utf8')
+        with guarded_open(urllib.request.urlopen, req,timeout=25) as response:html=response.read().decode('utf8')
         rows=parse_submissions(html,collector.season,week)
         if not rows:raise ValueError('No lineup submission timestamps in MFL report')
         collector.cache[key]=(now,rows)

@@ -1,4 +1,8 @@
 """Cached Gameday context from the same league's MFL reports."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import json
 import re
 from fractions import Fraction
@@ -68,7 +72,7 @@ def publish(out, manifest):
     server, lid = {'ADL': ('www46', '60206'), 'FAFL': ('www43', '22686')}[league]
 
     def read(path):
-        with urlopen(f'https://{server}.myfantasyleague.com/{season}/{path}', timeout=15) as response:
+        with guarded_open(urlopen, f'https://{server}.myfantasyleague.com/{season}/{path}', timeout=15) as response:
             return response.read().decode('utf8', errors='replace')
 
     # A report outage must not interrupt publication of scores or discard a good cache.

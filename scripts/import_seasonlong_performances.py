@@ -3,6 +3,10 @@
 Completed seasons are frozen with --history --overlay PATH. Ordinary authorized
 refreshes add the current season only after its final week is official.
 """
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import argparse,copy,csv,hashlib,json
 from collections import Counter,defaultdict
 from pathlib import Path
@@ -123,7 +127,7 @@ def build(league,cache,history=False,overlay=None):
         report_path=cache/f'{league}-{year}-player-report.html'
         if not report_path.exists():
             import urllib.request
-            report_path.write_bytes(urllib.request.urlopen(f'https://api.myfantasyleague.com/{year}/top?L={lid}&SEARCHTYPE=ADVANCED&COUNT=9999&START_WEEK=1&END_WEEK={end}',timeout=90).read())
+            report_path.write_bytes(guarded_open(urllib.request.urlopen, f'https://api.myfantasyleague.com/{year}/top?L={lid}&SEARCHTYPE=ADVANCED&COUNT=9999&START_WEEK=1&END_WEEK={end}',timeout=90).read())
         report=SeasonPlayerReport(end);report.feed(report_path.read_bytes().decode('utf8','replace'));assert len(report.players)>500,(league,year,'Incomplete MFL player report')
         frames={m:{} for m in modes};games={};native_results={};scheduled_matchups={};eligible={};ap={m:{} for m in modes}
         for w in arr(weekly['weeklyResults']):

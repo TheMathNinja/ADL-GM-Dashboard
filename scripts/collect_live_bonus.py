@@ -1,3 +1,7 @@
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 from football_season import current_season
 import math
 from player_availability import status_code, unavailable_status, remaining_exposure, weekly_metadata, historical_metadata
@@ -360,7 +364,7 @@ class Collector:
         if self.request_spacing:time.sleep(self.request_spacing)
         for attempt,timeout in enumerate(self.read_timeouts):
             try:
-                with urllib.request.urlopen(req,timeout=timeout) as response:data=json.load(response)
+                with guarded_open(urllib.request.urlopen, req,timeout=timeout) as response:data=json.load(response)
                 break
             except (OSError,IncompleteRead,json.JSONDecodeError) as error:
                 if not transient_public_read(error):raise

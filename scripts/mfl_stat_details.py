@@ -1,4 +1,8 @@
 """Read MFL's public detailed scoring table as inert data, never embed its HTML."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 from html.parser import HTMLParser
 import datetime as dt,re,urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -65,7 +69,7 @@ def fetch_raw_details(season,league_id,week,players,rules,labels):
     # This is the exact IDP-inclusive feed requested by MFL's live-scoring JS.
     url=f'https://api.myfantasyleague.com/fflnetdynamic{season}/live_stats_idp_{week:02d}.txt'
     req=urllib.request.Request(url,headers={'User-Agent':'GM-Dashboard-Live-Scoring-Details/1.0'})
-    with urllib.request.urlopen(req,timeout=20) as r:text=r.read().decode('utf8',errors='replace')
+    with guarded_open(urllib.request.urlopen, req,timeout=20) as r:text=r.read().decode('utf8',errors='replace')
     if not text.strip():raise ValueError('Empty MFL live stat feed')
     return details_from_raw(text,rules,players,season,league_id,week,labels)
 
@@ -130,7 +134,7 @@ def fetch_details(season,league_id,week,players):
     def one(batch):
         url=f'https://api.myfantasyleague.com/{season}/detailed?L={league_id}&W={week}&P='+','.join(batch)+f'&YEAR={season}'
         req=urllib.request.Request(url,headers={'User-Agent':'GM-Dashboard-Live-Scoring-Details/1.0'})
-        with urllib.request.urlopen(req,timeout=20) as r:html=r.read().decode('utf8',errors='replace')
+        with guarded_open(urllib.request.urlopen, req,timeout=20) as r:html=r.read().decode('utf8',errors='replace')
         return parse_details(html,season,league_id,week,batch)
     result={}
     with ThreadPoolExecutor(max_workers=3) as pool:

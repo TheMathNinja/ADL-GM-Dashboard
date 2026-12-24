@@ -1,4 +1,8 @@
 """Point-by-point MFL event scoring, using CHI Team Tools' scoring algorithm."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import concurrent.futures,hashlib,json,math,re,urllib.request
 from decimal import Decimal,ROUND_FLOOR,ROUND_DOWN
 from pathlib import Path
@@ -79,7 +83,7 @@ def add_scoring_details(payload,cache,league,root):
         name,url=item;path=cache/name
         if path.exists():body=path.read_bytes()
         else:
-            with urllib.request.urlopen(url,timeout=35) as response:body=response.read()
+            with guarded_open(urllib.request.urlopen, url,timeout=35) as response:body=response.read()
             path.write_bytes(body)
         if name.endswith('.json'):
             value=json.loads(body)['rules']

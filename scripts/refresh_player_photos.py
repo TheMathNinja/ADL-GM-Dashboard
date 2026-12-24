@@ -2,6 +2,10 @@
 Reads all 32 official NFL rosters, then checks official profiles for remaining
 current players. Public source data only; never reads league rosters or EXT.
 """
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import csv,io,argparse,concurrent.futures,datetime,html,json,pathlib,re,time,unicodedata,urllib.request
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 TEAMS={'ARI':'arizona-cardinals','ATL':'atlanta-falcons','BAL':'baltimore-ravens','BUF':'buffalo-bills','CAR':'carolina-panthers','CHI':'chicago-bears','CIN':'cincinnati-bengals','CLE':'cleveland-browns','DAL':'dallas-cowboys','DEN':'denver-broncos','DET':'detroit-lions','GBP':'green-bay-packers','HOU':'houston-texans','IND':'indianapolis-colts','JAC':'jacksonville-jaguars','KCC':'kansas-city-chiefs','LAC':'los-angeles-chargers','LAR':'los-angeles-rams','LVR':'las-vegas-raiders','MIA':'miami-dolphins','MIN':'minnesota-vikings','NEP':'new-england-patriots','NOS':'new-orleans-saints','NYG':'new-york-giants','NYJ':'new-york-jets','PHI':'philadelphia-eagles','PIT':'pittsburgh-steelers','SEA':'seattle-seahawks','SFO':'san-francisco-49ers','TBB':'tampa-bay-buccaneers','TEN':'tennessee-titans','WAS':'washington-commanders'}
@@ -16,7 +20,7 @@ def key(n):
 
 def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; CHI player photo directory)'})
- with urllib.request.urlopen(req,timeout=25)as r:return r.read().decode('utf-8')
+ with guarded_open(urllib.request.urlopen, req,timeout=25)as r:return r.read().decode('utf-8')
 
 def asset(url):
  url=html.unescape(url)

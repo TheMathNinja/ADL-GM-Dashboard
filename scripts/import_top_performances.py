@@ -4,6 +4,10 @@
 2026 reconstructed player-score CSV. The default refresh merges the frozen
 historical top ranks with the current season's completed MFL weeks.
 """
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import argparse
 import csv
 import hashlib
@@ -100,7 +104,7 @@ def fetch_json(path,url):
     for attempt in range(4):
         try:
             time.sleep(2)
-            with urllib.request.urlopen(url,timeout=90) as r:raw=r.read()
+            with guarded_open(urllib.request.urlopen, url,timeout=90) as r:raw=r.read()
             value=json.loads(raw)
             assert 'error' not in value,(url,value)
             path.write_bytes(raw)
@@ -126,7 +130,7 @@ def current_stat_lines(season,through,players,cache):
         for name,url in files:
             path=cache/name
             if not path.exists():
-                with urllib.request.urlopen(url,timeout=90) as response:path.write_bytes(response.read())
+                with guarded_open(urllib.request.urlopen, url,timeout=90) as response:path.write_bytes(response.read())
         ids={}
         for row in csv.DictReader((cache/'nfl-mfl-player-ids.csv').open(encoding='utf8')):
             if row['gsis_id'] and row['mfl_id'] in players:ids[row['gsis_id']]=row['mfl_id']
@@ -228,7 +232,7 @@ def build(league,cache,history=False,overlay=None,stats_path=None):
         report_url=f'https://api.myfantasyleague.com/{year}/top?L={lid}&SEARCHTYPE=ADVANCED&COUNT=9999&START_WEEK=1&END_WEEK={end}'
         if not report_path.exists():
             time.sleep(2)
-            with urllib.request.urlopen(report_url,timeout=90) as response:report_path.write_bytes(response.read())
+            with guarded_open(urllib.request.urlopen, report_url,timeout=90) as response:report_path.write_bytes(response.read())
         report=PlayerReport(end);report.feed(report_path.read_bytes().decode('utf8','replace'))
         assert len(report.players)>500
         source_report=dict(url=report_url,sha256=hashlib.sha256(report_path.read_bytes()).hexdigest())

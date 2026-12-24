@@ -1,4 +1,8 @@
 """Shared Eastern season boundary for league jobs and offline runs."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 import json
@@ -50,7 +54,7 @@ def correction_dates(year):
     if year == 2026:
         return {w: datetime(2026, 9, 17).date()+timedelta(weeks=w-1) for w in range(1,18)}
     url = f'https://api.myfantasyleague.com/{year}/export?TYPE=nflSchedule&W=ALL&JSON=1'
-    with urlopen(url, timeout=20) as response:
+    with guarded_open(urlopen, url, timeout=20) as response:
         return schedule_dates(json.load(response), year)
 
 

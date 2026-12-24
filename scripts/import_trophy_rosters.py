@@ -4,6 +4,10 @@ python scripts/import_trophy_rosters.py --league ADL --cache /path/to/cache
 GP counts numeric weekly scores in MFL's player report, including zero scores.
 Starter statistics count each played week once if any league team started him.
 """
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import argparse
 import hashlib
 import json
@@ -118,7 +122,7 @@ def build(league, cache=None):
         if report_path and report_path.exists():
             raw = report_path.read_bytes()
         else:
-            with urllib.request.urlopen(url, timeout=90) as response:
+            with guarded_open(urllib.request.urlopen, url, timeout=90) as response:
                 raw = response.read()
             if report_path:
                 report_path.parent.mkdir(parents=True, exist_ok=True)

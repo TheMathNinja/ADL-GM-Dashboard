@@ -1,4 +1,8 @@
 """Poll MFL cheaply; dispatch one successful preliminary refresh per league/week."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import argparse, csv, http.client, json, math, os, ssl, time, urllib.request, urllib.parse, urllib.error
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -78,7 +82,7 @@ def request(url, payload=None, token=None):
                            and query.get('TYPE') == ['playerScores'] and league_host is not None)
     for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=20 if payload is None else 45) as response:
+            with guarded_open(urllib.request.urlopen, urllib.request.Request(url, data=data, headers=headers), timeout=20 if payload is None else 45) as response:
                 body = response.read()
                 return json.loads(body) if body else None
         except (OSError, urllib.error.URLError, http.client.HTTPException) as error:

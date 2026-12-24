@@ -4,6 +4,10 @@ Run from a dashboard: python scripts/import_trophy_results.py --league ADL
 Use --cache DIR to retain the exact MFL responses for a reproducible audit.
 Published payout records identify award recipients; MFL supplies their metrics.
 """
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import argparse
 import hashlib
 import json
@@ -67,7 +71,7 @@ def export(year, kind, params, cache=None):
         for attempt in range(3):
             try:
                 request = urllib.request.Request(url, headers={'User-Agent': 'GM-Dashboard-Trophy-Results/2.0'})
-                with urllib.request.urlopen(request, timeout=90) as response:
+                with guarded_open(urllib.request.urlopen, request, timeout=90) as response:
                     body = response.read()
                 break
             except (OSError, TimeoutError):

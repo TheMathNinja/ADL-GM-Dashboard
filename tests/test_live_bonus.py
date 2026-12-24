@@ -156,6 +156,18 @@ class LiveBonusTests(unittest.TestCase):
   self.assertEqual(len(franchises({'matchup':[{'franchise':rows}]})),32)
 
 class LiveFailoverTests(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        from mfl_budget import Budget
+        now = [0.]
+        def advance(seconds):
+            now[0] += seconds
+        budget = Budget(clock=lambda: now[0], sleep=advance)
+        self.addCleanup(budget.db.close)
+        guard = patch('collect_live_bonus.guarded_open', budget.open)
+        guard.start()
+        self.addCleanup(guard.stop)
+
     def test_fresh_scores_from_league_server(self):
         import io
         from unittest.mock import patch

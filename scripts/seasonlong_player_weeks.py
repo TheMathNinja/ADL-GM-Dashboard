@@ -1,4 +1,8 @@
 """Complete individual season timelines using MFL player reports and weekly injury exports."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import hashlib,json,re,urllib.request
 from pathlib import Path
 from import_trophy_rosters import PlayerReport
@@ -20,7 +24,7 @@ class StatusArchive:
             path=self.cache/f'NFL-{year}-injuries-{week}.json'
             url=f'https://api.myfantasyleague.com/{year}/export?TYPE=injuries&W={week}&JSON=1'
             try:
-                if not path.exists():path.write_bytes(urllib.request.urlopen(url,timeout=45).read())
+                if not path.exists():path.write_bytes(guarded_open(urllib.request.urlopen, url,timeout=45).read())
                 raw=path.read_bytes();data=json.loads(raw);injuries=data.get('injuries',{})
                 entries=injuries.get('injury',[]);entries=[entries] if isinstance(entries,dict) else entries
                 self.loaded[key]={r['id']:r for r in entries if isinstance(r,dict) and 'id' in r}

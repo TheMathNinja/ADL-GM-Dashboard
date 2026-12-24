@@ -1,4 +1,8 @@
 """Write and verify one finalized postseason slate using MFL's schedule editor."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 from football_season import current_season
 import collections
 import http.cookiejar
@@ -39,7 +43,7 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
         # Retain MFL's companion cookies across login and commissioner mode.
         jar = http.cookiejar.CookieJar()
         client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-        with client.open(f'https://api.myfantasyleague.com/{season}/login', body, timeout=30) as response:
+        with guarded_open(client.open, f'https://api.myfantasyleague.com/{season}/login', body, timeout=30) as response:
             token = ET.fromstring(response.read()).get('MFL_USER_ID')
         if not token:
             raise RuntimeError('MFL commissioner login failed')
@@ -59,7 +63,7 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
         request = urllib.request.Request(base + path, data=data, headers={
             'Cache-Control': 'no-cache',
         })
-        with opener.open(request, timeout=30) as response:
+        with guarded_open(opener.open, request, timeout=30) as response:
             return response.read().decode(errors='replace')
 
     get(f'logout?L={league_id}&BECOME=0000')
@@ -136,7 +140,7 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
     if completed:
         results_match(check_results=False)
     else:
-        with urllib.request.urlopen(
+        with guarded_open(urllib.request.urlopen,
             f'https://api.myfantasyleague.com/{season}/export?TYPE=nflSchedule&W={week}&JSON=1',
             timeout=30,
         ) as response:
@@ -213,7 +217,7 @@ if __name__ == '__main__':
         raise ValueError('Wrong bracket season')
     if bracket['league'] != args.league:
         raise ValueError('Wrong bracket league')
-    with urllib.request.urlopen(
+    with guarded_open(urllib.request.urlopen,
         f'https://{host}.myfantasyleague.com/{season}/export?TYPE=league&L={league_id}&JSON=1',
         timeout=30,
     ) as response:

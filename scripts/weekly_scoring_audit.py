@@ -1,4 +1,8 @@
 """Advisory only. Compare a verified player-score snapshot with MFL event data."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import json
 import math
 from pathlib import Path
@@ -56,7 +60,7 @@ def collect(root, league, season, week, evidence):
     else:
         import urllib.request
         url = f'https://api.myfantasyleague.com/fflnetdynamic{season}/live_stats_idp_{int(week):02}.txt'
-        with urllib.request.urlopen(url, timeout=6) as response:
+        with guarded_open(urllib.request.urlopen, url, timeout=6) as response:
             events = response.read(4000000).decode()
     report = audit(evidence['scores'], players, events, rules, labels)
     report['digest'] = evidence['digest']

@@ -1,4 +1,8 @@
 """Archive the email's combined playoff swing, plus confirmed published GoTW."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import csv,json,re,urllib.request,math
 from html.parser import HTMLParser
 from pathlib import Path
@@ -55,7 +59,7 @@ def build(root,league,season):
     host,lid={'ADL':('www46','60206'),'FAFL':('www43','22686')}[league]
     try:
         req=urllib.request.Request(f'https://{host}.myfantasyleague.com/{season}/home/{lid}',headers={'User-Agent':'GM-Dashboard-Weekly-Matchups'})
-        with urllib.request.urlopen(req,timeout=15) as response:page=response.read().decode('utf8',errors='replace')
+        with guarded_open(urllib.request.urlopen, req,timeout=15) as response:page=response.read().decode('utf8',errors='replace')
         banner=GameOfTheWeekBanner(league)
         banner.feed(page)
         if banner.selection:

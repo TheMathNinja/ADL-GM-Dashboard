@@ -24,7 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          sparse-checkout: scripts/renew_mfl_owner_sessions.py
+          sparse-checkout: |
+            scripts/renew_mfl_owner_sessions.py
+            scripts/mfl_budget.py
           sparse-checkout-cone-mode: false
       - name: Renew owner sessions and read-only trade snapshots for both leagues
         env:

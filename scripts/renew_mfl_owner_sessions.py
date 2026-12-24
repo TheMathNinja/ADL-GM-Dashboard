@@ -2,6 +2,10 @@
 
 No local snapshots, workflow artifacts, credentials or raw responses are logged.
 """
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import datetime
 import http.cookiejar
 import http.client
@@ -85,7 +89,7 @@ def read_with_retry(open_fn,request,timeout,stage='HTTP request',*,recovery=Fals
     delays = RETRY_DELAYS if read and not recovery else ()
     for attempt in range(len(delays)+1):
         try:
-            with open_fn(request,timeout=timeout) as response:
+            with guarded_open(open_fn, request,timeout=timeout) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
             exc.close()

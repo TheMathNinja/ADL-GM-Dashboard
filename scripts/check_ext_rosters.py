@@ -1,4 +1,8 @@
 """Compare the published roster with MFL before starting a costly rebuild."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import csv
 import json
 import os
@@ -17,7 +21,7 @@ def fetch(season, endpoint):
     for attempt, host in enumerate(hosts):
         url = f"https://{host}.myfantasyleague.com/{season}/export?TYPE={endpoint}&L=60206&JSON=1"
         try:
-            with urlopen(url, timeout=15) as response:
+            with guarded_open(urlopen, url, timeout=15) as response:
                 result = json.load(response)
             if endpoint == "league" and str(result["league"]["id"]) != "60206":
                 raise ValueError("Unexpected MFL league")

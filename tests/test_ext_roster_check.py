@@ -36,6 +36,13 @@ class ReadRecovery(unittest.TestCase):
     def setUp(self):
         from unittest.mock import patch
         from scripts import check_ext_rosters as checker
+        from scripts.mfl_budget import Budget
+        clock = [0.]
+        def advance(delay):
+            clock[0] += delay
+        budget = Budget(clock=lambda: clock[0], sleep=advance)
+        self.addCleanup(budget.db.close)
+        self.enterContext(patch.object(checker, 'guarded_open', budget.open))
         self.fetch = checker.fetch
         self.open = self.enterContext(patch.object(checker, 'urlopen'))
         self.sleep = self.enterContext(patch.object(checker.time, 'sleep'))

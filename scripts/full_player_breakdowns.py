@@ -1,4 +1,8 @@
 """Complete player-game scoring/ownership banks shared by weekly and season views."""
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 import argparse,collections,copy,hashlib,json,re,urllib.request
 from pathlib import Path
 from performance_scoring import array,scalar,scoring_details,order_scoring_rows,POSITION_ORDER
@@ -151,7 +155,7 @@ def enrich_payload(payload,cache,league,root):
             lid=60206 if league=='ADL' else 22686
             rp=cache/f'{league}-{year}-week-{w}-rosters.json'
             if not rp.exists():
-                with urllib.request.urlopen(f'https://api.myfantasyleague.com/{year}/export?TYPE=rosters&L={lid}&W={w}&JSON=1',timeout=35) as response:rp.write_bytes(response.read())
+                with guarded_open(urllib.request.urlopen, f'https://api.myfantasyleague.com/{year}/export?TYPE=rosters&L={lid}&W={w}&JSON=1',timeout=35) as response:rp.write_bytes(response.read())
             fallback=[f['id'] for f in array(json.loads(rp.read_bytes())['rosters']['franchise']) if any(p['id']==pid for p in array(f.get('player'))) ]
             vals=event_values((cache/f'mfl-events-{year}-{w:02}.txt').read_text(),pid)
             if vals is None:raise ValueError(f'No complete current MFL stat line: {key}')

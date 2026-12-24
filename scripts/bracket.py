@@ -3,6 +3,10 @@
 No future workbook rating or unpublished game result is used. Current-season
 qualification stays owned by the existing forecast, with postseason progression here.
 """
+if __package__:
+    from .mfl_budget import guarded_open
+else:
+    from mfl_budget import guarded_open
 from football_season import current_season
 from pathlib import Path
 from hashlib import sha256
@@ -16,7 +20,7 @@ from nfl_teams import mfl_team
 ROOT=Path(__file__).resolve().parents[1]
 BOOKS={'ADL':'1iu7oJUQ8IEhHDTp5RiArK7oTD4-DmjTbI1xtOwuwRBI','FAFL':'1yWEzFx8hKhhlTQ47gacHSQXmZtPsX9k7hB2s6D6-g3k'}
 def fetch(url):
-    with urllib.request.urlopen(url,timeout=120) as r:return r.read()
+    with guarded_open(urllib.request.urlopen, url,timeout=120) as r:return r.read()
 def ratings(book,league,year,week):
     rows=list(book['Graphs' if league=='ADL' else str(year)].values)
     label=f'{year%100}W{week}Elo' if league=='ADL' else f'W{week}Elo'

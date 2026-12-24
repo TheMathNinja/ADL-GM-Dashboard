@@ -15,6 +15,18 @@ import collect_live_bonus as c
 
 
 class RolloverTests(unittest.TestCase):
+    def setUp(self):
+        from unittest.mock import patch
+        from mfl_budget import Budget
+        now = [0.]
+        def advance(seconds):
+            now[0] += seconds
+        budget = Budget(clock=lambda: now[0], sleep=advance)
+        self.addCleanup(budget.db.close)
+        guard = patch('collect_live_bonus.guarded_open', budget.open)
+        guard.start()
+        self.addCleanup(guard.stop)
+
 
     def test_scheduled_mfl_timeout_retries_before_publish_only_once(self):
         collector=c.Collector('ADL',2026)

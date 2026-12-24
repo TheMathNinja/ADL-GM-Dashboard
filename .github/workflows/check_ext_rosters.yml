@@ -19,6 +19,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts/check_ext_rosters.py
+            scripts/mfl_budget.py
             data/current_rosters.csv
             data/roster_metadata.csv
           sparse-checkout-cone-mode: false
