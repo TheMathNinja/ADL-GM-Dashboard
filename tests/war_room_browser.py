@@ -60,7 +60,8 @@ with sync_playwright() as engine:
     selection = page.locator('#wr-order tr:first-child td:last-child')
     expect(selection).to_have_text('—')
     page.fill('#wr-search', player['name'])
-    assert player['name'] in page.inner_text('#wr-players')
+    expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
+    expect(page.locator('#wr-players td')).to_have_text(['1', 'Fernando Mendoza LVR QB', '1 (1-1)', '—'])
     first['player'] = selected
     page.click('#wr-refresh')
     expect(page.locator('#wr-players')).not_to_contain_text(player['name'])
@@ -69,6 +70,12 @@ with sync_playwright() as engine:
     assert first['slot'] in page.inner_text('#wr-players')
     page.fill('#wr-search', '')
     board = page.locator('#wr-players')
+    rows = board.locator('tr').all_text_contents()
+    quarterbacks = [row for row in rows if ' QB' in row]
+    page.select_option('#wr-position', 'QB')
+    assert board.locator('tr').all_text_contents() == quarterbacks
+    page.select_option('#wr-position', '')
+    assert board.locator('tr').all_text_contents() == rows
     expect(board).to_contain_text('56 (2-24)')
     expect(board).to_contain_text('101 (4-1)')
     expect(board).to_contain_text('257 (7-41)')

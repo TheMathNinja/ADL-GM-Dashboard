@@ -60,7 +60,6 @@
 #wr-order .wr-trade svg{color:var(--blue)}
 #war-room .wr-club{display:inline-flex;gap:6px;align-items:center;vertical-align:middle;font-weight:700}
 #war-room .wr-club img{object-fit:contain}
-#war-room .wr-pos{border-radius:4px;background:#e4eef5;padding:3px 5px;color:#2c526c;font-size:11px;font-weight:bold}
 #war-room .wr-taken{color:#67798a}
 #war-room .wr-taken b{text-decoration:line-through;font-weight:500}
 #war-room #wr-capital button{padding:0;border:0;min-height:26px;background:transparent}
@@ -104,7 +103,6 @@
   #war-room .wr-panel th{white-space:normal}
   #war-room .wr-club{gap:3px}
   #war-room .wr-club img{width:19px;height:19px}
-  #war-room .wr-pos{padding:2px;font-size:10px}
   #wr-values{grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:4px;max-height:266px}
   #war-room #wr-trades .wr-bar .wr-actions{gap:5px}
   #wr-trades .wr-bar :is(button,select){padding:6px}

@@ -8,7 +8,8 @@
   const stamp = seconds => seconds ? new Date(seconds * 1000).toLocaleString('en-US', {
     timeZone: 'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'
   }) + ' ET' : 'unavailable';
-  const empty = message => `<tr><td colspan="6" class="wr-empty">${message}</td></tr>`;
+  const empty = (message, columns = 4) => `<tr><td colspan="${columns}" class="wr-empty">${message}</td></tr>`;
+  const playerLabel = p => escape([p.name, p.nfl, p.pos].filter(Boolean).join(' '));
   const options = (id, label, values) => {
     const select = el(id), old = select.value;
     select.replaceChildren(new Option(label, ''), ...values.map(v => new Option(v, v)));
@@ -83,13 +84,13 @@
       if ((el('team').value && p.owner !== el('team').value) || !p.slot.startsWith(el('round').value)) return '';
       const player = players.get(p.player);
       const selection = !p.player ? '—' : p.player === '0000' ? 'Skipped' :
-        player ? escape([player.name, player.nfl, player.pos].filter(Boolean).join(' ')) :
+        player ? playerLabel(player) :
         'MFL #' + escape(p.player);
       const star = p.projected ? '<sup title="Projected team">*</sup>' : '';
       return `<tr class="${p === next ? 'wr-next' : ''}" style="--club:${teams.get(p.owner)?.color || '#667085'}">
         <td>${i+1}</td><td><b>${escape(p.slot)}</b></td><td>${club(p.owner)}${star}</td>
         <td>${pickOrigin(p.origin)}</td><td title="${p.time ? stamp(p.time) : ''}">${selection}</td></tr>`;
-    }).join('') || empty('No picks for this selection.');
+    }).join('') || empty('No picks for this selection.', 5);
   }
 
   function nflPick(player) {
@@ -111,8 +112,8 @@
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
       const drafted = taken.get(p.id);
-      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td><b>${escape(p.name)}</b></td>
-        <td><span class="wr-pos">${escape(p.pos)}</span></td><td>${escape(p.nfl)}</td><td>${escape(nflPick(p))}</td>
+      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td><b>${playerLabel(p)}</b></td>
+        <td>${escape(nflPick(p))}</td>
         <td>${drafted ? escape(drafted.slot + ' · ' + drafted.owner) : '—'}</td></tr>`;
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.');
   }
