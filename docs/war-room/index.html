@@ -8,12 +8,12 @@
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
-<link rel="stylesheet" href="room.css?v=2">
+<link rel="stylesheet" href="room.css?v=3">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js" defer></script>
-<script src="room.js?v=2" defer></script>
-<link rel="stylesheet" href="tracker.css?v=1">
-<script src="tracker.js?v=2" defer></script>
+<script src="room.js?v=3" defer></script>
+<link rel="stylesheet" href="tracker.css?v=3">
+<script src="tracker.js?v=3" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2026" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -21,119 +21,85 @@
 <noscript>Enable JavaScript to track the draft and compare picks.</noscript>
 <div id="war-room">
   <div class="wr-bar">
-    <div class="wr-nav" role="group" aria-label="War Room view">
-      <button data-view="draft" aria-pressed="true">Live Draft Tracker</button>
-      <button data-view="chart" aria-pressed="false">Trade Charts</button>
-      <button data-view="calc" aria-pressed="false">Trade Calculator</button>
-    </div>
+    <h2>Live Draft Tracker</h2>
     <div class="wr-actions">
       <span id="wr-status" role="status">Loading draft data…</span>
       <button id="wr-refresh" disabled>↻ Refresh</button>
     </div>
   </div>
   <div id="wr-warning" role="alert" hidden></div>
-  <div id="wr-content">
-    <section id="wr-draft">
-      <div class="wr-actions wr-settings">
-        <div class="wr-toggle" role="group" aria-label="Conference">
-          <button data-conf="NFC" aria-pressed="true">NFC</button>
-          <button data-conf="AFC" aria-pressed="false">AFC</button>
-        </div>
-        <select id="wr-year" aria-label="Draft year"></select>
-        <span id="wr-summary"></span>
+  <section id="wr-draft" aria-label="Draft tracker">
+    <div class="wr-actions wr-settings">
+      <div class="wr-toggle" role="group" aria-label="Conference">
+        <button data-conf="NFC" aria-pressed="true">NFC</button>
+        <button data-conf="AFC" aria-pressed="false">AFC</button>
       </div>
-      <div class="wr-panes">
-        <section class="wr-panel">
-          <h2>Rookie draft <span id="wr-count"></span></h2>
-          <div class="wr-actions wr-filters">
-            <select id="wr-round" aria-label="Draft round">
-              <option value="">All rounds</option>
-              <option value="1">Round 1</option><option value="2">Round 2</option>
-              <option value="3">Round 3</option><option value="4">Round 4</option><option value="5">Round 5</option>
-            </select>
-            <select id="wr-team" aria-label="Draft team"></select>
-            <button id="wr-next" hidden>Next pick ↓</button>
-          </div>
-          <div class="wr-scroll" tabindex="0" aria-label="Draft order">
-            <table><thead><tr><th>Overall</th><th>Pick</th><th>Team</th><th>Origin</th><th id="wr-last">Selection</th></tr></thead>
-              <tbody id="wr-order"></tbody></table>
-          </div>
-          <p id="wr-note"></p>
-        </section>
-        <section class="wr-panel" id="wr-board">
-          <h2>Rookie board <span id="wr-available"></span></h2>
-          <div class="wr-actions wr-filters">
-            <input type="search" id="wr-search" placeholder="Search players" aria-label="Search players">
-            <select id="wr-position" aria-label="Position"></select>
-            <label><input type="checkbox" id="wr-only" checked> Available only</label>
-          </div>
-          <div class="wr-scroll" tabindex="0" aria-label="Rookies by NFL draft capital">
-            <table><thead><tr><th>Rank</th><th>Player</th><th>Pos</th><th>NFL</th><th>NFL pick</th><th>ADL pick</th></tr></thead>
-              <tbody id="wr-players"></tbody></table>
-          </div>
-        </section>
-        <section class="wr-panel" id="wr-future" hidden>
-          <h2>Projected draft capital <span id="wr-cap-label"></span></h2>
-          <div class="wr-scroll" tabindex="0" aria-label="Projected draft capital by franchise">
-            <table><thead><tr><th>Team</th><th>Picks</th><th>First pick</th><th>Points</th></tr></thead>
-              <tbody id="wr-capital"></tbody></table>
-          </div>
-          <p>Select a team to see its picks. Totals use the current-picks conference chart for all five rounds. The rookie board opens with NFL draft data for the new season.</p>
-        </section>
-      </div>
-    </section>
-    <div id="wr-charts" hidden>
-<div class="topline">
-  <div><h2>Draft pick trade values</h2>
-  <p>Compare the same 96 picks using two groups of trades. ADL combines trades from both conferences.</p></div>
-  <label>Chart view <select id="view">
-    <option value="log">Points · log scale</option><option value="linear">Points · linear scale</option>
-    <option value="gap">AFC minus NFC</option>
-  </select></label>
-</div>
-<div class="picker">
-  <label for="pick">Pick <output id="number" for="pick">16</output></label>
-  <input id="pick" type="range" min="1" max="96" value="16">
-  <button id="find" type="button">Find in table ↓</button>
-</div>
-<div class="charts">
-  <section id="current"><h3>Current picks only</h3><p>Trades entirely within the same draft</p>
-    <div class="numbers"></div><svg role="img" aria-label="Trade values based on current picks only"></svg>
-  </section>
-  <section id="both"><h3>Including future picks</h3><p>Same-draft trades plus trades involving future picks</p>
-    <div class="numbers"></div><svg role="img" aria-label="Trade values including trades with future picks"></svg>
-  </section>
-</div>
-<p class="hint">Select a pick on either chart or use the slider. A positive gap means the AFC value is higher. Treat NFC picks 1–4 as estimates with limited evidence.</p>
-<h3 class="board">All 96 picks</h3>
-<div class="scroll" role="region" aria-label="Pick values by trade group" tabindex="0">
-<table>
-<thead><tr><th scope="col" rowspan="2">Pick</th><th scope="colgroup" colspan="4">Current picks only</th><th scope="colgroup" colspan="4">Including future picks</th></tr>
-<tr id="markets"></tr></thead>
-<tbody></tbody>
-</table>
-</div>
+      <select id="wr-year" aria-label="Draft year"></select>
+      <span id="wr-summary"></span>
     </div>
-    <section id="wr-trades" hidden>
-      <div id="wr-calculator">
-        <div class="wr-actions wr-settings">
-          <strong>Compare pick packages</strong>
-          <select id="wr-basis" aria-label="Trades used for valuation">
-            <option value="current">Current picks only</option>
-            <option value="both">Including future picks</option>
+    <div class="wr-panes">
+      <section class="wr-panel">
+        <h2>Rookie draft <span id="wr-count"></span></h2>
+        <div class="wr-actions wr-filters">
+          <select id="wr-round" aria-label="Draft round">
+            <option value="">All rounds</option>
+            <option value="1">Round 1</option><option value="2">Round 2</option>
+            <option value="3">Round 3</option><option value="4">Round 4</option><option value="5">Round 5</option>
           </select>
-          <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
+          <select id="wr-team" aria-label="Draft team"></select>
+          <button id="wr-next" hidden>Next pick ↓</button>
         </div>
+        <div class="wr-scroll" tabindex="0" aria-label="Draft order">
+          <table><thead><tr><th>Overall</th><th>Pick</th><th>Team</th><th>Origin</th><th id="wr-last">Selection</th></tr></thead>
+            <tbody id="wr-order"></tbody></table>
+        </div>
+        <p id="wr-note"></p>
+      </section>
+      <section class="wr-panel" id="wr-board">
+        <h2>Rookie board <span id="wr-available"></span></h2>
+        <div class="wr-actions wr-filters">
+          <input type="search" id="wr-search" placeholder="Search players" aria-label="Search players">
+          <select id="wr-position" aria-label="Position"></select>
+          <label><input type="checkbox" id="wr-only" checked> Available only</label>
+        </div>
+        <div class="wr-scroll" tabindex="0" aria-label="Rookies by NFL draft capital">
+          <table><thead><tr><th>Rank</th><th>Player</th><th>Pos</th><th>NFL</th><th>NFL pick</th><th>ADL pick</th></tr></thead>
+            <tbody id="wr-players"></tbody></table>
+        </div>
+      </section>
+      <section class="wr-panel" id="wr-future" hidden>
+        <h2>Projected draft capital <span id="wr-cap-label"></span></h2>
+        <div class="wr-scroll" tabindex="0" aria-label="Projected draft capital by franchise">
+          <table><thead><tr><th>Team</th><th>Picks</th><th>First pick</th><th>Points</th></tr></thead>
+            <tbody id="wr-capital"></tbody></table>
+        </div>
+        <p>Select a team to see its picks. Totals use the current-picks conference chart for all five rounds. The rookie board opens with NFL draft data for the new season.</p>
+      </section>
+    </div>
+  </section>
+  <section id="wr-trades" aria-labelledby="wr-trade-title">
+    <div class="wr-bar">
+      <h2 id="wr-trade-title">Trade Calculator</h2>
+      <div class="wr-actions">
+        <select id="wr-basis" aria-label="Trades used for valuation">
+          <option value="current">Current picks only</option>
+          <option value="both">Including future picks</option>
+        </select>
+        <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
+      </div>
+    </div>
+    <div class="wr-panes">
+      <div id="wr-calculator">
         <div class="wr-packages"></div>
         <div class="wr-panel wr-results">
           <table><thead><tr><th>Chart</th><th>I give</th><th>I get</th><th>Net</th><th>Balance</th></tr></thead>
             <tbody id="wr-comparison" aria-live="polite"></tbody></table>
         </div>
-        <p>Choose a side, then select overall picks below. Select again to remove. Balance is the difference as a percentage of the larger package. Positive means you receive more value.</p>
+        <p>Choose a side, then add or remove picks. Balance shows the difference as a percentage of the larger package.</p>
       </div>
-      <div class="wr-panel">
-        <h2>Overall picks <span>96 picks</span></h2>
+      <div class="wr-panel wr-pick-panel">
         <div class="wr-actions wr-filters">
+          <h3>Overall picks</h3>
           <div class="wr-toggle" role="group" aria-label="Pick values to display">
             <button data-chart="NFC" aria-pressed="false">NFC</button>
             <button data-chart="AFC" aria-pressed="false">AFC</button>
@@ -142,7 +108,43 @@
         </div>
         <div id="wr-values" aria-label="Pick values in points"></div>
       </div>
-    </section>
-  </div>
+    </div>
+    <div id="wr-charts">
+      <div class="topline">
+        <div><h2>Pick value charts</h2>
+        <p>ADL combines NFC and AFC trades.</p></div>
+        <label>Chart view <select id="view">
+          <option value="log">Points · log scale</option><option value="linear">Points · linear scale</option>
+          <option value="gap">AFC minus NFC</option>
+        </select></label>
+      </div>
+      <div class="picker">
+        <label for="pick">Pick <output id="number" for="pick">16</output></label>
+        <input id="pick" type="range" min="1" max="96" value="16">
+        <button id="find" type="button">Find in table ↓</button>
+      </div>
+      <div class="charts">
+        <section id="current"><h3>Current picks only</h3><p>Trades entirely within the same draft</p>
+          <div class="numbers"></div><svg role="img" aria-label="Trade values based on current picks only"></svg>
+        </section>
+        <section id="both"><h3>Including future picks</h3><p>Same-draft trades plus trades involving future picks</p>
+          <div class="numbers"></div><svg role="img" aria-label="Trade values including trades with future picks"></svg>
+        </section>
+      </div>
+      <p class="hint">A positive gap means the AFC value is higher. NFC picks 1–4 are estimates based on limited trades.</p>
+      <details id="wr-all-values">
+        <summary>All 96 pick values</summary>
+        <div class="scroll" role="region" aria-label="Pick values by trade group" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col" rowspan="2">Pick</th><th scope="colgroup" colspan="4">Current picks only</th><th scope="colgroup" colspan="4">Including future picks</th></tr>
+              <tr id="markets"></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
 </div>
 </main></div></body></html>

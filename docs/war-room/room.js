@@ -83,7 +83,6 @@
     }
   }
   function render() {
-    if (byId('wr-charts').hidden) return;
     modes.forEach(draw);
     select(Number(pick.value)-1);
   }
@@ -99,6 +98,7 @@
   pick.addEventListener('input', () => select(Number(pick.value)-1));
   view.addEventListener('change', render);
   byId('find').addEventListener('click', () => {
+    byId('wr-all-values').open = true;
     const row = body.querySelector('.active');
     row.scrollIntoView({block:'center', inline:'nearest'});
     body.closest('.scroll').focus({preventScroll:true});

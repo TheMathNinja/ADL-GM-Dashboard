@@ -5,7 +5,7 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 
 #wr-charts .topline, #wr-charts .picker{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #wr-charts h2, #wr-charts h3, #wr-charts p{margin:0}
-#wr-charts h2{font-size:24px;letter-spacing:-.65px}
+#wr-charts h2{font-size:18px;letter-spacing:-.3px}
 #wr-charts h3{font-size:18px}
 #wr-charts p{font-size:14px;color:#4f6175;margin-top:2px}
 #wr-charts label, #wr-charts button, #wr-charts select{font:600 14px system-ui}
@@ -28,7 +28,9 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 #wr-charts .gap{color:#00685f}
 #wr-charts section svg{display:block;width:100%;height:230px;cursor:crosshair;touch-action:pan-y}
 #wr-charts .hint{margin:10px 0 18px;font-size:13px}
-#wr-charts .board{margin-bottom:9px}
+#wr-charts summary{font-size:16px;font-weight:700;cursor:pointer;padding:10px 0;border-top:1px solid #c0cedb}
+#wr-charts .in-use{border-color:#86b5b1;box-shadow:inset 0 3px #086f68}
+#wr-charts .in-use h3::after{content:"In use";display:inline-block;margin-left:10px;vertical-align:middle;font-size:11px;padding:2px 7px;border-radius:5px;background:#e1f4f1;color:#00685f}
 #wr-charts .scroll{max-height:510px;overflow:auto;scrollbar-gutter:stable}
 #wr-charts table{width:100%;text-align:center;border-spacing:0;min-width:630px;font-size:14px}
 #wr-charts thead{position:sticky;top:0;z-index:2}

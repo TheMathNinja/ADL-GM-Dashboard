@@ -53,19 +53,28 @@ with sync_playwright() as engine:
     page.select_option('#wr-year', 'future')
     assert page.locator('#wr-capital tr').count() == 16
     assert 'Comp ·' in page.inner_text('#wr-order')
-    page.click('[data-view=chart]')
+    expect(page.locator('#wr-trades')).to_be_visible()
+    page.select_option('#wr-year', 'results')
+    expect(page.locator('#war-room [data-view]')).to_have_count(0)
+    expect(page.locator('#wr-trades #wr-charts')).to_be_visible()
     expect(page.locator('#wr-charts polyline')).to_have_count(6)
     page.select_option('#view', 'gap')
     expect(page.locator('#wr-charts polyline')).to_have_count(2)
     assert page.locator('#wr-charts tbody tr').count() == 96
-    page.click('[data-view=calc]')
+    expect(page.locator('#current.in-use')).to_be_visible()
     page.click('[data-chart=NFC]')
     page.click('[data-pick="2"]')
     page.click('[data-side="1"]')
     page.click('[data-pick="1"]')
     for delta in ['+250', '+214', '+212']:
         assert delta in page.inner_text('#wr-comparison')
+    expect(page.locator('#pick')).to_have_value('1')
+    page.click('[data-conf=NFC]')
+    page.click('#wr-refresh')
+    expect(page.locator('#wr-refresh')).to_be_enabled()
+    expect(page.locator('[data-remove]')).to_have_count(2)
     page.select_option('#wr-basis', 'both')
+    expect(page.locator('#both.in-use')).to_be_visible()
     for delta in ['+250', '+233', '+228']:
         assert delta in page.inner_text('#wr-comparison')
     page.click('#wr-swap')
@@ -73,13 +82,20 @@ with sync_playwright() as engine:
     page.click('[data-side="1"]')
     page.click('[data-pick="96"]')
     assert '-244' in page.inner_text('#wr-comparison')
+    expect(page.locator('#number')).to_have_text('96')
+    page.click('#find')
+    expect(page.locator('#wr-all-values tr.active th')).to_have_text('96')
+    expect(page.locator('#wr-all-values tr.active')).to_be_in_viewport()
+    assert '-244' in page.inner_text('#wr-comparison')
     page.click('#wr-clear')
     assert not page.locator('[data-remove]').count()
     for width in [375, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
-        for view in ['draft', 'chart', 'calc']:
-            page.click(f'[data-view="{view}"]')
-            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), (view, width)
+        for selector in ['#wr-draft', '#wr-board', '#wr-trades', '#wr-charts', '#wr-values']:
+            expect(page.locator(selector)).to_be_visible()
+        board_box = page.locator('#wr-board').bounding_box()
+        assert page.locator('#wr-trades').bounding_box()['y'] >= board_box['y'] + board_box['height']
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
     assert not errors, errors
     browser.close()
 print('PASS: ADL Pages tracker, feed refresh, both trade groups, calculator and responsive layout.')

@@ -15,7 +15,7 @@
     if (values.includes(old)) select.value = old;
   };
   let data, teams, players, picks, taken, next;
-  let conf = 'NFC', view = 'draft', chart = 'Combined', side = 0;
+  let conf = 'NFC', chart = 'Combined', side = 0;
   const sides = ['I give', 'I get'];
   const packages = [new Set(), new Set()];
   const future = () => el('year').value === 'future';
@@ -28,15 +28,6 @@
 
   function press(key, selected) {
     all('[data-' + key + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === selected));
-  }
-
-  function showView(name) {
-    view = name;
-    press('view', view);
-    el('draft').hidden = view !== 'draft';
-    el('trades').hidden = view !== 'calc';
-    el('charts').hidden = view !== 'chart';
-    if (view === 'calc') drawTrades();
   }
 
   function club(code) {
@@ -154,11 +145,14 @@
     press('chart', chart);
     el('trades').dataset.curve = chart;
     drawCalculator();
+    for (const panel of all('#wr-charts .charts section')) {
+      panel.classList.toggle('in-use', panel.id === el('basis').value);
+    }
     el('values').innerHTML = valuation()[chart].map((value,i) => {
       const owner = packages.findIndex(group => group.has(i+1));
       const selected = owner >= 0;
       return `<button data-pick="${i+1}" aria-pressed="${selected}" data-owner="${selected ? owner : ''}">
-        <span>#${i+1}</span><b>${number(value)}</b>${selected ? '<small>'+sides[owner]+'</small>' : ''}</button>`;
+        <span>#${i+1}${selected ? ' · '+sides[owner] : ''}</span><b>${number(value)}</b></button>`;
     }).join('');
   }
 
@@ -166,9 +160,8 @@
     const button = e.target.closest('button');
     if (!button) return;
     const d = button.dataset;
-    if (d.view) return showView(d.view);
     if (button === el('refresh')) return refresh(true);
-    if (view === 'chart' || (!data && view === 'draft')) return;
+    if (!data && el('draft').contains(button)) return;
     if (d.conf) {
       conf = d.conf;
       press('conf', conf);
@@ -184,6 +177,7 @@
       target?.scrollIntoView({block: d.team ? 'start' : 'center'});
       return;
     }
+    if (!button.closest('#wr-trades') || el('charts').contains(button)) return;
     if (d.chart) chart = d.chart;
     if (d.side != null) side = Number(d.side);
     if (button === el('swap')) { packages.reverse(); side = 1-side; }
@@ -195,7 +189,12 @@
       else packages[side].add(n);
     }
     drawTrades();
-    if (d.pick) root.querySelector(`[data-pick="${d.pick}"]`).focus({preventScroll:true});
+    if (d.pick) {
+      root.querySelector(`[data-pick="${d.pick}"]`).focus({preventScroll:true});
+      const slider = document.getElementById('pick');
+      slider.value = d.pick;
+      slider.dispatchEvent(new Event('input'));
+    }
     if (d.side) root.querySelector(`[data-side="${d.side}"]`).focus();
   });
   root.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.hidden = true; }, true);
@@ -203,6 +202,7 @@
   for (const id of ['round','team']) el(id).onchange = drawOrder;
   for (const id of ['search','only','position']) el(id).oninput = drawBoard;
   el('basis').onchange = drawTrades;
+  drawTrades();
 
   function receive(feed) {
     if (!data || feed.season !== data.season) {
@@ -221,7 +221,6 @@
     el('warning').hidden = !data.errors?.length;
     el('warning').textContent = data.errors?.length ? 'Refresh unavailable for ' + data.errors.join(', ') +
       '. Showing saved data where available.' : '';
-    el('content').hidden = false;
     draft();
   }
 

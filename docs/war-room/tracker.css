@@ -5,7 +5,7 @@
   color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;
 }
 #war-room [hidden]{display:none!important}
-#war-room :where(.wr-bar,.wr-panel,.wr-settings) :is(button,select,:where(input[type=search])) {
+#war-room :where(.wr-bar,.wr-panel,.wr-settings,.wr-packages) :is(button,select,:where(input[type=search])) {
   font:inherit;color:inherit;background:white;border:1px solid #b9c9d7;border-radius:6px;
   padding:7px 11px;min-height:36px;max-width:100%;
 }
@@ -13,14 +13,12 @@
 #war-room button:disabled {opacity:.55;cursor:default}
 #war-room button:hover:not(:disabled){border-color:var(--blue);background:#eff6fb;color:var(--ink)}
 #war-room :focus-visible{outline:3px solid #da8616;outline-offset:-2px}
-#war-room :is(.wr-bar,.wr-actions,.wr-nav,.wr-toggle,h2,.wr-packages>div>button){
+#war-room :is(.wr-bar,.wr-actions,.wr-toggle,h2,.wr-packages>div>button){
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
-#war-room .wr-bar{justify-content:space-between;border-bottom:1px solid #c0cedb;padding-top:8px}
-#war-room .wr-nav{gap:22px}
-#war-room .wr-nav button{background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding:14px 2px;color:#54657a;font-size:16px}
-#war-room .wr-nav button[aria-pressed=true]{border-color:#c83a3f;color:var(--ink)}
-#war-room .wr-bar .wr-actions,#wr-sample,#wr-summary{font-size:13px;color:#52677a}
+#war-room .wr-bar{justify-content:space-between;border-bottom:1px solid #c0cedb;padding:14px 0 10px}
+#war-room .wr-bar h2{margin:0;font-size:21px;letter-spacing:-.4px}
+#war-room .wr-bar .wr-actions,#wr-summary{font-size:13px;color:#52677a}
 #war-room .wr-settings{margin:16px 0}
 #war-room .wr-toggle{padding:3px;gap:2px;background:#e1e8ef;border-radius:7px}
 #war-room .wr-toggle button{border:0;background:transparent;padding:6px 16px;min-height:32px}
@@ -64,29 +62,29 @@
 #war-room .wr-taken{color:#67798a}
 #war-room .wr-taken b{text-decoration:line-through;font-weight:500}
 #war-room #wr-capital button{padding:0;border:0;min-height:26px;background:transparent}
-#wr-trades{--curve:#086f68;max-width:1150px;margin:16px auto}
+#wr-trades{--curve:#086f68;margin-top:12px}
 #wr-trades[data-curve=NFC]{--curve:#225888}
 #wr-trades[data-curve=AFC]{--curve:#ae3441}
-#wr-values{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
-#war-room #wr-values button{font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px;padding:9px;border-color:var(--rule)}
-#wr-values small{width:100%}
+#wr-trades .wr-panes{margin-top:16px}
+#war-room .wr-pick-panel .wr-actions{justify-content:space-between;padding:9px 12px}
+#war-room .wr-pick-panel h3{font-size:16px;margin:0}
+#wr-values{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:4px 10px 10px;max-height:278px;overflow:auto}
+#war-room #wr-values button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;height:48px;font-size:14px;border-color:var(--rule)}
 #wr-values span{font-size:12px;font-weight:500}
 #wr-values b{color:var(--curve)}
 #wr-values button[aria-pressed=true] b{color:inherit}
-#wr-calculator strong{margin-right:auto;font-size:18px}
 #war-room .wr-packages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-#war-room .wr-packages>div>button{border:0;border-radius:0;background:var(--soft);width:100%;justify-content:space-between}
+#war-room .wr-packages>div>button{border:0;border-radius:0;background:var(--soft);width:100%;justify-content:space-between;min-height:40px}
 #war-room [data-side="0"][aria-pressed=true],#war-room #wr-values [data-owner="0"]{background:#225888;color:white}
 #war-room [data-side="1"][aria-pressed=true],#war-room #wr-values [data-owner="1"]{background:#087369;color:white}
 #war-room .wr-packages>div>div{padding:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:54px}
-#war-room .wr-packages [data-remove]{padding:4px 8px;min-height:30px}
+#war-room .wr-packages [data-remove]{padding:4px 8px;min-height:30px;background:#f3f7fb}
 #war-room .wr-results :is(th,td){padding:7px 15px}
 #war-room .wr-positive{color:#006856;font-weight:bold}
 #war-room .wr-negative{color:#ad3137;font-weight:bold}
 @media(max-width:1080px){
   #war-room{padding:0 4px 12px}
   #war-room .wr-panel :is(th,td){padding:6px}
-  #wr-values{grid-template-columns:repeat(6,1fr)}
 }
 @media(max-width:940px){
   #war-room .wr-panes{grid-template-columns:1fr}
@@ -95,8 +93,6 @@
 }
 @media(max-width:640px){
   #war-room{font-size:13px;padding:0 0 10px}
-  #war-room .wr-nav{gap:8px;justify-content:space-between;width:100%}
-  #war-room .wr-nav button{font-size:clamp(11px,3vw,13px);padding:9px 0}
   #war-room .wr-bar .wr-actions{width:100%;justify-content:space-between;font-size:12px}
   #war-room .wr-settings{margin:10px 0;gap:7px}
   #war-room .wr-toggle button{padding:5px 12px}
@@ -107,40 +103,9 @@
   #war-room .wr-club{gap:3px}
   #war-room .wr-club img{width:19px;height:19px}
   #war-room .wr-pos{padding:2px;font-size:10px}
-  #wr-values{grid-template-columns:repeat(6,1fr)}
+  #wr-values{grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:4px;max-height:266px}
+  #war-room #wr-trades .wr-bar .wr-actions{gap:5px}
+  #wr-trades .wr-bar :is(button,select){padding:6px}
+  #war-room .wr-pick-panel .wr-actions{justify-content:center}
+  #war-room .wr-bar h2{font-size:19px}
 }
-@media(max-width:940px){
-  #war-room .wr-panes{grid-template-columns:1fr}
-  #war-room .wr-scroll{max-height:52vh}
-  #war-room .wr-bar{gap:8px;padding-bottom:8px}
-}
-@media(max-width:640px){
-  #war-room{font-size:13px;padding:0 0 10px}
-  #war-room .wr-nav{gap:8px;justify-content:space-between;width:100%}
-  #war-room .wr-nav button{font-size:clamp(11px,3vw,13px);padding:9px 0}
-  #war-room .wr-bar .wr-actions{width:100%;justify-content:space-between;font-size:12px}
-  #war-room .wr-settings{margin:10px 0;gap:7px}
-  #war-room .wr-toggle button{padding:5px 12px}
-  #wr-summary{margin:0;font-size:12px}
-  #war-room .wr-filters,#war-room .wr-panel h2{padding:9px}
-  #war-room :is(th,td),#war-room .wr-results :is(th,td){padding:5px 4px;font-size:11px}
-  #war-room .wr-panel th{white-space:normal}
-  #war-room .wr-club{gap:3px}
-  #war-room .wr-club img{width:19px;height:19px}
-  #war-room .wr-pos{padding:2px;font-size:10px}
-  #war-room .wr-graph svg{height:130px}
-  #war-room .wr-graph::before{line-height:32.5px;top:-16px}
-  #war-room .wr-axis span{font-size:10px}
-  #wr-values{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;gap:4px}
-  #war-room #wr-values button{padding:6px;font-size:12px}
-  #wr-plot{padding:0 10px}
-  #wr-calculator strong{font-size:14px}
-  #wr-calculator .wr-settings button{padding:5px 7px}
-}
-
-#war-room .wr-bar{padding-top:10px}
-#war-room .wr-panel h2{letter-spacing:normal}
-#wr-basis{margin-right:auto}
-#war-room .wr-nav button{white-space:nowrap}
-#war-room .wr-nav{flex-wrap:nowrap}
-@media(max-width:380px){#war-room .wr-nav{gap:4px}#war-room .wr-nav button{white-space:normal}}
