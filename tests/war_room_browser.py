@@ -32,13 +32,25 @@ with sync_playwright() as engine:
     page.goto(base + 'war-room/')
     expect(page.locator('#wr-refresh')).to_be_enabled()
     expect(page.locator('#wr-warning')).to_be_hidden()
+    expect(page.locator('#wr-draft h2').first).to_contain_text('ADL Draft Board')
+    expect(page.locator('#wr-year option:checked')).to_have_text('2027')
+    expect(page.locator('#season')).to_have_text('2027')
+    for conference in ('AFC', 'NFC'):
+        page.click(f'[data-conf={conference}]')
+        expect(page.locator('#wr-last')).to_have_text('Selection')
+        expect(page.locator('#wr-order td:last-child')).to_have_text(['—'] * 96)
+    page.select_option('#wr-year', 'results')
+    expect(page.locator('#season')).to_have_text('2026')
     assert page.locator('#wr-order tr').count() == 96
     assert '1.01' in page.inner_text('#wr-summary')
+    selection = page.locator('#wr-order tr:first-child td:last-child')
+    expect(selection).to_have_text('—')
     page.fill('#wr-search', player['name'])
     assert player['name'] in page.inner_text('#wr-players')
     first['player'] = selected
     page.click('#wr-refresh')
     expect(page.locator('#wr-players')).not_to_contain_text(player['name'])
+    expect(selection).to_have_text('Fernando Mendoza LVR QB')
     page.uncheck('#wr-only')
     assert first['slot'] in page.inner_text('#wr-players')
     page.fill('#wr-search', '')
@@ -96,6 +108,18 @@ with sync_playwright() as engine:
         board_box = page.locator('#wr-board').bounding_box()
         assert page.locator('#wr-trades').bounding_box()['y'] >= board_box['y'] + board_box['height']
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
+    # The same year should stay selected when MFL publishes the next draft.
+    page.select_option('#wr-year', 'future')
+    feed['season'] += 1
+    feed['results'] = feed.pop('future')
+    feed['players'] = [dict(player, id='test', name='Test Rookie')]
+    page.click('#wr-refresh')
+    expect(page.locator('#wr-year')).to_have_value('results')
+    expect(page.locator('#wr-year option:checked')).to_have_text('2027')
+    expect(selection).to_have_text('—')
+    feed['results']['NFC'][0]['player'] = 'test'
+    page.click('#wr-refresh')
+    expect(selection).to_have_text('Test Rookie LVR QB')
     assert not errors, errors
     browser.close()
 print('PASS: ADL Pages tracker, feed refresh, both trade groups, calculator and responsive layout.')

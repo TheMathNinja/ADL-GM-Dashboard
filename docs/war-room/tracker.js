@@ -39,6 +39,8 @@
 
   function draft(reset = false) {
     const projected = future();
+    const season = document.getElementById('season');
+    if (season) season.textContent = el('year').selectedOptions[0].text;
     picks = data[el('year').value]?.[conf] || [];
     taken = new Map(picks.filter(p => p.player && p.player !== '0000').map(p => [p.player, p]));
     next = projected ? null : picks.find(p => !p.player);
@@ -49,13 +51,12 @@
     el('summary').textContent = status;
     el('count').textContent = projected ? picks.length + ' picks' : count + ' / 96';
     el('count').title = projected ? 'Projected draft order' : 'Completed slots, including skips';
-    el('last').textContent = projected ? 'Points' : 'Selection';
     el('board').hidden = projected;
     el('future').hidden = !projected;
     el('next').hidden = !next;
     options('team', 'All teams', [...teams.values()].filter(t => t.conf === conf).map(t => t.code).sort());
     el('note').textContent = projected ?
-      '* Projected team. (t) Tied awards. Order from Playoff Picture and the Compensatory Picks Tracker. Values in ' + conf + ' points.' :
+      '* Projected team. (t) Tied awards. Order from Playoff Picture and the Compensatory Picks Tracker.' :
       'MFL draft results · ' + (complete ? 'Checks every 5 minutes.' : 'Checks every 30 seconds.');
     const key = el('year').value;
     const saved = data.loading || data.errors?.includes(key);
@@ -70,9 +71,8 @@
     el('order').innerHTML = picks.map((p, i) => {
       if ((el('team').value && p.owner !== el('team').value) || !p.slot.startsWith(el('round').value)) return '';
       const player = players.get(p.player);
-      const selection = future() ? number(capital[conf][i]) :
-        p === next ? '<strong>Next pick</strong>' : p.player === '0000' ? 'Skipped' :
-        !p.player ? '—' : player ? escape(player.name) + ' <small>' + escape(player.pos) + '</small>' :
+      const selection = !p.player ? '—' : p.player === '0000' ? 'Skipped' :
+        player ? escape([player.name, player.nfl, player.pos].filter(Boolean).join(' ')) :
         'MFL #' + escape(p.player);
       const star = p.projected ? '<sup title="Projected team">*</sup>' : '';
       return `<tr class="${p === next ? 'wr-next' : ''}" style="--club:${teams.get(p.owner)?.color || '#667085'}">
@@ -206,9 +206,12 @@
 
   function receive(feed) {
     if (!data || feed.season !== data.season) {
-      el('year').replaceChildren(new Option(feed.season + ' draft', 'results'),
-        new Option((feed.season+1) + ' projected', 'future'));
-      if (!feed.results && feed.future) el('year').value = 'future';
+      // Keep the same draft selected as it moves from projections to live results.
+      const year = el('year');
+      const target = year.selectedOptions[0]?.text ?? document.querySelector('[data-gm-module-header]').dataset.season;
+      year.replaceChildren(new Option(String(feed.season), 'results'),
+        new Option(String(feed.season + 1), 'future'));
+      year.value = Number(target) === feed.season + 1 ? 'future' : 'results';
     }
     // Live MFL results may arrive separately from the season's NFL draft order.
     if (data?.season === feed.season) feed.nflRoundStarts ??= data.nflRoundStarts;
