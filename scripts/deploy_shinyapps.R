@@ -11,6 +11,20 @@ target <- Sys.getenv("ADL_DEPLOY_TARGET", "")
 if (!nzchar(target)) target <- "shinyapps"
 stopifnot(target %in% c("shinyapps", "stage", "preview", "cloud"))
 
+# Connect Cloud reinstalls the exact package version in the manifest. The
+# runner cache can outlive a development build removed from R-universe.
+if (target %in% c("preview", "cloud")) {
+  repo <- getOption("repos")[["ffverse"]]
+  published <- available.packages(repos = repo, type = "source")
+  if (!"ffscrapr" %in% rownames(published)) stop("Cannot verify the published ffscrapr source.")
+  version <- published["ffscrapr", "Version"]
+  if (packageVersion("ffscrapr") != version) {
+    message("Refreshing ffscrapr from R-universe for Connect Cloud: ", version)
+    install.packages("ffscrapr", repos = repo, type = "source", dependencies = FALSE)
+    stopifnot(packageVersion("ffscrapr") == version)
+  }
+}
+
 source("scripts/prepare_cap_manager.R", local = new.env(parent = globalenv()))
 source("R/ext_deploy_guard.R")
 assert_ext_deployable()
