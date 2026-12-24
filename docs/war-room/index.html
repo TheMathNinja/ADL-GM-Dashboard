@@ -12,7 +12,7 @@
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js" defer></script>
 <script src="room.js?v=3" defer></script>
-<link rel="stylesheet" href="tracker.css?v=8">
+<link rel="stylesheet" href="tracker.css?v=9">
 <script src="tracker.js?v=11" defer></script>
 </head>
 <body><div id="bonus-design">
@@ -94,16 +94,17 @@
     </div>
     <div id="wr-calculator">
       <p id="wr-instructions">Enter overall pick numbers from 1 to 96. Each pick can appear once per trade.</p>
-      <div id="wr-ledgers" class="wr-panes"></div>
+      <div id="wr-ledgers" class="wr-panes">
+        <section class="wr-panel wr-results">
+          <h3>Trade Summary</h3>
+          <table aria-label="Trade summary">
+            <thead><tr><th>Totals</th><th>NFC</th><th>AFC</th><th>Combo</th></tr></thead>
+            <tbody id="wr-comparison" aria-live="polite"></tbody>
+          </table>
+        </section>
+      </div>
       <div id="wr-pick-error" role="alert"></div>
-      <section class="wr-panel wr-results">
-        <h3>Trade summary</h3>
-        <table aria-label="Trade summary">
-          <thead><tr><th>Chart</th><th>I give</th><th>I get</th><th>Net</th><th>Balance</th></tr></thead>
-          <tbody id="wr-comparison" aria-live="polite"></tbody>
-        </table>
-        <p>Net is the value you receive minus the value you give. Balance compares the difference to the larger total.</p>
-      </section>
+      <p>Net is the value you receive minus the value you give. Balance compares the difference to the larger total.</p>
     </div>
     <div id="wr-charts">
       <div class="topline">

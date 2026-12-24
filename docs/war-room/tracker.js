@@ -201,7 +201,7 @@
         <tbody></tbody>
       </table>
       <button class="wr-add" aria-label="Add pick to ${name}">+ Add pick</button>`;
-    el('ledgers').append(panel);
+    el('ledgers').querySelector('.wr-results').before(panel);
     const body = panel.querySelector('tbody');
     function addRow() {
       const row = body.insertRow();
@@ -280,17 +280,22 @@
     });
 
     el('pick-error').textContent = [...errors].join(' ');
-    el('comparison').innerHTML = markets.map(([name, curve]) => {
+    const columns = markets.map(([, curve]) => {
       const [give, get] = packages.map(group => group.reduce((sum, n) => sum + curve[n - 1], 0));
       const net = get - give, ready = !errors.size && give && get;
       const balance = !ready ? '—' : !net ? 'Even' :
         `${net > 0 ? 'Gain' : 'Lose'} ${(100 * Math.abs(net) / Math.max(give, get)).toFixed(1)}% by chart`;
       const tone = ready && net ? (net > 0 ? 'wr-positive' : 'wr-negative') : '';
-      return `<tr><td><b>${name}</b></td><td>${errors.size ? '—' : number(give)}</td>
-        <td>${errors.size ? '—' : number(get)}</td>
-        <td class="${tone}">${ready ? (net > 0 ? '+' : '') + number(net) : '—'}</td>
-        <td class="${tone}">${balance}</td></tr>`;
-    }).join('');
+      return [
+        `<td>${errors.size ? '—' : number(give)}</td>`,
+        `<td>${errors.size ? '—' : number(get)}</td>`,
+        `<td class="${tone}">${ready ? (net > 0 ? '+' : '') + number(net) : '—'}</td>`,
+        `<td class="${tone}">${balance}</td>`
+      ];
+    });
+    el('comparison').innerHTML = [...sides, 'Net', 'Balance'].map((label, i) =>
+      `<tr><th scope="row">${label}</th>${columns.map(column => column[i]).join('')}</tr>`
+    ).join('');
     el('swap').disabled = !inputs.some(input => input.value);
     el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
     for (const panel of all('#wr-charts .charts section')) {

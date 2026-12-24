@@ -74,18 +74,18 @@
 #war-room #wr-capital button{padding:0;border:0;min-height:26px;background:transparent}
 #wr-trades{margin-top:12px}
 #war-room #wr-instructions{margin:12px 0;color:#405973;font-size:13px}
-#wr-ledgers{align-items:start}
+#war-room #wr-ledgers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 #war-room #wr-calculator h3{display:flex;align-items:center;justify-content:space-between;
   padding:11px 16px;margin:0;background:var(--ink);color:white;font-size:16px}
 #war-room #wr-give h3{background:var(--blue)}
 #war-room #wr-get h3{background:#086f68}
 #wr-ledgers h3 span{font-size:13px;font-weight:500}
-#war-room #wr-calculator :is(th,td){text-align:right;padding:7px 14px}
+#war-room #wr-calculator :is(th,td){text-align:right;padding:7px 8px}
 #war-room #wr-calculator :is(th,td):first-child{text-align:left}
 #war-room #wr-ledgers table{table-layout:fixed}
-#wr-ledgers th:first-child{width:26%}
-#wr-ledgers th:last-child{width:48px}
-#war-room #wr-ledgers :is(th,td):last-child{padding:4px;text-align:center}
+#wr-ledgers .wr-ledger th:first-child{width:26%}
+#wr-ledgers .wr-ledger th:last-child{width:48px}
+#war-room #wr-ledgers .wr-ledger :is(th,td):last-child{padding:4px;text-align:center}
 #wr-ledgers input{border:1px solid #b5c6d6;border-radius:6px;width:80px;max-width:100%;
   padding:6px 9px;font:inherit;font-size:16px;font-weight:650;color:var(--ink);background:white}
 #wr-ledgers input::placeholder{font-weight:400;font-size:13px;color:#65798b}
@@ -96,21 +96,26 @@
 #war-room #wr-ledgers .wr-add{margin:8px 14px;border:0;color:var(--blue);background:var(--soft);font-size:13px}
 #war-room #wr-ledgers .wr-add:hover{background:#dae9f5}
 #wr-pick-error:not(:empty){margin-top:12px;padding:10px 14px;border-radius:6px;background:#ffeded;color:#9c2430}
-#war-room .wr-results{margin-top:16px}
+#war-room #wr-comparison th{position:static;background:transparent;color:var(--ink);font-size:inherit}
+#war-room #wr-comparison td{height:35px}
+#war-room #wr-comparison tr:last-child td{height:48px}
+#war-room #wr-comparison tr:last-child td{font-size:12px;text-wrap:balance}
+#wr-calculator > p:last-child{margin:10px 0}
 #war-room .wr-results tbody tr:last-child{background:#edf3f8;font-weight:700}
 #war-room .wr-positive{color:#006856;font-weight:bold}
 #war-room .wr-negative{color:#ad3137;font-weight:bold}
-@media(min-width:760px){
+@media(min-width:720px) and (max-width:959px){
   #war-room #wr-ledgers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #wr-ledgers .wr-results{grid-column:1/-1}
 }
-@media(max-width:940px){
-  #war-room #wr-calculator :is(th,td){padding:6px 8px}
+@media(max-width:719px){
+  #war-room #wr-ledgers{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:440px){
+@media(max-width:440px),(min-width:960px) and (max-width:1180px){
   #war-room #wr-calculator :is(th,td){padding:6px 4px;font-size:12px}
   #war-room #wr-calculator th{font-size:11px}
-  #wr-ledgers th:first-child{width:25%}
-  #wr-ledgers th:last-child{width:40px}
+  #wr-ledgers .wr-ledger th:first-child{width:25%}
+  #wr-ledgers .wr-ledger th:last-child{width:40px}
   #war-room #wr-ledgers .wr-add{margin:6px}
   #wr-ledgers input{padding:6px}
 }
