@@ -21,6 +21,7 @@ test_targets <- function() {
       stopifnot(x$account == "old", file.exists(path) == (mode != "stage"),
                 (path %in% x$appFiles) == (mode != "stage"))
     }
+    invisible(TRUE)
   }
   for (mode in c("shinyapps", "stage", "preview", "cloud")) {
     calls <- character()
@@ -28,6 +29,23 @@ test_targets <- function() {
     expected <- c(if (mode != "cloud") "shinyapps.io",
                   if (mode %in% c("preview", "cloud")) "connect.posit.cloud")
     stopifnot(identical(calls, expected), !file.exists("secrets/github_workflow_token.txt"))
+  }
+  calls <- character()
+  # rsconnect can log a failed publish and return FALSE without throwing.
+  for (mode in c("preview", "cloud")) {
+    for (result in list(FALSE, NULL)) {
+      calls <- character()
+      reject <- function(...) {
+        publish(...)
+        if (list(...)$server == "connect.posit.cloud") return(invisible(result))
+        invisible(TRUE)
+      }
+      failure <- try(deploy_dashboard(mode, "app.R", reject, login, login), silent=TRUE)
+      stopifnot(inherits(failure, "try-error"),
+                grepl("Posit Connect Cloud", failure),
+                sum(calls == "connect.posit.cloud") == 1L,
+                !file.exists("secrets/github_workflow_token.txt"))
+    }
   }
   calls <- character()
   Sys.unsetenv("POSIT_EXT_CONTENT_ID")

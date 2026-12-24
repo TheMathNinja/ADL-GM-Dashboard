@@ -36,8 +36,11 @@ deploy_dashboard <- function(target, files, publish = rsconnect::deployApp,
     if (!nzchar(token)) stop("Missing manual refresh credential")
     cloud_login(clientId = required("POSIT_CLIENT_ID"),
                 clientSecret = required("POSIT_CLIENT_SECRET"), accountName = account)
-    publish(appDir = ".", server = "connect.posit.cloud", account = account,
+    published <- publish(appDir = ".", server = "connect.posit.cloud", account = account,
             appId = id, appFiles = files, envVars = "ADL_GITHUB_WORKFLOW_TOKEN",
             forceUpdate = TRUE, launch.browser = FALSE)
+    if (!isTRUE(published)) {
+      stop("Posit Connect Cloud did not confirm dashboard publication. Check the publishing log.", call. = FALSE)
+    }
   }
 }
