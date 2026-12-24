@@ -12,8 +12,8 @@
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js" defer></script>
 <script src="room.js?v=3" defer></script>
-<link rel="stylesheet" href="tracker.css?v=9">
-<script src="tracker.js?v=11" defer></script>
+<link rel="stylesheet" href="tracker.css?v=10">
+<script src="tracker.js?v=12" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -51,6 +51,9 @@
             <option value="3">Round 3</option><option value="4">Round 4</option><option value="5">Round 5</option>
           </select>
           <select id="wr-team" aria-label="Draft team"></select>
+          <select id="wr-draft-position" aria-label="Draft position" disabled>
+            <option value="">All positions</option>
+          </select>
           <button id="wr-next" hidden>Next pick ↓</button>
         </div>
         <div class="wr-scroll" tabindex="0" aria-label="Draft order">

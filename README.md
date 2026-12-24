@@ -4,7 +4,7 @@ Player-facing tools for ADL general managers.
 
 ## War Room
 
-Open [Team Management → War Room](https://themathninja.github.io/ADL-GM-Dashboard/war-room/) or use `?tool=war-room` in the Shiny app. Switch conferences and draft years to see the current MFL draft and the projected order for next year. Choose a round or team to narrow the tracker.
+Open [Team Management → War Room](https://themathninja.github.io/ADL-GM-Dashboard/war-room/) or use `?tool=war-room` in the Shiny app. Switch conferences and draft years to see the current MFL draft and the projected order for next year. Filter picks by round or team. For drafts with player selections, you can also filter by position independently of the Rookie Board.
 
 - The current draft uses MFL’s conference-specific results. Each round keeps its actual length, including compensatory picks. The first recorded transfer identifies the original team. The rookie board sorts by NFL round and pick within the round, with undrafted players last. Availability means unselected in that conference’s rookie draft. Subsequent free agency and roster moves do not change this historical view.
 - On the Clock and Next Up use the first two unfilled slots in the conference, independent of table filters. The countdown uses MFL pick times, the league time limit and Eastern overnight suspension hours. If conference clock metadata is unavailable, an estimate uses the previous pick time. At zero the board waits for MFL to confirm a selection or skip.

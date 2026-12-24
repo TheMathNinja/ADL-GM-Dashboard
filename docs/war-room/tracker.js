@@ -109,6 +109,10 @@
     el('board').hidden = projected;
     el('future').hidden = !projected;
     el('next').hidden = !next;
+    const position = el('draft-position');
+    position.disabled = projected || !players.size;
+    position.title = projected ? 'Positions are available once players are selected.' : '';
+    if (position.disabled) position.value = '';
     options('team', 'All teams', [...teams.values()].filter(t => t.conf === conf).map(t => t.code).sort());
     el('note').textContent = projected ?
       '* Projected team. (t) Tied awards. Order from Playoff Picture and the Compensatory Picks Tracker.' :
@@ -135,9 +139,11 @@
   }
 
   function drawOrder() {
+    const position = el('draft-position').value;
     el('order').innerHTML = picks.map((p, i) => {
       if ((el('team').value && p.owner !== el('team').value) || !p.slot.startsWith(el('round').value)) return '';
       const player = players.get(p.player);
+      if (position && player?.pos !== position) return '';
       const selection = !p.player ? '—' : p.player === '0000' ? 'Skipped' :
         player ? playerLabel(player) :
         'MFL #' + escape(p.player);
@@ -337,6 +343,7 @@
     if (d.team || button === el('next')) {
       el('team').value = d.team || '';
       el('round').value = '';
+      el('draft-position').value = '';
       drawOrder();
       el('order').closest('.wr-scroll').scrollTop = 0;
       const target = d.team ? el('draft') : root.querySelector('.wr-next');
@@ -346,7 +353,10 @@
   });
   root.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.hidden = true; }, true);
   el('year').onchange = () => draft(true);
-  for (const id of ['round','team']) el(id).onchange = drawOrder;
+  for (const id of ['round','team','draft-position']) el(id).onchange = () => {
+    drawOrder();
+    el('order').closest('.wr-scroll').scrollTop = 0;
+  };
   for (const id of ['search','only','position']) el(id).oninput = drawBoard;
 
   function receive(feed) {
@@ -366,7 +376,8 @@
     const pool = (data.players || []).sort((a,b) => (a.round || 99)-(b.round || 99) ||
       (a.pick || 99)-(b.pick || 99) || a.name.localeCompare(b.name));
     players = new Map(pool.map(p => [p.id,p]));
-    options('position','All positions',[...new Set(pool.map(p => p.pos))].sort());
+    const positions = [...new Set(pool.map(p => p.pos))].sort();
+    for (const id of ['position','draft-position']) options(id, 'All positions', positions);
     el('warning').hidden = !data.errors?.length;
     el('warning').textContent = data.errors?.length ? 'Refresh unavailable for ' + data.errors.join(', ') +
       '. Showing saved data where available.' : '';

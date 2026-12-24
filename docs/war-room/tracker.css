@@ -137,6 +137,7 @@
   #wr-summary strong{font-size:13px;gap:4px;flex-wrap:wrap}
   #wr-summary small{font-size:11px}
   #war-room .wr-filters,#war-room .wr-panel h2{padding:9px}
+  #war-room #wr-draft .wr-filters select{padding-inline:4px}
   #war-room :is(th,td),#war-room .wr-results :is(th,td){padding:5px 4px;font-size:11px}
   #war-room .wr-panel th{white-space:normal}
   #war-room .wr-club{gap:3px}
