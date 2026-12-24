@@ -12,8 +12,8 @@
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js" defer></script>
 <script src="room.js?v=3" defer></script>
-<link rel="stylesheet" href="tracker.css?v=7">
-<script src="tracker.js?v=9" defer></script>
+<link rel="stylesheet" href="tracker.css?v=8">
+<script src="tracker.js?v=10" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -92,31 +92,23 @@
         <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
       </div>
     </div>
-    <div class="wr-panes">
-      <div id="wr-calculator">
-        <div class="wr-packages"></div>
-        <div class="wr-panel wr-results">
-          <table><thead><tr><th>Chart</th><th>I give</th><th>I get</th><th>Net</th><th>Balance</th></tr></thead>
-            <tbody id="wr-comparison" aria-live="polite"></tbody></table>
-        </div>
-        <p>Choose a side, then add or remove picks. Balance shows the difference as a percentage of the larger package.</p>
-      </div>
-      <div class="wr-panel wr-pick-panel">
-        <div class="wr-actions wr-filters">
-          <h3>Overall picks</h3>
-          <div class="wr-toggle" role="group" aria-label="Pick values to display">
-            <button data-chart="NFC" aria-pressed="false">NFC</button>
-            <button data-chart="AFC" aria-pressed="false">AFC</button>
-            <button data-chart="Combined" aria-pressed="true">ADL combined</button>
-          </div>
-        </div>
-        <div id="wr-values" aria-label="Pick values in points"></div>
-      </div>
+    <div id="wr-calculator">
+      <p id="wr-instructions">Enter overall pick numbers from 1 to 96. Each pick can appear once per trade.</p>
+      <div id="wr-ledgers" class="wr-panes"></div>
+      <div id="wr-pick-error" role="alert"></div>
+      <section class="wr-panel wr-results">
+        <h3>Trade summary</h3>
+        <table aria-label="Trade summary">
+          <thead><tr><th>Chart</th><th>I give</th><th>I get</th><th>Net</th><th>Balance</th></tr></thead>
+          <tbody id="wr-comparison" aria-live="polite"></tbody>
+        </table>
+        <p>Net is the value you receive minus the value you give. Balance compares the difference to the larger total.</p>
+      </section>
     </div>
     <div id="wr-charts">
       <div class="topline">
         <div><h2>Pick value charts</h2>
-        <p>ADL combines NFC and AFC trades.</p></div>
+        <p>Combo uses the ADL chart, which combines NFC and AFC trades.</p></div>
         <label>Chart view <select id="view">
           <option value="log">Points · log scale</option><option value="linear">Points · linear scale</option>
           <option value="gap">AFC minus NFC</option>

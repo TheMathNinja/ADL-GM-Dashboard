@@ -31,13 +31,12 @@
     if (values.includes(old)) select.value = old;
   };
   let data, teams, players, picks, taken, next;
-  let conf = 'NFC', chart = 'Combined', side = 0;
+  let conf = 'NFC';
   const sides = ['I give', 'I get'];
-  const packages = [new Set(), new Set()];
   const future = () => el('year').value === 'future';
   const curves = mode => {
     const {NFC, AFC, ADL} = window.ADL_PICK_CHARTS;
-    return {NFC: NFC[mode], AFC: AFC[mode], Combined: ADL[mode]};
+    return {NFC: NFC[mode], AFC: AFC[mode], Combo: ADL[mode]};
   };
   const capital = curves('current');
   const valuation = () => curves(el('basis').value);
@@ -191,38 +190,132 @@
           <td>${t.count}</td><td>${escape(t.first)}</td><td><b>${number(t.points)}</b></td></tr>`).join('');
   }
 
-  function drawCalculator() {
-    root.querySelector('.wr-packages').innerHTML = packages.map((group,i) =>
-      `<div><button data-side="${i}" aria-pressed="${side===i}">${sides[i]}<span>${group.size} ${group.size === 1 ? 'pick' : 'picks'}</span></button>
-        <div>${[...group].sort((a,b) => a-b).map(n =>
-          `<button data-remove="${n}" aria-label="Remove pick ${n} from ${sides[i]}">#${n} ×</button>`).join('') ||
-          '<small>No picks selected</small>'}</div></div>`).join('');
-    el('comparison').innerHTML = Object.entries(valuation()).map(([name, curve]) => {
-      const [give,get] = packages.map(group => [...group].reduce((sum,n) => sum + curve[n-1], 0));
-      const net = get-give, ready = give && get, sign = net > 0 ? '+' : '';
-      const balance = !ready ? '—' : !net ? 'Even' :
-        (100*Math.abs(net)/Math.max(give,get)).toFixed(1) + '% ' + (net>0 ? 'more in' : 'more out');
-      return `<tr><td><b>${name}</b></td><td>${number(give)}</td><td>${number(get)}</td>
-        <td>${ready ? sign + number(net) : '—'}</td>
-        <td class="${ready && net ? (net > 0 ? 'wr-positive' : 'wr-negative') : ''}">${balance}</td></tr>`;
-    }).join('');
-    el('swap').disabled = el('clear').disabled = !packages.some(g => g.size);
+  const ledgers = sides.map((name, i) => {
+    const panel = document.createElement('section');
+    panel.className = 'wr-panel wr-ledger';
+    panel.id = i ? 'wr-get' : 'wr-give';
+    panel.innerHTML = `
+      <h3>${name} <span></span></h3>
+      <table aria-label="${name}">
+        <thead><tr><th>Overall pick</th><th>NFC</th><th>AFC</th><th>Combo</th><th aria-label="Remove"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <button class="wr-add" aria-label="Add pick to ${name}">+ Add pick</button>`;
+    el('ledgers').append(panel);
+    const body = panel.querySelector('tbody');
+    function addRow() {
+      const row = body.insertRow();
+      row.innerHTML = `<td><input type="text" inputmode="numeric" placeholder="1–96" autocomplete="off"></td>
+        <td></td><td></td><td></td><td><button class="wr-remove">×</button></td>`;
+      return row.querySelector('input');
+    }
+    panel.querySelector('.wr-add').onclick = () => {
+      const input = addRow();
+      drawTrades();
+      input.focus();
+    };
+    body.addEventListener('input', e => drawTrades(e.target));
+    body.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !e.target.matches('input')) return;
+      e.preventDefault();
+      if (!e.target.value || e.target.getAttribute('aria-invalid') === 'true') return;
+      const nextRow = e.target.closest('tr').nextElementSibling;
+      if (nextRow) nextRow.querySelector('input').focus();
+      else panel.querySelector('.wr-add').click();
+    });
+    body.addEventListener('click', e => {
+      if (!e.target.matches('.wr-remove')) return;
+      const row = e.target.closest('tr');
+      const index = row.sectionRowIndex;
+      row.remove();
+      if (!body.rows.length) addRow();
+      drawTrades();
+      (body.rows[index] || body.lastElementChild).querySelector('input').focus();
+    });
+    return {panel, body, addRow};
+  });
+
+  function pickNumber(input) {
+    const n = Number(input.value);
+    return /^\d+$/.test(input.value) && n >= 1 && n <= 96 ? n : null;
   }
 
-  function drawTrades() {
-    press('chart', chart);
-    el('trades').dataset.curve = chart;
-    drawCalculator();
+  function drawTrades(edited) {
+    const markets = Object.entries(valuation());
+    const inputs = Array.from(all('.wr-ledger input'));
+    const counts = new Map();
+    for (const input of inputs) {
+      const n = pickNumber(input);
+      if (n) counts.set(n, (counts.get(n) || 0) + 1);
+    }
+    const errors = new Set();
+    const packages = ledgers.map(({panel, body}, side) => {
+      const picks = [];
+      for (const row of body.rows) {
+        const input = row.querySelector('input');
+        const remove = row.querySelector('button');
+        const n = pickNumber(input);
+        const label = `${sides[side]}, pick ${row.sectionRowIndex + 1}`;
+        input.setAttribute('aria-label', label);
+        remove.setAttribute('aria-label', 'Remove ' + label);
+        remove.disabled = !input.value && body.rows.length === 1;
+        const error = !input.value ? '' : !n ?
+          'Enter a whole number from 1 to 96.' : counts.get(n) > 1 ? `Pick #${n} is entered more than once.` : '';
+        if (error) errors.add(error);
+        input.setAttribute('aria-invalid', String(!!error));
+        input.setAttribute('aria-describedby', error ? 'wr-pick-error' : 'wr-instructions');
+        const valid = input.value && !error;
+        if (valid) picks.push(n);
+        markets.forEach(([, curve], j) => {
+          row.cells[j + 1].textContent = valid ? number(curve[n - 1]) : '—';
+        });
+        if (valid && input === edited) {
+          const slider = document.getElementById('pick');
+          slider.value = n;
+          slider.dispatchEvent(new Event('input'));
+        }
+      }
+      panel.querySelector('h3 span').textContent = picks.length + (picks.length === 1 ? ' pick' : ' picks');
+      return picks;
+    });
+
+    el('pick-error').textContent = [...errors].join(' ');
+    el('comparison').innerHTML = markets.map(([name, curve]) => {
+      const [give, get] = packages.map(group => group.reduce((sum, n) => sum + curve[n - 1], 0));
+      const net = get - give, ready = !errors.size && give && get;
+      const balance = !ready ? '—' : !net ? 'Even' :
+        (100 * Math.abs(net) / Math.max(give, get)).toFixed(1) + '% ' + (net > 0 ? 'more in' : 'more out');
+      const tone = ready && net ? (net > 0 ? 'wr-positive' : 'wr-negative') : '';
+      return `<tr><td><b>${name}</b></td><td>${errors.size ? '—' : number(give)}</td>
+        <td>${errors.size ? '—' : number(get)}</td>
+        <td class="${tone}">${ready ? (net > 0 ? '+' : '') + number(net) : '—'}</td>
+        <td class="${tone}">${balance}</td></tr>`;
+    }).join('');
+    el('swap').disabled = !inputs.some(input => input.value);
+    el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
     for (const panel of all('#wr-charts .charts section')) {
       panel.classList.toggle('in-use', panel.id === el('basis').value);
     }
-    el('values').innerHTML = valuation()[chart].map((value,i) => {
-      const owner = packages.findIndex(group => group.has(i+1));
-      const selected = owner >= 0;
-      return `<button data-pick="${i+1}" aria-pressed="${selected}" data-owner="${selected ? owner : ''}">
-        <span>#${i+1}${selected ? ' · '+sides[owner] : ''}</span><b>${number(value)}</b></button>`;
-    }).join('');
   }
+
+  el('swap').onclick = () => {
+    const [give, get] = ledgers.map(({body}) => body);
+    const rows = [...give.rows];
+    give.replaceChildren(...get.rows);
+    get.replaceChildren(...rows);
+    drawTrades();
+  };
+  function clearTrades() {
+    for (const {body, addRow} of ledgers) {
+      body.replaceChildren();
+      addRow();
+      addRow();
+    }
+    drawTrades();
+  }
+  el('clear').onclick = clearTrades;
+  el('basis').onchange = () => drawTrades();
+  clearTrades();
 
   root.addEventListener('click', e => {
     const button = e.target.closest('button');
@@ -245,32 +338,11 @@
       target?.scrollIntoView({block: d.team ? 'start' : 'center'});
       return;
     }
-    if (!button.closest('#wr-trades') || el('charts').contains(button)) return;
-    if (d.chart) chart = d.chart;
-    if (d.side != null) side = Number(d.side);
-    if (button === el('swap')) { packages.reverse(); side = 1-side; }
-    if (button === el('clear')) { packages.forEach(g => g.clear()); side = 0; }
-    if (d.pick || d.remove) {
-      const n = Number(d.pick || d.remove);
-      const group = packages.find(g => g.has(n));
-      if (group) group.delete(n);
-      else packages[side].add(n);
-    }
-    drawTrades();
-    if (d.pick) {
-      root.querySelector(`[data-pick="${d.pick}"]`).focus({preventScroll:true});
-      const slider = document.getElementById('pick');
-      slider.value = d.pick;
-      slider.dispatchEvent(new Event('input'));
-    }
-    if (d.side) root.querySelector(`[data-side="${d.side}"]`).focus();
   });
   root.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.hidden = true; }, true);
   el('year').onchange = () => draft(true);
   for (const id of ['round','team']) el(id).onchange = drawOrder;
   for (const id of ['search','only','position']) el(id).oninput = drawBoard;
-  el('basis').onchange = drawTrades;
-  drawTrades();
 
   function receive(feed) {
     if (!data || feed.season !== data.season) {
