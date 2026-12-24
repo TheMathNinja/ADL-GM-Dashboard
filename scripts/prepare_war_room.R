@@ -7,9 +7,13 @@ branding <- read.csv("data/ext_candidates.csv")
 teams <- war_teams(war_mfl("league", season), branding)
 results <- war_results(war_mfl("draftResults", season), teams)
 players <- war_players(war_mfl("players", season), season)
+# MFL excludes positions such as offensive linemen, so use the complete NFL draft.
+nfl <- nflreadr::load_draft_picks(season)
+round_starts <- vapply(1:7, function(round) min(nfl$pick[nfl$round == round]), numeric(1))
+stopifnot(all(is.finite(round_starts)), round_starts[1] == 1, all(diff(round_starts) > 0))
 future <- war_projections(war_mfl("futureDraftPicks", season), teams, season)
 stopifnot(length(players) > 0L)
 now <- as.numeric(Sys.time())
-jsonlite::write_json(list(season = season, teams = teams, results = results, players = players,
+jsonlite::write_json(list(season = season, nflRoundStarts = round_starts, teams = teams, results = results, players = players,
   future = future, updated = list(teams = now, results = now, players = now, future = now)),
   "docs/war-room/snapshot.json", auto_unbox = TRUE, na = "null")

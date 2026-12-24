@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1] / 'docs'
 feed = json.loads((root / 'war-room/snapshot.json').read_text())
+feed.pop('nflRoundStarts')  # MFL supplies only the within-round pick.
 first = feed['results']['NFC'][0]
 player = next(p for p in feed['players'] if p['id'] == first['player'])
 with sync_playwright() as engine:
@@ -40,6 +41,13 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-players')).not_to_contain_text(player['name'])
     page.uncheck('#wr-only')
     assert first['slot'] in page.inner_text('#wr-players')
+    page.fill('#wr-search', '')
+    board = page.locator('#wr-players')
+    expect(board).to_contain_text('56 (2-24)')
+    expect(board).to_contain_text('101 (4-1)')
+    expect(board).to_contain_text('257 (7-41)')
+    expect(board).to_contain_text('UDFA')
+    assert page.locator('#wr-board p').count() == 0
     page.click('[data-conf=AFC]')
     assert 'Skipped' in page.inner_text('#wr-order')
     page.select_option('#wr-year', 'future')

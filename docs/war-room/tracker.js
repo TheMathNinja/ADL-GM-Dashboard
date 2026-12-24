@@ -90,6 +90,13 @@
     }).join('') || empty('No picks for this selection.');
   }
 
+  function nflPick(player) {
+    if (!player.round || !player.pick) return 'UDFA';
+    const slot = `${player.round}-${player.pick}`;
+    const start = data.nflRoundStarts?.[player.round - 1];
+    return start ? `${start + player.pick - 1} (${slot})` : slot;
+  }
+
   function drawBoard() {
     const query = el('search').value.trim().toLowerCase(), pos = el('position').value;
     if (!picks.length && el('only').checked) {
@@ -102,9 +109,8 @@
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
       const drafted = taken.get(p.id);
-      const capital = p.round && p.pick ? p.round + '.' + String(p.pick).padStart(2,'0') : 'UDFA';
       return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td><b>${escape(p.name)}</b></td>
-        <td><span class="wr-pos">${escape(p.pos)}</span></td><td>${escape(p.nfl)}</td><td>${capital}</td>
+        <td><span class="wr-pos">${escape(p.pos)}</span></td><td>${escape(p.nfl)}</td><td>${escape(nflPick(p))}</td>
         <td>${drafted ? escape(drafted.slot + ' · ' + drafted.owner) : '—'}</td></tr>`;
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.');
   }
@@ -204,6 +210,8 @@
         new Option((feed.season+1) + ' projected', 'future'));
       if (!feed.results && feed.future) el('year').value = 'future';
     }
+    // Live MFL results may arrive separately from the season's NFL draft order.
+    if (data?.season === feed.season) feed.nflRoundStarts ??= data.nflRoundStarts;
     data = feed;
     teams = new Map(Object.values(data.teams || {}).map(t => [t.code,t]));
     const pool = (data.players || []).sort((a,b) => (a.round || 99)-(b.round || 99) ||
@@ -255,6 +263,10 @@
   }
   read('snapshot.json').then(saved => {
     if (!data) receive({...saved, loading:true});
+    else if (data.season === saved.season && !data.nflRoundStarts) {
+      data.nflRoundStarts = saved.nflRoundStarts;
+      drawBoard();
+    }
   }).catch(() => {}); // The live response works independently of the saved copy.
   refresh();
 })();
