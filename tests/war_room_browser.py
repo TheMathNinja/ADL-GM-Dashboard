@@ -56,13 +56,16 @@ with sync_playwright() as engine:
         expect(page.locator('#wr-upcoming')).to_contain_text(feed['future'][conference][1]['owner'])
         expect(page.locator('#wr-last')).to_have_text('Selection')
         expect(page.locator('#wr-order td:last-child')).to_have_text(['—'] * 96)
+        expect(page.locator('#wr-order time')).to_have_count(0)
     page.select_option('#wr-year', 'results')
     check_origins(page, feed['results']['NFC'])
     expect(page.locator('#season')).to_have_text('2026')
     assert page.locator('#wr-order tr').count() == 96
     assert '1.01' in page.inner_text('#wr-summary')
-    selection = page.locator('#wr-order tr:first-child td:last-child')
+    selection = page.locator('#wr-order tr:first-child td:last-child > span')
+    timestamp = page.locator('#wr-order tr:first-child time')
     expect(selection).to_have_text('—')
+    expect(timestamp).to_have_count(0)
     page.fill('#wr-search', player['name'])
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
     expect(page.locator('#wr-players td')).to_have_text(['1', 'Fernando Mendoza LVR QB', '1 (1-1)', '—'])
@@ -70,6 +73,9 @@ with sync_playwright() as engine:
     page.click('#wr-refresh')
     expect(page.locator('#wr-players')).not_to_contain_text(player['name'])
     expect(selection).to_have_text('Fernando Mendoza LVR QB')
+    expect(timestamp).to_be_visible()
+    expect(timestamp).to_have_text('Tue Apr 28 8:00:48 a.m. ET 2026')
+    expect(timestamp).to_have_attribute('datetime', '2026-04-28T12:00:48.000Z')
     expect(page.locator('#wr-count')).to_have_text('Draft completed')
     expect(page.locator('#wr-summary')).to_be_hidden()
     page.uncheck('#wr-only')
@@ -89,6 +95,9 @@ with sync_playwright() as engine:
     assert page.locator('#wr-board p').count() == 0
     page.click('[data-conf=AFC]')
     check_origins(page, feed['results']['AFC'])
+    expect(timestamp).to_have_text('Tue Apr 28 8:08:44 a.m. ET 2026')
+    expect(page.locator('#wr-order tr').filter(has_text='Skipped').locator('time')).to_have_text(
+        'Sun May 3 12:00:20 a.m. ET 2026')
     assert 'Skipped' in page.inner_text('#wr-order')
     page.select_option('#wr-year', 'future')
     assert page.locator('#wr-capital tr').count() == 16
@@ -150,6 +159,7 @@ with sync_playwright() as engine:
     feed['results']['NFC'][0]['player'] = 'test'
     page.click('#wr-refresh')
     expect(selection).to_have_text('Test Rookie LVR QB')
+    expect(timestamp).to_have_count(0)
     timer = page.locator('#wr-time')
     expect(page.locator('#wr-on-clock')).to_contain_text('1.02')
     expect(page.locator('#wr-upcoming')).to_contain_text('1.03')

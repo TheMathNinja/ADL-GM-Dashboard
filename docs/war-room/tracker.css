@@ -61,6 +61,11 @@
 #wr-order tr:hover td{background:color-mix(in srgb,var(--club) 16%,white)}
 #wr-order tr td:first-child{border-left:4px solid var(--club);color:#465c72}
 #wr-order tr.wr-next td{background:#ffedc0}
+#wr-order time{display:block;margin-top:2px;font-size:11px;color:#45596d;text-wrap:balance}
+#wr-order time span{white-space:nowrap}
+@media(max-width:400px){
+  #war-room .wr-panel [aria-label="Draft order"] :is(th,td){padding-inline:3px}
+}
 #wr-order tr td:nth-child(3),#wr-players td:last-child{white-space:nowrap}
 #wr-order sup{color:#9b3913;font-size:14px;font-weight:bold}
 #wr-order .wr-trade{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap}

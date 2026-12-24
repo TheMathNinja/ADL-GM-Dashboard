@@ -10,6 +10,21 @@
   }) + ' ET' : 'unavailable';
   const empty = (message, columns = 4) => `<tr><td colspan="${columns}" class="wr-empty">${message}</td></tr>`;
   const playerLabel = p => escape([p.name, p.nfl, p.pos].filter(Boolean).join(' '));
+  const pickDate = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+    hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
+  });
+
+  function selectionTime(pick) {
+    if (!pick.player || !(pick.time > 0)) return '';
+    const date = new Date(pick.time * 1000);
+    if (!Number.isFinite(date.getTime())) return '';
+    const parts = Object.fromEntries(pickDate.formatToParts(date).map(p => [p.type, p.value]));
+    const day = `${parts.weekday} ${parts.month} ${parts.day}`;
+    const time = `${parts.hour}:${parts.minute}:${parts.second} ${parts.dayPeriod === 'AM' ? 'a.m.' : 'p.m.'}`;
+    return `<time datetime="${date.toISOString()}"><span>${day}</span> <span>${time}</span> <span>ET ${parts.year}</span></time>`;
+  }
+
   const options = (id, label, values) => {
     const select = el(id), old = select.value;
     select.replaceChildren(new Option(label, ''), ...values.map(v => new Option(v, v)));
@@ -129,7 +144,7 @@
       const star = p.projected ? '<sup title="Projected team">*</sup>' : '';
       return `<tr class="${p === next ? 'wr-next' : ''}" style="--club:${teams.get(p.owner)?.color || '#667085'}">
         <td>${i+1}</td><td><b>${escape(p.slot)}</b></td><td>${club(p.owner)}${star}</td>
-        <td>${pickOrigin(p.origin)}</td><td title="${p.time ? stamp(p.time) : ''}">${selection}</td></tr>`;
+        <td>${pickOrigin(p.origin)}</td><td><span>${selection}</span>${selectionTime(p)}</td></tr>`;
     }).join('') || empty('No picks for this selection.', 5);
   }
 
