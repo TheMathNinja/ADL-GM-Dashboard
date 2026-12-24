@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>War Room · ADL GM Dashboard</title>
+<link rel="stylesheet" href="../gm-shell.css?v=1">
+<link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
+<link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
+<link rel="stylesheet" href="room.css">
+<script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
+<script src="values.js" defer></script>
+<script src="room.js" defer></script>
+</head>
+<body><div id="bonus-design">
+<header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2026" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
+<main class="gm-main">
+<noscript>Enable JavaScript to compare draft picks.</noscript>
+<div class="topline">
+  <div><h2>Draft pick trade values</h2>
+  <p>Compare the same 96 picks using two groups of trades. ADL combines trades from both conferences.</p></div>
+  <label>Chart view <select id="view">
+    <option value="log">Points · log scale</option><option value="linear">Points · linear scale</option>
+    <option value="gap">AFC minus NFC</option>
+  </select></label>
+</div>
+<div class="picker">
+  <label for="pick">Pick <output id="number" for="pick">16</output></label>
+  <input id="pick" type="range" min="1" max="96" value="16">
+  <button id="find" type="button">Find in table ↓</button>
+</div>
+<div class="charts">
+  <section id="current"><h3>Current picks only</h3><p>Trades entirely within the same draft</p>
+    <div class="numbers"></div><svg role="img" aria-label="Trade values based on current picks only"></svg>
+  </section>
+  <section id="both"><h3>Including future picks</h3><p>Same-draft trades plus trades involving future picks</p>
+    <div class="numbers"></div><svg role="img" aria-label="Trade values including trades with future picks"></svg>
+  </section>
+</div>
+<p class="hint">Select a pick on either chart or use the slider. A positive gap means the AFC value is higher. Treat NFC picks 1–4 as estimates with limited evidence.</p>
+<h3 class="board">All 96 picks</h3>
+<div class="scroll" role="region" aria-label="Pick values by trade group" tabindex="0">
+<table>
+<thead><tr><th scope="col" rowspan="2">Pick</th><th scope="colgroup" colspan="4">Current picks only</th><th scope="colgroup" colspan="4">Including future picks</th></tr>
+<tr id="markets"></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</main></div></body></html>
