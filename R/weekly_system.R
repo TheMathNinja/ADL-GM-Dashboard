@@ -24,7 +24,35 @@ expected_all_play <- function(ratings, base, scale) {
   }, numeric(1))
 }
 
+# MFL can revise totals between validation and rendering. Keep the already
+# reconciled team rows private to this Actions job and its exact score capture.
+adl_snapshot_path <- function() {
+  if (!Sys.getenv("REFRESH_PROCESS") %in% c("preliminary", "corrections") ||
+      !nzchar(Sys.getenv("RUNNER_TEMP"))) return(NULL)
+  id <- Sys.getenv("GITHUB_RUN_ID")
+  attempt <- Sys.getenv("GITHUB_RUN_ATTEMPT")
+  stopifnot(grepl("^[0-9]+$", id), grepl("^[0-9]+$", attempt))
+  file.path(Sys.getenv("RUNNER_TEMP"), paste0("adl-teams-", id, "-", attempt, ".rds"))
+}
+
+adl_read_validated_teams <- function(path, metadata) {
+  saved <- readRDS(path)
+  rows <- saved$teams
+  stopifnot(identical(saved$metadata, metadata), nrow(metadata)==1L,
+            is.data.frame(rows), nrow(rows)==32L*metadata$week,
+            all(c("season","week","franchise_id","franchise_score") %in% names(rows)),
+            all(rows$season==metadata$season), all(rows$week %in% seq_len(metadata$week)),
+            all(rows$franchise_id %in% sprintf("%04d",1:32)),
+            !anyDuplicated(rows[c("week","franchise_id")]), all(is.finite(rows$franchise_score)))
+  rows
+}
+
 build_adl_team_week_data <- function(season, through_week) {
+  validated <- getOption("adl.validated_teams")
+  if (!is.null(validated)) {
+    stopifnot(all(validated$season == season), through_week <= max(validated$week))
+    return(validated[validated$week <= through_week, , drop = FALSE])
+  }
   through_week <- as.integer(through_week)
   conn <- adl_connection(season)
   franchises <- adl_fetch("franchises", conn) |>

@@ -17,8 +17,11 @@ refresh_playoff_from_score_cache <- function(
   if (!file.exists(metadata$starters_path)) stop("The score job's starter cache is missing.")
   week <- min(as.integer(metadata$week), 17L)
   build_playoff_swing <- Sys.getenv("REFRESH_PROCESS", "preliminary") != "corrections"
+  source("R/weekly_system.R", local=TRUE)
+  snapshot_path <- adl_snapshot_path()
+  validated <- if (!is.null(snapshot_path)) adl_read_validated_teams(snapshot_path, metadata)
   prepare_lineup_status(metadata)
-  old_options <- options(adl.shared_starters = list(season = season, path = metadata$starters_path),
+  old_options <- options(adl.validated_teams = validated, adl.shared_starters = list(season = season, path = metadata$starters_path),
                          adl.output_dir = out_dir, adl.n_sims = n_sims, adl.completed_week = week,
                          adl.score_status = metadata$status,
                          adl.build_playoff_swing = build_playoff_swing)

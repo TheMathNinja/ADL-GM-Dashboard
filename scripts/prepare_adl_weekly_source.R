@@ -53,3 +53,6 @@ readr::write_csv(
 )
 
 message("Validated one ADL MFL snapshot through Week ", through_week, ".")
+
+snapshot_path <- adl_snapshot_path()
+if (!is.null(snapshot_path)) saveRDS(list(metadata=metadata, teams=team_weeks), snapshot_path)
