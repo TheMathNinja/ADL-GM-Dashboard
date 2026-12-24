@@ -67,6 +67,17 @@
     if (reset) all('.wr-scroll').forEach(box => box.scrollTop = 0);
   }
 
+  function pickOrigin(origin) {
+    if (origin === 'Own') return '';
+    if (!origin?.startsWith('via ')) return escape(origin);
+    const team = escape(origin.slice(4));
+    return `<span class="wr-trade" role="img" aria-label="Traded from ${team}" title="Traded from ${team}">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 6h16m-4-4 4 4-4 4M18 14H2m4-4-4 4 4 4"/>
+      </svg>${team}</span>`;
+  }
+
   function drawOrder() {
     el('order').innerHTML = picks.map((p, i) => {
       if ((el('team').value && p.owner !== el('team').value) || !p.slot.startsWith(el('round').value)) return '';
@@ -77,7 +88,7 @@
       const star = p.projected ? '<sup title="Projected team">*</sup>' : '';
       return `<tr class="${p === next ? 'wr-next' : ''}" style="--club:${teams.get(p.owner)?.color || '#667085'}">
         <td>${i+1}</td><td><b>${escape(p.slot)}</b></td><td>${club(p.owner)}${star}</td>
-        <td>${escape(p.origin)}</td><td title="${p.time ? stamp(p.time) : ''}">${selection}</td></tr>`;
+        <td>${pickOrigin(p.origin)}</td><td title="${p.time ? stamp(p.time) : ''}">${selection}</td></tr>`;
     }).join('') || empty('No picks for this selection.');
   }
 

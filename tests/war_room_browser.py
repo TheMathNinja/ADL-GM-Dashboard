@@ -10,6 +10,18 @@ feed = json.loads((root / 'war-room/snapshot.json').read_text())
 feed.pop('nflRoundStarts')  # MFL supplies only the within-round pick.
 first = feed['results']['NFC'][0]
 player = next(p for p in feed['players'] if p['id'] == first['player'])
+
+def check_origins(page, picks):
+    origins = [pick['origin'] for pick in picks]
+    cells = page.locator('#wr-order td:nth-child(4)')
+    expect(cells).to_have_text(['' if o == 'Own' else o.removeprefix('via ') for o in origins])
+    labels = ['Traded from ' + o[4:] for o in origins if o.startswith('via ')]
+    icons = cells.get_by_role('img')
+    expect(icons.locator('svg')).to_have_count(len(labels))
+    assert icons.evaluate_all("icons => icons.map(icon => icon.ariaLabel)") == labels
+    assert icons.evaluate_all("icons => icons.map(icon => icon.title)") == labels
+
+
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=shutil.which('chromium'))
     page = browser.new_page()
@@ -37,9 +49,11 @@ with sync_playwright() as engine:
     expect(page.locator('#season')).to_have_text('2027')
     for conference in ('AFC', 'NFC'):
         page.click(f'[data-conf={conference}]')
+        check_origins(page, feed['future'][conference])
         expect(page.locator('#wr-last')).to_have_text('Selection')
         expect(page.locator('#wr-order td:last-child')).to_have_text(['—'] * 96)
     page.select_option('#wr-year', 'results')
+    check_origins(page, feed['results']['NFC'])
     expect(page.locator('#season')).to_have_text('2026')
     assert page.locator('#wr-order tr').count() == 96
     assert '1.01' in page.inner_text('#wr-summary')
@@ -61,6 +75,7 @@ with sync_playwright() as engine:
     expect(board).to_contain_text('UDFA')
     assert page.locator('#wr-board p').count() == 0
     page.click('[data-conf=AFC]')
+    check_origins(page, feed['results']['AFC'])
     assert 'Skipped' in page.inner_text('#wr-order')
     page.select_option('#wr-year', 'future')
     assert page.locator('#wr-capital tr').count() == 16
