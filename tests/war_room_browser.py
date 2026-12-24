@@ -18,6 +18,9 @@ def check_origins(page, picks):
     labels = ['Traded from ' + o[4:] for o in origins if o.startswith('via ')]
     icons = cells.get_by_role('img')
     expect(icons.locator('svg')).to_have_count(len(labels))
+    logos = {t['code']: t['logo'] for t in feed['teams'].values()}
+    expected = [logos[o[4:]] for o in origins if o.startswith('via ')]
+    assert cells.locator('svg + .wr-club img').evaluate_all('images => images.map(i => i.src)') == expected
     assert icons.evaluate_all("icons => icons.map(icon => icon.ariaLabel)") == labels
     assert icons.evaluate_all("icons => icons.map(icon => icon.title)") == labels
 

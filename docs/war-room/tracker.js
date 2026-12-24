@@ -46,10 +46,10 @@
     all('[data-' + key + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === selected));
   }
 
-  function club(code) {
+  function club(code, title) {
     const t = teams.get(code);
     if (!t) return escape(code);
-    return `<span class="wr-club" title="${escape(t.name)}"><img src="${escape(t.logo)}"
+    return `<span class="wr-club" title="${escape(title ?? t.name)}"><img src="${escape(t.logo)}"
       referrerpolicy="no-referrer" width="26" height="26" alt="">${escape(code)}</span>`;
   }
 
@@ -126,12 +126,13 @@
   function pickOrigin(origin) {
     if (origin === 'Own') return '';
     if (!origin?.startsWith('via ')) return escape(origin);
-    const team = escape(origin.slice(4));
-    return `<span class="wr-trade" role="img" aria-label="Traded from ${team}" title="Traded from ${team}">
+    const team = origin.slice(4);
+    const label = 'Traded from ' + team;
+    return `<span class="wr-trade" role="img" aria-label="${escape(label)}" title="${escape(label)}">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 6h16m-4-4 4 4-4 4M18 14H2m4-4-4 4 4 4"/>
-      </svg>${team}</span>`;
+      </svg>${club(team, label)}</span>`;
   }
 
   function drawOrder() {
