@@ -116,6 +116,18 @@ with sync_playwright() as engine:
     expect(page.locator('#current.in-use')).to_be_visible()
     give = page.locator('#wr-give input')
     get = page.locator('#wr-get input')
+    combo = page.locator('#wr-comparison tr').last.locator('td').last
+    give.first.fill('2')
+    get.first.fill('7')
+    get.last.fill('13')
+    expect(combo).to_have_text('Lose 1.8% by chart')
+    page.click('#wr-swap')
+    expect(combo).to_have_text('Gain 1.8% by chart')
+    page.click('#wr-clear')
+    give.first.fill('70')
+    get.first.fill('71')
+    expect(combo).to_have_text('Even')
+    page.click('#wr-clear')
     for side in ['give', 'get']:
         expect(page.locator(f'#wr-{side} th').nth(1)).to_have_text('NFC')
         expect(page.locator(f'#wr-{side} th').nth(2)).to_have_text('AFC')
@@ -125,7 +137,7 @@ with sync_playwright() as engine:
     get.first.fill('1')
     expect(page.locator('#wr-get tbody tr').first.locator('td')).to_have_text(['', '1,000', '1,000', '1,000', '×'])
     expect(page.locator('#wr-comparison tr').first.locator('td')).to_have_text(
-        ['NFC', '750', '1,000', '+250', '25.0% more in'])
+        ['NFC', '750', '1,000', '+250', 'Gain 25.0% by chart'])
     for delta in ['+250', '+214', '+212']:
         assert delta in page.inner_text('#wr-comparison')
     expect(page.locator('#pick')).to_have_value('1')

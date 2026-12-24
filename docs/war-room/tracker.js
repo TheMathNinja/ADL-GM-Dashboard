@@ -284,7 +284,7 @@
       const [give, get] = packages.map(group => group.reduce((sum, n) => sum + curve[n - 1], 0));
       const net = get - give, ready = !errors.size && give && get;
       const balance = !ready ? '—' : !net ? 'Even' :
-        (100 * Math.abs(net) / Math.max(give, get)).toFixed(1) + '% ' + (net > 0 ? 'more in' : 'more out');
+        `${net > 0 ? 'Gain' : 'Lose'} ${(100 * Math.abs(net) / Math.max(give, get)).toFixed(1)}% by chart`;
       const tone = ready && net ? (net > 0 ? 'wr-positive' : 'wr-negative') : '';
       return `<tr><td><b>${name}</b></td><td>${errors.size ? '—' : number(give)}</td>
         <td>${errors.size ? '—' : number(get)}</td>
