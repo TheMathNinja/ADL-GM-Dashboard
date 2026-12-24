@@ -18,7 +18,7 @@
 }
 #war-room .wr-bar{justify-content:space-between;border-bottom:1px solid #c0cedb;padding:14px 0 10px}
 #war-room .wr-bar h2{margin:0;font-size:21px;letter-spacing:-.4px}
-#war-room .wr-bar .wr-actions,#wr-summary{font-size:13px;color:#52677a}
+#war-room .wr-bar .wr-actions{font-size:13px;color:#52677a}
 #war-room .wr-settings{margin:16px 0}
 #war-room .wr-toggle{padding:3px;gap:2px;background:#e1e8ef;border-radius:7px}
 #war-room .wr-toggle button{border:0;background:transparent;padding:6px 16px;min-height:32px}
@@ -27,7 +27,14 @@
 #war-room button[data-conf=AFC][aria-pressed=true],
 #war-room button[data-chart=AFC][aria-pressed=true]{background:#ae3441;color:white}
 #war-room button[data-chart=Combined][aria-pressed=true]{background:#086f68;color:white}
-#wr-summary{margin-left:auto;font-weight:650}
+#wr-summary{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;background:var(--soft);
+  color:#405973;text-align:center;font-size:12px;font-weight:600;border-bottom:1px solid var(--rule)}
+#wr-summary>div+div{border-left:1px solid #cad7e2}
+#wr-summary strong{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;
+  min-height:28px;color:var(--ink);font-size:16px}
+#wr-summary small{font-size:12px;color:#52677a}
+#wr-summary #wr-time{color:#096860;font-weight:750}
+#wr-clock-note:empty{display:none}
 #wr-warning{padding:10px;margin-top:12px;background:#fff2d2;color:#834100;border-radius:5px}
 #war-room .wr-panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #war-room .wr-panel,#war-room .wr-packages>div{
@@ -97,7 +104,9 @@
   #war-room .wr-bar .wr-actions{width:100%;justify-content:space-between;font-size:12px}
   #war-room .wr-settings{margin:10px 0;gap:7px}
   #war-room .wr-toggle button{padding:5px 12px}
-  #wr-summary{margin:0;font-size:12px}
+  #wr-summary{font-size:11px;padding:9px 0}
+  #wr-summary strong{font-size:13px;gap:4px;flex-wrap:wrap}
+  #wr-summary small{font-size:11px}
   #war-room .wr-filters,#war-room .wr-panel h2{padding:9px}
   #war-room :is(th,td),#war-room .wr-results :is(th,td){padding:5px 4px;font-size:11px}
   #war-room .wr-panel th{white-space:normal}

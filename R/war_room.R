@@ -76,6 +76,56 @@ war_results <- function(data, teams) {
   result
 }
 
+# MFL's per-conference XML supplies clock state missing from the JSON export.
+# Only read the league's known static results path and retain numeric metadata.
+war_clock_status <- function(unit, season) {
+  url <- unit$static_url %||% ""
+  path <- sprintf("/fflnetdynamic%d/60206_%s_draft_results.xml", season, unit$unit)
+  if (!grepl("^https://www[0-9]+[.]myfantasyleague[.]com/", url) ||
+      !identical(sub("^https://[^/]+", "", url), path)) return(NULL)
+  response <- httr::GET(url, httr::config(followlocation = 0L), httr::timeout(3),
+    httr::user_agent("ADL GM Dashboard War Room"))
+  httr::stop_for_status(response)
+  root <- xml2::xml_root(xml2::read_xml(httr::content(response, as = "raw"), options = "NONET"))
+  stopifnot(xml2::xml_name(root) == "draftResults")
+  keys <- c("over", "paused", "stopped", "resumed", "last_pick_time")
+  setNames(lapply(keys, function(key) as.numeric(xml2::xml_attr(root, key, default = "0"))), keys)
+}
+
+war_clock <- function(picks, settings, status) {
+  if (isTRUE(status$over == 1)) return(list(over = TRUE))
+  if (isTRUE(status$paused > 0) || isTRUE(status$stopped > (status$resumed %||% 0)))
+    return(list(state = "Paused"))
+  if (is.null(settings)) return(list(state = "Unavailable"))
+  if (!startsWith(settings$draftTimer %||% "", "ON")) return(list(state = "No timer"))
+  limit <- settings$draftLimitHours %||% ""
+  if (!grepl("^[0-9]+:[0-5][0-9]$", limit)) return(list(state = "Unavailable"))
+  seconds <- sum(as.numeric(strsplit(limit, ":", fixed = TRUE)[[1]]) * c(3600, 60))
+  if (seconds <= 0) return(list(state = "No timer"))
+  made <- Filter(function(p) nzchar(p$player), picks)
+  last <- if (length(made)) tail(made, 1)[[1]]$time else 0
+  start <- max(last, status$last_pick_time %||% 0, na.rm = TRUE)
+  if (start <= 0) return(list(state = if (length(made)) "Unavailable" else "Not started"))
+
+  # Convert recurring Eastern quiet hours into epoch intervals, including overnight
+  # windows and picks made while the clock is suspended.
+  pauses <- list()
+  hours <- settings$draftTimerSusp %||% ""
+  if (grepl("^([01]?[0-9]|2[0-3]) ([01]?[0-9]|2[0-3])$", hours)) {
+    h <- as.integer(strsplit(hours, " ", fixed = TRUE)[[1]])
+    if (h[1] != h[2]) {
+      zone <- "America/New_York"
+      date <- as.Date(as.POSIXct(start, origin = "1970-01-01", tz = zone), tz = zone)
+      at <- function(day, hour) as.numeric(as.POSIXct(sprintf("%s %02d:00:00", day, hour), tz = zone))
+      pauses <- lapply(-1:1, function(offset) {
+        day <- date + offset
+        c(at(day, h[1]), at(day + (h[2] < h[1]), h[2]))
+      })
+    }
+  }
+  list(start = start, limit = seconds, pauses = pauses, estimated = is.null(status))
+}
+
 war_order <- function(season, path = "docs/playoff-picture/index.html") {
   html <- paste(readLines(path, warn = FALSE), collapse = "")
   stopifnot(grepl(paste("ADL", season, "Playoff Picture"), html, fixed = TRUE))
@@ -145,6 +195,7 @@ war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
     cache$season <- season
     saved <- jsonlite::read_json("docs/war-room/snapshot.json")
     cache$data <- if (saved$season == season) saved else list(season = season)
+    cache$settings <- NULL
     cache$checked <- list()
     cache$errors <- list()
   }
@@ -163,9 +214,30 @@ war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
       cache$errors[[key]] <- TRUE
     })
   }
-  update("teams", 86400, war_teams(fetch("league", season), branding))
+  drafting <- any(vapply(cache$data$results, function(rows)
+    any(vapply(rows, function(p) !nzchar(p$player), logical(1))), logical(1)))
+  update("teams", if (drafting) 300 else 86400, {
+    league <- fetch("league", season)
+    clubs <- war_teams(league, branding)
+    cache$settings <- league[c("draftTimer", "draftLimitHours", "draftTimerSusp")]
+    clubs
+  })
   teams <- cache$data$teams
-  update("results", 20, war_results(fetch("draftResults", season), teams))
+  update("results", 20, {
+    raw <- fetch("draftResults", season)
+    results <- war_results(raw, teams)
+    clocks <- list()
+    for (unit in raw$draftUnit) {
+      conf <- unname(war_conferences[unit$unit])
+      if (is.na(conf)) next
+      rows <- results[[conf]]
+      if (length(rows) == 96L && all(vapply(rows, function(p) nzchar(p$player), logical(1)))) next
+      status <- tryCatch(war_clock_status(unit, season), error = function(e) NULL)
+      clocks[[conf]] <- war_clock(rows, cache$settings, status)
+    }
+    cache$data$clocks <- clocks
+    results
+  })
   update("players", 3600, {
     pool <- war_players(fetch("players", season), season)
     if (!length(pool)) stop("Rookie class not yet available")
@@ -178,6 +250,7 @@ war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
 # Feed for the GitHub Pages module. Only the fixed ADL season and endpoints are allowed.
 war_room_response <- function(season, branding, manual = FALSE) {
   feed <- war_refresh(season, branding, manual = manual)
+  feed$serverTime <- as.numeric(Sys.time())
   shiny::httpResponse(200L, "application/json; charset=UTF-8",
     as.character(jsonlite::toJSON(feed, auto_unbox = TRUE, na = "null")),
     headers = list("Access-Control-Allow-Origin" = "https://themathninja.github.io",

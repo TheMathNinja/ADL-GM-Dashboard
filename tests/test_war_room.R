@@ -72,3 +72,21 @@ stopifnot(resp$status == 200L, startsWith(resp$content_type, "application/json")
           jsonlite::fromJSON(resp$content, simplifyVector = FALSE)$results$NFC[[1]]$origin == "via DAL",
           !grepl("private note", resp$content))
 message("PASS: ADL draft origins, projected awards, conference isolation, cache recovery and public feed.")
+
+# Clock anchors and quiet hours are independent of the server's local timezone.
+epoch <- function(t) as.numeric(as.POSIXct(t, tz = "America/New_York"))
+settings <- list(draftTimer = "ONS", draftLimitHours = "4:00", draftTimerSusp = "01 08")
+start <- epoch("2026-04-30 23:30:00")
+rows <- list(list(player = "17462", time = start), list(player = "", time = 0))
+clock <- war_clock(rows, settings, list(last_pick_time = start))
+stopifnot(clock$start == start, clock$limit == 14400, !clock$estimated,
+  identical(clock$pauses[[3]], c(epoch("2026-05-01 01:00:00"), epoch("2026-05-01 08:00:00"))),
+  war_clock(rows, settings, NULL)$estimated,
+  war_clock(rows, settings, list(over = 1))$over,
+  war_clock(rows, settings, list(paused = 1))$state == "Paused",
+  war_clock(rows, settings, list(stopped = start, resumed = 0))$state == "Paused",
+  war_clock(rows[2], settings, list(last_pick_time = start))$start == start,
+  war_clock(rows[2], settings, list(last_pick_time = 0))$state == "Not started",
+  war_clock(rows, list(draftTimer = "OFF"), NULL)$state == "No timer",
+  is.numeric(jsonlite::fromJSON(resp$content)$serverTime))
+message("PASS: MFL draft clock, first pick, manual pause, completion and overnight limits.")

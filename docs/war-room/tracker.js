@@ -38,20 +38,60 @@
       referrerpolicy="no-referrer" width="26" height="26" alt="">${escape(code)}</span>`;
   }
 
+  let ticker, receivedAt;
+  function showClock(projected, complete) {
+    clearInterval(ticker);
+    const [current, following] = picks.filter(p => !p.player);
+    el('summary').hidden = complete || !current;
+    el('count').textContent = complete ? 'Draft completed' : !picks.length ? 'Order unavailable' :
+      projected ? 'Projected order' : !current ? 'Awaiting next pick' : '';
+    if (el('summary').hidden) return;
+
+    for (const [id, pick] of [['on-clock', current], ['upcoming', following]]) {
+      el(id).innerHTML = pick ? club(pick.owner) + ' <small>' + escape(pick.slot) + '</small>' : '—';
+    }
+    const clock = data.clocks?.[conf];
+    const display = el('time');
+    const note = el('clock-note');
+    note.textContent = '';
+    if (projected || data.loading || data.errors?.includes('results') || !clock?.start) {
+      display.textContent = projected ? 'Not started' :
+        data.loading || data.errors?.includes('results') ? 'Unavailable' : clock?.state || 'Unavailable';
+      return;
+    }
+
+    // Recompute from server time so tab throttling and the user's clock cannot skew the timer.
+    function tick() {
+      const now = data.serverTime + (performance.now() - receivedAt) / 1000;
+      if (!Number.isFinite(now) || !clock.limit) {
+        display.textContent = 'Unavailable';
+        return;
+      }
+      let elapsed = now - clock.start, paused = false;
+      for (const [from, to] of clock.pauses || []) {
+        elapsed -= Math.max(0, Math.min(now, to) - Math.max(clock.start, from));
+        if (from <= now && now < to) paused = true;
+      }
+      const seconds = Math.max(0, Math.ceil(clock.limit - Math.max(0, elapsed)));
+      display.textContent = now < clock.start ? 'Not started' :
+        [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+          .map(n => String(n).padStart(2, '0')).join(':');
+      note.textContent = !seconds ? 'Awaiting MFL' : paused ? 'Paused' : clock.estimated ? 'Estimated' : '';
+    }
+    tick();
+    ticker = setInterval(tick, 1000);
+  }
+
   function draft(reset = false) {
     const projected = future();
     const season = document.getElementById('season');
     if (season) season.textContent = el('year').selectedOptions[0].text;
     picks = data[el('year').value]?.[conf] || [];
     taken = new Map(picks.filter(p => p.player && p.player !== '0000').map(p => [p.player, p]));
-    next = projected ? null : picks.find(p => !p.player);
-    const count = picks.filter(p => p.player).length;
-    const complete = count === 96;
-    const status = !picks.length ? 'Order unavailable' : projected ? 'Projected order' :
-      complete ? 'Draft complete' : next ? `Next up · ${next.slot} ${next.owner}` : 'Awaiting next pick';
-    el('summary').textContent = status;
-    el('count').textContent = projected ? picks.length + ' picks' : count + ' / 96';
-    el('count').title = projected ? 'Projected draft order' : 'Completed slots, including skips';
+    const complete = !projected && (data.clocks?.[conf]?.over ||
+      (picks.length === 96 && picks.every(p => p.player)));
+    next = projected || complete ? null : picks.find(p => !p.player);
+    showClock(projected, complete);
     el('board').hidden = projected;
     el('future').hidden = !projected;
     el('next').hidden = !next;
@@ -227,6 +267,7 @@
     }
     // Live MFL results may arrive separately from the season's NFL draft order.
     if (data?.season === feed.season) feed.nflRoundStarts ??= data.nflRoundStarts;
+    receivedAt = performance.now();
     data = feed;
     teams = new Map(Object.values(data.teams || {}).map(t => [t.code,t]));
     const pool = (data.players || []).sort((a,b) => (a.round || 99)-(b.round || 99) ||
@@ -270,8 +311,8 @@
     } finally {
       el('refresh').disabled = false;
       pending = false;
-      const done = ['NFC','AFC'].every(c => data?.results?.[c]?.length === 96 &&
-        data.results[c].every(p => p.player));
+      const done = ['NFC','AFC'].every(c => data?.clocks?.[c]?.over ||
+        (data?.results?.[c]?.length === 96 && data.results[c].every(p => p.player)));
       timer = setTimeout(() => refresh(), done && !data.errors?.length ? 300000 : 30000);
     }
   }

@@ -50,6 +50,10 @@ with sync_playwright() as engine:
     for conference in ('AFC', 'NFC'):
         page.click(f'[data-conf={conference}]')
         check_origins(page, feed['future'][conference])
+        expect(page.locator('#wr-summary img')).to_have_count(2)
+        expect(page.locator('#wr-time')).to_have_text('Not started')
+        expect(page.locator('#wr-on-clock')).to_contain_text(feed['future'][conference][0]['owner'])
+        expect(page.locator('#wr-upcoming')).to_contain_text(feed['future'][conference][1]['owner'])
         expect(page.locator('#wr-last')).to_have_text('Selection')
         expect(page.locator('#wr-order td:last-child')).to_have_text(['—'] * 96)
     page.select_option('#wr-year', 'results')
@@ -66,6 +70,8 @@ with sync_playwright() as engine:
     page.click('#wr-refresh')
     expect(page.locator('#wr-players')).not_to_contain_text(player['name'])
     expect(selection).to_have_text('Fernando Mendoza LVR QB')
+    expect(page.locator('#wr-count')).to_have_text('Draft completed')
+    expect(page.locator('#wr-summary')).to_be_hidden()
     page.uncheck('#wr-only')
     assert first['slot'] in page.inner_text('#wr-players')
     page.fill('#wr-search', '')
@@ -139,9 +145,37 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-year')).to_have_value('results')
     expect(page.locator('#wr-year option:checked')).to_have_text('2027')
     expect(selection).to_have_text('—')
+    feed['serverTime'] = 1000
+    feed['clocks'] = {'NFC': {'start': 900, 'limit': 160}, 'AFC': {'state': 'Paused'}}
     feed['results']['NFC'][0]['player'] = 'test'
     page.click('#wr-refresh')
     expect(selection).to_have_text('Test Rookie LVR QB')
+    timer = page.locator('#wr-time')
+    expect(page.locator('#wr-on-clock')).to_contain_text('1.02')
+    expect(page.locator('#wr-upcoming')).to_contain_text('1.03')
+    expect(timer).to_have_text('00:01:00')
+    expect(timer).to_have_text('00:00:59')
+    page.select_option('#wr-round', '3')
+    expect(page.locator('#wr-on-clock')).to_contain_text('1.02')
+    page.click('[data-conf=AFC]')
+    expect(timer).to_have_text('Paused')
+    page.click('[data-conf=NFC]')
+    feed['clocks']['NFC']['pauses'] = [[960, 1300]]
+    page.click('#wr-refresh')
+    expect(timer).to_have_text('00:01:40')
+    expect(page.locator('#wr-clock-note')).to_have_text('Paused')
+    feed['serverTime'] = 1500
+    page.click('#wr-refresh')
+    expect(timer).to_have_text('00:00:00')
+    expect(page.locator('#wr-clock-note')).to_have_text('Awaiting MFL')
+    for pick in feed['results']['NFC'][:-1]:
+        pick['player'] = '0000'
+    page.click('#wr-refresh')
+    expect(page.locator('#wr-upcoming')).to_have_text('—')
+    feed['clocks']['NFC'] = {'over': True}
+    page.click('#wr-refresh')
+    expect(page.locator('#wr-count')).to_have_text('Draft completed')
+    expect(page.locator('#wr-summary')).to_be_hidden()
     assert not errors, errors
     browser.close()
 print('PASS: ADL Pages tracker, feed refresh, both trade groups, calculator and responsive layout.')

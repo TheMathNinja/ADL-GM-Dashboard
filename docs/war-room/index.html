@@ -12,8 +12,8 @@
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js" defer></script>
 <script src="room.js?v=3" defer></script>
-<link rel="stylesheet" href="tracker.css?v=5">
-<script src="tracker.js?v=6" defer></script>
+<link rel="stylesheet" href="tracker.css?v=6">
+<script src="tracker.js?v=7" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -35,11 +35,15 @@
         <button data-conf="AFC" aria-pressed="false">AFC</button>
       </div>
       <select id="wr-year" aria-label="Draft year"></select>
-      <span id="wr-summary"></span>
     </div>
     <div class="wr-panes">
       <section class="wr-panel">
-        <h2>ADL Draft Board <span id="wr-count"></span></h2>
+        <h2>ADL Draft Board <span id="wr-count" role="status"></span></h2>
+        <div id="wr-summary" hidden>
+          <div>On the Clock<strong id="wr-on-clock"></strong></div>
+          <div>Next Up<strong id="wr-upcoming"></strong></div>
+          <div>Time Remaining<strong id="wr-time" role="timer"></strong><small id="wr-clock-note"></small></div>
+        </div>
         <div class="wr-actions wr-filters">
           <select id="wr-round" aria-label="Draft round">
             <option value="">All rounds</option>
