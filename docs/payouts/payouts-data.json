@@ -590,7 +590,7 @@
           "LAR"
         ],
         [
-          "BUF"
+          "CIN"
         ],
         [
           "CIN"
@@ -1120,7 +1120,7 @@
           "LAR"
         ],
         "AFC": [
-          "BUF"
+          "CIN"
         ]
       },
       "settled": true
@@ -1184,9 +1184,9 @@
       "name": "Buffalo Bills",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
-      "earned": 265.0,
+      "earned": 245.0,
       "adjustment": 0.0,
-      "payout": 265.0,
+      "payout": 245.0,
       "adjustmentNote": null
     },
     {
@@ -1214,9 +1214,9 @@
       "name": "Cincinnati Bengals",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
-      "earned": 0.0,
+      "earned": 20.0,
       "adjustment": 0.0,
-      "payout": 0.0,
+      "payout": 20.0,
       "adjustmentNote": null
     },
     {

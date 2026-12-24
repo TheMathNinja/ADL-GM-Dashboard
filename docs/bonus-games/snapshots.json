@@ -2,8 +2,8 @@
   "league": "ADL",
   "season": 2026,
   "through_week": 12,
-  "status": "unofficial",
-  "updated_at": "2026-12-22T05:06:52.289955+00:00",
+  "status": "official",
+  "updated_at": "2026-12-24T09:39:09.303445+00:00",
   "simulations": 12000,
   "weeks": {
     "1": [
@@ -64514,8 +64514,8 @@
     },
     "12": {
       "kind": "published",
-      "published_at": "2026-12-22T05:06:52.289955+00:00",
-      "status": "unofficial"
+      "published_at": "2026-12-24T09:39:09.303445+00:00",
+      "status": "official"
     }
   }
 }

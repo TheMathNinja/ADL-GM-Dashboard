@@ -1622,8 +1622,8 @@
           "allPlayRecord": "220-214",
           "allPlayPct": 50.69124423963134,
           "elo": 1489.4723402999405,
-          "points": 243.3,
-          "aggregate": 243.3,
+          "points": 242.8,
+          "aggregate": 242.8,
           "bankedPoints": 0,
           "odds": 24.24664675408596
         }
@@ -1894,8 +1894,8 @@
           "allPlayRecord": "128-306",
           "allPlayPct": 29.493087557603687,
           "elo": 1369.4665082157965,
-          "points": 264.4,
-          "aggregate": 264.4,
+          "points": 271.9,
+          "aggregate": 271.9,
           "bankedPoints": 0,
           "odds": 21.045832156097283
         }
@@ -1921,7 +1921,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 34.59841963580287
+          "odds": 34.117701735597635
         },
         {
           "name": "Washington Commanders",
@@ -1931,11 +1931,11 @@
           "record": "18-2",
           "allPlayRecord": "314-150-1",
           "allPlayPct": 67.63440860215054,
-          "elo": 1606.9105239583819,
+          "elo": 1610.613320662382,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 65.40158036419713
+          "odds": 65.88229826440237
         }
       ],
       "remainingWeeks": 1,
@@ -2049,7 +2049,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 66.78045528923538
+          "odds": 67.25160794096273
         },
         {
           "name": "Tampa Bay Buccaneers",
@@ -2059,11 +2059,11 @@
           "record": "5-15",
           "allPlayRecord": "178-287",
           "allPlayPct": 38.27956989247312,
-          "elo": 1451.1847471465035,
+          "elo": 1447.4819504425034,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 33.21954471076462
+          "odds": 32.748392059037265
         }
       ],
       "remainingWeeks": 1,
@@ -2098,7 +2098,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 58.68769939802113
+          "odds": 58.16997274425483
         },
         {
           "name": "Detroit Lions",
@@ -2108,11 +2108,11 @@
           "record": "7-12-1",
           "allPlayRecord": "204-261",
           "allPlayPct": 43.87096774193549,
-          "elo": 1483.4057515806483,
+          "elo": 1487.1085482846481,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 41.312300601978876
+          "odds": 41.83002725574517
         }
       ],
       "remainingWeeks": 1,
@@ -2218,15 +2218,15 @@
           "name": "Houston Texans",
           "abbrev": "HOU",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-          "seed": 5,
+          "seed": 6,
           "record": "12-7-1",
-          "allPlayRecord": "247-218",
-          "allPlayPct": 53.118279569892465,
-          "elo": 1526.2484946177444,
+          "allPlayRecord": "246-219",
+          "allPlayPct": 52.903225806451616,
+          "elo": 1522.5456979137443,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 29.31830099319267
+          "odds": 28.878552176518387
         },
         {
           "name": "Buffalo Bills",
@@ -2234,13 +2234,13 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
           "seed": 2,
           "record": "13-7",
-          "allPlayRecord": "336-129",
-          "allPlayPct": 72.25806451612902,
+          "allPlayRecord": "335-130",
+          "allPlayPct": 72.04301075268818,
           "elo": 1679.1157670656448,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 70.68169900680734
+          "odds": 71.1214478234816
         }
       ],
       "remainingWeeks": 1,
@@ -2270,7 +2270,7 @@
           "name": "Jacksonville Jaguars",
           "abbrev": "JAC",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
-          "seed": 6,
+          "seed": 5,
           "record": "12-6-2",
           "allPlayRecord": "245-217-3",
           "allPlayPct": 53.01075268817205,
@@ -2348,8 +2348,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
           "seed": 10,
           "record": "11-7-2",
-          "allPlayRecord": "229-235-1",
-          "allPlayPct": 49.354838709677416,
+          "allPlayRecord": "230-234-1",
+          "allPlayPct": 49.56989247311828,
           "elo": 1547.183380812287,
           "points": null,
           "aggregate": null,
@@ -2449,8 +2449,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
           "seed": 14,
           "record": "6-13",
-          "allPlayRecord": "157-308",
-          "allPlayPct": 33.763440860215056,
+          "allPlayRecord": "158-307",
+          "allPlayPct": 33.97849462365591,
           "elo": 1439.5686318513413,
           "points": null,
           "aggregate": null,
@@ -4134,8 +4134,8 @@
           "allPlayRecord": "220-214",
           "allPlayPct": 50.69124423963134,
           "elo": 1489.4723402999405,
-          "points": 243.3,
-          "aggregate": 243.3,
+          "points": 242.8,
+          "aggregate": 242.8,
           "bankedPoints": 0,
           "odds": 24.24664675408596
         }
@@ -4406,8 +4406,8 @@
           "allPlayRecord": "128-306",
           "allPlayPct": 29.493087557603687,
           "elo": 1369.4665082157965,
-          "points": 264.4,
-          "aggregate": 264.4,
+          "points": 271.9,
+          "aggregate": 271.9,
           "bankedPoints": 0,
           "odds": 21.045832156097283
         }
@@ -4433,7 +4433,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 34.59841963580287
+          "odds": 34.117701735597635
         },
         {
           "name": "Washington Commanders",
@@ -4443,11 +4443,11 @@
           "record": "18-2",
           "allPlayRecord": "314-150-1",
           "allPlayPct": 67.63440860215054,
-          "elo": 1606.9105239583819,
+          "elo": 1610.613320662382,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 65.40158036419713
+          "odds": 65.88229826440237
         }
       ],
       "remainingWeeks": 1,
@@ -4561,7 +4561,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 66.78045528923538
+          "odds": 67.25160794096273
         },
         {
           "name": "Tampa Bay Buccaneers",
@@ -4571,11 +4571,11 @@
           "record": "5-15",
           "allPlayRecord": "178-287",
           "allPlayPct": 38.27956989247312,
-          "elo": 1451.1847471465035,
+          "elo": 1447.4819504425034,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 33.21954471076462
+          "odds": 32.748392059037265
         }
       ],
       "remainingWeeks": 1,
@@ -4610,7 +4610,7 @@
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 58.68769939802113
+          "odds": 58.16997274425483
         },
         {
           "name": "Detroit Lions",
@@ -4620,11 +4620,11 @@
           "record": "7-12-1",
           "allPlayRecord": "204-261",
           "allPlayPct": 43.87096774193549,
-          "elo": 1483.4057515806483,
+          "elo": 1487.1085482846481,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 41.312300601978876
+          "odds": 41.83002725574517
         }
       ],
       "remainingWeeks": 1,
@@ -4730,15 +4730,15 @@
           "name": "Houston Texans",
           "abbrev": "HOU",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png",
-          "seed": 5,
+          "seed": 6,
           "record": "12-7-1",
-          "allPlayRecord": "247-218",
-          "allPlayPct": 53.118279569892465,
-          "elo": 1526.2484946177444,
+          "allPlayRecord": "246-219",
+          "allPlayPct": 52.903225806451616,
+          "elo": 1522.5456979137443,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 29.31830099319267
+          "odds": 28.878552176518387
         },
         {
           "name": "Buffalo Bills",
@@ -4746,13 +4746,13 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
           "seed": 2,
           "record": "13-7",
-          "allPlayRecord": "336-129",
-          "allPlayPct": 72.25806451612902,
+          "allPlayRecord": "335-130",
+          "allPlayPct": 72.04301075268818,
           "elo": 1679.1157670656448,
           "points": null,
           "aggregate": null,
           "bankedPoints": 0,
-          "odds": 70.68169900680734
+          "odds": 71.1214478234816
         }
       ],
       "remainingWeeks": 1,
@@ -4782,7 +4782,7 @@
           "name": "Jacksonville Jaguars",
           "abbrev": "JAC",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png",
-          "seed": 6,
+          "seed": 5,
           "record": "12-6-2",
           "allPlayRecord": "245-217-3",
           "allPlayPct": 53.01075268817205,
@@ -4860,8 +4860,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
           "seed": 10,
           "record": "11-7-2",
-          "allPlayRecord": "229-235-1",
-          "allPlayPct": 49.354838709677416,
+          "allPlayRecord": "230-234-1",
+          "allPlayPct": 49.56989247311828,
           "elo": 1547.183380812287,
           "points": null,
           "aggregate": null,
@@ -4961,8 +4961,8 @@
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
           "seed": 14,
           "record": "6-13",
-          "allPlayRecord": "157-308",
-          "allPlayPct": 33.763440860215056,
+          "allPlayRecord": "158-307",
+          "allPlayPct": 33.97849462365591,
           "elo": 1439.5686318513413,
           "points": null,
           "aggregate": null,

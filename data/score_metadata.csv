@@ -1,2 +1,2 @@
 refreshed_at,season,week,status,official_week,unofficial_week,scores_path,starters_path,scores_md5,scores_archive_path
-2026-12-22 05:04:17 UTC,2026,15,unofficial,14,15,cache/raw_league_data/ff_playerscores_ADL26_2026_W1-15_raw.rds,cache/raw_league_data/ff_starters_ADL26_2026_W1-15_raw.rds,6be8b318162bfa2e9ee00b4ddacc1906,data/score_sources/ff_playerscores_2026_current.rds
+2026-12-24 09:34:00 UTC,2026,15,official,15,15,cache/raw_league_data/ff_playerscores_ADL26_2026_W1-15_raw.rds,cache/raw_league_data/ff_starters_ADL26_2026_W1-15_raw.rds,ba01242aaf0afd6dbbf0f39133f037cc,data/score_sources/ff_playerscores_2026_current.rds

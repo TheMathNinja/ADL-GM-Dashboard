@@ -1,42 +1,65 @@
 {
   "league": "ADL",
   "season": 2026,
-  "week": 14,
-  "run_id": "50018376226",
-  "score_revision": "e14e2bab7aff79b3de2bee9295d30f4fa568d3e62d263ced86c46edfef5339d7",
+  "week": 15,
+  "run_id": "51555909689",
+  "score_revision": "41dbab5ab292cb3acda5cd3f041dc12cdf9f589bc3a2d9e4393b64085b5233c0",
   "ext_pr": [
     {
-      "player_id": "16018",
-      "player": "Reed Blankenship",
-      "position": "S",
-      "old_score": 11.0,
-      "new_score": 10.5,
-      "old_rank": 27.5,
-      "new_rank": 29.0
+      "player_id": "16284",
+      "player": "Dorian Williams",
+      "position": "LB",
+      "old_score": 5.0,
+      "new_score": 6.5,
+      "old_rank": 32.5,
+      "new_rank": 32.0
     },
     {
-      "player_id": "16266",
-      "player": "Tuli Tuipulotu",
-      "position": "DE",
-      "old_score": 13.6,
-      "new_score": 16.6,
-      "old_rank": 11.0,
-      "new_rank": 10.0
+      "player_id": "16664",
+      "player": "Jeremiah Trotter Jr.",
+      "position": "LB",
+      "old_score": 13.5,
+      "new_score": 13.0,
+      "old_rank": 37.5,
+      "new_rank": 38.0
+    },
+    {
+      "player_id": "17689",
+      "player": "Tommy Doman",
+      "position": "PN",
+      "old_score": 4.7,
+      "new_score": 10.7,
+      "old_rank": 16,
+      "new_rank": 15.5
     }
   ],
   "all_play": [
     {
-      "franchise_id": "0018",
-      "franchise": "Miami Dolphins",
-      "old_wins": 8,
-      "new_wins": 9,
+      "franchise_id": "0017",
+      "franchise": "Buffalo Bills",
+      "old_wins": 30,
+      "new_wins": 29,
+      "score_corrected": false
+    },
+    {
+      "franchise_id": "0022",
+      "franchise": "Cincinnati Bengals",
+      "old_wins": 29,
+      "new_wins": 30,
       "score_corrected": true
     },
     {
-      "franchise_id": "0030",
-      "franchise": "Kansas City Chiefs",
-      "old_wins": 9,
-      "new_wins": 8,
+      "franchise_id": "0025",
+      "franchise": "Houston Texans",
+      "old_wins": 27,
+      "new_wins": 26,
+      "score_corrected": true
+    },
+    {
+      "franchise_id": "0026",
+      "franchise": "Indianapolis Colts",
+      "old_wins": 26,
+      "new_wins": 27,
       "score_corrected": false
     }
   ],

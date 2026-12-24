@@ -2,10 +2,10 @@
   "league": "ADL",
   "season": 2026,
   "through_week": 15,
-  "run_id": "50976874280",
+  "run_id": "51555909689",
   "status": "success",
-  "verified_at": "2026-12-22T05:12:27.207880+00:00",
-  "source_sha256": "20a95665eaa476650e2776d78f32e647a1d2f256262846a25558fa30e79d24ea",
+  "verified_at": "2026-12-24T09:44:29.706960+00:00",
+  "source_sha256": "3df8b701d748c43a300c22c80230edb2e8fdf8253d8ec280cdf30eadf2dd918d",
   "awards": {
     "Week 1": [
       "LAR",
@@ -152,7 +152,7 @@
       "LAR",
       "ARI",
       "LAR",
-      "BUF",
+      "CIN",
       "CIN",
       "MIA",
       "BUF"
