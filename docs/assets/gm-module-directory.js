@@ -5,7 +5,7 @@
       { label: 'Compensatory Picks Tracker', tab: 'comp', leagues: ['ADL'], art: 'picks.svg' },
       { label: 'EXT Calculator', tab: 'ext', leagues: ['ADL'], art: 'ext.svg' },
       { label: 'Salary Cap Manager', tab: 'cap', leagues: ['ADL'], art: 'cap.svg' },
-      { label: 'War Room', slug: 'war-room', leagues: ['ADL'], art: 'war-room.svg', description: 'Compare ADL, NFC and AFC trade values for all 96 draft picks.' },
+      { label: 'War Room', slug: 'war-room', leagues: ['ADL'], art: 'war-room.svg', description: 'Track both rookie drafts, explore projected picks and compare trades using all three ADL value charts.' },
       { label: 'League Office', slug: 'league-office', leagues: ['ADL'], href: 'https://adl-league-office.fili-mikey.workers.dev', art: 'league-office.svg' },
       { label: 'Conditional Starts', slug: 'conditional-starts', leagues: ['FAFL'], href: 'https://adl-league-office.fili-mikey.workers.dev/fafl', art: 'https://themathninja.github.io/ADL-GM-Dashboard/assets/tools/league-office.svg', description: 'Rank substitutes or pair them with starters who may be inactive.' }
     ] },

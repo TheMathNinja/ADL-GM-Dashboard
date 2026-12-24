@@ -1,0 +1,146 @@
+#war-room,#war-room *{box-sizing:border-box}
+#war-room {
+  --ink:#182f49;--blue:#225888;--rule:#d5dfe8;--soft:#edf3f8;
+  width:min(1420px,100%);margin:auto;padding:0 18px 18px;
+  color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+#war-room [hidden]{display:none!important}
+#war-room :where(.wr-bar,.wr-panel,.wr-settings) :is(button,select,:where(input[type=search])) {
+  font:inherit;color:inherit;background:white;border:1px solid #b9c9d7;border-radius:6px;
+  padding:7px 11px;min-height:36px;max-width:100%;
+}
+#war-room button {font-weight:650;cursor:pointer}
+#war-room button:disabled {opacity:.55;cursor:default}
+#war-room button:hover:not(:disabled){border-color:var(--blue);background:#eff6fb;color:var(--ink)}
+#war-room :focus-visible{outline:3px solid #da8616;outline-offset:-2px}
+#war-room :is(.wr-bar,.wr-actions,.wr-nav,.wr-toggle,h2,.wr-packages>div>button){
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#war-room .wr-bar{justify-content:space-between;border-bottom:1px solid #c0cedb;padding-top:8px}
+#war-room .wr-nav{gap:22px}
+#war-room .wr-nav button{background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding:14px 2px;color:#54657a;font-size:16px}
+#war-room .wr-nav button[aria-pressed=true]{border-color:#c83a3f;color:var(--ink)}
+#war-room .wr-bar .wr-actions,#wr-sample,#wr-summary{font-size:13px;color:#52677a}
+#war-room .wr-settings{margin:16px 0}
+#war-room .wr-toggle{padding:3px;gap:2px;background:#e1e8ef;border-radius:7px}
+#war-room .wr-toggle button{border:0;background:transparent;padding:6px 16px;min-height:32px}
+#war-room button[data-conf=NFC][aria-pressed=true],
+#war-room button[data-chart=NFC][aria-pressed=true]{background:#225888;color:white}
+#war-room button[data-conf=AFC][aria-pressed=true],
+#war-room button[data-chart=AFC][aria-pressed=true]{background:#ae3441;color:white}
+#war-room button[data-chart=Combined][aria-pressed=true]{background:#086f68;color:white}
+#wr-summary{margin-left:auto;font-weight:650}
+#wr-warning{padding:10px;margin-top:12px;background:#fff2d2;color:#834100;border-radius:5px}
+#war-room .wr-panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#war-room .wr-panel,#war-room .wr-packages>div{
+  min-width:0;background:white;border:1px solid var(--rule);border-radius:10px;
+  overflow:hidden;box-shadow:0 2px 5px #16324d07;
+}
+#war-room .wr-panel h2{background:var(--ink);color:white;font-size:17px;font-weight:700;line-height:1.4;
+  margin:0;padding:13px 16px;justify-content:space-between}
+#war-room .wr-panel h2 span{font-size:13px;color:#d7e6f5;font-weight:550}
+#war-room .wr-filters{padding:12px 14px;gap:8px}
+#war-room label{display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px}
+#wr-search{width:130px;flex:auto;min-width:100px}
+#wr-only{accent-color:var(--blue);height:16px;width:16px}
+#war-room .wr-scroll{max-height:clamp(300px,calc(100dvh - 430px),770px);overflow:auto}
+#war-room .wr-panel table{width:100%;border-spacing:0;border-collapse:separate;color:var(--ink);font-size:13px;line-height:1.35}
+#war-room .wr-panel :is(th,td){text-align:left;padding:7px 9px;border-bottom:1px solid #e7edf2;vertical-align:middle}
+#war-room .wr-panel th{position:sticky;top:0;z-index:1;background:var(--soft);color:#405973;font-size:12px;white-space:nowrap}
+#war-room .wr-panel td{height:41px}
+#war-room .wr-panel tr:nth-child(even){background:#f8fafc}
+#war-room .wr-panel tbody tr:hover{background:#edf5fc}
+#war-room .wr-empty{text-align:center;padding:26px 6px;color:#64748b}
+#war-room .wr-panel p,#wr-calculator p{font:400 12px/1.55 Inter,system-ui,sans-serif;color:#536678;margin:12px 14px}
+#wr-order tr td{background:color-mix(in srgb,var(--club) 9%,white);border-color:white}
+#wr-order tr:hover td{background:color-mix(in srgb,var(--club) 16%,white)}
+#wr-order tr td:first-child{border-left:4px solid var(--club);color:#465c72}
+#wr-order tr.wr-next td{background:#ffedc0}
+#wr-order tr td:nth-child(3),#wr-players td:last-child{white-space:nowrap}
+#wr-order sup{color:#9b3913;font-size:14px;font-weight:bold}
+#war-room .wr-club{display:inline-flex;gap:6px;align-items:center;vertical-align:middle;font-weight:700}
+#war-room .wr-club img{object-fit:contain}
+#war-room .wr-pos{border-radius:4px;background:#e4eef5;padding:3px 5px;color:#2c526c;font-size:11px;font-weight:bold}
+#war-room .wr-taken{color:#67798a}
+#war-room .wr-taken b{text-decoration:line-through;font-weight:500}
+#war-room #wr-capital button{padding:0;border:0;min-height:26px;background:transparent}
+#wr-trades{--curve:#086f68;max-width:1150px;margin:16px auto}
+#wr-trades[data-curve=NFC]{--curve:#225888}
+#wr-trades[data-curve=AFC]{--curve:#ae3441}
+#wr-values{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px}
+#war-room #wr-values button{font-size:13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px;padding:9px;border-color:var(--rule)}
+#wr-values small{width:100%}
+#wr-values span{font-size:12px;font-weight:500}
+#wr-values b{color:var(--curve)}
+#wr-values button[aria-pressed=true] b{color:inherit}
+#wr-calculator strong{margin-right:auto;font-size:18px}
+#war-room .wr-packages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#war-room .wr-packages>div>button{border:0;border-radius:0;background:var(--soft);width:100%;justify-content:space-between}
+#war-room [data-side="0"][aria-pressed=true],#war-room #wr-values [data-owner="0"]{background:#225888;color:white}
+#war-room [data-side="1"][aria-pressed=true],#war-room #wr-values [data-owner="1"]{background:#087369;color:white}
+#war-room .wr-packages>div>div{padding:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:54px}
+#war-room .wr-packages [data-remove]{padding:4px 8px;min-height:30px}
+#war-room .wr-results :is(th,td){padding:7px 15px}
+#war-room .wr-positive{color:#006856;font-weight:bold}
+#war-room .wr-negative{color:#ad3137;font-weight:bold}
+@media(max-width:1080px){
+  #war-room{padding:0 4px 12px}
+  #war-room .wr-panel :is(th,td){padding:6px}
+  #wr-values{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:940px){
+  #war-room .wr-panes{grid-template-columns:1fr}
+  #war-room .wr-scroll{max-height:52vh}
+  #war-room .wr-bar{gap:8px;padding-bottom:8px}
+}
+@media(max-width:640px){
+  #war-room{font-size:13px;padding:0 0 10px}
+  #war-room .wr-nav{gap:8px;justify-content:space-between;width:100%}
+  #war-room .wr-nav button{font-size:clamp(11px,3vw,13px);padding:9px 0}
+  #war-room .wr-bar .wr-actions{width:100%;justify-content:space-between;font-size:12px}
+  #war-room .wr-settings{margin:10px 0;gap:7px}
+  #war-room .wr-toggle button{padding:5px 12px}
+  #wr-summary{margin:0;font-size:12px}
+  #war-room .wr-filters,#war-room .wr-panel h2{padding:9px}
+  #war-room :is(th,td),#war-room .wr-results :is(th,td){padding:5px 4px;font-size:11px}
+  #war-room .wr-panel th{white-space:normal}
+  #war-room .wr-club{gap:3px}
+  #war-room .wr-club img{width:19px;height:19px}
+  #war-room .wr-pos{padding:2px;font-size:10px}
+  #wr-values{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:940px){
+  #war-room .wr-panes{grid-template-columns:1fr}
+  #war-room .wr-scroll{max-height:52vh}
+  #war-room .wr-bar{gap:8px;padding-bottom:8px}
+}
+@media(max-width:640px){
+  #war-room{font-size:13px;padding:0 0 10px}
+  #war-room .wr-nav{gap:8px;justify-content:space-between;width:100%}
+  #war-room .wr-nav button{font-size:clamp(11px,3vw,13px);padding:9px 0}
+  #war-room .wr-bar .wr-actions{width:100%;justify-content:space-between;font-size:12px}
+  #war-room .wr-settings{margin:10px 0;gap:7px}
+  #war-room .wr-toggle button{padding:5px 12px}
+  #wr-summary{margin:0;font-size:12px}
+  #war-room .wr-filters,#war-room .wr-panel h2{padding:9px}
+  #war-room :is(th,td),#war-room .wr-results :is(th,td){padding:5px 4px;font-size:11px}
+  #war-room .wr-panel th{white-space:normal}
+  #war-room .wr-club{gap:3px}
+  #war-room .wr-club img{width:19px;height:19px}
+  #war-room .wr-pos{padding:2px;font-size:10px}
+  #war-room .wr-graph svg{height:130px}
+  #war-room .wr-graph::before{line-height:32.5px;top:-16px}
+  #war-room .wr-axis span{font-size:10px}
+  #wr-values{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;gap:4px}
+  #war-room #wr-values button{padding:6px;font-size:12px}
+  #wr-plot{padding:0 10px}
+  #wr-calculator strong{font-size:14px}
+  #wr-calculator .wr-settings button{padding:5px 7px}
+}
+
+#war-room .wr-bar{padding-top:10px}
+#war-room .wr-panel h2{letter-spacing:normal}
+#wr-basis{margin-right:auto}
+#war-room .wr-nav button{white-space:nowrap}
+#war-room .wr-nav{flex-wrap:nowrap}
+@media(max-width:380px){#war-room .wr-nav{gap:4px}#war-room .wr-nav button{white-space:normal}}

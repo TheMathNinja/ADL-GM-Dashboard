@@ -18,6 +18,7 @@ source("R/player_photos.R")
 source("R/ext_engine.R")
 source("R/pr_rank_popovers.R")
 source("R/comp_module.R")
+source("R/war_room.R", local = TRUE)
 source("R/score_calendar.R")
 source("R/ext_player_context.R")
 source("R/ext_free_agents.R")
@@ -2331,7 +2332,19 @@ build_gm_ui <- function(tool="ext") page_navbar(
     nav_item(tags$span(hidden = NA, `data-gm-shiny-directory` = "")),
     align = "right"))
 
-ui <- function(request) build_gm_ui(gm_initial_tool(request$QUERY_STRING))
+# The Pages module and its Shiny deep link share one set of client assets.
+shiny::addResourcePath("war-room", "docs/war-room")
+shiny::addResourcePath("assets", "docs/assets")
+ui <- function(request) {
+  query <- shiny::parseQueryString(request$QUERY_STRING %||% "")
+  if (identical(query$tool, "war-room-feed")) {
+    return(war_room_response(current_season, players, identical(query$refresh, "1")))
+  }
+  if (identical(query$tool, "war-room")) {
+    return(shiny::httpResponse(302L, "text/plain", "", headers = list(Location = "war-room/")))
+  }
+  build_gm_ui(gm_initial_tool(request$QUERY_STRING))
+}
 
 server <- function(input, output, session) {
   initial_tool <- gm_initial_tool(session$request$QUERY_STRING)

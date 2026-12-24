@@ -5,7 +5,7 @@
   const modes = ['current', 'both'];
   const byId = id => document.getElementById(id);
   const pick = byId('pick'), view = byId('view');
-  const body = document.querySelector('tbody');
+  const body = document.querySelector('#wr-charts tbody');
   const series = {};
   const number = (value, i) => (i === 3 && value > 0 ? '+' : '') + value.toLocaleString('en-US');
   const css = name => name.toLowerCase();
@@ -83,10 +83,11 @@
     }
   }
   function render() {
+    if (byId('wr-charts').hidden) return;
     modes.forEach(draw);
     select(Number(pick.value)-1);
   }
-  for (const svg of document.querySelectorAll('section svg')) {
+  for (const svg of document.querySelectorAll('#wr-charts section svg')) {
     const choose = e => {
       const rect = svg.getBoundingClientRect();
       const index = Math.round(95 * (e.clientX - rect.left - left)/(rect.width - left - right));

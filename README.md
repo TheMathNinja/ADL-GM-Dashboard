@@ -2,6 +2,18 @@
 
 Player-facing tools for ADL general managers.
 
+## War Room
+
+Open [Team Management → War Room](https://themathninja.github.io/ADL-GM-Dashboard/war-room/) or use `?tool=war-room` in the Shiny app. Switch conferences and draft years to see the current MFL draft and the projected order for next year. Choose a round or team to narrow the tracker.
+
+- The current draft uses MFL’s conference-specific results. Each round keeps its actual length, including compensatory picks. The first recorded transfer identifies the original team. The rookie board sorts by NFL round and pick within the round, with undrafted players last. Availability means unselected in that conference’s rookie draft. Subsequent free agency and roster moves do not change this historical view.
+- Projected picks follow the deployed Playoff Picture order and Compensatory Picks Tracker awards, with ownership from MFL’s future picks export. An asterisk marks a projected team. The right panel totals the value of all five rounds per team using its conference chart.
+- The interactive charts and calculator share the published 96-pick NFC, AFC and combined ADL curves in `docs/war-room/values.js`. Choose the same-draft sample or the sample that includes future-pick trades. Each package contains overall picks in one draft. Net equals points received minus points given. Balance divides that difference by the larger package.
+
+While open, the tracker checks MFL every 30 seconds until both drafts finish, then every five minutes. Automatic checks share a process cache for ownership (five minutes), player details (one hour) and franchise metadata (one day). Refresh can recheck each feed after 15 seconds. A failed feed retains its last good data with a warning. The Pages module loads a public fallback immediately and requests the live feed from the hosted dashboard at `?tool=war-room-feed`. The server strips personal information and comments from MFL responses.
+
+Run `Rscript scripts/prepare_war_room.R` to replace the bundled fallback after refreshing the season’s Playoff Picture and compensatory data. Run `Rscript tests/test_war_room.R`, `Rscript tests/test_cap_app_environment.R` `node tests/test_war_room.cjs` and `python tests/war_room_browser.py` (Playwright with Chromium). Publish both the Pages site and the Shiny deployment to update the module and its live feed.
+
 ## Salary Cap Manager
 
 Build a Scenario stacks extensions, drops, trades away, trades for players, signings at an entered final salary, and current-year cash trades. The numbered queue shows each move's spending change after vacancy offsets and the whole scenario's net effect. Projected Expenditures and rollover compare the scenario with current spending using signed, color-coded changes; rollover boxes include the maximum.

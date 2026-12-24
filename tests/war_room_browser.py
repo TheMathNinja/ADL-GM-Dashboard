@@ -1,0 +1,77 @@
+"""Exercise the ADL Pages module without network access or a running Shiny app."""
+import json
+from pathlib import Path
+import shutil
+
+from playwright.sync_api import sync_playwright, expect
+
+root = Path(__file__).resolve().parents[1] / 'docs'
+feed = json.loads((root / 'war-room/snapshot.json').read_text())
+first = feed['results']['NFC'][0]
+player = next(p for p in feed['players'] if p['id'] == first['player'])
+with sync_playwright() as engine:
+    browser = engine.chromium.launch(executable_path=shutil.which('chromium'))
+    page = browser.new_page()
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    base = 'https://themathninja.github.io/ADL-GM-Dashboard/'
+    def route_request(route):
+        url = route.request.url
+        if url.startswith(base):
+            asset = root / url[len(base):].split('?')[0]
+            route.fulfill(path=asset/'index.html' if asset.is_dir() else asset)
+        elif '?tool=war-room-feed' in url:
+            route.fulfill(json=feed, headers={'Access-Control-Allow-Origin': 'https://themathninja.github.io'})
+        else:
+            route.abort()
+
+    selected = first['player']
+    first['player'] = ''
+    page.route('**/*', route_request)
+    page.goto(base + 'war-room/')
+    expect(page.locator('#wr-refresh')).to_be_enabled()
+    expect(page.locator('#wr-warning')).to_be_hidden()
+    assert page.locator('#wr-order tr').count() == 96
+    assert '1.01' in page.inner_text('#wr-summary')
+    page.fill('#wr-search', player['name'])
+    assert player['name'] in page.inner_text('#wr-players')
+    first['player'] = selected
+    page.click('#wr-refresh')
+    expect(page.locator('#wr-players')).not_to_contain_text(player['name'])
+    page.uncheck('#wr-only')
+    assert first['slot'] in page.inner_text('#wr-players')
+    page.click('[data-conf=AFC]')
+    assert 'Skipped' in page.inner_text('#wr-order')
+    page.select_option('#wr-year', 'future')
+    assert page.locator('#wr-capital tr').count() == 16
+    assert 'Comp ·' in page.inner_text('#wr-order')
+    page.click('[data-view=chart]')
+    expect(page.locator('#wr-charts polyline')).to_have_count(6)
+    page.select_option('#view', 'gap')
+    expect(page.locator('#wr-charts polyline')).to_have_count(2)
+    assert page.locator('#wr-charts tbody tr').count() == 96
+    page.click('[data-view=calc]')
+    page.click('[data-chart=NFC]')
+    page.click('[data-pick="2"]')
+    page.click('[data-side="1"]')
+    page.click('[data-pick="1"]')
+    for delta in ['+250', '+214', '+212']:
+        assert delta in page.inner_text('#wr-comparison')
+    page.select_option('#wr-basis', 'both')
+    for delta in ['+250', '+233', '+228']:
+        assert delta in page.inner_text('#wr-comparison')
+    page.click('#wr-swap')
+    assert '-250' in page.inner_text('#wr-comparison')
+    page.click('[data-side="1"]')
+    page.click('[data-pick="96"]')
+    assert '-244' in page.inner_text('#wr-comparison')
+    page.click('#wr-clear')
+    assert not page.locator('[data-remove]').count()
+    for width in [375, 1280]:
+        page.set_viewport_size({'width': width, 'height': 850})
+        for view in ['draft', 'chart', 'calc']:
+            page.click(f'[data-view="{view}"]')
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), (view, width)
+    assert not errors, errors
+    browser.close()
+print('PASS: ADL Pages tracker, feed refresh, both trade groups, calculator and responsive layout.')
