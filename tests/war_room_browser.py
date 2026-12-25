@@ -527,8 +527,9 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-base-year')).to_have_text('2027')
     expect(page.locator('#wr-rates')).to_be_visible()
     expect(page.locator('#wr-rates')).to_have_css('color', 'rgb(64, 89, 115)')
-    expect(page.locator('#wr-rates strong')).to_have_css('color', 'rgb(24, 47, 73)')
-    expect(page.locator('#wr-rates')).to_have_text('All ADL · 32.99% annual discount')
+    expect(page.locator('#wr-rates span')).to_have_text(['All ADL', '1-year discount 33%', '2-year discount 55%'])
+    for rate in page.locator('#wr-rates strong').all():
+        expect(rate).to_have_css('color', 'rgb(24, 47, 73)')
     expect(page.locator('#wr-discount')).to_be_hidden()
     give.first.fill('1')
     page.click('#wr-get .wr-add-future')
@@ -538,7 +539,7 @@ with sync_playwright() as engine:
         f'{year} {rnd}.' for year in (2028, 2029) for rnd in range(1, 6)])
     expect(future).to_be_focused()
     expect(page.locator('#wr-discount')).to_be_visible()
-    expect(page.locator('#wr-discount')).to_contain_text('55.09% over two years')
+    expect(page.locator('#wr-discount')).to_have_text('Future pick points already include the discount.')
     future.fill('01')
     expect(get_total).to_have_text(['670'])
     expect(changes).to_have_text(['(-330 / -33.0%)'])
@@ -575,6 +576,7 @@ with sync_playwright() as engine:
     expect(get_total).to_have_text(['1,193'])
     for width in [320, 375, 720, 960, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
+        assert page.locator('#wr-rates').evaluate('el => el.scrollWidth <= el.clientWidth'), width
         assert page.locator('#wr-ledgers td').evaluate_all(
             'cells => cells.every(c => c.scrollWidth <= c.clientWidth)'), width
     page.click('#wr-get .wr-future-pick .wr-remove')

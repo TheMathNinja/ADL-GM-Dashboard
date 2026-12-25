@@ -186,7 +186,15 @@
   #war-room .wr-bar h2{font-size:19px}
 }
 
-#war-room #wr-rates{margin:0 0 12px;font-size:14px;color:#405973}
+#war-room #wr-rates{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;font-size:14px;color:#405973}
+#wr-rates span{white-space:nowrap}
+#wr-rates span+span{border-left:1px solid var(--rule);padding-left:14px}
+@media(max-width:500px){
+  #war-room #wr-rates{column-gap:8px;font-size:13px}
+  #wr-rates span:first-child{flex-basis:100%}
+  #wr-rates span:nth-child(2){border:0;padding:0}
+  #wr-rates span:last-child{padding-left:8px}
+}
 #war-room #wr-rates strong{color:var(--ink)}
 #war-room #wr-discount{margin:-4px 0 12px;font-size:13px;color:#405973}
 #wr-ledgers:has(.wr-future-pick) .wr-ledger th:first-child{width:158px}
