@@ -192,6 +192,24 @@
           <td>${t.count}</td><td>${escape(t.first)}</td><td><b>${number(t.points)}</b></td></tr>`).join('');
   }
 
+  // The ADL Draft Pick Trade Chart uses these overall offsets for modern drafts.
+  const roundOffsets = [0,16,32,53,74];
+  const {NFC: futureNFC, AFC: futureAFC, ADL: futureADL} = window.ADL_FUTURE_PICK_CHARTS;
+  const futurePoints = {NFC: futureNFC, AFC: futureAFC, Combo: futureADL};
+  // The dashboard draft stays fixed while browsing historical boards.
+  const baseYear = Number(document.querySelector('[data-gm-module-header]').dataset.season);
+  el('base-year').textContent = baseYear;
+
+  function futureChoices() {
+    const select = document.createElement('select');
+    for (const years of [1, 2]) {
+      roundOffsets.forEach((_, i) => select.add(new Option(
+        `${baseYear + years} ${i + 1}.`, `${years}-${i + 1}`
+      )));
+    }
+    return select;
+  }
+
   const ledgers = sides.map((name, i) => {
     const panel = document.createElement('section');
     panel.className = 'wr-panel wr-ledger';
@@ -199,10 +217,13 @@
     panel.innerHTML = `
       <h3>${name} <span></span></h3>
       <table aria-label="${name}">
-        <thead><tr><th>Overall pick</th><th>NFC</th><th>AFC</th><th>Combo</th><th aria-label="Remove"></th></tr></thead>
+        <thead><tr><th>Pick</th><th>NFC</th><th>AFC</th><th>Combo</th><th aria-label="Remove"></th></tr></thead>
         <tbody></tbody>
         <tfoot>
-          <tr class="wr-add-row"><td colspan="5"><button class="wr-add" aria-label="Add pick to ${name}">+ Add pick</button></td></tr>
+          <tr class="wr-add-row"><td colspan="5">
+            <button class="wr-add" aria-label="Add pick to ${name}">+ Add pick</button>
+            <button class="wr-add wr-add-future" aria-label="Add future pick to ${name}">+ Future pick</button>
+          </td></tr>
           <tr class="wr-total" aria-live="polite"><th scope="row">Total</th>
             <td><span></span></td><td><span></span></td><td><span></span></td><td></td></tr>
         </tfoot>
@@ -217,6 +238,15 @@
     }
     panel.querySelector('.wr-add').onclick = () => {
       const input = addRow();
+      drawTrades();
+      input.focus();
+    };
+    panel.querySelector('.wr-add-future').onclick = () => {
+      const unused = [...body.querySelectorAll('tr:not(.wr-future-pick) input')].find(field => !field.value);
+      const input = unused || addRow();
+      input.closest('tr').classList.add('wr-future-pick');
+      input.placeholder = '–';
+      input.before(futureChoices());
       drawTrades();
       input.focus();
     };
@@ -241,43 +271,58 @@
     return {panel, body, addRow, total: panel.querySelector('.wr-total')};
   });
 
-  function pickNumber(input) {
+  function readPick(input) {
+    const select = input.parentElement.querySelector('select');
+    const [years, round] = select ? select.value.split('-').map(Number) : [0, 0];
+    const limit = years ? 16 : 96;
     const n = Number(input.value);
-    return /^\d+$/.test(input.value) && n >= 1 && n <= 96 ? n : null;
+    const valid = /^\d+$/.test(input.value) && n >= 1 && n <= limit;
+    const overall = years ? roundOffsets[round - 1] + n : n;
+    const key = years ? `${baseYear + years} ${round}.${String(n).padStart(2, '0')}` : '#' + n;
+    return {select, years, round, slot: n, limit, overall, key: valid ? key : null};
   }
 
   function drawTrades(edited) {
     const markets = Object.entries(capital);
     const inputs = Array.from(all('.wr-ledger input'));
+    const entries = new Map(inputs.map(input => [input, readPick(input)]));
     const counts = new Map();
-    for (const input of inputs) {
-      const n = pickNumber(input);
-      if (n) counts.set(n, (counts.get(n) || 0) + 1);
+    for (const {key} of entries.values()) {
+      if (key) counts.set(key, (counts.get(key) || 0) + 1);
     }
+    const hasFuture = !!el('ledgers').querySelector('.wr-future-pick');
+    el('discount').hidden = !hasFuture;
     const errors = new Set();
     const packages = ledgers.map(({panel, body}, side) => {
       const picks = [];
       for (const row of body.rows) {
         const input = row.querySelector('input');
         const remove = row.querySelector('button');
-        const n = pickNumber(input);
+        const {select, years, round, slot, limit, overall, key} = entries.get(input);
         const label = `${sides[side]}, pick ${row.sectionRowIndex + 1}`;
-        input.setAttribute('aria-label', label);
+        if (select) select.setAttribute('aria-label', label + ', year and round');
+        input.setAttribute('aria-label', select ? label + ', expected pick in round' : label);
         remove.setAttribute('aria-label', 'Remove ' + label);
-        remove.disabled = !input.value && body.rows.length === 1;
-        const error = !input.value ? '' : !n ?
-          'Enter a whole number from 1 to 96.' : counts.get(n) > 1 ? `Pick #${n} is entered more than once.` : '';
+        remove.disabled = !select && !input.value && body.rows.length === 1;
+        const error = !input.value ? '' : !key ?
+          `Enter a whole number from 1 to ${limit}${years ? ' for the expected pick in the round' : ''}.` :
+          counts.get(key) > 1 ? `Pick ${key} is entered more than once.` : '';
         if (error) errors.add(error);
         input.setAttribute('aria-invalid', String(!!error));
         input.setAttribute('aria-describedby', error ? 'wr-pick-error' : 'wr-instructions');
         const valid = input.value && !error;
-        if (valid) picks.push(n);
-        markets.forEach(([, curve], j) => {
-          row.cells[j + 1].textContent = valid ? number(curve[n - 1]) : '—';
+        // Future values already include the chart’s discount for the selected year.
+        const points = markets.map(([chart, curve], j) => {
+          const value = !valid ? null : years
+            ? futurePoints[chart][years - 1][round - 1][slot - 1]
+            : curve[overall - 1];
+          row.cells[j + 1].textContent = valid ? number(value) : '—';
+          return value;
         });
-        if (valid && input === edited) {
+        if (valid) picks.push(points);
+        if (valid && (input === edited || select === edited)) {
           const slider = document.getElementById('pick');
-          slider.value = n;
+          slider.value = overall;
           slider.dispatchEvent(new Event('input'));
         }
       }
@@ -286,9 +331,9 @@
     });
 
     el('pick-error').textContent = [...errors].join(' ');
-    markets.forEach(([, curve], j) => {
+    markets.forEach((_, j) => {
       const [give, get] = packages.map((group, side) => {
-        const sum = group.reduce((total, n) => total + curve[n - 1], 0);
+        const sum = group.reduce((total, points) => total + points[j], 0);
         ledgers[side].total.cells[j + 1].firstElementChild.textContent = errors.size ? '—' : number(sum);
         return sum;
       });
@@ -303,7 +348,7 @@
       delta.textContent = `(${sign}${number(net)} / ${sign}${percentage}%)`;
       cell.append(delta);
     });
-    el('swap').disabled = !inputs.some(input => input.value);
+    el('swap').disabled = !hasFuture && !inputs.some(input => input.value);
     el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
   }
 

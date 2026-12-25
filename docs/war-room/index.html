@@ -11,9 +11,10 @@
 <link rel="stylesheet" href="room.css?v=4">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js?v=4" defer></script>
+<script src="future-values.js?v=1" defer></script>
 <script src="room.js?v=4" defer></script>
-<link rel="stylesheet" href="tracker.css?v=13">
-<script src="tracker.js?v=16" defer></script>
+<link rel="stylesheet" href="tracker.css?v=14">
+<script src="tracker.js?v=17" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -92,7 +93,8 @@
       </div>
     </div>
     <div id="wr-calculator">
-      <p id="wr-instructions">Enter overall pick numbers from 1 to 96 for the same draft. Each pick can appear once per trade.</p>
+      <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
+      <p id="wr-discount" hidden>Future values include the ADL Draft Pick Trade Chart’s annual discount for each market, compounded for picks two years out.</p>
       <div id="wr-ledgers" class="wr-panes"></div>
       <div id="wr-pick-error" role="alert"></div>
     </div>
