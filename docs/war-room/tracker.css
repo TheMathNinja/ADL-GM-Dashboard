@@ -76,8 +76,9 @@
 #war-room .wr-panel tbody tr:hover{background:#edf5fc}
 #war-room .wr-empty{text-align:center;padding:26px 6px;color:#64748b}
 #war-room .wr-panel p,#wr-calculator p{font:400 12px/1.55 Inter,system-ui,sans-serif;color:#536678;margin:12px 14px}
-/* Preserve the navy edge and tint these rows with each team's secondary color. */
+/* Keep the primary team color on the edge and tint these rows with the secondary color. */
 #wr-order [data-owner="CHI"]{--tint:#c83803}
+#wr-order [data-owner="GBP"]{--tint:#ffb612}
 #wr-order [data-owner="SEA"]{--tint:#69be28}
 #wr-order tr td{background:color-mix(in srgb,var(--tint,var(--club)) 14%,white);border-color:white}
 #wr-order tr:hover td{background:color-mix(in srgb,var(--tint,var(--club)) 18%,white)}

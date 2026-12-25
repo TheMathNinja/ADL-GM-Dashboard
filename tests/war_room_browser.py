@@ -261,9 +261,11 @@ with sync_playwright() as engine:
         expect(page.locator('#wr-last')).to_have_text('Selection')
         expect(page.locator('#wr-order td:last-child')).to_have_text(['—'] * 96)
         expect(page.locator('#wr-order time')).to_have_count(0)
-    for code, accent, navy in [('CHI', '#c83803', 'rgb(11, 22, 42)'), ('SEA', '#69be28', 'rgb(0, 34, 68)')]:
+    for code, accent, edge in [('CHI', '#c83803', 'rgb(11, 22, 42)'),
+                               ('GBP', '#ffb612', 'rgb(32, 55, 49)'),
+                               ('SEA', '#69be28', 'rgb(0, 34, 68)')]:
         cell = page.locator(f'#wr-order tr[data-owner={code}] td:first-child').first
-        expect(cell).to_have_css('border-left-color', navy)
+        expect(cell).to_have_css('border-left-color', edge)
         assert cell.evaluate('''(td, accent) => {
             const sample = document.createElement('div');
             sample.style.backgroundColor = 'color-mix(in srgb, ' + accent + ' 14%, white)';
