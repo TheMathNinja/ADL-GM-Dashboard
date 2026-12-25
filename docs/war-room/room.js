@@ -10,27 +10,60 @@
   const svg = panel.querySelector('svg');
   const byId = id => document.getElementById(id);
   const pick = byId('pick');
-  const body = document.querySelector('#wr-charts tbody');
+  const grid = byId('pick-grid');
+  const tabs = Array.from(document.querySelectorAll('#wr-all-values [role=tab]'));
   const number = value => value.toLocaleString('en-US');
   const css = name => name.toLowerCase().replace(' ', '-');
 
-  for (let i = 0; i < 96; i++) {
-    const row = body.insertRow();
-    const th = document.createElement('th');
-    th.scope = 'row';
-    th.textContent = i + 1;
-    row.append(th);
-    series.forEach((values, j) => {
-      const cell = row.insertCell();
-      cell.className = css(markets[j]);
-      cell.textContent = number(values[i]);
+  const perColumn = 16;
+  const cells = NFC.map((_, i) => {
+    if (i % perColumn === 0) {
+      const column = document.createElement('div');
+      column.innerHTML = '<div class="column-head" aria-hidden="true"><span>Pick</span><span>Value</span></div>';
+      grid.append(column);
+    }
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.tabIndex = -1;
+    cell.innerHTML = `<span>${i + 1}</span><b></b>`;
+    cell.addEventListener('click', () => select(i));
+    cell.addEventListener('keydown', event => {
+      const step = {ArrowUp: -1, ArrowDown: 1, ArrowLeft: -perColumn, ArrowRight: perColumn}[event.key];
+      if (!step) return;
+      event.preventDefault();
+      if (cells[i + step]) {
+        select(i + step);
+        cells[i + step].focus();
+      }
     });
-    const gap = row.insertCell();
-    gap.className = 'gap';
-    const difference = AFC[i] - NFC[i];
-    gap.textContent = (difference > 0 ? '+' : '') + number(difference);
-    row.addEventListener('click', () => select(i));
+    grid.lastElementChild.append(cell);
+    return cell;
+  });
+
+  function showMarket(index) {
+    tabs.forEach((tab, j) => {
+      tab.setAttribute('aria-selected', j === index);
+      tab.tabIndex = j === index ? 0 : -1;
+    });
+    grid.setAttribute('aria-labelledby', tabs[index].id);
+    cells.forEach((cell, i) => {
+      const value = number(series[index][i]);
+      cell.lastElementChild.textContent = value;
+      cell.setAttribute('aria-label', `Pick ${i + 1}, ${markets[index]} ${value} points`);
+    });
   }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showMarket(i));
+    tab.addEventListener('keydown', event => {
+      const next = {ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length,
+        Home: 0, End: tabs.length - 1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      showMarket(next);
+      tabs[next].focus();
+    });
+  });
+  showMarket(tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true'));
 
   const preview = panel.querySelector('.preview');
   const left = 48, right = 16;
@@ -96,8 +129,13 @@
   function select(i) {
     pick.value = i + 1;
     byId('number').textContent = i + 1;
-    body.querySelector('.active')?.classList.remove('active');
-    body.rows[i].classList.add('active');
+    const current = grid.querySelector('[aria-current]');
+    if (current) {
+      current.removeAttribute('aria-current');
+      current.tabIndex = -1;
+    }
+    cells[i].setAttribute('aria-current', 'true');
+    cells[i].tabIndex = 0;
     panel.querySelector('.numbers').innerHTML = markets.map((name,j) =>
       `<div class="${css(name)}"><span>${name}</span>
       <b>${number(series[j][i])}</b></div>`).join('');
@@ -135,10 +173,8 @@
   svg.addEventListener('pointerleave', () => { preview.hidden = true; });
   pick.addEventListener('input', render);
   byId('find').addEventListener('click', () => {
-    byId('wr-all-values').open = true;
-    const row = body.querySelector('.active');
-    row.scrollIntoView({block:'center', inline:'nearest'});
-    body.closest('.scroll').focus({preventScroll:true});
+    byId('wr-all-values').scrollIntoView({block:'center'});
+    grid.querySelector('[aria-current]').focus();
   });
   new ResizeObserver(render).observe(svg);
   render();

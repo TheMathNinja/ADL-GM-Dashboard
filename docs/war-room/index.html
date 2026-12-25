@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
-<link rel="stylesheet" href="room.css?v=7">
+<link rel="stylesheet" href="room.css?v=8">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js?v=4" defer></script>
 <script src="future-values.js?v=1" defer></script>
-<script src="room.js?v=7" defer></script>
+<script src="room.js?v=8" defer></script>
 <link rel="stylesheet" href="tracker.css?v=14">
 <script src="tracker.js?v=19" defer></script>
 </head>
@@ -101,7 +101,7 @@
     </div>
     <div id="wr-charts">
       <div class="topline">
-        <h2>Pick values by market</h2>
+        <h2 id="interactive-title">ADL Interactive Trade Chart</h2>
         <div class="chart-zoom" role="group" aria-label="Chart zoom">
           <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
           <output id="zoom-level" aria-label="Zoom level">1×</output>
@@ -113,22 +113,24 @@
         <input id="pick" type="range" min="1" max="96" value="16">
         <button id="find" type="button">Find in table ↓</button>
       </div>
-      <section id="wr-chart" aria-label="Pick values by market">
+      <section id="wr-chart" aria-labelledby="interactive-title">
         <div class="numbers"></div>
         <div class="plot">
           <svg role="img" aria-label="NFC, AFC and All ADL pick values"></svg>
           <div class="preview" aria-hidden="true" hidden></div>
         </div>
       </section>
-      <details id="wr-all-values">
-        <summary>All 96 pick values</summary>
-        <div class="scroll" role="region" aria-label="Pick values by market" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">Pick</th><th scope="col">NFC</th><th scope="col">AFC</th><th scope="col">All ADL</th><th scope="col">AFC − NFC</th></tr></thead>
-            <tbody></tbody>
-          </table>
+      <div id="wr-all-values">
+        <div class="topline">
+          <h2 id="values-title">ADL Trade Chart</h2>
+          <div class="wr-toggle" role="tablist" aria-labelledby="values-title">
+            <button type="button" role="tab" id="tab-nfc" aria-controls="pick-grid" aria-selected="false" tabindex="-1">NFC</button>
+            <button type="button" role="tab" id="tab-afc" aria-controls="pick-grid" aria-selected="false" tabindex="-1">AFC</button>
+            <button type="button" role="tab" id="tab-adl" aria-controls="pick-grid" aria-selected="true">All ADL</button>
+          </div>
         </div>
-      </details>
+        <div id="pick-grid" role="tabpanel" aria-labelledby="tab-adl"></div>
+      </div>
     </div>
   </section>
 </div>

@@ -186,8 +186,14 @@ with sync_playwright() as engine:
     check_window(1, 6)
     check_linear()
     expect(page.locator('#wr-charts polyline')).to_have_count(3)
-    page.click('#wr-all-values summary')
-    page.locator('#wr-all-values tbody tr').last.click()
+    expect(page.locator('#wr-charts h2')).to_have_text(['ADL Interactive Trade Chart', 'ADL Trade Chart'])
+    tabs = page.locator('#wr-all-values [role=tab]')
+    expect(tabs).to_have_text(['NFC', 'AFC', 'All ADL'])
+    expect(tabs.last).to_have_attribute('aria-selected', 'true')
+    grid = page.locator('#pick-grid')
+    picks = grid.locator('button')
+    expect(picks).to_have_count(96)
+    picks.last.click()
     expect(page.locator('#pick')).to_have_value('96')
     check_window(91, 96)
     check_linear()
@@ -196,15 +202,34 @@ with sync_playwright() as engine:
         check_window(first, 96)
         check_linear()
     expect(zoom_out).to_be_disabled()
-    page.click('#wr-all-values summary')
-    assert page.locator('#wr-charts tbody tr').count() == 96
     expect(page.locator('#wr-chart')).to_be_visible()
-    expect(page.locator('#wr-all-values th[scope=col]')).to_have_text(['Pick', 'NFC', 'AFC', 'All ADL', 'AFC − NFC'])
-    rows = page.locator('#wr-charts tbody tr').evaluate_all(
-        "rows => rows.map(r => Array.from(r.cells, c => Number(c.textContent.replace(',', ''))))")
-    for i, row in enumerate(rows):
-        n, a, combined = (prices[k][i] for k in ('NFC', 'AFC', 'ADL'))
-        assert row == [i+1, n, a, combined, a-n]
+    for index, key in enumerate(['NFC', 'AFC', 'ADL']):
+        tabs.nth(index).click()
+        expect(tabs.nth(index)).to_have_attribute('aria-selected', 'true')
+        expect(picks.locator('span')).to_have_text([str(i) for i in range(1, 97)])
+        expect(picks.locator('b')).to_have_text([f'{value:,}' for value in prices[key]])
+        expect(picks.last).to_have_attribute('aria-current', 'true')
+        check_window(1, 96)
+    tabs.last.press('ArrowRight')
+    expect(tabs.first).to_be_focused()
+    expect(tabs.first).to_have_attribute('aria-selected', 'true')
+    tabs.first.press('End')
+    expect(tabs.last).to_have_attribute('aria-selected', 'true')
+    picks.last.press('ArrowLeft')
+    expect(picks.nth(79)).to_be_focused()
+    expect(page.locator('#pick')).to_have_value('80')
+    for width, height in [(568, 320), (320, 568), (375, 667), (720, 680), (1280, 720)]:
+        page.set_viewport_size({'width': width, 'height': height})
+        page.click('#find')
+        expect(page.locator('#wr-all-values')).to_be_in_viewport(ratio=1)
+        assert grid.evaluate("""grid => {
+            const cols = Array.from(grid.children);
+            return cols.length === 6 && cols.every((col, i) =>
+                col.querySelectorAll('button').length === 16 &&
+                col.offsetTop === cols[0].offsetTop && (!i || col.offsetLeft > cols[i-1].offsetLeft)) &&
+                [grid, ...grid.querySelectorAll('button')].every(el =>
+                    el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth);
+        }"""), width
     give = page.locator('#wr-give input')
     get = page.locator('#wr-get input')
     expect(page.locator('#wr-ledgers > section')).to_have_count(2)
@@ -264,8 +289,9 @@ with sync_playwright() as engine:
     expect(page.locator('#number')).to_have_text('96')
     expect(page.locator('#wr-chart .numbers b')).to_have_text(['7', '7', '7'])
     page.click('#find')
-    expect(page.locator('#wr-all-values tr.active th')).to_have_text('96')
-    expect(page.locator('#wr-all-values tr.active')).to_be_in_viewport()
+    expect(grid.locator('[aria-current] span')).to_have_text('96')
+    expect(picks.last).to_be_in_viewport()
+    expect(picks.last).to_be_focused()
     expect(changes.first).to_have_text('(-243 / -24.3%)')
     get.nth(1).press('Enter')
     expect(get).to_have_count(3)
@@ -434,4 +460,4 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-summary')).to_be_hidden()
     assert not errors, errors
     browser.close()
-print('PASS: ADL Pages tracker, feed refresh, single market comparison, calculator and responsive layout.')
+print('PASS: ADL Pages tracker, feed refresh, tabbed trade chart, calculator and responsive layout.')

@@ -11,7 +11,7 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 #wr-charts .picker{margin:17px 0 12px;background:#192f49;color:white;padding:10px 16px;border-radius:10px}
 #wr-charts .picker label{min-width:72px;font-size:18px}
 #wr-charts input{flex:1;min-width:55px;accent-color:#ffcb6b;cursor:pointer}
-#wr-charts section, #wr-charts .scroll{background:white;border:1px solid #d1dae3;border-radius:12px;overflow:hidden}
+#wr-charts section, #pick-grid{background:white;border:1px solid #d1dae3;border-radius:12px;overflow:hidden}
 #wr-charts section{padding:16px 18px 6px}
 #wr-charts .numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 8px}
 #wr-charts .numbers span{display:block;font-size:12px;font-weight:700}
@@ -24,21 +24,41 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 #wr-charts .all-adl{color:#1c324c}
 #wr-charts .afc{color:#b13237}
 #wr-charts .nfc{color:#155eae}
-#wr-charts .gap{color:#00685f}
 #wr-charts section svg{display:block;width:100%;height:280px;cursor:crosshair;touch-action:pan-y}
-#wr-all-values{margin-top:14px}
-#wr-charts summary{font-size:16px;font-weight:700;cursor:pointer;padding:10px 0;border-top:1px solid #c0cedb}
-#wr-charts .scroll{max-height:510px;overflow:auto;scrollbar-gutter:stable}
-#wr-charts table{width:100%;text-align:center;border-spacing:0;font-size:14px}
-#wr-charts thead{position:sticky;top:0;z-index:2}
-#wr-charts th, #wr-charts td{padding:8px 6px;border-bottom:1px solid #e1e8ee}
-#wr-charts thead th{background:#233c58;color:white}
-#wr-charts tbody th{background:#edf2f7}
-#wr-charts tbody tr:nth-child(even){background:#f7f9fc}
-#wr-charts tbody tr:hover, #wr-charts tbody tr:hover th{background:#e6f2ff}
-#wr-charts tbody tr.active, #wr-charts tbody tr.active th{background:#ffedbc;font-weight:bold}
-#wr-charts tbody th{position:sticky;left:0;z-index:1}
-#wr-charts td.gap{font-weight:650}
+#wr-all-values{margin-top:20px}
+#wr-all-values .topline{margin-bottom:10px}
+#war-room #wr-all-values .wr-toggle [aria-selected=true]{background:#1c324c;color:white}
+#war-room #wr-all-values #tab-nfc[aria-selected=true]{background:#155eae}
+#war-room #wr-all-values #tab-afc[aria-selected=true]{background:#b13237}
+#pick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#pick-grid>div+div{border-left:1px solid #c5d2df}
+#pick-grid .column-head,#pick-grid button{display:grid;grid-template-columns:40% 60%;align-items:center;text-align:center}
+#pick-grid .column-head{background:#233c58;color:white;font-size:12px;font-weight:650;height:30px}
+#pick-grid button{
+  width:100%;border:0;border-radius:0;padding:0;height:clamp(24px,3.85vh,32px);
+  font:inherit;font-variant-numeric:tabular-nums;color:#192f49;
+}
+#pick-grid button:nth-child(odd){background:#f4f7fb}
+#pick-grid button span{color:#4b627b;background:#234b7310;align-self:stretch;display:grid;place-items:center}
+#pick-grid button b{font-weight:700}
+#war-room #pick-grid button:hover{background:#e2efff}
+#war-room #pick-grid button[aria-current]{background:#ffedbc;box-shadow:inset 0 0 0 2px #e9ae3d}
+#war-room #pick-grid button[aria-current] span{color:inherit;font-weight:700}
+@media(max-width:700px) and (min-height:551px), (max-width:559px){
+  #pick-grid .column-head{display:none}
+  #pick-grid button{grid-template-columns:1fr;align-content:center;height:clamp(27px,4.6vh,36px);font-size:13px;line-height:1.1}
+  #pick-grid button span{display:block;font-size:11px;line-height:1.1;background:transparent}
+  #pick-grid button span::before{content:"#"}
+  #pick-grid button b{line-height:15px}
+}
+@media(max-width:360px){
+  #war-room #wr-all-values .wr-toggle button{padding-inline:7px}
+}
+@media(max-height:550px) and (min-width:560px){
+  #pick-grid .column-head{height:22px;font-size:11px}
+  #pick-grid button{height:clamp(15px,calc((100dvh - 100px) / 16),24px);font-size:12px;line-height:1.1}
+  #wr-all-values .topline{margin-bottom:4px}
+}
 @media(max-width:820px){
 #wr-charts .picker{position:sticky;top:0;z-index:3;gap:6px;padding:8px 10px}
 #wr-charts .picker label{min-width:61px;font-size:16px}
@@ -47,11 +67,9 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 #wr-charts section svg{height:195px}
 #wr-charts .numbers span{font-size:11px}
 #wr-charts .numbers b{font-size:19px}
-#wr-charts .scroll{max-height:390px;scrollbar-gutter:auto}
-#wr-charts table{font-size:13px}
-#wr-charts th, #wr-charts td{padding:8px 2px}
 }
 
+@media(max-height:580px){#wr-charts .picker{position:static}}
 @media(max-width:820px){main{padding:0 12px 15px}}
 
 #wr-charts .chart-zoom{display:flex;align-items:center;background:white;border:1px solid #b7c5d3;border-radius:7px}
