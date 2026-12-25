@@ -150,7 +150,8 @@
     el('player-list').setAttribute('aria-label', useMocks ? 'Consensus mock draft rankings' : 'Rookies by NFL draft capital');
     const pool = useMocks ? mock.players : projected ? [] : [...players.values()];
     setPositions('position', pool);
-    capital = teamCapital(complete);
+    capital = teamCapital(complete, Number(el('year').selectedOptions[0].text), picks);
+    if (withTeam) syncTeams();
     el('next').hidden = !next;
     const position = el('draft-position');
     position.disabled = projected || !players.size;
@@ -264,8 +265,7 @@
   const roundMeans = futurePoints.map(rounds => rounds.map(slots =>
     Math.round(slots.reduce((total, value) => total + value, 0) / slots.length)));
 
-  function teamCapital(complete) {
-    const year = Number(el('year').selectedOptions[0].text);
+  function teamCapital(complete, year, order) {
     const clubs = [...teams.values()].filter(t => t.conf === conf);
     const holdings = new Map(clubs.map(t => [t.code, {team:t, years:[], total:0}]));
     for (let offset = 0; offset <= (complete ? 0 : 2); offset++) {
@@ -286,7 +286,7 @@
         entry.total += points;
       }
       if (!offset) {
-        picks.forEach((p, i) => {
+        order.forEach((p, i) => {
           const spent = p.player && p.player !== '0000';
           const points = (complete ? spent : !p.player) ? ADL[i] : 0;
           add(p.owner, {slot:p.slot, overall:i + 1, origin:p.origin, pick:p, points}, points);
@@ -298,7 +298,7 @@
         pool.sort((a,b) => a.round - b.round || a.from.localeCompare(b.from));
         for (const p of pool) {
           const points = values[p.round-1];
-          add(p.owner, {slot:'Rd ' + p.round, origin:p.from === p.owner ? 'Own' : 'via ' + p.from, points}, points);
+          add(p.owner, {slot:'Rd ' + p.round, round:p.round, origin:p.from === p.owner ? 'Own' : 'via ' + p.from, points}, points);
         }
       }
     }
@@ -429,12 +429,173 @@
     return select;
   }
 
+  // Team packages stay separate from manual entries and from the other conference.
+  let withTeam = true;
+  const teamSelects = [el('my-team'), el('partner')];
+  const trades = new Map();
+  const blankPackage = () => [{key:''}, {key:''}];
+  const partners = () => trades.get(conf);
+  let inventory = new Map();
+
+  function syncTeams() {
+    if (!data) {
+      el('trade-conf').disabled = el('swap').disabled = el('clear').disabled = true;
+      el('discount').hidden = true;
+      drawTotals([[], []], new Set());
+      return;
+    }
+    el('trade-conf').disabled = false;
+    if (!trades.has(conf)) trades.set(conf, sides.map(() => ({code:'', rows:blankPackage()})));
+    // The calculator follows the dashboard class even on a historical board.
+    const live = baseYear === data.season;
+    const order = (live ? data.results : data.future)?.[conf] || [];
+    inventory = teamCapital(false, baseYear, live && data.clocks?.[conf]?.over ? [] : order);
+    for (const entry of inventory.values()) {
+      entry.assets = new Map();
+      entry.years.forEach((group, offset) => {
+        group.rows = group.rows.filter(row => !row.pick?.player);
+        for (const row of group.rows) {
+          const from = row.origin.startsWith('via ') ? row.origin.slice(4) : entry.team.code;
+          const key = [group.year, row.slot, row.origin].join('|');
+          const label = offset ? `${group.year} ${row.slot} · ${from}` :
+            `${row.slot} · #${row.overall}` + (from !== entry.team.code ? ' ⇄ ' + from : '');
+          entry.assets.set(key, {...row, key, label, offset, year:group.year});
+        }
+      });
+    }
+    el('trade-conf').value = conf;
+    const codes = [...inventory.keys()].sort();
+    teamSelects.forEach((select, i) => {
+      const {code} = partners()[i];
+      select.replaceChildren(new Option(i ? 'Partner' : 'My team', ''));
+      for (const id of codes) {
+        const option = new Option(id, id);
+        option.disabled = partners()[1-i].code === id;
+        select.add(option);
+      }
+      select.value = code;
+    });
+    drawTeamTrades();
+  }
+
+  function teamBadge(team) {
+    return `<img src="${escape(team.logo)}" alt="" referrerpolicy="no-referrer">${escape(team.code)}`;
+  }
+
+  function drawCapitalGrid(entries) {
+    const cells = (title, tag, render) => `<${tag}>${title}</${tag}>` + entries.map(entry =>
+      `<${tag}>${entry ? render(entry) : '—'}</${tag}>`).join('');
+    el('capital-grid').innerHTML = cells('Year', 'strong', entry => teamBadge(entry.team)) +
+      [0,1,2].map(index => cells(baseYear + index, 'div', entry => {
+        const group = entry.years[index], count = group.rows.length;
+        return group.available ? `<small>${count} ${count === 1 ? 'pick' : 'picks'} ·</small> ${number(group.points)}` : '—';
+      })).join('') + cells('Total', 'b', entry => number(entry.total) + ' pts') +
+      cells(conf + ' rank', 'div', entry => '#' + entry.rank + ' of ' + inventory.size);
+  }
+
+  function drawTeamTrades() {
+    const entries = partners().map(side => inventory.get(side.code));
+    drawCapitalGrid(entries);
+    const errors = new Set();
+    let hasFuture = false;
+    const packages = ledgers.map(({panel, body}, i) => {
+      const entry = entries[i], rows = partners()[i].rows;
+      const selected = new Set(rows.map(r => r.key).filter(Boolean));
+      const assets = entry?.assets || new Map();
+      const values = [];
+      panel.querySelector('h3 b').innerHTML = sides[i] + (entry ? ' · ' + teamBadge(entry.team) : '');
+      panel.querySelector('.wr-add').disabled = selected.size >= assets.size;
+      // Keep controls mounted on refresh so keyboard focus stays on the edited pick.
+      while (body.rows.length > rows.length) body.deleteRow(-1);
+      rows.forEach(({key, slot}, index) => {
+        const row = body.rows[index] || body.insertRow();
+        const label = sides[i] + ', pick ' + (index+1);
+        if (!row.cells.length) {
+          row.innerHTML = `<td><select class="wr-asset" aria-label="${label}"></select></td>
+            <td></td><td><button class="wr-remove" aria-label="Remove ${label}">×</button></td>`;
+        }
+        const control = row.querySelector('.wr-asset');
+        const asset = assets.get(key);
+        const missing = !!key && !asset;
+        const placeholder = !entry ? 'Choose team first' : assets.size ? 'Select pick' : 'No picks';
+        control.disabled = !assets.size && !missing;
+        control.setAttribute('aria-invalid', String(missing));
+        control.replaceChildren(new Option(placeholder, ''));
+        if (missing) {
+          control.add(new Option('Pick unavailable', key));
+          errors.add('A selected pick is no longer available. Remove it or choose another pick.');
+        }
+        let group;
+        for (const pick of assets.values()) {
+          if (!group || group.label !== String(pick.year)) {
+            group = document.createElement('optgroup');
+            group.label = String(pick.year);
+            control.append(group);
+          }
+          const option = new Option(pick.label, pick.key);
+          option.disabled = key !== pick.key && selected.has(pick.key);
+          group.append(option);
+        }
+        control.value = key;
+        row.querySelector('.wr-remove').disabled = !entry || (rows.length === 1 && !key);
+        let estimate = row.querySelector('.wr-slot');
+        if (asset?.offset) {
+          hasFuture = true;
+          if (!estimate) {
+            estimate = document.createElement('select');
+            estimate.className = 'wr-slot';
+            estimate.setAttribute('aria-label', label + ', expected slot');
+            estimate.add(new Option('Round average', ''));
+            for (let n = 1; n <= 16; n++) estimate.add(new Option('Slot ' + n, n));
+            control.after(estimate);
+          }
+          estimate.value = slot || '';
+        } else estimate?.remove();
+        const points = slot && asset?.offset ? futurePoints[asset.offset-1][asset.round-1][slot-1] : asset?.points;
+        row.cells[1].textContent = points == null ? '—' : number(points);
+        if (points != null) values.push(points);
+      });
+      return values;
+    });
+    el('discount').hidden = !hasFuture;
+    el('swap').disabled = !partners().some(side => side.code);
+    el('clear').disabled = partners().every(side => side.rows.length === 2 && !side.rows.some(r => r.key));
+    drawTotals(packages, errors);
+  }
+
+  teamSelects.forEach((select, i) => {
+    select.onchange = () => {
+      partners()[i] = {code:select.value, rows:blankPackage()};
+      syncTeams();
+    };
+  });
+  el('trade-conf').onchange = e => {
+    root.querySelector('[data-conf="' + e.target.value + '"]').click();
+  };
+  function editAsset(side, control) {
+    const item = partners()[side].rows[control.closest('tr').sectionRowIndex];
+    if (control.matches('.wr-asset')) {
+      item.key = control.value;
+      item.slot = 0;
+    } else item.slot = Number(control.value);
+    const pick = inventory.get(partners()[side].code)?.assets.get(item.key);
+    if (pick?.overall) highlightPick(pick.overall);
+    else if (pick && item.slot) highlightPick(roundOffsets[pick.round-1] + item.slot);
+    drawTeamTrades();
+  }
+
+  function highlightPick(overall) {
+    const slider = document.getElementById('pick');
+    slider.value = overall;
+    slider.dispatchEvent(new Event('input'));
+  }
+
   const ledgers = sides.map((name, i) => {
     const panel = document.createElement('section');
     panel.className = 'wr-panel wr-ledger';
     panel.id = i ? 'wr-get' : 'wr-give';
     panel.innerHTML = `
-      <h3>${name} <span></span></h3>
+      <h3><b>${name}</b> <span></span></h3>
       <table aria-label="${name}">
         <thead><tr><th>Pick</th><th>ADL points</th><th aria-label="Remove"></th></tr></thead>
         <tbody></tbody>
@@ -447,7 +608,7 @@
             <td><span></span></td><td></td></tr>
         </tfoot>
       </table>`;
-    el('ledgers').append(panel);
+    el('assets').before(panel);
     const body = panel.querySelector('tbody');
     function addRow(isFuture = false) {
       const before = isFuture ? null : body.querySelector('.wr-future-pick');
@@ -464,12 +625,19 @@
     }
     for (const button of panel.querySelectorAll('.wr-add')) {
       button.onclick = () => {
+        if (withTeam) {
+          partners()[i].rows.push({key:''});
+          drawTeamTrades();
+          body.lastElementChild.querySelector('select').focus();
+          return;
+        }
         const input = addRow(button.classList.contains('wr-add-future'));
         drawTrades();
         input.focus();
       };
     }
-    body.addEventListener('input', e => drawTrades(e.target));
+    body.addEventListener('input', e => { if (!withTeam) drawTrades(e.target); });
+    body.addEventListener('change', e => { if (withTeam) editAsset(i, e.target); });
     body.addEventListener('keydown', e => {
       if (e.key !== 'Enter' || !e.target.matches('input')) return;
       e.preventDefault();
@@ -482,6 +650,14 @@
       if (!e.target.matches('.wr-remove')) return;
       const row = e.target.closest('tr');
       const index = row.sectionRowIndex;
+      if (withTeam) {
+        const rows = partners()[i].rows;
+        rows.splice(index, 1);
+        if (!rows.length) rows.push({key:''});
+        drawTeamTrades();
+        (body.rows[index] || body.lastElementChild).querySelector('select').focus();
+        return;
+      }
       row.remove();
       if (!body.rows.length) addRow();
       drawTrades();
@@ -511,7 +687,7 @@
     const hasFuture = !!el('ledgers').querySelector('.wr-future-pick');
     el('discount').hidden = !hasFuture;
     const errors = new Set();
-    const packages = ledgers.map(({panel, body}, side) => {
+    const packages = ledgers.map(({body}, side) => {
       const picks = [];
       for (const row of body.rows) {
         const input = row.querySelector('input');
@@ -535,23 +711,26 @@
           : ADL[overall - 1];
         row.cells[1].textContent = valid ? number(points) : '—';
         if (valid) picks.push(points);
-        if (valid && (input === edited || select === edited)) {
-          const slider = document.getElementById('pick');
-          slider.value = overall;
-          slider.dispatchEvent(new Event('input'));
-        }
+        if (valid && (input === edited || select === edited)) highlightPick(overall);
       }
-      panel.querySelector('h3 span').textContent = picks.length + (picks.length === 1 ? ' pick' : ' picks');
       return picks;
     });
 
+    el('swap').disabled = !hasFuture && !inputs.some(input => input.value);
+    el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
+    drawTotals(packages, errors);
+  }
+
+  function drawTotals(packages, errors) {
     el('pick-error').textContent = [...errors].join(' ');
     const totals = packages.map(group => group.reduce((sum, points) => sum + points, 0));
     const [give, get] = totals;
     const net = get - give;
     // Both sides use the GM's outcome for color, but each shows its own relative value.
     const outcome = net > 0 ? 'wr-positive' : net < 0 ? 'wr-negative' : '';
-    ledgers.forEach(({total}, side) => {
+    ledgers.forEach(({panel, total}, side) => {
+      const count = packages[side].length;
+      panel.querySelector('h3 span').textContent = count + (count === 1 ? ' pick' : ' picks');
       const cell = total.cells[1];
       cell.firstElementChild.textContent = errors.size ? '—' : number(totals[side]);
       cell.querySelector('small')?.remove();
@@ -564,11 +743,13 @@
       delta.textContent = `(${sign}${number(difference)} / ${sign}${percentage}%)`;
       cell.append(delta);
     });
-    el('swap').disabled = !hasFuture && !inputs.some(input => input.value);
-    el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
   }
 
   el('swap').onclick = () => {
+    if (withTeam) {
+      partners().reverse();
+      return syncTeams();
+    }
     const [give, get] = ledgers.map(({body}) => body);
     const rows = [...give.rows];
     give.replaceChildren(...get.rows);
@@ -583,13 +764,43 @@
     }
     drawTrades();
   }
-  el('clear').onclick = clearTrades;
+  el('clear').onclick = () => {
+    if (!withTeam) return clearTrades();
+    for (const side of partners()) side.rows = blankPackage();
+    drawTeamTrades();
+  };
+
+  function setMode(mode) {
+    withTeam = mode === 'team';
+    press('mode', mode);
+    el('ledgers').classList.toggle('wr-team-mode', withTeam);
+    el('assets').hidden = el('team-instructions').hidden = !withTeam;
+    el('instructions').hidden = withTeam;
+    ledgers.forEach((ledger, i) => {
+      const {panel, body} = ledger;
+      if (withTeam) ledger.manual = [...body.rows];
+      body.replaceChildren(...(withTeam ? [] : ledger.manual));
+      panel.querySelector('h3 b').textContent = sides[i];
+      panel.querySelector('.wr-add-future').hidden = withTeam;
+      const add = panel.querySelector('.wr-add');
+      add.disabled = withTeam;
+      add.textContent = withTeam ? '+ Pick' : '+ Current pick';
+      add.setAttribute('aria-label', (withTeam ? 'Add pick to ' : 'Add current pick to ') + sides[i]);
+    });
+    if (withTeam) syncTeams();
+    else drawTrades();
+  }
   clearTrades();
+  setMode('team');
 
   root.addEventListener('click', e => {
     const button = e.target.closest('button');
     if (!button) return;
     const d = button.dataset;
+    if (d.mode) {
+      if ((d.mode === 'team') !== withTeam) setMode(d.mode);
+      return;
+    }
     if (button === el('refresh')) return refresh(true);
     if (!data && el('draft').contains(button)) return;
     if (d.conf) {

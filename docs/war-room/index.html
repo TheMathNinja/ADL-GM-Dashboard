@@ -102,19 +102,39 @@
   <section id="wr-trades" aria-labelledby="wr-trade-title">
     <div id="wr-calculator">
       <div class="wr-bar">
-        <h2 id="wr-trade-title">Trade Calculator</h2>
+        <div class="wr-trade-modes">
+          <h2 id="wr-trade-title">Trade Calculator</h2>
+          <div class="wr-toggle" role="group" aria-label="Calculator mode">
+            <button data-mode="team" aria-pressed="true">With Team</button>
+            <button data-mode="free" aria-pressed="false">Freestyle</button>
+          </div>
+        </div>
         <div class="wr-actions">
           <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
         </div>
       </div>
-      <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
+      <p id="wr-team-instructions">Choose two teams in Draft Capital, then select their picks. For future picks, use the round average or choose an expected slot.</p>
+      <p id="wr-instructions" hidden>Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
       <p id="wr-rates">
         <span>All ADL</span>
         <span>1-year discount <strong>33%</strong></span>
         <span>2-year discount <strong>55%</strong></span>
       </p>
       <p id="wr-discount" hidden>Future pick points already include the discount.</p>
-      <div id="wr-ledgers" class="wr-panes"></div>
+      <div id="wr-ledgers" class="wr-panes">
+        <aside id="wr-assets" class="wr-panel" aria-label="Draft Capital">
+          <h3>Draft Capital
+            <select id="wr-trade-conf" aria-label="Trade conference">
+              <option>NFC</option><option>AFC</option>
+            </select>
+          </h3>
+          <div class="wr-partners">
+            <label> I give <select id="wr-my-team" aria-label="My team"></select></label>
+            <label> I get <select id="wr-partner" aria-label="Trade partner"></select></label>
+          </div>
+          <div id="wr-capital-grid" aria-live="polite"></div>
+        </aside>
+      </div>
       <div id="wr-pick-error" role="alert"></div>
     </div>
     <div id="wr-charts">

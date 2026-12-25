@@ -225,3 +225,53 @@
 #wr-players small{display:flex;align-items:center;gap:5px;color:#52677a;font-size:12px;margin-top:2px}
 #wr-board:has(#wr-consensus:not([hidden])) :is(td,th):nth-last-child(-n+2){text-align:center}
 #wr-calculator{min-width:0;container-type:inline-size}
+
+/* Team trades share the two ledgers with Freestyle. */
+.wr-trade-modes{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#war-room .wr-toggle [data-mode][aria-pressed=true]{background:var(--blue);color:white}
+#war-room #wr-team-instructions{margin:12px 0;color:#405973;font-size:13px}
+#war-room #wr-ledgers.wr-team-mode{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(315px,.95fr)}
+#wr-assets{display:flex;flex-direction:column}
+#war-room #wr-assets h3{padding-block:7px;min-height:46px}
+#war-room #wr-trade-conf{font-size:13px;min-height:30px;padding:2px 8px;color:var(--ink)}
+.wr-partners{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px}
+#war-room .wr-partners label{display:grid;gap:4px;color:var(--blue);font-size:12px;font-weight:700;min-width:0}
+#war-room .wr-partners label+label{color:#086f68}
+#war-room .wr-partners select{width:100%;font-size:14px;color:var(--ink);text-overflow:ellipsis}
+#wr-capital-grid{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));flex:1;font-size:13px}
+#wr-capital-grid>*{padding:6px 10px;display:flex;align-items:center;justify-content:flex-end;
+  gap:5px;border-top:1px solid #e2eaf2;white-space:nowrap}
+#wr-capital-grid>:nth-child(3n+1){justify-content:flex-start;color:#405973;font-weight:600}
+#wr-capital-grid :is(strong,b){background:var(--soft)}
+#wr-capital-grid small{color:#52677a;font-size:11px}
+#wr-capital-grid img,.wr-ledger h3 img{object-fit:contain;width:24px;height:24px}
+#wr-ledgers .wr-ledger h3 b{display:flex;align-items:center;gap:7px}
+.wr-ledger h3 img{border-radius:50%;background:white;padding:2px}
+#war-room #wr-ledgers.wr-team-mode .wr-ledger th:first-child{width:57%}
+#war-room #wr-ledgers.wr-team-mode .wr-ledger th:last-child{width:30px}
+#war-room #wr-ledgers.wr-team-mode .wr-remove{width:22px}
+#war-room #wr-ledgers.wr-team-mode .wr-total small{display:block;margin:0}
+#war-room #wr-ledgers.wr-team-mode:has(.wr-total small) .wr-total td{height:60px}
+#war-room .wr-team-mode .wr-ledger select{width:100%;font-size:13px;padding:6px;color:var(--ink);text-overflow:ellipsis}
+#war-room .wr-team-mode select:disabled{background:#f1f5f9;opacity:1;color:#67798a}
+#war-room .wr-team-mode select[aria-invalid=true]{border-color:#ad3137}
+#war-room .wr-team-mode .wr-ledger .wr-slot{margin-top:4px;color:var(--blue);background:var(--soft);min-height:30px;font-size:12px}
+@container(max-width:945px){
+  #war-room #wr-ledgers.wr-team-mode{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #wr-assets{order:-1;grid-column:1/-1}
+}
+@container(min-width:650px) and (max-width:945px){
+  #wr-assets{display:grid;grid-template-columns:34% 1fr}
+  #war-room #wr-assets h3{grid-column:1/-1}
+  .wr-partners{grid-template-columns:1fr;border-right:1px solid var(--rule)}
+}
+@container(min-width:946px) and (max-width:1080px){
+  #war-room #wr-ledgers.wr-team-mode .wr-ledger :is(td,th){padding-inline:4px}
+  #war-room #wr-ledgers.wr-team-mode .wr-ledger select{font-size:12px;padding-inline:3px}
+}
+@media(max-width:719px){
+  #war-room #wr-ledgers.wr-team-mode{grid-template-columns:minmax(0,1fr)}
+  .wr-trade-modes{gap:8px}
+  #wr-capital-grid>*{padding-inline:6px;gap:4px}
+  #wr-capital-grid small{font-size:10px}
+}
