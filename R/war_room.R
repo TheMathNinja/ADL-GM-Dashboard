@@ -149,19 +149,33 @@ war_order <- function(season, path = "docs/playoff-picture/index.html") {
   jsonlite::fromJSON(strsplit(payload, ";const ", fixed = TRUE)[[1]][1], simplifyVector = FALSE)
 }
 
-war_projections <- function(future, teams, season, forecast = war_order(season),
-                            comp = readRDS("data/comp_picks.rds")) {
-  stopifnot(comp$award_year == season + 1)
-  owners <- list()
+# Keep one record per original right, without exposing raw franchise records.
+war_rights <- function(future, teams, season) {
+  rights <- list()
   for (club in future$franchise) {
+    owner <- teams[[club$id]]
     for (pick in club$futureDraftPick) {
-      if (as.integer(pick$year) != season + 1) next
-      key <- paste(pick$originalPickFor, pick$round)
-      stopifnot(is.null(owners[[key]]))
-      owners[[key]] <- teams[[club$id]]$code
+      year <- as.character(pick$year)
+      if (as.integer(year) <= season) next
+      from <- teams[[pick$originalPickFor]]
+      round <- as.integer(pick$round)
+      stopifnot(!is.null(owner), !is.null(from), identical(owner$conf, from$conf), round %in% 1:5)
+      key <- paste(from$code, round)
+      if (!is.null(rights[[year]][[key]])) stop("Duplicate future pick")
+      rights[[year]][[key]] <- list(owner = owner$code, from = from$code, round = round)
     }
   }
-  if (!length(owners)) stop("No future ownership records")
+  if (!length(rights) || any(lengths(rights) != 5L * length(teams))) stop("Incomplete future ownership")
+  lapply(rights, unname)
+}
+
+war_projections <- function(rights, teams, season, forecast = war_order(season),
+                            comp = readRDS("data/comp_picks.rds")) {
+  stopifnot(comp$award_year == season + 1)
+  first <- rights[[as.character(season + 1)]]
+  if (!length(first)) stop("No next-year ownership records")
+  owners <- setNames(vapply(first, "[[", "", "owner"),
+                     vapply(first, function(p) paste(p$from, p$round), ""))
   out <- list()
   for (conf in war_conferences) {
     sequence <- forecast[[conf]]
@@ -175,7 +189,7 @@ war_projections <- function(future, teams, season, forecast = war_order(season),
       for (n in seq_along(sequence)) {
         p <- sequence[[n]]
         from <- teams[[p$franchise_id]]$code
-        owner <- owners[[paste(p$franchise_id, round)]] %||% "Pending"
+        owner <- owners[[paste(from, round)]]
         rows[[length(rows)+1L]] <- list(slot = sprintf("%d.%02d", round, n),
           owner = owner, origin = if (from == owner) "Own" else paste("via", from),
           projected = !isTRUE(p$postseason$final))
@@ -257,7 +271,13 @@ war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
     if (!length(pool)) stop("Rookie class not yet available")
     pool
   })
-  update("future", 300, war_projections(fetch("futureDraftPicks", season), teams, season))
+  update("future", 300, {
+    rights <- war_rights(fetch("futureDraftPicks", season), teams, season)
+    if (!all(names(cache$data$rights) %in% names(rights))) stop("Missing future draft year")
+    # Ownership remains useful during the live draft even before projections exist.
+    cache$data$rights <- rights
+    war_projections(rights, teams, season)
+  })
   c(cache$data, list(errors = as.list(names(cache$errors))))
 }
 

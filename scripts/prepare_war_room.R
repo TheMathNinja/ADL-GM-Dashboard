@@ -11,9 +11,10 @@ players <- war_players(war_mfl("players", season), season)
 nfl <- nflreadr::load_draft_picks(season)
 round_starts <- vapply(1:7, function(round) min(nfl$pick[nfl$round == round]), numeric(1))
 stopifnot(all(is.finite(round_starts)), round_starts[1] == 1, all(diff(round_starts) > 0))
-future <- war_projections(war_mfl("futureDraftPicks", season), teams, season)
+rights <- war_rights(war_mfl("futureDraftPicks", season), teams, season)
+future <- war_projections(rights, teams, season)
 stopifnot(length(players) > 0L)
 now <- as.numeric(Sys.time())
 jsonlite::write_json(list(season = season, nflRoundStarts = round_starts, teams = teams, results = results, players = players,
-  future = future, updated = list(teams = now, results = now, players = now, future = now)),
+  future = future, rights = rights, updated = list(teams = now, results = now, players = now, future = now)),
   "docs/war-room/snapshot.json", auto_unbox = TRUE, na = "null")

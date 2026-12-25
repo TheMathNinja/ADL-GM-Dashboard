@@ -21,12 +21,13 @@ def check_origins(page, picks):
     expect(cells).to_have_text(['' if o == 'Own' else o.removeprefix('via ') for o in origins])
     labels = ['Traded from ' + o[4:] for o in origins if o.startswith('via ')]
     icons = cells.get_by_role('img')
-    expect(icons.locator('svg')).to_have_count(len(labels))
+    expect(icons).to_have_count(len(labels))
     logos = {t['code']: t['logo'] for t in feed['teams'].values()}
     expected = [logos[o[4:]] for o in origins if o.startswith('via ')]
     assert cells.locator('svg + .wr-club img').evaluate_all('images => images.map(i => i.src)') == expected
-    assert icons.evaluate_all("icons => icons.map(icon => icon.ariaLabel)") == labels
-    assert icons.evaluate_all("icons => icons.map(icon => icon.title)") == labels
+    assert icons.evaluate_all("icons => icons.map(icon => icon.getAttribute('aria-label'))") == labels
+    assert cells.locator('button').evaluate_all("buttons => buttons.map(b => b.dataset.club)") == [
+        o[4:] for o in origins if o.startswith('via ')]
 
 
 with sync_playwright() as engine:
@@ -105,32 +106,61 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-players')).to_have_text('No matching prospects.')
     page.fill('#wr-search', '')
     page.select_option('#wr-position', '')
+    expect(page.locator('#wr-future, #wr-capital')).to_have_count(0)
+    menu = page.locator('#wr-holdings')
+    years = menu.locator('tbody')
     for width in [375, 980, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
-        draft, listing, calculator, capital_box = [page.locator(selector).bounding_box()
-            for selector in ['#wr-draft .wr-panel:first-child', '#wr-board', '#wr-calculator', '#wr-future']]
-        for left, right in [(draft, listing), (calculator, capital_box)]:
-            if width >= 980:
-                assert left['y'] == right['y'] and left['x'] + left['width'] <= right['x']
-            else:
-                assert left['y'] + left['height'] <= right['y']
+        draft, listing, calculator = [page.locator(selector).bounding_box()
+            for selector in ['#wr-draft .wr-panel:first-child', '#wr-board', '#wr-calculator']]
+        if width >= 980:
+            assert draft['y'] == listing['y'] and draft['x'] + draft['width'] <= listing['x']
+        else:
+            assert draft['y'] + draft['height'] <= listing['y']
         assert calculator['y'] >= listing['y'] + listing['height']
-        assert page.locator('#wr-future .wr-scroll').evaluate('el => el.clientHeight > 150')
+        assert calculator['width'] >= listing['width']
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        page.locator('#wr-upcoming button').press('Enter')
+        expect(menu).to_be_visible()
+        expect(page.locator('#wr-holdings-close')).to_be_focused()
+        assert menu.evaluate("""m => {
+            const box = m.getBoundingClientRect();
+            return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight;
+        }""")
+        page.keyboard.press('Escape')
+        expect(page.locator('#wr-upcoming button')).to_be_focused()
+    points_by_pick = page.evaluate('window.ADL_PICK_CHARTS.ADL')
+    discounts = page.evaluate('window.ADL_FUTURE_PICK_CHARTS.ADL')
+    means = [[(sum(slots) + 8) // 16 for slots in rounds] for rounds in discounts]
     for conference in ('AFC', 'NFC'):
         page.click(f'[data-conf={conference}]')
-        check_origins(page, feed['future'][conference])
-        expect(page.locator('#wr-cap-label')).to_have_text('All ADL')
-        chart = page.evaluate('window.ADL_PICK_CHARTS.ADL')
-        totals = page.locator('#wr-capital tr').evaluate_all('''rows => rows.map(row =>
-            [row.querySelector('button').dataset.team, Number(row.cells[3].textContent.replaceAll(',', ''))])''')
-        assert len(dict(totals)) == 16
-        assert sum(total for _, total in totals) == sum(chart)
-        for team, total in totals:
-            assert total == sum(chart[i] for i, pick in enumerate(feed['future'][conference])
-                                if pick['owner'] == team)
+        picks = feed['future'][conference]
+        check_origins(page, picks)
+        codes = [t['code'] for t in feed['teams'].values() if t['conf'] == conference]
+        assert len(codes) == 16
+        expected = {}
+        for code in codes:
+            current = [points_by_pick[i] for i, pick in enumerate(picks) if pick['owner'] == code]
+            following = [means[0][pick['round']-1] for pick in feed['rights']['2028'] if pick['owner'] == code]
+            expected[code] = [current, following, means[1]]
+        totals = {code:sum(map(sum, groups)) for code, groups in expected.items()}
+        assert sum(sum(groups[0]) for groups in expected.values()) == sum(points_by_pick)
+        actual = page.evaluate("""codes => codes.map(code => {
+            document.querySelector('#wr-order [data-club="' + code + '"]').click();
+            const text = key => document.getElementById('wr-holdings-' + key).textContent;
+            const rows = [...document.querySelectorAll('#wr-holdings-table tbody')].map(body =>
+                [body.dataset.year, body.querySelectorAll('td:first-child:not(:only-child)').length,
+                 body.querySelector('th:last-child').textContent]);
+            const result = [text('total'), text('rank'), rows];
+            document.getElementById('wr-holdings-close').click();
+            return result;
+        })""", codes)
+        for code, (total, rank, rows) in zip(codes, actual):
+            assert total == f'{totals[code]:,} pts'
+            assert rank == f'{conference} #{1 + sum(v > totals[code] for v in totals.values())} of 16'
+            assert rows == [[str(2027+i), len(group), f'{sum(group):,}']
+                            for i, group in enumerate(expected[code])]
         expect(page.locator('#wr-players tr')).to_have_count(len(prospects))
-        expect(page.locator('#wr-capital tr')).to_have_count(16)
         expect(page.locator('#wr-summary img')).to_have_count(2)
         expect(page.locator('#wr-time')).to_have_text('Not started')
         expect(page.locator('#wr-on-clock')).to_contain_text(feed['future'][conference][0]['owner'])
@@ -149,16 +179,26 @@ with sync_playwright() as engine:
             sample.remove();
             return matches;
         }''', accent)
-    team = page.locator('#wr-capital button').first
-    code = team.get_attribute('data-team')
+    origin = page.locator('#wr-order .wr-trade button').first
+    origin.hover()
+    expect(page.locator('#wr-holdings-filter')).to_have_text('Show ' + origin.get_attribute('data-club') + ' picks')
+    page.mouse.move(0, 0)
+    expect(menu).to_be_hidden()
+    code = 'CHI'
+    team = page.locator('#wr-order tr[data-owner=CHI] button[data-club=CHI]').first
+    team.hover()
+    expect(menu).to_be_visible()
+    expect(years.nth(1)).to_contain_text('⇄ NYG')
+    expect(years.last).to_contain_text('2029 · Projected')
     team.click()
+    page.click('#wr-holdings-filter')
+    expect(menu).to_be_hidden()
     expect(page.locator('#wr-team')).to_have_value(code)
     expect(page.locator('#wr-order tr')).to_have_count(sum(p['owner'] == code for p in feed['future']['NFC']))
     page.select_option('#wr-team', '')
     page.select_option('#wr-year', 'results')
     expect(page.locator('#wr-position option')).to_have_text(positions)
     expect(page.locator('#wr-consensus')).to_be_hidden()
-    expect(page.locator('#wr-future')).to_be_hidden()
     check_origins(page, feed['results']['NFC'])
     expect(page.locator('#season')).to_have_text('2026')
     assert page.locator('#wr-order tr').count() == 96
@@ -167,6 +207,12 @@ with sync_playwright() as engine:
     timestamp = page.locator('#wr-order tr:first-child time')
     expect(selection).to_have_text('—')
     expect(timestamp).to_have_count(0)
+    page.locator('#wr-on-clock button').press('Enter')
+    expect(years).to_have_count(3)
+    expect(years.first).to_contain_text('2026')
+    expect(years.last).to_contain_text('2028')
+    expect(years.first.locator('td').nth(2)).to_have_text('1,000')
+    page.keyboard.press('Escape')
     page.fill('#wr-search', player['name'])
     expect(page.locator('#wr-board h2')).to_contain_text('Draftable Players')
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
@@ -188,6 +234,14 @@ with sync_playwright() as engine:
     expect(timestamp).to_have_attribute('datetime', '2026-04-28T12:00:48.000Z')
     expect(page.locator('#wr-count')).to_have_text('Draft completed')
     expect(page.locator('#wr-summary')).to_be_hidden()
+    page.locator('#wr-order button').first.press('Enter')
+    expect(years).to_have_count(1)
+    expect(menu.locator('thead th')).to_have_text(['Pick', 'Selection / Origin'])
+    expect(years.first).to_contain_text('Fernando Mendoza LVR QB')
+    spent = sum(points_by_pick[i] for i, pick in enumerate(feed['results']['NFC'])
+                if pick['owner'] == first['owner'] and pick['player'] not in ('', '0000'))
+    expect(page.locator('#wr-holdings-total')).to_have_text(f'{spent:,} pts')
+    page.keyboard.press('Escape')
     page.uncheck('#wr-only')
     assert first['slot'] in page.inner_text('#wr-players')
     page.fill('#wr-search', '')
@@ -229,7 +283,7 @@ with sync_playwright() as engine:
     expect(position).to_be_disabled()
     expect(position).to_have_value('')
     expect(page.locator('#wr-order tr')).to_have_count(96)
-    assert page.locator('#wr-capital tr').count() == 16
+    expect(page.locator('#wr-capital')).to_have_count(0)
     assert 'Comp ·' in page.inner_text('#wr-order')
     expect(page.locator('#wr-trades')).to_be_visible()
     page.select_option('#wr-year', 'results')
@@ -530,6 +584,7 @@ with sync_playwright() as engine:
     # The same year should stay selected when MFL publishes the next draft.
     page.select_option('#wr-year', 'future')
     feed['season'] += 1
+    feed['rights']['2029'] = feed['rights']['2028']
     feed['results'] = feed.pop('future')
     feed['players'] = [dict(player, id='test', name='Test Rookie')]
     page.click('#wr-refresh')
@@ -538,8 +593,14 @@ with sync_playwright() as engine:
     expect(selection).to_have_text('—')
     feed['serverTime'] = 1000
     feed['clocks'] = {'NFC': {'start': 900, 'limit': 160}, 'AFC': {'state': 'Paused'}}
+    page.locator('#wr-order button').first.press('Enter')
+    expect(years.last).not_to_contain_text('Projected')
+    total_before = int(page.inner_text('#wr-holdings-total').split()[0].replace(',', ''))
     feed['results']['NFC'][0]['player'] = 'test'
-    page.click('#wr-refresh')
+    page.evaluate("document.getElementById('wr-refresh').click()")
+    expect(years.first).to_contain_text('Test Rookie LVR QB')
+    expect(page.locator('#wr-holdings-total')).to_have_text(f'{total_before - points_by_pick[0]:,} pts')
+    page.keyboard.press('Escape')
     expect(selection).to_have_text('Test Rookie LVR QB')
     expect(page.locator('#wr-consensus')).to_be_hidden()
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
@@ -576,6 +637,11 @@ with sync_playwright() as engine:
     page.click('#wr-refresh')
     expect(page.locator('#wr-count')).to_have_text('Draft completed')
     expect(page.locator('#wr-summary')).to_be_hidden()
+    page.locator('#wr-order button').first.press('Enter')
+    expect(years).to_have_count(1)
+    expect(years.first).to_contain_text('Skipped')
+    expect(page.locator('#wr-holdings-total')).to_have_text('0 pts')
+    page.keyboard.press('Escape')
     page.select_option('#wr-year', 'future')
     expect(page.locator('#wr-year option:checked')).to_have_text('2028')
     expect(page.locator('#wr-consensus')).to_be_hidden()

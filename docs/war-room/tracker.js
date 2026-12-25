@@ -69,11 +69,12 @@
     all('[data-' + key + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === selected));
   }
 
-  function club(code, title) {
+  function club(code, trigger) {
     const t = teams.get(code);
     if (!t) return escape(code);
-    return `<span class="wr-club" title="${escape(title ?? t.name)}"><img src="${escape(t.logo)}"
-      referrerpolicy="no-referrer" width="26" height="26" alt="">${escape(code)}</span>`;
+    return `<button type="button" class="wr-club" id="wr-logo-${trigger}" data-club="${escape(code)}" aria-haspopup="dialog"
+      aria-expanded="false" aria-controls="wr-holdings" aria-label="${escape(t.name)} draft picks">
+      <img src="${escape(t.logo)}" referrerpolicy="no-referrer" width="26" height="26" alt="">${escape(code)}</button>`;
   }
 
   let ticker, receivedAt;
@@ -86,7 +87,7 @@
     if (el('summary').hidden) return;
 
     for (const [id, pick] of [['on-clock', current], ['upcoming', following]]) {
-      el(id).innerHTML = pick ? club(pick.owner) + ' <small>' + escape(pick.slot) + '</small>' : '—';
+      el(id).innerHTML = pick ? club(pick.owner, id) + ' <small>' + escape(pick.slot) + '</small>' : '—';
     }
     const clock = data.clocks?.[conf];
     const display = el('time');
@@ -145,7 +146,7 @@
     el('player-list').setAttribute('aria-label', useMocks ? 'Consensus mock draft rankings' : 'Rookies by NFL draft capital');
     const pool = useMocks ? mock.players : projected ? [] : [...players.values()];
     setPositions('position', pool);
-    el('future').hidden = !projected;
+    capital = teamCapital(complete);
     el('next').hidden = !next;
     const position = el('draft-position');
     position.disabled = projected || !players.size;
@@ -158,38 +159,45 @@
     const key = el('year').value;
     const saved = data.loading || data.errors?.includes(key);
     el('status').textContent = (saved ? 'Saved · ' : 'MFL · ') + stamp(data.updated?.[key]);
-    drawOrder();
-    if (projected) drawCapital();
+    drawOrder(!reset);
     drawBoard();
     if (reset) all('.wr-scroll').forEach(box => box.scrollTop = 0);
   }
 
-  function pickOrigin(origin) {
+  function pickOrigin(origin, index) {
     if (origin === 'Own') return '';
     if (!origin?.startsWith('via ')) return escape(origin);
     const team = origin.slice(4);
     const label = 'Traded from ' + team;
-    return `<span class="wr-trade" role="img" aria-label="${escape(label)}" title="${escape(label)}">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none"
+    return `<span class="wr-trade">
+      <svg role="img" aria-label="${escape(label)}" width="16" height="16" viewBox="0 0 20 20" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 6h16m-4-4 4 4-4 4M18 14H2m4-4-4 4 4 4"/>
-      </svg>${club(team, label)}</span>`;
+      </svg>${club(team, 'origin-' + index)}</span>`;
   }
 
-  function drawOrder() {
+  function drawOrder(refresh = false) {
+    if (!refresh) closeMenu();
     const position = el('draft-position').value;
     el('order').innerHTML = picks.map((p, i) => {
       if ((el('team').value && p.owner !== el('team').value) || !p.slot.startsWith(el('round').value)) return '';
       const player = players.get(p.player);
       if (position && player?.pos !== position) return '';
-      const selection = !p.player ? '—' : p.player === '0000' ? 'Skipped' :
-        player ? playerLabel(player) :
-        'MFL #' + escape(p.player);
+      const selection = selectionLabel(p);
       const star = p.projected ? '<sup title="Projected team">*</sup>' : '';
       return `<tr class="${p === next ? 'wr-next' : ''}" data-owner="${escape(p.owner)}" style="--club:${teams.get(p.owner)?.color || '#667085'}">
-        <td>${i+1}</td><td><b>${escape(p.slot)}</b></td><td>${club(p.owner)}${star}</td>
-        <td>${pickOrigin(p.origin)}</td><td><span>${selection}</span>${selectionTime(p)}</td></tr>`;
+        <td>${i+1}</td><td><b>${escape(p.slot)}</b></td><td>${club(p.owner, 'owner-' + i)}${star}</td>
+        <td>${pickOrigin(p.origin, i)}</td><td><span>${selection}</span>${selectionTime(p)}</td></tr>`;
     }).join('') || empty('No picks for this selection.', 5);
+    // Keep the open team and scroll position through a background feed update.
+    if (anchor) {
+      const replacement = document.getElementById(anchor.id);
+      if (!replacement?.offsetWidth || replacement.dataset.club !== anchor.dataset.club) return closeMenu();
+      anchor = replacement;
+      anchor.setAttribute('aria-expanded', 'true');
+      renderMenu(anchor.dataset.club);
+      positionMenu();
+    }
   }
 
   function nflPick(player) {
@@ -234,29 +242,185 @@
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.');
   }
 
-  function drawCapital() {
-    el('cap-label').textContent = 'All ADL';
-    const totals = [...teams.values()].filter(t => t.conf === conf).map(t => {
-      let points = 0;
-      const owned = picks.filter((p, i) => {
-        if (p.owner !== t.code) return false;
-        points += ADL[i];
-        return true;
-      });
-      return {team:t.code, count:owned.length, first:owned[0]?.slot || '—', points};
-    });
-    el('capital').innerHTML = !picks.length ? empty('No projections available.') :
-      totals.sort((a, b) => b.points - a.points).map(t =>
-        `<tr><td><button data-team="${escape(t.team)}">${club(t.team)}</button></td>
-          <td>${t.count}</td><td>${escape(t.first)}</td><td><b>${number(t.points)}</b></td></tr>`).join('');
-  }
-
   // The ADL Draft Pick Trade Chart uses these overall offsets for modern drafts.
   const roundOffsets = [0,16,32,53,74];
   const futurePoints = window.ADL_FUTURE_PICK_CHARTS.ADL;
   // The dashboard draft stays fixed while browsing historical boards.
   const baseYear = Number(document.querySelector('[data-gm-module-header]').dataset.season);
   el('base-year').textContent = baseYear;
+
+  function selectionLabel(p) {
+    if (!p.player) return '—';
+    if (p.player === '0000') return 'Skipped';
+    const player = players.get(p.player);
+    return player ? playerLabel(player) : 'MFL #' + escape(p.player);
+  }
+
+  // Unknown slots use the average of all 16 discounted values for their round.
+  const roundMeans = futurePoints.map(rounds => rounds.map(slots =>
+    Math.round(slots.reduce((total, value) => total + value, 0) / slots.length)));
+
+  function teamCapital(complete) {
+    const year = Number(el('year').selectedOptions[0].text);
+    const clubs = [...teams.values()].filter(t => t.conf === conf);
+    const holdings = new Map(clubs.map(t => [t.code, {team:t, years:[], total:0}]));
+    for (let offset = 0; offset <= (complete ? 0 : 2); offset++) {
+      const draftYear = year + offset;
+      const rights = data.rights?.[draftYear];
+      // MFL opens only two future years. The next unopened class is untraded.
+      const projected = !rights && draftYear === data.season + 3;
+      const available = !offset || projected || !!rights;
+      for (const entry of holdings.values()) {
+        entry.years.push({year:draftYear, projected, available, rows:[], points:0});
+      }
+      function add(owner, row, points) {
+        const entry = holdings.get(owner);
+        if (!entry) return;
+        const group = entry.years[offset];
+        group.rows.push(row);
+        group.points += points;
+        entry.total += points;
+      }
+      if (!offset) {
+        picks.forEach((p, i) => {
+          const spent = p.player && p.player !== '0000';
+          const points = (complete ? spent : !p.player) ? ADL[i] : 0;
+          add(p.owner, {slot:p.slot, overall:i + 1, origin:p.origin, pick:p, points}, points);
+        });
+      } else if (available) {
+        const values = roundMeans[offset-1];
+        const pool = projected ? clubs.flatMap(t => values.map((_, i) =>
+          ({owner:t.code, from:t.code, round:i+1}))) : [...rights];
+        pool.sort((a,b) => a.round - b.round || a.from.localeCompare(b.from));
+        for (const p of pool) {
+          const points = values[p.round-1];
+          add(p.owner, {slot:'Rd ' + p.round, origin:p.from === p.owner ? 'Own' : 'via ' + p.from, points}, points);
+        }
+      }
+    }
+    for (const entry of holdings.values()) {
+      entry.rank = 1 + [...holdings.values()].filter(other => other.total > entry.total).length;
+    }
+    return holdings;
+  }
+
+  const menu = el('holdings');
+  let capital, anchor, anchorRect, pinned = false, hideTimer;
+  function menuRows(group, complete) {
+    const body = group.rows.map(row => {
+      const origin = row.origin === 'Own' ? '' : row.origin.replace(/^via /, '⇄ ');
+      const used = !!row.pick?.player;
+      const detail = used ? selectionLabel(row.pick) : escape(origin);
+      const pick = escape(row.slot) + (row.overall ? ` <small>#${row.overall}</small>` : '');
+      const value = used || !row.points ? '—' : number(row.points);
+      return `<tr><td>${pick}</td><td>${detail}${used && origin ? ` <small>${escape(origin)}</small>` : ''}</td>
+        ${complete ? '' : `<td>${value}</td>`}</tr>`;
+    }).join('');
+    return `<tbody data-year="${group.year}"><tr><th colspan="2">${group.year}${group.projected ? ' · Projected' : ''}
+      <small> · ${group.rows.length} ${group.rows.length === 1 ? 'pick' : 'picks'}</small></th>
+      ${complete ? '' : `<th>${group.available ? number(group.points) : '—'}</th>`}</tr>
+      ${body || `<tr><td colspan="${complete ? 2 : 3}">${group.available ? 'No picks' : 'Ownership unavailable'}</td></tr>`}</tbody>`;
+  }
+
+  function renderMenu(code) {
+    const {team, years, total, rank} = capital.get(code);
+    const complete = years.length === 1;
+    el('holdings-title').textContent = team.name;
+    el('holdings-logo').src = team.logo;
+    el('holdings-logo').hidden = false;
+    const pointsHeader = complete ? '' : '<th>Chart Points</th>';
+    el('holdings-table').innerHTML = `<thead><tr><th>Pick</th><th>Selection / Origin</th>${pointsHeader}</tr></thead>`
+      + years.map(group => menuRows(group, complete)).join('');
+    el('holdings-total').textContent = number(total) + ' pts';
+    el('holdings-rank').textContent = conf + ' #' + rank + ' of ' + capital.size;
+    el('holdings-note').textContent = complete ? 'Points used on selections in this draft.' :
+      'Unspent picks only. Future rounds use discounted averages.' +
+      (years.some(g => g.projected) ? ' Projected picks assume original ownership.' : '') +
+      (years.some(g => !g.available) ? ' Missing years excluded.' : '');
+    el('holdings-filter').textContent = 'Show ' + code + ' picks';
+  }
+
+  function positionMenu() {
+    const r = anchor.getBoundingClientRect();
+    anchorRect = r;
+    const w = menu.offsetWidth, h = menu.offsetHeight, gap = 8;
+    const left = r.right + w + 2*gap <= innerWidth ? r.right + gap :
+      r.left >= w + 2*gap ? r.left - w - gap : (innerWidth - w)/2;
+    menu.style.left = left + 'px';
+    menu.style.top = Math.max(gap, Math.min(innerHeight - h - gap, r.top - 50)) + 'px';
+  }
+
+  function closeMenu() {
+    clearTimeout(hideTimer);
+    if (anchor) anchor.setAttribute('aria-expanded', 'false');
+    anchor = null;
+    pinned = false;
+    menu.hidden = true;
+  }
+
+  function openMenu(button, pin = false) {
+    clearTimeout(hideTimer);
+    if (!capital?.has(button.dataset.club)) return;
+    if (anchor !== button) {
+      closeMenu();
+      anchor = button;
+      renderMenu(button.dataset.club);
+      button.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      el('holdings-list').scrollTop = 0;
+      positionMenu();
+    }
+    pinned = pin || pinned;
+  }
+
+  function leaveMenu() {
+    clearTimeout(hideTimer);
+    if (!pinned) hideTimer = setTimeout(closeMenu, 200);
+  }
+  const board = el('draft');
+  board.addEventListener('pointerover', e => {
+    const button = e.target.closest('[data-club]');
+    if (button && !pinned && e.pointerType === 'mouse') openMenu(button);
+  });
+  board.addEventListener('pointerout', e => {
+    const button = e.target.closest('[data-club]');
+    if (button && !button.contains(e.relatedTarget)) leaveMenu();
+  });
+  menu.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+  menu.addEventListener('pointerleave', leaveMenu);
+  board.addEventListener('click', e => {
+    const button = e.target.closest('[data-club]');
+    if (!button) return;
+    if (anchor === button && pinned) return closeMenu();
+    openMenu(button, true);
+    if (e.detail === 0 && anchor) el('holdings-close').focus({preventScroll:true});
+  });
+  function dismissMenu() {
+    const trigger = anchor;
+    closeMenu();
+    trigger?.focus({preventScroll:true});
+  }
+  el('holdings-close').onclick = dismissMenu;
+  el('holdings-filter').onclick = () => {
+    el('team').value = anchor.dataset.club;
+    closeMenu();
+    resetOrder();
+    el('team').focus({preventScroll:true});
+  };
+  document.addEventListener('keydown', e => {
+    if (anchor && e.key === 'Escape') dismissMenu();
+  });
+  for (const event of ['pointerdown', 'focusin']) {
+    document.addEventListener(event, e => {
+      if (anchor && !menu.contains(e.target) && !anchor.contains(e.target)) closeMenu();
+    });
+  }
+  document.addEventListener('scroll', e => {
+    if (!anchor || menu.contains(e.target)) return;
+    const r = anchor.getBoundingClientRect();
+    if (r.top !== anchorRect.top || r.left !== anchorRect.left) closeMenu();
+  }, true);
+  window.addEventListener('resize', closeMenu);
 
   function futureChoices() {
     const select = document.createElement('select');
@@ -437,17 +601,18 @@
       el('team').value = '';
       return draft(true);
     }
-    if (d.team || button === el('next')) {
-      el('team').value = d.team || '';
-      el('round').value = '';
-      el('draft-position').value = '';
-      drawOrder();
-      el('order').closest('.wr-scroll').scrollTop = 0;
-      const target = d.team ? el('draft') : root.querySelector('.wr-next');
-      target?.scrollIntoView({block: d.team ? 'start' : 'center'});
-      return;
+    if (button === el('next')) {
+      el('team').value = '';
+      resetOrder();
+      root.querySelector('.wr-next')?.scrollIntoView({block:'center'});
     }
   });
+  function resetOrder() {
+    el('round').value = '';
+    el('draft-position').value = '';
+    drawOrder();
+    el('order').closest('.wr-scroll').scrollTop = 0;
+  }
   root.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.hidden = true; }, true);
   el('year').onchange = () => draft(true);
   for (const id of ['round','team','draft-position']) el(id).onchange = () => {
@@ -476,7 +641,10 @@
       year.value = Number(target) === feed.season + 1 ? 'future' : 'results';
     }
     // Live MFL results may arrive separately from the season's NFL draft order.
-    if (data?.season === feed.season) feed.nflRoundStarts ??= data.nflRoundStarts;
+    if (data?.season === feed.season) {
+      feed.nflRoundStarts ??= data.nflRoundStarts;
+      feed.rights ??= data.rights;
+    }
     receivedAt = performance.now();
     data = feed;
     teams = new Map(Object.values(data.teams || {}).map(t => [t.code,t]));
@@ -532,6 +700,11 @@
     if (!data) receive({...saved, loading:true});
     else if (data.season === saved.season) {
       data.nflRoundStarts ??= saved.nflRoundStarts;
+      if (!data.rights && saved.rights) {
+        data.rights = saved.rights;
+        draft();
+        return;
+      }
       drawBoard();
     }
   }).catch(() => {}); // The live response works independently of the saved copy.

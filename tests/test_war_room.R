@@ -37,7 +37,19 @@ future <- list(franchise = lapply(names(snapshot$teams), function(id)
     list(year = year + 1, round = round, originalPickFor = id)))))
 future$franchise[[2]]$futureDraftPick[[6]] <- future$franchise[[1]]$futureDraftPick[[1]]
 future$franchise[[1]]$futureDraftPick <- future$franchise[[1]]$futureDraftPick[-1]
-projection <- war_projections(future, snapshot$teams, year)
+rights <- war_rights(future, snapshot$teams, year)
+projection <- war_projections(rights, snapshot$teams, year)
+second <- future
+for (i in seq_along(second$franchise)) {
+  second$franchise[[i]]$futureDraftPick <- c(future$franchise[[i]]$futureDraftPick,
+    lapply(future$franchise[[i]]$futureDraftPick, function(p) {p$year <- year + 2; p}))
+}
+both <- war_rights(second, snapshot$teams, year)
+stopifnot(all(lengths(both) == 160L), identical(both[[1]], both[[2]]),
+          sum(vapply(both[[2]], function(p) p$owner == "NYG" && p$from == "DAL", TRUE)) == 1L)
+valid <- second
+second$franchise[[1]]$futureDraftPick[[1]] <- NULL
+stopifnot(inherits(try(war_rights(second, snapshot$teams, year), silent = TRUE), "try-error"))
 via <- Filter(function(p) p$origin == "via DAL", projection$NFC)
 stopifnot(length(via) == 1, via[[1]]$owner == "NYG", startsWith(via[[1]]$slot, "1."),
   all(lengths(projection) == 96L))
@@ -67,6 +79,21 @@ raw <- bad
 retry <- suppressMessages(war_refresh(year, NULL, cache, fetch, now = 100030))
 stopifnot(length(calls) == 8, identical(retry$results, result), "results" %in% retry$errors,
           retry$updated$results == 100000)
+# Accept a full two-year feed and retain its rights after a partial response.
+refresh_rights <- function(future, now) {
+  fetch <- function(endpoint, season) {
+    if (endpoint == "futureDraftPicks") return(future)
+    stop("simulated outage")
+  }
+  suppressMessages(war_refresh(year, NULL, cache, fetch, now = now))
+}
+restored <- refresh_rights(valid, 100100)
+stopifnot(identical(restored$rights, both), identical(restored$future, projection),
+          !("future" %in% restored$errors))
+partial <- refresh_rights(second, 100410)
+stopifnot(identical(partial$rights, both), "future" %in% partial$errors)
+missing <- refresh_rights(future, 100430)
+stopifnot(identical(missing$rights, both), "future" %in% missing$errors)
 # Check that the Pages response uses a JSON body, includes no private notes and
 # can be read by the ADL dashboard without a Shiny browser session.
 war_cache <- cache

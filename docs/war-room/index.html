@@ -13,10 +13,10 @@
 <script src="values.js?v=5" defer></script>
 <script src="future-values.js?v=2" defer></script>
 <script src="room.js?v=12" defer></script>
-<link rel="stylesheet" href="tracker.css?v=18">
+<link rel="stylesheet" href="tracker.css?v=19">
 <script src="college-logos.js?v=2" defer></script>
 <script src="mock-draft.js?v=2" defer></script>
-<script src="tracker.js?v=25" defer></script>
+<script src="tracker.js?v=26" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -84,29 +84,34 @@
       </section>
     </div>
   </section>
+  <aside id="wr-holdings" role="dialog" aria-labelledby="wr-holdings-title" hidden>
+    <div class="wr-holdings-head">
+      <img id="wr-holdings-logo" alt="" width="32" height="32" referrerpolicy="no-referrer">
+      <strong id="wr-holdings-title"></strong>
+      <button id="wr-holdings-close" aria-label="Close team picks">×</button>
+    </div>
+    <div id="wr-holdings-list" tabindex="0" aria-label="Team draft picks">
+      <table id="wr-holdings-table"></table>
+    </div>
+    <div class="wr-holdings-foot">
+      <div><strong>Total Draft Capital</strong><b id="wr-holdings-total"></b></div>
+      <div><button id="wr-holdings-filter"></button><strong id="wr-holdings-rank"></strong></div>
+      <small id="wr-holdings-note"></small>
+    </div>
+  </aside>
   <section id="wr-trades" aria-labelledby="wr-trade-title">
-    <div id="wr-trade-row">
-      <div id="wr-calculator">
-        <div class="wr-bar">
-          <h2 id="wr-trade-title">Trade Calculator</h2>
-          <div class="wr-actions">
-            <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
-          </div>
+    <div id="wr-calculator">
+      <div class="wr-bar">
+        <h2 id="wr-trade-title">Trade Calculator</h2>
+        <div class="wr-actions">
+          <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
         </div>
-        <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
-        <p id="wr-rates">All ADL · <strong>32.99% annual discount</strong></p>
-        <p id="wr-discount" hidden>Future pick points already include the discount. It compounds to 55.09% over two years.</p>
-        <div id="wr-ledgers" class="wr-panes"></div>
-        <div id="wr-pick-error" role="alert"></div>
       </div>
-      <section class="wr-panel" id="wr-future" hidden>
-        <h2>Projected Draft Capital <span id="wr-cap-label"></span></h2>
-        <div class="wr-scroll" tabindex="0" aria-label="Projected draft capital by franchise">
-          <table><thead><tr><th>Team</th><th>Picks</th><th>First pick</th><th>Points</th></tr></thead>
-            <tbody id="wr-capital"></tbody></table>
-        </div>
-        <p>Select a team to see its picks across all five rounds.</p>
-      </section>
+      <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
+      <p id="wr-rates">All ADL · <strong>32.99% annual discount</strong></p>
+      <p id="wr-discount" hidden>Future pick points already include the discount. It compounds to 55.09% over two years.</p>
+      <div id="wr-ledgers" class="wr-panes"></div>
+      <div id="wr-pick-error" role="alert"></div>
     </div>
     <div id="wr-charts">
       <div class="picker">
