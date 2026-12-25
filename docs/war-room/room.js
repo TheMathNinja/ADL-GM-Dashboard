@@ -28,8 +28,10 @@
   }
 
   const preview = panel.querySelector('.preview');
-  const left = 42, right = 16;
-  let following = true, axes;
+  const left = 48, right = 16;
+  const zoomIn = byId('zoom-in'), zoomOut = byId('zoom-out');
+  const zoomLevels = [1, 2, 4, 8, 16];
+  let zoom = 0, axes;
 
   // Use a single linear scale across the visible series, including when values tie.
   function ticksFor(values) {
@@ -38,7 +40,7 @@
     let min = Math.floor(low / step) * step;
     let max = Math.ceil(high / step) * step;
     if (max - min < 4 * step) {
-      min = Math.floor((low + high) / 2) - 2 * step;
+      min = (Math.round((low + high) / (2 * step)) - 2) * step;
       max = min + 4 * step;
     }
     return Array.from({length: (max - min) / step + 1}, (_, k) => min + k * step);
@@ -48,12 +50,12 @@
     const w = svg.clientWidth, h = svg.clientHeight;
     const gap = view.value === 'gap';
     const lines = gap ? [3] : [0, 1, 2];
-    // Keep the steep early picks from compressing the differences between markets.
-    const radius = i < 6 ? 2 : 3;
-    const first = following ? Math.max(0, i - radius) : 0;
-    const last = following ? Math.min(95, i + radius) : 95;
+    // Keep the chosen window size even at the first and last picks.
+    const count = NFC.length / zoomLevels[zoom];
+    const first = Math.max(0, Math.min(i - Math.floor(count / 2), NFC.length - count));
+    const last = first + count - 1;
     const visible = j => series[j].slice(first, last + 1);
-    const ticks = following ? ticksFor(lines.flatMap(visible)) :
+    const ticks = zoom > 0 ? ticksFor(lines.flatMap(visible)) :
       gap ? [-10, 0, 10, 20, 30, 40, 50, 60] : [0, 200, 400, 600, 800, 1000];
     const min = ticks[0], max = ticks.at(-1);
     const x = index => left + (index - first) * (w - left - right) / (last - first);
@@ -65,10 +67,12 @@
     const parts = ['<g class="y-axis" fill="#52667c" font-size="11">'];
     for (const t of ticks) {
       parts.push(`<path d="M${left} ${y(t)}H${w-right}" stroke="${t === 0 ? '#9cabbc' : '#dee5ed'}"/>
-        <text x="${left-8}" y="${y(t)+4}" text-anchor="end">${t.toLocaleString('en-US')}</text>`);
+        <text x="${left-14}" y="${y(t)+4}" text-anchor="end">${t.toLocaleString('en-US')}</text>`);
     }
     parts.push('</g><g class="x-axis" fill="#52667c" font-size="12">');
-    const labels = following ? Array.from({length:last-first+1}, (_, k) => first+k) : [0,15,31,47,63,79,95];
+    const intervals = count <= 12 ? 5 : 6;
+    const labels = zoom === 0 ? [0, 15, 31, 47, 63, 79, 95] :
+      Array.from({length: intervals + 1}, (_, k) => first + Math.round(k * (count - 1) / intervals));
     for (const k of labels) {
       if (k === i) parts.push(`<rect x="${x(k)-14}" y="${h-25}" width="28" height="21" rx="5" fill="#192f49"/>`);
       parts.push(`<text x="${x(k)}" y="${h-10}" text-anchor="middle" ${k === i ? 'fill="white" font-weight="700"' : ''}>${k+1}</text>`);
@@ -93,8 +97,8 @@
     byId('number').textContent = i + 1;
     body.querySelector('.active')?.classList.remove('active');
     body.rows[i].classList.add('active');
-    panel.querySelector('.numbers').innerHTML = markets.map((name,j) =>
-      `<div class="${css(name)}"><span>${j === 3 ? 'AFC − NFC' : name}</span>
+    panel.querySelector('.numbers').innerHTML = markets.slice(0, 3).map((name,j) =>
+      `<div class="${css(name)}"><span>${name}</span>
       <b>${number(series[j][i],j)}</b></div>`).join('');
     draw(i);
   }
@@ -102,23 +106,21 @@
   function render() {
     select(Number(pick.value)-1);
   }
-  function setRange(follow) {
-    following = follow;
-    byId('follow').setAttribute('aria-pressed', String(follow));
-    byId('overview').setAttribute('aria-pressed', String(!follow));
-    render();
+  function setZoom(level) {
+    zoom = level;
+    zoomOut.disabled = zoom === 0;
+    zoomIn.disabled = zoom === zoomLevels.length - 1;
+    byId('zoom-level').textContent = zoomLevels[zoom] + '×';
+    draw(Number(pick.value) - 1);
   }
   function indexAt(e) {
     const rect = svg.getBoundingClientRect();
     const fraction = (e.clientX - rect.left - left)/(rect.width - left - right);
     return axes.first + Math.round((axes.last - axes.first) * Math.max(0, Math.min(1, fraction)));
   }
-  byId('follow').addEventListener('click', () => setRange(true));
-  byId('overview').addEventListener('click', () => setRange(false));
-  svg.addEventListener('click', e => {
-    pick.value = indexAt(e) + 1;
-    setRange(true);
-  });
+  zoomIn.addEventListener('click', () => setZoom(zoom + 1));
+  zoomOut.addEventListener('click', () => setZoom(zoom - 1));
+  svg.addEventListener('click', e => select(indexAt(e)));
   // Hover is transient. Moving the domain on pointermove would chase the cursor.
   svg.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;

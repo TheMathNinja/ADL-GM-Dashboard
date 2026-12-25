@@ -16,20 +16,20 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 #wr-charts input{flex:1;min-width:55px;accent-color:#ffcb6b;cursor:pointer}
 #wr-charts section, #wr-charts .scroll{background:white;border:1px solid #d1dae3;border-radius:12px;overflow:hidden}
 #wr-charts section{padding:16px 18px 6px}
-#wr-charts .numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 8px}
+#wr-charts .numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 8px}
 #wr-charts .numbers span{display:block;font-size:12px;font-weight:700}
-#wr-charts .numbers div:where(:not(.gap)) span::before{content:"";display:inline-block;vertical-align:middle;
+#wr-charts .numbers div span::before{content:"";display:inline-block;vertical-align:middle;
   margin-right:5px;width:24px;height:3px;background:currentColor}
 #wr-charts .numbers .afc span::before{background:repeating-linear-gradient(to right,currentColor 0 10px,transparent 10px 14px)}
 #wr-charts .numbers .combo span::before{background:repeating-linear-gradient(to right,currentColor 0 4px,transparent 4px 10px)}
 #wr-charts .numbers b{font-size:22px}
-#wr-charts .numbers div:last-child{border-left:1px solid #dde4ec;text-align:right}
+#wr-charts .numbers div{text-align:center}
 #wr-charts .combo{color:#1c324c}
 #wr-charts .afc{color:#b13237}
 #wr-charts .nfc{color:#155eae}
 #wr-charts .gap{color:#00685f}
 #wr-charts section svg{display:block;width:100%;height:280px;cursor:crosshair;touch-action:pan-y}
-#wr-charts .hint{margin:10px 0 18px;font-size:13px}
+#wr-all-values{margin-top:14px}
 #wr-charts summary{font-size:16px;font-weight:700;cursor:pointer;padding:10px 0;border-top:1px solid #c0cedb}
 #wr-charts .scroll{max-height:510px;overflow:auto;scrollbar-gutter:stable}
 #wr-charts table{width:100%;text-align:center;border-spacing:0;font-size:14px}
@@ -59,10 +59,10 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 
 #wr-charts .chart-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #wr-charts .chart-controls select{margin:0}
-#wr-charts .wr-toggle{display:flex}
-#wr-charts .wr-toggle button{padding:6px 12px;border:0;background:transparent;min-height:32px}
-#wr-charts .wr-toggle button[aria-pressed=true]{background:#225888;color:white}
-#wr-charts .wr-toggle button[aria-pressed=false]:hover{background:#f4f8fc}
+#wr-charts .chart-zoom{display:flex;align-items:center;background:white;border:1px solid #b7c5d3;border-radius:7px}
+#wr-charts .chart-zoom button{width:38px;height:36px;padding:0;font-size:21px;border:0}
+#wr-charts .chart-zoom button:disabled{opacity:.4;cursor:default}
+#wr-charts .chart-zoom output{min-width:42px;text-align:center;font-size:14px;font-weight:700}
 #wr-chart .plot{position:relative}
 #wr-chart .preview{position:absolute;top:8px;pointer-events:none;padding:7px 11px;
   border:1px solid #c8d5e3;border-radius:7px;background:#fffffff5;box-shadow:0 2px 8px #162f4920;
@@ -70,7 +70,7 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 #wr-chart .preview div{display:flex;justify-content:space-between;gap:14px}
 @media(max-width:480px){
   #wr-charts .chart-controls{width:100%;justify-content:space-between;gap:5px}
-  #wr-charts .wr-toggle button,#wr-charts .chart-controls select{padding:6px 8px;font-size:12px}
-  #wr-charts .numbers div:where(:not(.gap)) span::before{width:18px;margin-right:3px}
+  #wr-charts .chart-controls select{padding:6px 8px;font-size:12px}
+  #wr-charts .numbers div span::before{width:18px;margin-right:3px}
   #wr-charts section svg{height:240px}
 }
