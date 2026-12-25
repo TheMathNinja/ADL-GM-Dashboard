@@ -331,21 +331,24 @@
 
     el('pick-error').textContent = [...errors].join(' ');
     markets.forEach((_, j) => {
-      const [give, get] = packages.map((group, side) => {
-        const sum = group.reduce((total, points) => total + points[j], 0);
-        ledgers[side].total.cells[j + 1].firstElementChild.textContent = errors.size ? '—' : number(sum);
-        return sum;
-      });
-      const cell = ledgers[1].total.cells[j + 1];
-      cell.querySelector('small')?.remove();
-      if (errors.size || !give || !get) return;
+      const totals = packages.map(group => group.reduce((sum, points) => sum + points[j], 0));
+      const [give, get] = totals;
       const net = get - give;
-      const sign = net > 0 ? '+' : '';
-      const percentage = (100 * net / Math.max(give, get)).toFixed(1);
-      const delta = document.createElement('small');
-      delta.className = net > 0 ? 'wr-positive' : net < 0 ? 'wr-negative' : '';
-      delta.textContent = `(${sign}${number(net)} / ${sign}${percentage}%)`;
-      cell.append(delta);
+      // Both sides use the GM's outcome for color, but each shows its own relative value.
+      const outcome = net > 0 ? 'wr-positive' : net < 0 ? 'wr-negative' : '';
+      ledgers.forEach(({total}, side) => {
+        const cell = total.cells[j + 1];
+        cell.firstElementChild.textContent = errors.size ? '—' : number(totals[side]);
+        cell.querySelector('small')?.remove();
+        if (errors.size || !give || !get) return;
+        const difference = side === 0 ? give - get : net;
+        const sign = difference > 0 ? '+' : '';
+        const percentage = (100 * difference / Math.max(give, get)).toFixed(1);
+        const delta = document.createElement('small');
+        delta.className = outcome;
+        delta.textContent = `(${sign}${number(difference)} / ${sign}${percentage}%)`;
+        cell.append(delta);
+      });
     });
     el('swap').disabled = !hasFuture && !inputs.some(input => input.value);
     el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
