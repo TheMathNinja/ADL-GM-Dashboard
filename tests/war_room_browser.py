@@ -149,8 +149,9 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-warning')).to_be_hidden()
     expect(page.locator('#wr-draft h2').first).to_contain_text('ADL Draft Board')
     expect(page.locator('#wr-year option:checked')).to_have_text('2027')
-    expect(page.locator('#wr-deal-list article')).to_have_count(31)
-    expect(page.locator('#wr-deal-list article').first).to_contain_text('Demarcus Lawrence')
+    expect(page.locator('#wr-deal-season')).to_have_text('2027 NFC')
+    expect(page.locator('#wr-deal-head')).to_be_hidden()
+    expect(page.locator('#wr-deal-list')).to_be_empty()
     expect(page.locator('#season')).to_have_text('2027')
     position = page.locator('#wr-draft-position')
     expect(position).to_be_disabled()
@@ -469,7 +470,10 @@ with sync_playwright() as engine:
     page.select_option('#wr-year', 'future')
     expect(page.locator('#wr-wait-season')).to_have_text('2026 AFC')
     expect(wait_rows).to_have_count(16)
-    expect(deals).to_have_count(25)
+    expect(page.locator('#wr-deal-season')).to_have_text('2027 AFC')
+    expect(page.locator('#wr-deal-head')).to_be_hidden()
+    expect(page.locator('#wr-deal-count')).to_be_empty()
+    expect(page.locator('#wr-deal-list')).to_be_empty()
     expect(position).to_be_disabled()
     expect(position).to_have_value('')
     expect(page.locator('#wr-order tr')).to_have_count(96)
@@ -477,6 +481,8 @@ with sync_playwright() as engine:
     assert 'Comp ·' in page.inner_text('#wr-order')
     expect(page.locator('#wr-trades')).to_be_visible()
     page.select_option('#wr-year', 'results')
+    expect(deals).to_have_count(22)
+    expect(page.locator('#wr-deal-head')).to_be_visible()
     expect(page.locator('#war-room [data-view]')).to_have_count(0)
     expect(page.locator('#wr-trades #wr-charts')).to_be_visible()
     expect(page.locator('#wr-basis')).to_have_count(0)
@@ -905,12 +911,18 @@ with sync_playwright() as engine:
     # The same year should stay selected when MFL publishes the next draft.
     page.select_option('#wr-year', 'future')
     feed['season'] += 1
+    feed['trades'] = {'NFC': [dict(time=1809000000, sides=[
+        dict(team='NYG', receives=[dict(year=2027, slot='1.01')]),
+        dict(team='CHI', receives=[dict(player='Test Veteran')])])], 'AFC': []}
     feed['rights']['2029'] = [dict(pick, owner=pick['from']) for pick in feed['rights']['2028']]
     feed['results'] = feed.pop('future')
     feed['players'] = [dict(player, id='test', name='Test Rookie')]
     page.click('#wr-refresh')
     expect(page.locator('#wr-year')).to_have_value('results')
     expect(page.locator('#wr-year option:checked')).to_have_text('2027')
+    expect(page.locator('#wr-deal-count')).to_have_text('1 trade · 2027 league year')
+    expect(deals).to_have_count(1)
+    expect(deals.first).to_contain_text('Test Veteran')
     expect(selection).to_have_text('—')
     expect(page.locator('#wr-wait-season')).to_have_text('2027 NFC')
     expect(waits).to_contain_text('after the first pick')

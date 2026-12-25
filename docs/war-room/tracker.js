@@ -443,13 +443,21 @@
 
   let previousDeals, dealView;
   function drawPickTrades() {
-    const year = data.season + Number(future());
-    const log = data.trades?.[conf];
-    const trades = (log || []).filter(t => t.sides.some(side =>
-      side.receives.some(asset => asset.year === year))).sort((a, b) => b.time - a.time);
+    const year = Number(el('year').selectedOptions[0].text);
     const list = el('deal-list');
     el('deals').hidden = false;
     el('deal-season').textContent = year + ' ' + conf;
+    // A future pick in this season's log is not a trade from next season.
+    el('deal-head').hidden = list.hidden = year !== data.season;
+    if (list.hidden) {
+      el('deal-count').textContent = '';
+      list.replaceChildren();
+      previousDeals = dealView = undefined;
+      return;
+    }
+    const log = data.trades?.[conf];
+    const trades = (log || []).filter(t => t.sides.some(side =>
+      side.receives.some(asset => asset.year === year))).sort((a, b) => b.time - a.time);
     el('deal-count').textContent = trades.length + (trades.length === 1 ? ' trade' : ' trades') +
       ' · ' + data.season + ' league year';
     const html = trades.map(t => {
@@ -477,7 +485,7 @@
       </details></article>`;
     }).join('') || `<p>${log ? 'No trades involving ' + year + ' picks this league year.' :
       'Waiting for the MFL trade log.'}</p>`;
-    const view = [data.season, year, conf].join('-');
+    const view = [year, conf].join('-');
     if (previousDeals === html && view === dealView) return;
     const same = view === dealView;
     const scroll = same ? list.scrollTop : 0;
