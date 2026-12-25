@@ -1,17 +1,18 @@
 (() => {
   'use strict';
   const { NFC, AFC, ADL } = window.ADL_PICK_CHARTS;
-  const markets = ['NFC', 'AFC', 'Combo', 'Gap'];
-  const series = [NFC, AFC, ADL, AFC.map((v, i) => v - NFC[i])];
-  const dashes = ['none', '12 6', '4 5', 'none'];
-  const colors = ['#155eae', '#b13237', '#1c324c', '#00685f'];
+  const markets = ['NFC', 'AFC', 'All ADL'];
+  const series = [NFC, AFC, ADL];
+  const lines = [0, 1, 2];
+  const dashes = ['none', '12 6', '4 5'];
+  const colors = ['#155eae', '#b13237', '#1c324c'];
   const panel = document.getElementById('wr-chart');
   const svg = panel.querySelector('svg');
   const byId = id => document.getElementById(id);
-  const pick = byId('pick'), view = byId('view');
+  const pick = byId('pick');
   const body = document.querySelector('#wr-charts tbody');
-  const number = (value, i) => (i === 3 && value > 0 ? '+' : '') + value.toLocaleString('en-US');
-  const css = name => name.toLowerCase();
+  const number = value => value.toLocaleString('en-US');
+  const css = name => name.toLowerCase().replace(' ', '-');
 
   for (let i = 0; i < 96; i++) {
     const row = body.insertRow();
@@ -22,8 +23,12 @@
     series.forEach((values, j) => {
       const cell = row.insertCell();
       cell.className = css(markets[j]);
-      cell.textContent = number(values[i], j);
+      cell.textContent = number(values[i]);
     });
+    const gap = row.insertCell();
+    gap.className = 'gap';
+    const difference = AFC[i] - NFC[i];
+    gap.textContent = (difference > 0 ? '+' : '') + number(difference);
     row.addEventListener('click', () => select(i));
   }
 
@@ -48,22 +53,18 @@
 
   function draw(i) {
     const w = svg.clientWidth, h = svg.clientHeight;
-    const gap = view.value === 'gap';
-    const lines = gap ? [3] : [0, 1, 2];
     // Keep the chosen window size even at the first and last picks.
     const count = NFC.length / zoomLevels[zoom];
     const first = Math.max(0, Math.min(i - Math.floor(count / 2), NFC.length - count));
     const last = first + count - 1;
     const visible = j => series[j].slice(first, last + 1);
-    const ticks = zoom > 0 ? ticksFor(lines.flatMap(visible)) :
-      gap ? [-10, 0, 10, 20, 30, 40, 50, 60] : [0, 200, 400, 600, 800, 1000];
+    const ticks = zoom > 0 ? ticksFor(lines.flatMap(visible)) : [0, 200, 400, 600, 800, 1000];
     const min = ticks[0], max = ticks.at(-1);
     const x = index => left + (index - first) * (w - left - right) / (last - first);
     const y = value => 14 + (max - value) * (h - 46) / (max - min);
-    axes = {x, first, last, lines};
+    axes = {x, first, last};
     preview.hidden = true;
-    const title = gap ? 'AFC minus NFC' : 'NFC, AFC and combined ADL';
-    svg.setAttribute('aria-label', `${title} points for picks ${first + 1} to ${last + 1}, linear scale. Selected pick ${i + 1}.`);
+    svg.setAttribute('aria-label', `NFC, AFC and All ADL points for picks ${first + 1} to ${last + 1}, linear scale. Selected pick ${i + 1}.`);
     const parts = ['<g class="y-axis" fill="#52667c" font-size="11">'];
     for (const t of ticks) {
       parts.push(`<path d="M${left} ${y(t)}H${w-right}" stroke="${t === 0 ? '#9cabbc' : '#dee5ed'}"/>
@@ -97,9 +98,9 @@
     byId('number').textContent = i + 1;
     body.querySelector('.active')?.classList.remove('active');
     body.rows[i].classList.add('active');
-    panel.querySelector('.numbers').innerHTML = markets.slice(0, 3).map((name,j) =>
+    panel.querySelector('.numbers').innerHTML = markets.map((name,j) =>
       `<div class="${css(name)}"><span>${name}</span>
-      <b>${number(series[j][i],j)}</b></div>`).join('');
+      <b>${number(series[j][i])}</b></div>`).join('');
     draw(i);
   }
 
@@ -125,15 +126,14 @@
   svg.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const i = indexAt(e);
-    preview.innerHTML = `Pick ${i+1}` + axes.lines.map(j =>
-      `<div class="${css(markets[j])}">${j === 3 ? 'AFC − NFC' : markets[j]} <b>${number(series[j][i],j)}</b></div>`).join('');
+    preview.innerHTML = `Pick ${i+1}` + markets.map((name,j) =>
+      `<div class="${css(name)}">${name} <b>${number(series[j][i])}</b></div>`).join('');
     preview.hidden = false;
     const x = axes.x(i);
     preview.style.left = (x + 14 + preview.offsetWidth <= svg.clientWidth ? x + 14 : x - 14 - preview.offsetWidth) + 'px';
   });
   svg.addEventListener('pointerleave', () => { preview.hidden = true; });
   pick.addEventListener('input', render);
-  view.addEventListener('change', render);
   byId('find').addEventListener('click', () => {
     byId('wr-all-values').open = true;
     const row = body.querySelector('.active');

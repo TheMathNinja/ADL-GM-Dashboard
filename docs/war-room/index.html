@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
-<link rel="stylesheet" href="room.css?v=6">
+<link rel="stylesheet" href="room.css?v=7">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js?v=4" defer></script>
 <script src="future-values.js?v=1" defer></script>
-<script src="room.js?v=6" defer></script>
+<script src="room.js?v=7" defer></script>
 <link rel="stylesheet" href="tracker.css?v=14">
-<script src="tracker.js?v=18" defer></script>
+<script src="tracker.js?v=19" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -94,25 +94,18 @@
     </div>
     <div id="wr-calculator">
       <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
-      <p id="wr-rates"><strong>Annual discount</strong> &nbsp; NFC&nbsp;30.21% &nbsp;·&nbsp; AFC&nbsp;36.63% &nbsp;·&nbsp; Combo&nbsp;32.99%</p>
-      <p id="wr-discount" hidden>Points already include the discount. Two years out, the total discount is 51.30% for NFC, 59.85% for AFC and 55.09% for Combo.</p>
+      <p id="wr-rates"><strong>Annual discount</strong> &nbsp; NFC&nbsp;30.21% &nbsp;·&nbsp; AFC&nbsp;36.63% &nbsp;·&nbsp; All ADL&nbsp;32.99%</p>
+      <p id="wr-discount" hidden>Points already include the discount. Two years out, the total discount is 51.30% for NFC, 59.85% for AFC and 55.09% for All ADL.</p>
       <div id="wr-ledgers" class="wr-panes"></div>
       <div id="wr-pick-error" role="alert"></div>
     </div>
     <div id="wr-charts">
       <div class="topline">
-        <div><h2>Pick values by market</h2>
-        <p>Combo uses trades from both conferences. Each market values pick 1 at 1,000 points.</p></div>
-        <div class="chart-controls">
-          <select id="view" aria-label="Chart view">
-            <option value="linear">Market points</option>
-            <option value="gap">AFC minus NFC</option>
-          </select>
-          <div class="chart-zoom" role="group" aria-label="Chart zoom">
-            <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
-            <output id="zoom-level" aria-label="Zoom level">1×</output>
-            <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
-          </div>
+        <h2>Pick values by market</h2>
+        <div class="chart-zoom" role="group" aria-label="Chart zoom">
+          <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+          <output id="zoom-level" aria-label="Zoom level">1×</output>
+          <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
         </div>
       </div>
       <div class="picker">
@@ -123,7 +116,7 @@
       <section id="wr-chart" aria-label="Pick values by market">
         <div class="numbers"></div>
         <div class="plot">
-          <svg role="img" aria-label="NFC, AFC and combined ADL pick values"></svg>
+          <svg role="img" aria-label="NFC, AFC and All ADL pick values"></svg>
           <div class="preview" aria-hidden="true" hidden></div>
         </div>
       </section>
@@ -131,7 +124,7 @@
         <summary>All 96 pick values</summary>
         <div class="scroll" role="region" aria-label="Pick values by market" tabindex="0">
           <table>
-            <thead><tr><th scope="col">Pick</th><th scope="col">NFC</th><th scope="col">AFC</th><th scope="col">Combo</th><th scope="col">AFC − NFC</th></tr></thead>
+            <thead><tr><th scope="col">Pick</th><th scope="col">NFC</th><th scope="col">AFC</th><th scope="col">All ADL</th><th scope="col">AFC − NFC</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>

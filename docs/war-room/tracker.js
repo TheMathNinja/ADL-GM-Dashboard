@@ -35,7 +35,7 @@
   const sides = ['I give', 'I get'];
   const future = () => el('year').value === 'future';
   const { NFC, AFC, ADL } = window.ADL_PICK_CHARTS;
-  const capital = { NFC, AFC, Combo: ADL };
+  const capital = { NFC, AFC, ADL };
 
   function press(key, selected) {
     all('[data-' + key + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === selected));
@@ -194,8 +194,7 @@
 
   // The ADL Draft Pick Trade Chart uses these overall offsets for modern drafts.
   const roundOffsets = [0,16,32,53,74];
-  const {NFC: futureNFC, AFC: futureAFC, ADL: futureADL} = window.ADL_FUTURE_PICK_CHARTS;
-  const futurePoints = {NFC: futureNFC, AFC: futureAFC, Combo: futureADL};
+  const futurePoints = window.ADL_FUTURE_PICK_CHARTS;
   // The dashboard draft stays fixed while browsing historical boards.
   const baseYear = Number(document.querySelector('[data-gm-module-header]').dataset.season);
   el('base-year').textContent = baseYear;
@@ -217,7 +216,7 @@
     panel.innerHTML = `
       <h3>${name} <span></span></h3>
       <table aria-label="${name}">
-        <thead><tr><th>Pick</th><th>NFC</th><th>AFC</th><th>Combo</th><th aria-label="Remove"></th></tr></thead>
+        <thead><tr><th>Pick</th><th>NFC</th><th>AFC</th><th>All ADL</th><th aria-label="Remove"></th></tr></thead>
         <tbody></tbody>
         <tfoot>
           <tr class="wr-add-row"><td colspan="5">
