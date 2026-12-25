@@ -3,9 +3,9 @@
 No local snapshots, workflow artifacts, credentials or raw responses are logged.
 """
 if __package__:
-    from .mfl_budget import guarded_open
+    from .mfl_budget import guarded_open, CoordinationError
 else:
-    from mfl_budget import guarded_open
+    from mfl_budget import guarded_open, CoordinationError
 import datetime
 import http.cookiejar
 import http.client
@@ -147,6 +147,21 @@ def normalize_trades(node):
                            timestamp=t.get('timestamp',''),comments=t.get('comments','')))
     return trades
 
+def owner_login(open_fn, login):
+    try:
+        return read_with_retry(open_fn, login, 30, 'MFL login')
+    except CoordinationError as error:
+        # urllib marks the original request before following a redirect.
+        # Only a withheld first hop proves that no login was transmitted.
+        if hasattr(login, 'redirect_dict') or str(error) not in (
+                'MFL coordinator unavailable; request withheld',
+                'MFL permit deadline exceeded; request withheld'):
+            raise
+        print('Owner login withheld before transmission. Waiting 65 seconds for a new permit.')
+        time.sleep(65)
+        return read_with_retry(open_fn, login, 30, 'MFL login')
+
+
 def run():
     username=os.environ['MFL_USERNAME'].strip();password=os.environ['MFL_PASSWORD']
     token=os.environ['CHI_SITE_SERVICE_TOKEN']
@@ -155,7 +170,7 @@ def run():
     opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     opener.addheaders=[('User-Agent',os.environ.get('MFL_USER_AGENT') or 'CHI-Team-Tools/1.0')]
     login=urllib.request.Request('https://api.myfantasyleague.com/2026/login',data=urllib.parse.urlencode({'USERNAME':username,'PASSWORD':password,'XML':'1'}).encode())
-    login_body=read_with_retry(opener.open,login,30,'MFL login')
+    login_body=owner_login(opener.open, login)
     cookie=next((c.value for c in jar if c.name=='MFL_USER_ID'),None)
     sequence=next((c.value for c in jar if c.name=='MFL_PW_SEQ'),None)
     try:

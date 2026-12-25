@@ -76,3 +76,33 @@ class Renewal(unittest.TestCase):
             sessions.read_with_retry(op,post,30)
         self.assertNotIsInstance(caught.exception,sessions.TemporaryExportFailure)
         op.assert_called_once()
+
+class PermitRecovery(unittest.TestCase):
+    @patch.object(sessions.time, 'sleep')
+    @patch.object(sessions, 'guarded_open')
+    def test_login_permit(self, send, sleep):
+        from scripts.mfl_budget import CoordinationError
+        req = sessions.urllib.request.Request('https://api.myfantasyleague.com/2026/login', data=b'test')
+        for cause in ('MFL coordinator unavailable', 'MFL permit deadline exceeded'):
+            denied = CoordinationError(cause + '; request withheld')
+            send.side_effect = [denied, io.BytesIO(b'ok')]
+            self.assertEqual(sessions.owner_login(None, req), b'ok')
+            sleep.assert_called_once_with(65)
+            sleep.reset_mock()
+            send.side_effect = [denied, denied]
+            with self.assertRaises(CoordinationError):
+                sessions.owner_login(None, req)
+            sleep.assert_called_once_with(65)
+            sleep.reset_mock()
+        for error in (CoordinationError('MFL Actions secret missing; request withheld'), TimeoutError()):
+            send.side_effect = [error]
+            with self.assertRaises(RuntimeError):
+                sessions.owner_login(None, req)
+        req.redirect_dict = {}
+        send.side_effect = [denied]
+        with self.assertRaises(CoordinationError):
+            sessions.owner_login(None, req)
+        send.side_effect = [denied]
+        with self.assertRaises(CoordinationError):
+            sessions.read_with_retry(None, req, 45, 'private trade publication')
+        sleep.assert_not_called()
