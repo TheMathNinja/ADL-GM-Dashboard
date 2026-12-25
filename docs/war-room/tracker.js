@@ -440,7 +440,6 @@
   function syncTeams() {
     if (!data) {
       el('trade-conf').disabled = el('clear').disabled = true;
-      el('discount').hidden = true;
       drawTotals([[], []], new Set());
       return;
     }
@@ -497,7 +496,6 @@
     const entries = partners().map(side => inventory.get(side.code));
     drawCapitalGrid(entries);
     const errors = new Set();
-    let hasFuture = false;
     const packages = ledgers.map(({panel, body}, i) => {
       const entry = entries[i], rows = partners()[i].rows;
       const selected = new Set(rows.map(r => r.key).filter(Boolean));
@@ -540,7 +538,6 @@
         row.querySelector('.wr-remove').disabled = !entry || (rows.length === 1 && !key);
         let estimate = row.querySelector('.wr-slot');
         if (asset?.offset) {
-          hasFuture = true;
           if (!estimate) {
             estimate = document.createElement('select');
             estimate.className = 'wr-slot';
@@ -557,7 +554,6 @@
       });
       return values;
     });
-    el('discount').hidden = !hasFuture;
     el('clear').disabled = partners().every(side => side.rows.length === 2 && !side.rows.some(r => r.key));
     drawTotals(packages, errors);
   }
@@ -821,7 +817,6 @@
       if (key) counts.set(key, (counts.get(key) || 0) + 1);
     }
     const hasFuture = !!el('ledgers').querySelector('.wr-future-pick');
-    el('discount').hidden = !hasFuture;
     const errors = new Set();
     const packages = ledgers.map(({body}, side) => {
       const picks = [];

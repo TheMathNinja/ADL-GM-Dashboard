@@ -418,6 +418,9 @@ with sync_playwright() as engine:
     expect(page.locator('#pick')).to_have_value('21')
     expect(give_asset.last.locator('option:disabled')).to_have_text(['2.05 · #21 (⇄ ATL)'])
     give_asset.last.select_option(label='2028 Rd 4 (⇄ NYG)')
+    expect(page.locator('#wr-team-instructions')).to_contain_text(
+        "For future picks, specify expected draft slot or use the round's average value.")
+    expect(page.locator('#wr-discount')).to_have_count(0)
     give_slot = page.locator('#wr-give .wr-slot')
     expect(give_slot).to_have_value('')
     team_total = page.locator('#wr-give .wr-total span')
@@ -667,7 +670,6 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-rates span')).to_have_text(['1-year discount 33%', '2-year discount 55%'])
     for rate in page.locator('#wr-rates strong').all():
         expect(rate).to_have_css('color', 'rgb(24, 47, 73)')
-    expect(page.locator('#wr-discount')).to_be_hidden()
     give.first.fill('1')
     page.click('#wr-get .wr-add-future')
     future = page.locator('#wr-get .wr-future-pick input').first
@@ -675,8 +677,7 @@ with sync_playwright() as engine:
     expect(year_round.locator('option')).to_have_text([
         f'{year} {rnd}.' for year in (2028, 2029) for rnd in range(1, 6)])
     expect(future).to_be_focused()
-    expect(page.locator('#wr-discount')).to_be_visible()
-    expect(page.locator('#wr-discount')).to_have_text('Future pick points already include the discount.')
+    expect(page.locator('#wr-discount')).to_have_count(0)
     future.fill('01')
     expect(get_total).to_have_text(['670'])
     expect(changes).to_have_text(['(-330 / -33.0%)'])
@@ -721,7 +722,6 @@ with sync_playwright() as engine:
     page.locator('#wr-get .wr-grip').press('ArrowRight')
     page.click('#wr-clear')
     expect(page.locator('.wr-future-pick')).to_have_count(0)
-    expect(page.locator('#wr-discount')).to_be_hidden()
     expect(get_total).to_have_text(['0'])
     # The same year should stay selected when MFL publishes the next draft.
     page.select_option('#wr-year', 'future')
