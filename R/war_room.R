@@ -90,6 +90,64 @@ war_results <- function(data, teams) {
   result
 }
 
+# MFL accounts for skipped and commissioner-corrected picks in its report.
+# Subtracting consecutive pick timestamps can even give a negative duration.
+war_wait_report <- function(season, unit) {
+  stopifnot(unit %in% names(war_conferences))
+  response <- httr::GET(sprintf("https://www.myfantasyleague.com/%d/options", season),
+    query = list(L = "60206", O = "17", DISPLAY = unit), httr::timeout(4),
+    httr::user_agent("ADL GM Dashboard War Room"))
+  httr::stop_for_status(response)
+  xml2::read_html(httr::content(response, as = "raw"),
+    options = c("RECOVER", "NOERROR", "NOWARNING", "NONET"))
+}
+
+war_wait_rows <- function(doc, teams, conf, picks) {
+  rows <- xml2::xml_find_all(doc, paste0(
+    "//table[caption[normalize-space(.)='Average Time Waiting To Make Pick']]",
+    "//tr[td[@class='franchisename']]"))
+  duration <- function(text) {
+    if (text %in% c("-", "0")) return(0)
+    stopifnot(grepl("^[0-9]+ (second|minute|hour|day)s?$", text))
+    parts <- strsplit(text, " ", fixed = TRUE)[[1]]
+    as.numeric(parts[1]) * switch(sub("s$", "", parts[2]), second=1, minute=60, hour=3600, day=86400)
+  }
+  counts <- table(vapply(picks, "[[", "", "owner"))
+  out <- list()
+  for (row in rows) {
+    link <- xml2::xml_find_first(row, "./td[1]/a")
+    id <- sub("^franchise_([0-9]{4}).*$", "\\1", xml2::xml_attr(link, "class"))
+    team <- teams[[id]]
+    stopifnot(identical(team$conf, conf), is.null(out[[team$code]]))
+    fields <- trimws(xml2::xml_text(xml2::xml_find_all(row, "./td[@class='points']")))
+    stopifnot(length(fields) == 3L, grepl("^[0-9]+$", fields[3]))
+    n <- as.integer(fields[3])
+    if (!n) next
+    stopifnot(team$code %in% names(counts), counts[[team$code]] == n)
+    out[[team$code]] <- list(total = duration(fields[1]), average = duration(fields[2]), picks = n)
+  }
+  stopifnot(length(out) > 0L, setequal(names(out), names(counts)))
+  out
+}
+
+# Fetch once per changed conference, independent of how many GMs are watching.
+war_update_waits <- function(cache, results, fetch, now) {
+  for (unit in names(war_conferences)) {
+    conf <- war_conferences[[unit]]
+    made <- Filter(function(p) nzchar(p$player), results[[conf]])
+    if (identical(cache$wait_picks[[conf]], made)) next
+    if (!length(made) || now < (cache$wait_retry[[conf]] %||% 0)) next
+    report <- tryCatch(war_wait_rows(fetch(cache$season, unit), cache$data$teams, conf, made),
+      error = function(e) NULL)
+    if (is.null(report)) {
+      cache$wait_retry[[conf]] <- now + 60
+      next
+    }
+    cache$data$waits[[conf]] <- report
+    cache$wait_picks[[conf]] <- made
+  }
+}
+
 # MFL's per-conference XML supplies clock state missing from the JSON export.
 # Only read the league's known static results path and retain numeric metadata.
 war_clock_status <- function(unit, season) {
@@ -218,12 +276,14 @@ war_projections <- function(rights, teams, season, forecast = war_order(season),
 # Share upstream reads across sessions. A failure on one feed must not freeze the others.
 war_cache <- new.env(parent = emptyenv())
 war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
-                        now = as.numeric(Sys.time()), manual = FALSE, saved_only = FALSE) {
+                        now = as.numeric(Sys.time()), manual = FALSE, saved_only = FALSE,
+                        fetch_waits = war_wait_report) {
   if (!identical(cache$season, season)) {
     cache$season <- season
     saved <- jsonlite::read_json("docs/war-room/snapshot.json")
     cache$data <- if (saved$season == season) saved else list(season = season)
     cache$settings <- NULL
+    cache$wait_picks <- cache$wait_retry <- list()
     cache$checked <- list()
     cache$errors <- list()
   }
@@ -264,6 +324,7 @@ war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
       clocks[[conf]] <- war_clock(rows, cache$settings, status)
     }
     cache$data$clocks <- clocks
+    war_update_waits(cache, results, fetch_waits, now)
     results
   })
   update("players", 3600, {

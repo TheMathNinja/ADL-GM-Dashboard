@@ -195,8 +195,86 @@
     el('status').textContent = (saved ? 'Saved · ' : 'Last updated: ') + stamp(data.updated?.[key]);
     drawOrder(!reset);
     drawBoard();
+    drawWaits();
     if (reset) el('player-list').scrollTop = 0;
   }
+
+  const waitColumns = {name:'Franchise', total:'Total wait', average:'Avg. wait', picks:'Picks'};
+  const wideWaits = matchMedia('(min-width: 1040px)');
+  let waitSort = 'average', waitDirection = 1, lastWaitTables;
+  function waitTime(seconds) {
+    if (seconds >= 86400) return seconds / 86400 + (seconds === 86400 ? ' day' : ' days');
+    if (seconds >= 3600) return seconds / 3600 + (seconds === 3600 ? ' hr' : ' hrs');
+    return seconds >= 60 ? seconds / 60 + ' min' : seconds + ' sec';
+  }
+
+  function drawWaits() {
+    if (!data) return;
+    // Projected orders have no measured waits. Always label the actual report year.
+    const season = data.season;
+    const report = data.waits?.[conf];
+    const url = `https://www46.myfantasyleague.com/${season}/options?L=60206`;
+    el('waits').hidden = false;
+    el('wait-season').textContent = `${season} ${conf}`;
+    el('wait-source').href = url + '&O=17&DISPLAY=' + (conf === 'NFC' ? 'CONFERENCE00' : 'CONFERENCE01');
+    const body = el('wait-body');
+    const counts = new Map();
+    for (const p of data.results?.[conf] || []) {
+      if (p.player) counts.set(p.owner, (counts.get(p.owner) || 0) + 1);
+    }
+    const rows = Object.entries(data.teams).filter(([, t]) => t.conf === conf)
+      .map(([id, t]) => ({...t, id, picks:0, ...report?.[t.code]}));
+    if (!counts.size || rows.some(t => t.picks !== (counts.get(t.code) || 0))) {
+      lastWaitTables = null;
+      const message = !counts.size ? 'Wait times will appear after the first pick.' : 'Waiting for the latest MFL report.';
+      body.innerHTML = `<p>${message}</p>`;
+      return;
+    }
+    rows.sort((a, b) => {
+      const byName = a.name.localeCompare(b.name);
+      if (waitSort === 'name') return byName * waitDirection;
+      if (waitSort !== 'picks' && Boolean(a.picks) !== Boolean(b.picks)) return a.picks ? -1 : 1;
+      return (a[waitSort] - b[waitSort]) * waitDirection || byName;
+    });
+    const max = Math.max(1, ...rows.map(t => t.average || 0));
+    const heading = Object.entries(waitColumns).map(([key, label]) => {
+      const direction = key === waitSort ? (waitDirection === 1 ? 'ascending' : 'descending') : 'none';
+      return `<th scope="col" aria-sort="${direction}"><button type="button" data-sort="${key}">${label}</button></th>`;
+    }).join('');
+    const split = Math.ceil(rows.length / 2);
+    const groups = wideWaits.matches ? [rows.slice(0, split), rows.slice(split)] : [rows];
+    const tables = groups.map((group, index) => {
+      const lines = group.map(t => `<tr>
+        <td><a href="${url}&amp;F=${escape(t.id)}&amp;O=01" target="_blank" rel="noopener noreferrer" aria-label="${escape(t.name)}">
+          <img src="${escape(t.logo)}" alt="" referrerpolicy="no-referrer" width="26" height="26">
+          <span>${escape(t.name)}</span><abbr title="${escape(t.name)}">${escape(t.code)}</abbr></a></td>
+        <td>${t.picks ? waitTime(t.total) : '—'}</td>
+        <td>${t.picks ? `<strong>${waitTime(t.average)}</strong>
+          <span class="wr-wait-bar" aria-hidden="true"><i style="width:${100 * t.average / max}%"></i></span>` : '—'}</td>
+        <td>${t.picks}</td></tr>`).join('');
+      return `<table aria-label="${season} ${conf} wait times, franchises ${index * split + 1}–${index * split + group.length}">
+        <thead><tr>${heading}</tr></thead><tbody>${lines}</tbody></table>`;
+    }).join('');
+    if (tables === lastWaitTables) return;
+    const buttons = 'button[data-sort]';
+    const focused = [...body.querySelectorAll(buttons)].indexOf(document.activeElement);
+    body.innerHTML = tables;
+    lastWaitTables = tables;
+    if (focused >= 0) body.querySelectorAll(buttons)[focused]?.focus({preventScroll:true});
+  }
+  wideWaits.addEventListener('change', drawWaits);
+  el('wait-body').addEventListener('click', event => {
+    const key = event.target.closest('[data-sort]')?.dataset.sort;
+    if (!key) return;
+    waitDirection = key === waitSort ? -waitDirection : 1;
+    waitSort = key;
+    drawWaits();
+  });
+  el('wait-toggle').onclick = () => {
+    const body = el('wait-body');
+    body.hidden = !body.hidden;
+    el('wait-toggle').setAttribute('aria-expanded', String(!body.hidden));
+  };
 
   function pickOrigin(origin, index) {
     if (origin === 'Own') return '';
@@ -1031,6 +1109,7 @@
     if (data?.season === feed.season) {
       feed.nflRoundStarts ??= data.nflRoundStarts;
       feed.rights ??= data.rights;
+      feed.waits ??= data.waits;
     }
     receivedAt = performance.now();
     data = feed;
@@ -1092,12 +1171,14 @@
     if (!data) receive({...saved, loading:true});
     else if (data.season === saved.season) {
       data.nflRoundStarts ??= saved.nflRoundStarts;
+      data.waits ??= saved.waits;
       if (!data.rights && saved.rights) {
         data.rights = saved.rights;
         draft();
         return;
       }
       drawBoard();
+      drawWaits();
     }
   }).catch(() => {}); // The live response works independently of the saved copy.
   refresh();

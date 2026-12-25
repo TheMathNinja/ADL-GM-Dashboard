@@ -30,6 +30,25 @@ bad <- raw
 bad$draftUnit[[2]]$draftPick[[2]]$pick <- "2"
 stopifnot(inherits(try(war_results(bad, snapshot$teams), silent = TRUE), "try-error"))
 
+# Only a matching conference and pick count can supply wait times. Never
+# serialize MFL owner tooltips or recompute the average from a rounded total.
+wait_doc <- xml2::read_html(paste0(
+  '<table><caption><span>Average Time Waiting To Make Pick</span></caption>',
+  '<tr><td class="franchisename"><a title="private owner" class="franchise_0005 ">Chicago Bears</a></td>',
+  '<td class="points">1 day</td><td class="points">54 minutes</td><td class="points">1</td></tr></table>'))
+made <- result$NFC[1]
+wait <- war_wait_rows(wait_doc, snapshot$teams, "NFC", made)
+stopifnot(wait$CHI$total == 86400, wait$CHI$average == 3240, wait$CHI$picks == 1L,
+          !grepl("private owner", jsonlite::toJSON(wait)),
+          inherits(try(war_wait_rows(wait_doc, snapshot$teams, "AFC", made), silent = TRUE), "try-error"),
+          inherits(try(war_wait_rows(wait_doc, snapshot$teams, "NFC", c(made, made)), silent = TRUE), "try-error"))
+wait_calls <- character()
+wait_fetch <- function(season, unit) {
+  wait_calls <<- c(wait_calls, unit)
+  if (unit == "CONFERENCE01") stop("simulated outage")
+  wait_doc
+}
+
 # Build an untraded class, then move one original pick without moving the others.
 year <- snapshot$season
 future <- list(franchise = lapply(names(snapshot$teams), function(id)
@@ -69,7 +88,12 @@ fetch <- function(endpoint, season) {
 }
 saved <- war_refresh(year, NULL, cache, fetch, saved_only = TRUE)
 stopifnot(!length(calls), saved$loading)
-fresh <- suppressMessages(war_refresh(year, NULL, cache, fetch, now = 100000))
+fresh <- suppressMessages(war_refresh(year, NULL, cache, fetch, now = 100000, fetch_waits = wait_fetch))
+stopifnot(identical(fresh$waits$NFC, wait), length(wait_calls) == 2)
+war_update_waits(cache, result, wait_fetch, 100030)
+stopifnot(length(wait_calls) == 2)
+war_update_waits(cache, result, wait_fetch, 100061)
+stopifnot(length(wait_calls) == 3, wait_calls[3] == "CONFERENCE01")
 stopifnot(length(calls) == 4, identical(fresh$results, result),
   identical(fresh$future, snapshot$future), identical(fresh$players, snapshot$players),
   setequal(unlist(fresh$errors), c("teams", "players", "future")))
