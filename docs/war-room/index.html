@@ -13,10 +13,10 @@
 <script src="values.js?v=5" defer></script>
 <script src="future-values.js?v=2" defer></script>
 <script src="room.js?v=12" defer></script>
-<link rel="stylesheet" href="tracker.css?v=31">
+<link rel="stylesheet" href="tracker.css?v=32">
 <script src="college-logos.js?v=2" defer></script>
 <script src="mock-draft.js?v=2" defer></script>
-<script src="tracker.js?v=39" defer></script>
+<script src="tracker.js?v=40" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -72,7 +72,7 @@
         </section>
         <section id="wr-waits" class="wr-panel" aria-labelledby="wr-wait-title" hidden>
           <div class="wr-wait-header">
-            <h2 id="wr-wait-title">
+            <h2 id="wr-wait-title" title="Active draft time only. Excludes 1–8 a.m. ET.">
               <button type="button" id="wr-wait-toggle" aria-expanded="true" aria-controls="wr-wait-body">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                   <circle cx="12" cy="14" r="8.5"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 4v4l3 2"/>
@@ -91,6 +91,17 @@
           <div id="wr-wait-body"></div>
         </section>
       </div>
+      <section class="wr-panel" id="wr-deals" aria-labelledby="wr-deal-title" hidden>
+        <h2 id="wr-deal-title">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 6h16m-4-4 4 4-4 4M18 14H2m4-4-4 4 4 4"/>
+          </svg>
+          Draft Pick Trades Feed
+          <span id="wr-deal-season"></span>
+        </h2>
+        <div id="wr-deal-head"><span id="wr-deal-count"></span><span>Chart Value</span></div>
+        <div id="wr-deal-list" role="region" aria-label="Draft pick trades, newest first" tabindex="0"></div>
+      </section>
       <section class="wr-panel" id="wr-board">
         <h2>Draftable Players <span id="wr-available"></span></h2>
         <div id="wr-consensus" hidden>
@@ -188,6 +199,7 @@
   // Keep embedded lists compact even on a tall MFL homepage.
   if (window.self !== window.top) {
     const waits = document.getElementById('wr-wait-body');
+    document.getElementById('wr-deals').style.setProperty('--wr-report-height', '374px');
     waits.style.overflow = 'auto';
     waits.tabIndex = 0;
     waits.setAttribute('aria-label', 'Draft Pick Wait Times');

@@ -30,8 +30,8 @@ def check_origins(page, picks):
         o[4:] for o in origins if o.startswith('via ')]
 
 
-def wait_color(row, column):
-    return row.locator('.wr-duration').nth(column).evaluate("""chip => {
+def wait_color(row):
+    return row.locator('.wr-wait-bar i').evaluate("""chip => {
         const ctx = document.createElement('canvas').getContext('2d');
         ctx.fillStyle = getComputedStyle(chip).backgroundColor;
         ctx.fillRect(0, 0, 1, 1);
@@ -149,6 +149,8 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-warning')).to_be_hidden()
     expect(page.locator('#wr-draft h2').first).to_contain_text('ADL Draft Board')
     expect(page.locator('#wr-year option:checked')).to_have_text('2027')
+    expect(page.locator('#wr-deal-list article')).to_have_count(31)
+    expect(page.locator('#wr-deal-list article').first).to_contain_text('Demarcus Lawrence')
     expect(page.locator('#season')).to_have_text('2027')
     position = page.locator('#wr-draft-position')
     expect(position).to_be_disabled()
@@ -364,6 +366,14 @@ with sync_playwright() as engine:
     wait_rows = waits.locator('tbody tr')
     expect(page.locator('#wr-wait-season')).to_have_text('2026 NFC')
     expect(wait_rows).to_have_count(16)
+    deals = page.locator('#wr-deal-list article')
+    expect(deals).to_have_count(35)
+    expect(deals.first).to_contain_text('2026 5.09')
+    expect(deals.first.locator('.wr-deal-side strong:last-child').first).to_have_text('11 pts')
+    deals.first.locator('summary').click()
+    expect(deals.first.locator('.wr-outcomes')).to_contain_text('NYG · Zavion Thomas CHI WR')
+    expect(deals.first.locator('.wr-outcomes')).to_contain_text('discounted avg.')
+    assert deals.locator('time').evaluate_all('times => times.every((t,i) => !i || times[i-1].dateTime >= t.dateTime)')
     for width in [320, 960, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
         board = page.locator('.wr-draft-stack > .wr-panel').first.bounding_box()
@@ -371,6 +381,13 @@ with sync_playwright() as engine:
         assert board['x'] == report['x'] and board['width'] == report['width']
         assert report['y'] == board['y'] + board['height'] + 16
         assert 414 <= report['height'] <= 416
+        deals_box = page.locator('#wr-deals').bounding_box()
+        assert abs(deals_box['height'] - report['height']) < 1
+        if width > 940:
+            assert deals_box['y'] == report['y'] and deals_box['x'] > report['x']
+        else:
+            assert deals_box['y'] >= report['y'] + report['height']
+        assert page.locator('#wr-deal-list').evaluate('e => e.clientWidth == e.scrollWidth && e.scrollHeight > e.clientHeight')
         assert waits.locator('table').evaluate_all("""tables => tables.length === 2 &&
             tables[0].offsetTop === tables[1].offsetTop &&
             tables.every(t => t.tBodies[0].rows.length === 8 && t.scrollWidth <= t.clientWidth + 1)""")
@@ -379,17 +396,21 @@ with sync_playwright() as engine:
     expect(wait_rows.first.locator('td:not(:first-child)')).to_have_text(['35 min', '5 min', '6'])
     dallas = wait_rows.filter(has=page.locator('abbr', has_text='DAL'))
     expect(dallas.locator('a')).to_have_attribute('href', 'https://www46.myfantasyleague.com/2026/options?L=60206&F=0001&O=01')
-    expect(dallas.locator('td:not(:first-child)')).to_have_text(['3 hrs', '54 min', '4'])
+    expect(dallas.locator('td:not(:first-child)')).to_have_text(['1.4 hrs', '21 min', '4'])
     detroit = wait_rows.filter(has_text='DET')
-    assert wait_color(detroit, 1) == [255, 229, 128]  # 2 hours
-    assert wait_color(detroit, 0) == [255, 166, 163]  # 15 hours, capped at red
+    expect(detroit.locator('td:nth-child(2) .wr-wait-bar')).to_have_count(0)
+    expect(detroit.locator('td:nth-child(2) .wr-duration')).to_have_css('background-color', 'rgba(0, 0, 0, 0)')
+    expect(detroit.locator('td:nth-child(3) .wr-wait-bar')).to_have_count(1)
+    assert wait_color(detroit) == [242, 192, 34]
     waits.locator('[data-sort=average]').first.click()
-    expect(wait_rows.first.locator('td:not(:first-child)')).to_have_text(['1 day', '5 hrs', '8'])
+    expect(wait_rows.first.locator('td:not(:first-child)')).to_have_text(['31.5 hrs', '3.9 hrs', '8'])
     page.click('[data-conf=AFC]')
     expect(page.locator('#wr-wait-season')).to_have_text('2026 AFC')
     expect(wait_rows.first.locator('a')).to_have_attribute('aria-label', 'Indianapolis Colts')
-    expect(wait_rows.first.locator('td:not(:first-child)')).to_have_text(['19 hrs', '4 hrs', '4'])
-    assert wait_color(wait_rows.first, 1) == [255, 166, 163]
+    expect(wait_rows.first.locator('td:not(:first-child)')).to_have_text(['9.4 hrs', '2.3 hrs', '4'])
+    expect(deals).to_have_count(22)
+    deals.first.locator('summary').click()
+    expect(deals.first.locator('.wr-outcomes')).to_contain_text('KCC · Bud Clark SEA S')
     waits.locator('[data-sort=picks]').first.click()
     expect(wait_rows.first.locator('td').last).to_have_text('1')
     page.click('#wr-wait-toggle')
@@ -448,6 +469,7 @@ with sync_playwright() as engine:
     page.select_option('#wr-year', 'future')
     expect(page.locator('#wr-wait-season')).to_have_text('2026 AFC')
     expect(wait_rows).to_have_count(16)
+    expect(deals).to_have_count(25)
     expect(position).to_be_disabled()
     expect(position).to_have_value('')
     expect(page.locator('#wr-order tr')).to_have_count(96)
@@ -916,7 +938,7 @@ with sync_playwright() as engine:
     expect(selection).to_have_text('Test Rookie LVR QB')
     expect(wait_rows).to_have_count(16)
     expect(wait_rows.last.locator('td:not(:first-child)')).to_have_text(['0 min', '0 min', '1'])
-    assert wait_color(wait_rows.last, 1) == [175, 234, 199]
+    assert wait_color(wait_rows.last) == [21, 150, 89]
     expect(wait_rows.first.locator('.wr-duration')).to_have_count(0)
     expect(page.locator('#wr-consensus')).to_be_hidden()
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'NFC pick', 'AFC pick'])

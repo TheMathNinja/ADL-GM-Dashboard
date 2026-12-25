@@ -4,6 +4,7 @@ war_conferences <- c(CONFERENCE00 = "NFC", CONFERENCE01 = "AFC")
 war_mfl <- function(endpoint, season) {
   query <- list(TYPE = endpoint, L = "60206", JSON = "1")
   if (endpoint == "players") query$DETAILS <- "1"
+  if (endpoint == "transactions") query$TRANS_TYPE <- "TRADE"
   response <- httr::GET(sprintf("https://api.myfantasyleague.com/%d/export", season),
     query = query, httr::timeout(8), httr::user_agent("ADL GM Dashboard War Room"))
   httr::stop_for_status(response)
@@ -44,14 +45,66 @@ war_college <- function(p, season) {
     "Kenya" = , "Nigeria" = "", school)
 }
 
+war_player_name <- function(p) sub("^([^,]+), (.*)$", "\\2 \\1", p$name)
+
+war_player_names <- function(data) {
+  setNames(vapply(data$player, war_player_name, ""), vapply(data$player, "[[", "", "id"))
+}
+
 war_players <- function(data, season) {
   players <- Filter(function(p) identical(p$draft_year, as.character(season)) &&
     p$position %in% c("QB","RB","WR","TE","PK","PN","DT","DE","LB","CB","S"), data$player)
   # MFL's draft_pick is the pick WITHIN the NFL round.
-  lapply(players, function(p) list(id = p$id, name = sub("^([^,]+), (.*)$", "\\2 \\1", p$name),
+  lapply(players, function(p) list(id = p$id, name = war_player_name(p),
     pos = p$position, nfl = mfl_player_team(p$draft_team %||% p$team),
     school = war_college(p, season),
     round = as.integer(p$draft_round %||% NA), pick = as.integer(p$draft_pick %||% NA)))
+}
+
+# The season-specific MFL log starts at league rollover. Only publish completed
+# deals and structured assets, never comments, trade proposals or owner data.
+war_trades <- function(data, teams, season, player_names) {
+  out <- list(NFC = list(), AFC = list())
+  parse_assets <- function(raw, conf) {
+    tokens <- strsplit(raw %||% "", ",", fixed = TRUE)[[1]]
+    lapply(tokens[nzchar(tokens)], function(token) {
+      # DP uses zero-based round and slot, including compensatory selections.
+      if (grepl("^DP_[0-4]_[0-9]+$", token)) {
+        parts <- as.integer(strsplit(token, "_", fixed = TRUE)[[1]][2:3]) + 1L
+        stopifnot(parts[2] %in% 1:32)
+        return(list(year = season, slot = sprintf("%d.%02d", parts[1], parts[2])))
+      }
+      # FP keeps the original franchise even when the right is traded again.
+      if (grepl("^FP_[0-9]{4}_[0-9]{4}_[1-5]$", token)) {
+        parts <- strsplit(token, "_", fixed = TRUE)[[1]]
+        original <- teams[[parts[2]]]
+        stopifnot(identical(original$conf, conf))
+        return(list(year = as.integer(parts[3]), round = as.integer(parts[4]), from = original$code))
+      }
+      if (grepl("^[0-9]+$", token)) {
+        name <- unname(player_names[token])
+        return(list(player = if (length(name) && !is.na(name)) name else paste0("MFL #", token)))
+      }
+      if (grepl("^(DP|FP)_", token)) stop("Unknown MFL pick format")
+      list(other = TRUE)
+    })
+  }
+  for (tx in data$transaction) {
+    if (!identical(tx$type, "TRADE")) next
+    a <- teams[[tx$franchise]]
+    b <- teams[[tx$franchise2]]
+    conf <- a$conf
+    stopifnot(!is.null(conf), identical(conf, b$conf))
+    to_a <- parse_assets(tx$franchise2_gave_up, conf)
+    to_b <- parse_assets(tx$franchise1_gave_up, conf)
+    if (!any(vapply(c(to_a, to_b), function(p)
+      (p$year %||% 0) %in% c(season, season + 1), logical(1)))) next
+    time <- as.numeric(tx$timestamp)
+    stopifnot(length(time) == 1, is.finite(time), time > 0)
+    out[[conf]][[length(out[[conf]]) + 1L]] <- list(time = time, sides = list(
+      list(team = a$code, receives = to_a), list(team = b$code, receives = to_b)))
+  }
+  lapply(out, function(rows) rows[order(vapply(rows, "[[", numeric(1), "time"), decreasing = TRUE)])
 }
 
 war_results <- function(data, teams) {
@@ -80,8 +133,11 @@ war_results <- function(data, teams) {
       id <- p$player %||% ""
       time <- as.numeric(p$timestamp %||% 0)
       if (id == "0000" && !isTRUE(time > 0) && !grepl("skipped", note, ignore.case = TRUE)) id <- ""
-      list(slot = sprintf("%d.%02d", round, number), owner = team$code, origin = origin,
+      row <- list(slot = sprintf("%d.%02d", round, number), owner = team$code, origin = origin,
         player = id, time = time)
+      if (id != "0000" && grepl("Timer expired: Pick skipped", note, fixed = TRUE))
+        row$timeoutCorrection <- TRUE
+      row
     })
     slots <- vapply(rows, "[[", "", "slot")
     stopifnot(!anyDuplicated(slots), length(rows) <= 96L)
@@ -90,62 +146,46 @@ war_results <- function(data, teams) {
   result
 }
 
-# MFL accounts for skipped and commissioner-corrected picks in its report.
-# Subtracting consecutive pick timestamps can even give a negative duration.
-war_wait_report <- function(season, unit) {
-  stopifnot(unit %in% names(war_conferences))
-  response <- httr::GET(sprintf("https://www.myfantasyleague.com/%d/options", season),
-    query = list(L = "60206", O = "17", DISPLAY = unit), httr::timeout(4),
-    httr::user_agent("ADL GM Dashboard War Room"))
-  httr::stop_for_status(response)
-  xml2::read_html(httr::content(response, as = "raw"),
-    options = c("RECOVER", "NOERROR", "NOWARNING", "NONET"))
+# Use the league's Eastern suspension for both the live clock and elapsed waits.
+war_pauses <- function(start, end, settings) {
+  hours <- settings$draftTimerSusp %||% "01 08"
+  if (!grepl("^([01]?[0-9]|2[0-3]) ([01]?[0-9]|2[0-3])$", hours)) return(list())
+  h <- as.integer(strsplit(hours, " ", fixed = TRUE)[[1]])
+  if (h[1] == h[2]) return(list())
+  zone <- "America/New_York"
+  date <- function(t) as.Date(as.POSIXct(t, origin = "1970-01-01", tz = zone), tz = zone)
+  at <- function(day, hour) as.numeric(as.POSIXct(sprintf("%s %02d:00:00", day, hour), tz = zone))
+  days <- seq(date(start) - 1, date(end) + 1, by = "day")
+  Map(c, at(days, h[1]), at(days + (h[2] < h[1]), h[2]))
 }
 
-war_wait_rows <- function(doc, teams, conf, picks) {
-  rows <- xml2::xml_find_all(doc, paste0(
-    "//table[caption[normalize-space(.)='Average Time Waiting To Make Pick']]",
-    "//tr[td[@class='franchisename']]"))
-  duration <- function(text) {
-    if (text %in% c("-", "0")) return(0)
-    stopifnot(grepl("^[0-9]+ (second|minute|hour|day)s?$", text))
-    parts <- strsplit(text, " ", fixed = TRUE)[[1]]
-    as.numeric(parts[1]) * switch(sub("s$", "", parts[2]), second=1, minute=60, hour=3600, day=86400)
-  }
-  counts <- table(vapply(picks, "[[", "", "owner"))
-  out <- list()
-  for (row in rows) {
-    link <- xml2::xml_find_first(row, "./td[1]/a")
-    id <- sub("^franchise_([0-9]{4}).*$", "\\1", xml2::xml_attr(link, "class"))
-    team <- teams[[id]]
-    stopifnot(identical(team$conf, conf), is.null(out[[team$code]]))
-    fields <- trimws(xml2::xml_text(xml2::xml_find_all(row, "./td[@class='points']")))
-    stopifnot(length(fields) == 3L, grepl("^[0-9]+$", fields[3]))
-    n <- as.integer(fields[3])
-    if (!n) next
-    stopifnot(team$code %in% names(counts), counts[[team$code]] == n)
-    out[[team$code]] <- list(total = duration(fields[1]), average = duration(fields[2]), picks = n)
-  }
-  stopifnot(length(out) > 0L, setequal(names(out), names(counts)))
-  out
-}
-
-# Fetch once per changed conference, independent of how many GMs are watching.
-war_update_waits <- function(cache, results, fetch, now) {
-  for (unit in names(war_conferences)) {
-    conf <- war_conferences[[unit]]
-    made <- Filter(function(p) nzchar(p$player), results[[conf]])
-    if (identical(cache$wait_picks[[conf]], made)) next
-    if (!length(made) || now < (cache$wait_retry[[conf]] %||% 0)) next
-    report <- tryCatch(war_wait_rows(fetch(cache$season, unit), cache$data$teams, conf, made),
-      error = function(e) NULL)
-    if (is.null(report)) {
-      cache$wait_retry[[conf]] <- now + 60
-      next
+# MFL's summary truncates hours/days and includes suspended time. Compute the
+# cumulative active clock once, then take differences in draft order.
+war_waits <- function(results, settings) {
+  lapply(results, function(rows) {
+    made <- Filter(function(p) nzchar(p$player), rows)
+    if (!length(made)) return(list())
+    times <- vapply(made, "[[", numeric(1), "time")
+    if (any(!is.finite(times) | times <= 0)) return(list())
+    zone <- "America/New_York"
+    first <- as.POSIXct(times[1], origin = "1970-01-01", tz = zone)
+    # ADL bylaws IX-B: both conferences open at 8 a.m. Eastern.
+    start <- as.numeric(as.POSIXct(format(first, "%Y-%m-%d 08:00:00", tz = zone), tz = zone))
+    elapsed <- pmax(0, times - start)
+    for (pause in war_pauses(start, max(times), settings)) {
+      elapsed <- elapsed - pmax(0, pmin(times, pause[2]) - max(start, pause[1]))
     }
-    cache$data$waits[[conf]] <- report
-    cache$wait_picks[[conf]] <- made
-  }
+    # A commissioner replacement can be stamped after subsequent picks.
+    # Cap it at the expired round timer, never charging later picks twice.
+    for (i in which(vapply(made, function(p) isTRUE(p$timeoutCorrection), logical(1)))) {
+      round <- as.integer(substr(made[[i]]$slot, 1, 1))
+      previous <- if (i == 1L) 0 else elapsed[i - 1L]
+      elapsed[i] <- min(elapsed[i:length(made)], previous + c(7, 6, 4, 4, 4)[round] * 3600)
+    }
+    seconds <- diff(c(0, cummax(elapsed)))
+    groups <- split(seconds, vapply(made, "[[", "", "owner"))
+    lapply(groups, function(x) list(total = sum(x), average = mean(x), picks = length(x)))
+  })
 }
 
 # MFL's per-conference XML supplies clock state missing from the JSON export.
@@ -179,22 +219,7 @@ war_clock <- function(picks, settings, status) {
   start <- max(last, status$last_pick_time %||% 0, na.rm = TRUE)
   if (start <= 0) return(list(state = if (length(made)) "Unavailable" else "Not started"))
 
-  # Convert recurring Eastern quiet hours into epoch intervals, including overnight
-  # windows and picks made while the clock is suspended.
-  pauses <- list()
-  hours <- settings$draftTimerSusp %||% ""
-  if (grepl("^([01]?[0-9]|2[0-3]) ([01]?[0-9]|2[0-3])$", hours)) {
-    h <- as.integer(strsplit(hours, " ", fixed = TRUE)[[1]])
-    if (h[1] != h[2]) {
-      zone <- "America/New_York"
-      date <- as.Date(as.POSIXct(start, origin = "1970-01-01", tz = zone), tz = zone)
-      at <- function(day, hour) as.numeric(as.POSIXct(sprintf("%s %02d:00:00", day, hour), tz = zone))
-      pauses <- lapply(-1:1, function(offset) {
-        day <- date + offset
-        c(at(day, h[1]), at(day + (h[2] < h[1]), h[2]))
-      })
-    }
-  }
+  pauses <- war_pauses(start, start, settings)
   list(start = start, limit = seconds, pauses = pauses, estimated = is.null(status))
 }
 
@@ -276,14 +301,13 @@ war_projections <- function(rights, teams, season, forecast = war_order(season),
 # Share upstream reads across sessions. A failure on one feed must not freeze the others.
 war_cache <- new.env(parent = emptyenv())
 war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
-                        now = as.numeric(Sys.time()), manual = FALSE, saved_only = FALSE,
-                        fetch_waits = war_wait_report) {
+                        now = as.numeric(Sys.time()), manual = FALSE, saved_only = FALSE) {
   if (!identical(cache$season, season)) {
     cache$season <- season
     saved <- jsonlite::read_json("docs/war-room/snapshot.json")
     cache$data <- if (saved$season == season) saved else list(season = season)
     cache$settings <- NULL
-    cache$wait_picks <- cache$wait_retry <- list()
+    cache$trade_names <- NULL
     cache$checked <- list()
     cache$errors <- list()
   }
@@ -324,13 +348,19 @@ war_refresh <- function(season, branding, cache = war_cache, fetch = war_mfl,
       clocks[[conf]] <- war_clock(rows, cache$settings, status)
     }
     cache$data$clocks <- clocks
-    war_update_waits(cache, results, fetch_waits, now)
+    cache$data$waits <- war_waits(results, cache$settings)
     results
   })
   update("players", 3600, {
-    pool <- war_players(fetch("players", season), season)
+    raw <- fetch("players", season)
+    cache$trade_names <- war_player_names(raw)
+    pool <- war_players(raw, season)
     if (!length(pool)) stop("Rookie class not yet available")
     pool
+  })
+  update("trades", if (drafting) 20 else 300, {
+    if (is.null(cache$trade_names) && !is.null(cache$data$trades)) stop("Player directory unavailable")
+    war_trades(fetch("transactions", season), teams, season, cache$trade_names)
   })
   update("future", 300, {
     rights <- war_rights(fetch("futureDraftPicks", season), teams, season)

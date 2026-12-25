@@ -196,22 +196,24 @@
     drawOrder(!reset);
     drawBoard();
     drawWaits();
+    drawPickTrades();
     if (reset) el('player-list').scrollTop = 0;
   }
 
   const waitColumns = {name:'Team', total:'Total', average:'Avg.', picks:'Picks'};
   let waitSort = 'average', waitDirection = 1, lastWaitTables;
-  function waitTime(seconds, picks) {
+  function waitTime(seconds, picks, average = false) {
     if (!picks) return '—';
-    const [amount, unit] = seconds >= 86400 ? [seconds / 86400, seconds === 86400 ? 'day' : 'days'] :
-      seconds >= 3600 ? [seconds / 3600, seconds === 3600 ? 'hr' : 'hrs'] :
-      seconds >= 60 || seconds === 0 ? [seconds / 60, 'min'] : [seconds, 'sec'];
-    // Use the same fixed scale across both conferences, regardless of the slowest pick.
+    const [amount, unit] = seconds >= 3600 ? [(seconds / 3600).toFixed(1), 'hrs'] :
+      seconds >= 60 || seconds === 0 ? [Math.floor(seconds / 60), 'min'] : [Math.floor(seconds), 'sec'];
+    const label = `<span class="wr-duration">${amount} ${unit[0]}<span>${unit.slice(1)}</span></span>`;
+    if (!average) return label;
+    // Only the average gets a meter. Length and color share the same 0–4 hour scale.
     const hours = Math.min(seconds / 3600, 4);
     const end = hours <= 2 ? 'green' : 'red';
     const weight = Math.abs(hours - 2) * 50;
-    return `<span class="wr-duration" style="background:color-mix(in srgb,var(--wait-${end}) ${weight}%,var(--wait-yellow))">
-      ${amount} ${unit[0]}<span>${unit.slice(1)}</span></span>`;
+    return `<strong>${label}</strong><span class="wr-wait-bar" aria-hidden="true"><i
+      style="width:${hours * 25}%;background:color-mix(in srgb,var(--wait-${end}) ${weight}%,var(--wait-yellow))"></i></span>`;
   }
 
   function drawWaits() {
@@ -254,7 +256,7 @@
           <img src="${escape(t.logo)}" alt="" referrerpolicy="no-referrer" width="26" height="26">
           <abbr title="${escape(t.name)}">${escape(t.code)}</abbr></a></td>
         <td>${waitTime(t.total, t.picks)}</td>
-        <td>${waitTime(t.average, t.picks)}</td>
+        <td>${waitTime(t.average, t.picks, true)}</td>
         <td>${t.picks}</td></tr>`).join('');
       return `<table aria-label="${season} ${conf} wait times, franchises ${index * split + 1}–${index * split + group.length}">
         <thead><tr>${heading}</tr></thead><tbody>${lines}</tbody></table>`;
@@ -414,6 +416,82 @@
   // Unknown slots use the average of all 16 discounted values for their round.
   const roundMeans = futurePoints.map(rounds => rounds.map(slots =>
     Math.round(slots.reduce((total, value) => total + value, 0) / slots.length)));
+
+  // A future right follows its original team, even if it has changed hands repeatedly.
+  function tradedPick(asset, year) {
+    const {slot, round, from} = asset;
+    const order = (asset.year === data.season ? data.results :
+      asset.year === data.season + 1 ? data.future : null)?.[conf] || [];
+    const index = slot ? order.findIndex(p => p.slot === slot) : order.findIndex(p =>
+      p.slot.startsWith(round + '.') && Number(p.slot.slice(2)) <= 16 &&
+      (p.origin === 'Own' ? p.owner : p.origin.slice(4)) === from);
+    const pick = order[index];
+    const offset = asset.year - year;
+    const discounted = offset > 0;
+    const points = discounted ? roundMeans[offset - 1]?.[round - 1] : ADL[index];
+    const label = asset.year + ' ' + (pick?.slot || slot || 'Rd ' + round) +
+      (from ? ' (' + from + ')' : '');
+    const pickLabel = escape(label) + (pick?.projected ? '<sup title="Projected slot">*</sup>' : '');
+    const status = pick?.player ? escape(pick.owner) + ' · ' + selectionLabel(pick) : 'Not yet selected';
+    const value = points == null ? '—' : number(points) + ' pts' + (discounted ? ' · discounted avg.' : '');
+    return {
+      label: pickLabel,
+      points,
+      outcome: `<div><b>${pickLabel}</b><span>${status}</span><small>${value}</small></div>`
+    };
+  }
+
+  let previousDeals, dealView;
+  function drawPickTrades() {
+    const year = data.season + Number(future());
+    const log = data.trades?.[conf];
+    const trades = (log || []).filter(t => t.sides.some(side =>
+      side.receives.some(asset => asset.year === year))).sort((a, b) => b.time - a.time);
+    const list = el('deal-list');
+    el('deals').hidden = false;
+    el('deal-season').textContent = year + ' ' + conf;
+    el('deal-count').textContent = trades.length + (trades.length === 1 ? ' trade' : ' trades') +
+      ' · ' + data.season + ' league year';
+    const html = trades.map(t => {
+      const outcomes = [];
+      const lines = t.sides.map(side => {
+        let total = 0, count = 0, missing = false;
+        const assets = side.receives.map(asset => {
+          if (!asset.year) return escape(asset.player || 'Other asset');
+          const item = tradedPick(asset, year);
+          outcomes.push(item.outcome);
+          count++;
+          if (item.points == null) missing = true;
+          else total += item.points;
+          return `<b>${item.label}</b>`;
+        });
+        const value = count && !missing ? number(total) + ' pts' : '—';
+        return `<div class="wr-deal-side"><strong>${teamBadge(teams.get(side.team))}</strong>
+          <div><span>receives</span> ${assets.join(' · ') || 'no listed assets'}</div>
+          <strong title="ADL chart points for picks only">${value}</strong></div>`;
+      }).join('');
+      return `<article>${lines}<details data-time="${t.time}">
+        <summary><time datetime="${new Date(t.time * 1000).toISOString()}">${stamp(t.time)}</time>
+          <span>Picks Became:</span></summary>
+        <div class="wr-outcomes">${outcomes.join('')}</div>
+      </details></article>`;
+    }).join('') || `<p>${log ? 'No trades involving ' + year + ' picks this league year.' :
+      'Waiting for the MFL trade log.'}</p>`;
+    const view = [data.season, year, conf].join('-');
+    if (previousDeals === html && view === dealView) return;
+    const same = view === dealView;
+    const scroll = same ? list.scrollTop : 0;
+    const opened = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.time));
+    const focused = list.contains(document.activeElement) && document.activeElement.closest('details')?.dataset.time;
+    list.innerHTML = html;
+    if (same) for (const detail of list.querySelectorAll('details')) {
+      detail.open = opened.has(detail.dataset.time);
+      if (focused === detail.dataset.time) detail.querySelector('summary').focus({preventScroll:true});
+    }
+    list.scrollTop = scroll;
+    previousDeals = html;
+    dealView = view;
+  }
 
   function teamCapital(complete, year, order) {
     const clubs = [...teams.values()].filter(t => t.conf === conf);
@@ -1113,6 +1191,7 @@
       feed.nflRoundStarts ??= data.nflRoundStarts;
       feed.rights ??= data.rights;
       feed.waits ??= data.waits;
+      feed.trades ??= data.trades;
     }
     receivedAt = performance.now();
     data = feed;
@@ -1154,7 +1233,7 @@
       }
       receive(feed);
     } catch {
-      if (data) receive({...data, errors: ['results', 'players', 'future']});
+      if (data) receive({...data, errors: ['results', 'players', 'future', 'trades']});
       else {
         el('warning').hidden = false;
         el('warning').textContent = 'Could not load the draft. Please refresh to try again.';
@@ -1175,6 +1254,7 @@
     else if (data.season === saved.season) {
       data.nflRoundStarts ??= saved.nflRoundStarts;
       data.waits ??= saved.waits;
+      data.trades ??= saved.trades;
       if (!data.rights && saved.rights) {
         data.rights = saved.rights;
         draft();
@@ -1182,6 +1262,7 @@
       }
       drawBoard();
       drawWaits();
+      drawPickTrades();
     }
   }).catch(() => {}); // The live response works independently of the saved copy.
   refresh();

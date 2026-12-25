@@ -30,24 +30,46 @@ bad <- raw
 bad$draftUnit[[2]]$draftPick[[2]]$pick <- "2"
 stopifnot(inherits(try(war_results(bad, snapshot$teams), silent = TRUE), "try-error"))
 
-# Only a matching conference and pick count can supply wait times. Never
-# serialize MFL owner tooltips or recompute the average from a rounded total.
-wait_doc <- xml2::read_html(paste0(
-  '<table><caption><span>Average Time Waiting To Make Pick</span></caption>',
-  '<tr><td class="franchisename"><a title="private owner" class="franchise_0005 ">Chicago Bears</a></td>',
-  '<td class="points">1 day</td><td class="points">54 minutes</td><td class="points">1</td></tr></table>'))
-made <- result$NFC[1]
-wait <- war_wait_rows(wait_doc, snapshot$teams, "NFC", made)
-stopifnot(wait$CHI$total == 86400, wait$CHI$average == 3240, wait$CHI$picks == 1L,
-          !grepl("private owner", jsonlite::toJSON(wait)),
-          inherits(try(war_wait_rows(wait_doc, snapshot$teams, "AFC", made), silent = TRUE), "try-error"),
-          inherits(try(war_wait_rows(wait_doc, snapshot$teams, "NFC", c(made, made)), silent = TRUE), "try-error"))
-wait_calls <- character()
-wait_fetch <- function(season, unit) {
-  wait_calls <<- c(wait_calls, unit)
-  if (unit == "CONFERENCE01") stop("simulated outage")
-  wait_doc
+# Check partial, entire and repeated overnight pauses, plus a commissioner
+# replacement which followed a later selection.
+epoch <- function(t) as.numeric(as.POSIXct(t, tz = "America/New_York"))
+timed <- function(when, code, slot = "1.01") list(owner=code, time=epoch(when), player="1", slot=slot)
+suspension <- list(draftTimerSusp = "01 08")
+sample <- list(timed("2026-04-28 08:00:48","SEA"), timed("2026-04-29 01:00:00","DAL"),
+               timed("2026-04-29 05:00:00","SEA"), timed("2026-04-29 08:30:00","NYG"),
+               timed("2026-05-01 08:30:00","DAL"))
+wait <- war_waits(list(NFC=sample), suspension)$NFC
+stopifnot(wait$SEA$total == 48, wait$SEA$average == 24, wait$NYG$total == 1800,
+          wait$DAL$total == 51 * 3600 - 48, wait$DAL$picks == 2L)
+amended <- list(timed("2026-05-01 19:02:39","NEP"),
+    c(timed("2026-05-02 07:33:38","BUF","4.08"),list(timeoutCorrection=TRUE)),
+    timed("2026-05-02 06:26:14","IND","4.09"))
+fixed <- war_waits(list(AFC=amended), suspension)$AFC
+stopifnot(fixed$BUF$total == 4*3600, fixed$IND$total == 3600 + 57*60 + 21)
+for (conf in war_conferences) {
+  actual <- war_waits(snapshot$results, suspension)[[conf]]
+  stopifnot(sum(vapply(actual, "[[", 0L, "picks")) == 96L,
+            isTRUE(all.equal(actual, snapshot$waits[[conf]], tolerance = 1e-6)))
 }
+
+# Both DP indices start at zero. FP rounds are one-based. Reverse gave-up
+# lists to describe what each team receives, without publishing comments.
+trade <- list(type="TRADE", timestamp="500", franchise="0001", franchise2="0002",
+              franchise1_gave_up="DP_0_0,DP_3_18,", franchise2_gave_up="99,FP_0005_2027_1,",
+              comments="private note")
+log <- list(transaction=list(trade, modifyList(trade,list(timestamp="650",franchise2_gave_up="")),
+    modifyList(trade,list(franchise1_gave_up="99,",franchise2_gave_up="100,")),
+    modifyList(trade,list(type="PROPOSAL"))))
+deals <- war_trades(log, snapshot$teams, 2026, c("99"="Test Veteran"))
+stopifnot(length(deals$NFC)==2L, !length(deals$AFC), deals$NFC[[1]]$time==650,
+    !length(deals$NFC[[1]]$sides[[1]]$receives), !grepl("private note",jsonlite::toJSON(deals)))
+sides <- deals$NFC[[2]]$sides
+stopifnot(sides[[1]]$team=="DAL", sides[[1]]$receives[[1]]$player=="Test Veteran",
+          sides[[1]]$receives[[2]]$from=="CHI", sides[[1]]$receives[[2]]$round==1,
+          sides[[2]]$team=="NYG", sides[[2]]$receives[[1]]$slot=="1.01",
+          sides[[2]]$receives[[2]]$slot=="4.19")
+stopifnot(inherits(try(war_trades(list(transaction=list(modifyList(trade,list(franchise2="0017")))),
+    snapshot$teams,2026,NULL), silent=TRUE),"try-error"))
 
 # Build an untraded class, then move one original pick without moving the others.
 year <- snapshot$season
@@ -88,15 +110,11 @@ fetch <- function(endpoint, season) {
 }
 saved <- war_refresh(year, NULL, cache, fetch, saved_only = TRUE)
 stopifnot(!length(calls), saved$loading)
-fresh <- suppressMessages(war_refresh(year, NULL, cache, fetch, now = 100000, fetch_waits = wait_fetch))
-stopifnot(identical(fresh$waits$NFC, wait), length(wait_calls) == 2)
-war_update_waits(cache, result, wait_fetch, 100030)
-stopifnot(length(wait_calls) == 2)
-war_update_waits(cache, result, wait_fetch, 100061)
-stopifnot(length(wait_calls) == 3, wait_calls[3] == "CONFERENCE01")
+fresh <- suppressMessages(war_refresh(year, NULL, cache, fetch, now = 100000))
+stopifnot(identical(fresh$waits, war_waits(result, NULL)), identical(fresh$trades,snapshot$trades))
 stopifnot(length(calls) == 4, identical(fresh$results, result),
   identical(fresh$future, snapshot$future), identical(fresh$players, snapshot$players),
-  setequal(unlist(fresh$errors), c("teams", "players", "future")))
+  setequal(unlist(fresh$errors), c("teams", "players", "future", "trades")))
 invisible(war_refresh(year, NULL, cache, fetch, now = 100005))
 stopifnot(length(calls) == 4)
 raw <- bad
