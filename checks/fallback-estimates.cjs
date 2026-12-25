@@ -12,3 +12,10 @@ assert.deepEqual(get().liveMatchups,{});
 for(const [o,k,v] of [[fresh.profiles[0],'injuryStatus','Out'],[fresh.profiles[0],'team','BUF'],[base,'generatedAt','2026-12-10'],[base.liveProbabilityModel,'id','other'],[teams[0].starters[0],'kickoff',now/1000],[rows[0].players[0],'gameSecondsRemaining',1234]]){
  const before=o[k];o[k]=v;assert.equal(get().projectedScore,null,k);o[k]=before;
 }
+const {cachedPregameInputs}=globalThis.BonusLiveWatchCore;
+const publication={...base,publicationGeneratedAt:base.generatedAt,refreshPolicy:'coherent-v1',teams:teams.map(t=>({...t,projectedScore:7}))};
+const missing={...base,teams:teams.map(t=>({...t,starters:[]}))};
+const restore=source=>emergencyScores(cachedPregameInputs(missing,source,now),fresh,now).teams[0];
+assert.equal(restore(publication).projectedScore,7);
+for(const change of [{week:17},{league:'other'},{publicationGeneratedAt:'old'},{forecastsPending:true},{liveProbabilityModel:{id:'other'}}])
+ assert.equal(restore({...publication,...change}).projectedScore,null);
