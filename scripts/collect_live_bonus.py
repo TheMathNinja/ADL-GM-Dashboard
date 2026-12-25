@@ -773,8 +773,15 @@ def fresh_forecast(snapshot, league, season, minimum, now):
 
 def single_refresh(collector, root):
     """One delayed re-collection on a transient read failure, never retry publish."""
+    from mfl_budget import CoordinationError
     try:
         return scheduled_forecast(collector, root)
+    except CoordinationError as error:
+        if str(error) not in ('MFL coordinator unavailable; request withheld',
+                              'MFL permit deadline exceeded; request withheld') or getattr(collector, '_mfl_resume_at', None) is not None:
+            raise
+        print('MFL permit unavailable. Rechecking forecast in 60 seconds.', flush=True)
+        time.sleep(60)
     except MFLReadExhausted as error:
         cause = error.__cause__
         if (not transient_public_read(cause) or getattr(cause, 'code', None) == 429
@@ -806,8 +813,15 @@ def main():
             try:
                 if a.dry_run or a.rollover_after_week is not None:
                     data = collector.collect()
-                elif a.once and os.environ.get('GITHUB_EVENT_NAME') == 'schedule':
-                    data = single_refresh(collector, root)
+                elif a.once and os.environ.get('GITHUB_EVENT_NAME') in ('schedule', 'workflow_dispatch'):
+                    from mfl_budget import CoordinationError
+                    try:
+                        data = single_refresh(collector, root)
+                    except CoordinationError as error:
+                        if str(error) in ('MFL coordinator unavailable; request withheld',
+                                          'MFL permit deadline exceeded; request withheld'):
+                            print('Error: live watch snapshot read withheld by coordinator', flush=True)
+                        raise
                 else:
                     data = scheduled_forecast(collector, root)
                 if correction_minimum>1:

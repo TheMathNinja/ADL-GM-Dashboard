@@ -15,6 +15,18 @@ import collect_live_bonus as c
 
 
 class RolloverTests(unittest.TestCase):
+    def test_withheld_permit_rechecks_once(self):
+        from mfl_budget import CoordinationError
+        collector = c.Collector('ADL', 2026)
+        for reason in ('MFL coordinator unavailable; request withheld', 'MFL permit deadline exceeded; request withheld'):
+            with patch.object(c,'scheduled_forecast',side_effect=[CoordinationError(reason),{'week':16}]), patch.object(c.time,'sleep') as wait:
+                self.assertEqual(c.single_refresh(collector,Path('.')),{'week':16})
+                wait.assert_called_once_with(60)
+        with patch.object(c,'scheduled_forecast',side_effect=CoordinationError('MFL Actions secret missing; request withheld')), patch.object(c.time,'sleep') as wait:
+            with self.assertRaises(CoordinationError):
+                c.single_refresh(collector,Path('.'))
+            wait.assert_not_called()
+
     def setUp(self):
         from unittest.mock import patch
         from mfl_budget import Budget
