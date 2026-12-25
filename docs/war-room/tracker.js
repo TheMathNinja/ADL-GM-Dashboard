@@ -59,8 +59,8 @@
     el('mock-date').dateTime = mock.date;
     el('mock-date').textContent = new Date(mock.date + 'T12:00:00').toLocaleDateString('en-US',
       {month: 'short', day: 'numeric', year: 'numeric'});
-    el('sources').innerHTML = Object.entries(mock.sources).map(([name, url]) =>
-      `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(name)}</a>`).join(' · ');
+    el('source').href = mock.source;
+    el('mock-count').textContent = mock.mocks;
   }
   const future = () => el('year').value === 'future';
   const { ADL } = window.ADL_PICK_CHARTS;
@@ -205,11 +205,9 @@
       const rows = [];
       mock.players.forEach((p, i) => {
         if ((pos && p.pos !== pos) || !p.name.toLowerCase().includes(query)) return;
-        const picks = Object.values(p.picks);
-        const mean = picks.reduce((sum, n) => sum + n, 0) / picks.length;
-        const details = Object.entries(p.picks).map(([source, n]) => source + ' #' + n).join(' · ');
+        const details = `PFN pick range · ${p.low}–${p.high} across ${p.mocks} mocks`;
         rows.push(`<tr><td>${i+1}</td><td>${playerLabel(p, collegeLogo(p))}<small>${escape(p.school)}</small></td>
-          <td title="${escape(details)}">${mean.toFixed(1)}</td><td title="${escape(details)}">${picks.length}</td></tr>`);
+          <td title="${escape(details)}">${p.avg.toFixed(1)}</td><td title="${escape(details)}">${p.mocks}</td></tr>`);
       });
       el('available').textContent = rows.length + (rows.length === 1 ? ' prospect' : ' prospects');
       el('players').innerHTML = rows.join('') || empty('No matching prospects.');

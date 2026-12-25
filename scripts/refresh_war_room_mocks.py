@@ -1,102 +1,82 @@
-"""Build a dated War Room consensus from public mocks. Requires requests and beautifulsoup4."""
-from collections import defaultdict
+"""Refresh the dated PFN Last Month snapshot for the War Room."""
 from datetime import datetime
 import json
 from pathlib import Path
 import re
-import unicodedata
+import shutil
 from zoneinfo import ZoneInfo
-
-from bs4 import BeautifulSoup
-import requests
 
 YEAR = 2027
 DEST = Path(__file__).resolve().parents[1] / "docs/war-room/mock-draft.js"
-DRAFTTEK = f"https://www.drafttek.com/{YEAR}-NFL-Mock-Draft/{YEAR}-NFL-Mock-Draft-Round-{{}}.asp"
-TANKATHON = "https://www.tankathon.com/nfl/mock-draft"
-WALTER = f"https://walterfootball.com/draft{YEAR}{{}}.php"
-SOURCES = {"Drafttek": DRAFTTEK.format(1), "Tankathon": TANKATHON, "WalterFootball": WALTER.format("")}
-# Provisional groupings for ADL filters, superseded by actual MFL positions.
-POSITIONS = {p: p for p in "QB RB WR TE PK PN DT DE LB CB S".split()}
-POSITIONS.update(WRS="WR", EDGE="DE", DL5T="DE", DL1T="DT", DL3T="DT", DL="DT",
-                 ILB="LB", OLB="LB", CBN="CB", K="PK", P="PN")
+SOURCE = f"https://www.profootballnetwork.com/nfl-draft-hq/mock-draft-index?tab=players&year={YEAR}"
+SUMMARY = re.compile(r"Showing (\d+) of (\d+) players · from (\d+) mocks · Last month", re.I)
+POSITIONS = {pos: pos for pos in "QB RB WR TE PK PN DT DE LB CB S".split()}
+POSITIONS.update(EDGE="DE", SAF="S", NB="CB", K="PK", P="PN")
 OFFENSIVE_LINE = {"OT", "OL", "OG", "OC", "C", "G", "IOL"}
 
 
-def page(url):
-    response = requests.get(url, timeout=25)
-    response.raise_for_status()
-    soup = BeautifulSoup(response.content, "html.parser")
-    if str(YEAR) not in soup.title.get_text():
-        raise ValueError(f"Wrong draft year on {url}")
-    return soup
+def projections(page):
+    page.goto(SOURCE, wait_until="domcontentloaded", timeout=60000)
+    page.get_by_role("tab", name="Player Projections").click()
+    page.get_by_text(f"{YEAR} player projections", exact=True).first.wait_for()
+    page.locator("#mdi-player-time").select_option(label="Last Month")
+    summary = page.get_by_text(SUMMARY).first
+    summary.wait_for()
+    shown, total, mocks = map(int, SUMMARY.search(summary.inner_text()).groups())
+    if shown != total:
+        raise ValueError("PFN projections are filtered")
+    table = page.locator("table:visible").filter(has_text="Avg Pick").first
+    table.locator("tr").nth(total).wait_for(state="attached")
+    rows = table.evaluate("t => Array.from(t.rows, r => Array.from(r.cells, c => c.innerText.trim()))")
+    if len(rows) != total + 1:
+        raise ValueError("Incomplete PFN player table")
+    return mocks, rows
 
 
-def selections():
-    for start in (1, 2, 4, 6):
-        for card in page(DRAFTTEK.format(start)).select(".pick-card"):
-            fields = card.select(".pick-school-pos span")
-            yield ("Drafttek", int(card.select_one(".pick-num").text),
-                   card.select_one(".pick-player-name").text.strip(), fields[-1].text.strip(), fields[0].text.strip())
-    for row in page(TANKATHON).select(".mock-row.nfl"):
-        pos, school = row.select_one(".mock-row-school-position").text.strip().split(" | ")
-        yield ("Tankathon", int(row.select_one(".mock-row-pick-number").text),
-               row.select_one(".mock-row-name").text.strip(), pos, school)
-    for suffix, offset, size in [("", 0, 16), ("_1", 16, 16), ("_2", 32, 32)]:
-        rows = page(WALTER.format(suffix)).select(".player-info > strong")
-        if len(rows) != size:
-            raise ValueError("Check WalterFootball round boundaries")
-        for pick, row in enumerate(rows, offset + 1):
-            for team in row.select(".wf-teamhub-link"):
-                team.decompose()
-            text = " ".join(row.get_text().split()).lstrip(": ")
-            yield ("WalterFootball", pick, *text.split(", ", 2))
-
-
-def identity(name):
-    normalized = unicodedata.normalize("NFKD", name.lower())
-    return re.sub("[^a-z]", "", re.sub(r" +(?:jr\.?|sr\.?|ii|iii|iv|v)$", "", normalized))
-
-
-def consensus(rows):
-    prospects = defaultdict(dict)
-    counts = defaultdict(int)
-    for source, pick, name, pos, school in rows:
-        counts[source] += 1
-        # WalterFootball spells Clemson DE Will Heldt's surname "Heidt" at pick 38.
-        if (source, name, pos, school) == ("WalterFootball", "Will Heidt", "DE", "Clemson"):
-            name = "Will Heldt"
-        entries = prospects[identity(name)]
-        if pick != counts[source] or source in entries:
-            raise ValueError(f"Check duplicate player or pick sequence at {source} #{pick}: {name}")
-        entries[source] = (pick, name, pos, school)
-    if counts["Drafttek"] < 250 or counts["Tankathon"] < 96 or counts["WalterFootball"] != 64:
-        raise ValueError(f"Incomplete mocks: {counts}")
+def consensus(mocks, rows):
+    columns = rows[0]
     players = []
-    for entries in prospects.values():
-        if len(entries) < 2:
+    seen = set()
+    for cells in rows[1:]:
+        row = dict(zip(columns, cells, strict=True))
+        name, pos, school = row["Player"], row["Position"], row["School"]
+        count = int(row["# of Mocks"])
+        if not name or name in seen or not 1 <= count <= mocks:
+            raise ValueError(f"Review PFN player and mock count for {name}")
+        seen.add(name)
+        if count < 2 or pos in OFFENSIVE_LINE:
             continue
-        # Prefer the deepest mock for position, then Tankathon.
-        _, name, pos, school = next(iter(entries.values()))
-        pos = pos.split("/")[0]
-        if pos in OFFENSIVE_LINE:
-            continue
-        schools = {r[3].removesuffix(" (FL)") for r in entries.values()} - {"Transfer"}
-        if len(schools) != 1:
-            raise ValueError(f"Review college match for {name}: {schools}")
-        if school == "Transfer":
-            school = next(iter(schools))
-        picks = {s: r[0] for s, r in entries.items()}
-        players.append(dict(name=name, pos=POSITIONS[pos], school=school, picks=picks))
+        # Use PFN's average overall NFL pick. User ADP is a separate simulator metric.
+        avg = float(row["Avg Pick"])
+        low, high = map(int, re.split(r"[–-]", row["Pick Range"]))
+        if not 1 <= low <= avg <= high <= 300:
+            raise ValueError(f"Review PFN pick range for {name}")
+        if school in ("", "N/A"):
+            # Retain the previous board's school from Tankathon for this missing value.
+            if (YEAR, name, pos) == (2027, "Brendan Sorsby", "QB"):
+                school = "Texas Tech"
+            else:
+                raise ValueError(f"Review missing college for {name}")
+        players.append(dict(name=name, pos=POSITIONS[pos], school=school, avg=avg,
+                            mocks=count, low=low, high=high))
     if len(players) < 96:
         raise ValueError("Too few consensus players to cover an ADL draft")
-    return sorted(players, key=lambda p: (sum(p["picks"].values()) / len(p["picks"]),
-                                          -len(p["picks"]), p["name"]))
+    return sorted(players, key=lambda p: (p["avg"], -p["mocks"], p["name"]))
+
+
+def refresh(page):
+    mocks, rows = projections(page)
+    board = dict(year=YEAR, date=datetime.now(ZoneInfo("America/New_York")).date().isoformat(),
+                 source=SOURCE, mocks=mocks, players=consensus(mocks, rows))
+    DEST.write_text("window.ADL_MOCK_DRAFT = " + json.dumps(board, ensure_ascii=False, indent=2) + ";\n",
+                    encoding="utf-8")
+    print(f"Saved {len(board['players'])} prospects from {mocks} monthly PFN mocks for {YEAR}")
 
 
 if __name__ == "__main__":
-    board = dict(year=YEAR, date=datetime.now(ZoneInfo("America/New_York")).date().isoformat(),
-                 sources=SOURCES, players=consensus(selections()))
-    DEST.write_text("window.ADL_MOCK_DRAFT = " + json.dumps(board, ensure_ascii=False, indent=2) + ";\n",
-                    encoding="utf-8")
-    print(f"Saved {len(board['players'])} consensus prospects for {YEAR}")
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as engine:
+        browser = engine.chromium.launch(executable_path=shutil.which("chromium"))
+        refresh(browser.new_page(viewport={"width": 1380, "height": 1050}))
+        browser.close()

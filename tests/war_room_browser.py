@@ -64,31 +64,36 @@ with sync_playwright() as engine:
     prospects = mock['players']
     assert len(prospects) >= 96 and mock['year'] == 2027
     assert len({p['name'] for p in prospects}) == len(prospects)
-    assert list(mock['sources']) == ['Drafttek', 'Tankathon', 'WalterFootball']
-    links = page.locator('#wr-sources a')
-    expect(links).to_have_text(list(mock['sources']))
-    assert links.evaluate_all('links => links.map(a => a.href)') == list(mock['sources'].values())
+    assert mock['source'] == 'https://www.profootballnetwork.com/nfl-draft-hq/mock-draft-index?tab=players&year=2027'
+    link = page.locator('#wr-consensus a')
+    expect(link).to_have_text('Pro Football Network')
+    expect(link).to_have_attribute('href', mock['source'])
+    expect(page.locator('#wr-consensus')).to_contain_text(f"Last Month · {mock['mocks']} mocks")
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'Avg. pick', 'Mocks'])
     expect(page.locator('#wr-only')).to_be_hidden()
     expected = []
-    averages = []
+    order_keys = []
     for rank, prospect in enumerate(prospects, 1):
-        picks = prospect['picks']
-        assert 2 <= len(picks) <= 3 and picks.keys() <= mock['sources'].keys()
-        assert all(1 <= n <= 300 for n in picks.values())
+        count, avg = prospect['mocks'], prospect['avg']
+        assert 2 <= count <= mock['mocks']
+        assert 1 <= prospect['low'] <= avg <= prospect['high'] <= 300
         assert prospect['pos'] in positions[1:]
-        mean = sum(picks.values()) / len(picks)
-        averages.append(mean)
-        expected.append([str(rank), prospect['name'], prospect['school'], f'{mean:.1f}', str(len(picks))])
-    assert averages == sorted(averages)
+        order_keys.append((avg, -count, prospect['name']))
+        expected.append([str(rank), prospect['name'], prospect['school'], f'{avg:.1f}', str(count)])
+    assert order_keys == sorted(order_keys)
+    first_mock = prospects[0]
+    expect(page.locator('#wr-players tr').first.locator('td').nth(2)).to_have_attribute(
+        'title', f"PFN pick range · {first_mock['low']}–{first_mock['high']} across {first_mock['mocks']} mocks")
     rendered = page.locator('#wr-players tr').evaluate_all('''rows => rows.map(r =>
         [r.cells[0].textContent, r.querySelector('strong').textContent, r.querySelector('small').textContent,
          r.cells[2].textContent, r.cells[3].textContent])''')
     assert rendered == expected
     badges = page.locator('#wr-players strong + img.wr-college')
     assert badges.evaluate_all('imgs => imgs.map(i => i.title)') == [p['school'] for p in prospects]
-    expect(badges.first).to_have_attribute('src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/197.png')
-    expect(badges.nth(1)).to_have_attribute('src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/194.png')
+    expect(page.locator('#wr-players img[title="Oklahoma State"]').first).to_have_attribute(
+        'src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/197.png')
+    expect(page.locator('#wr-players img[title="Ohio State"]').first).to_have_attribute(
+        'src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/194.png')
     expect(page.locator('#wr-order .wr-college')).to_have_count(0)
     projected_positions = {p['pos'] for p in prospects}
     expect(page.locator('#wr-position option')).to_have_text(
