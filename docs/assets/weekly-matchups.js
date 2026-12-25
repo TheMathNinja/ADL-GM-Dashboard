@@ -326,7 +326,7 @@
     label.textContent='Live';
     $('status').replaceChildren(label,$('status').textContent.slice(4));
   }
-  const controls=`<div class="wm-toolbar"><label><select id="matchup-week" aria-label="Matchup week">${(manifest?.weeks||[]).map(w=>`<option value="${w}" ${w===week?'selected':''}>Week ${w}${w===manifest.currentWeek?' · Current':''}</option>`).reverse().join('')}</select></label><span class="wm-muted">Click a matchup to see full lineups.</span><button class="gm-live-refresh" type="button" data-wm-refresh ${busy||liveService()?.getBusy()?'disabled':''}>${busy?'Loading…':'Refresh'}</button></div>`;
+  const controls=`<div class="wm-toolbar"><label><select id="matchup-week" aria-label="Matchup week">${(manifest?.weeks||[]).map(w=>`<option value="${w}" ${w===week?'selected':''}>Week ${w}${w===manifest.currentWeek?' · Current':''}</option>`).reverse().join('')}</select></label><span class="wm-muted">${week>=1&&week<=12&&location.pathname.split('/').includes('gameday')?'Matchups ordered by combined Elo rating. ':''}Click a matchup to see full lineups.</span><button class="gm-live-refresh" type="button" data-wm-refresh ${busy||liveService()?.getBusy()?'disabled':''}>${busy?'Loading…':'Refresh'}</button></div>`;
   if(toolbar!==panel)toolbar.innerHTML=controls;
   // The weekly file supplies matchup context even when its scores are days old.
   // Never render its stale scores in either the mini cards or the lineups.
