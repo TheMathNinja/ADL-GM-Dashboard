@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const { ADL } = window.ADL_PICK_CHARTS;
-  const color = '#713bb3';
   const panel = document.getElementById('wr-chart');
   const svg = panel.querySelector('svg');
   const byId = id => document.getElementById(id);
@@ -67,7 +66,7 @@
     const y = value => 14 + (max - value) * (h - 46) / (max - min);
     axes = {x, first, last};
     preview.hidden = true;
-    svg.setAttribute('aria-label', `All ADL points for picks ${first + 1} to ${last + 1}, linear scale. Selected pick ${i + 1}.`);
+    svg.setAttribute('aria-label', `Points for picks ${first + 1} to ${last + 1}, linear scale. Selected pick ${i + 1}.`);
     const parts = ['<g class="y-axis" fill="#52667c" font-size="11">'];
     for (const t of ticks) {
       parts.push(`<path d="M${left} ${y(t)}H${w-right}" stroke="${t === 0 ? '#9cabbc' : '#dee5ed'}"/>
@@ -83,9 +82,9 @@
     }
     parts.push('</g>');
     const d = visible.map((v,k) => x(first+k) + ',' + y(v)).join(' ');
-    parts.push(`<polyline points="${d}" fill="none" stroke="${color}" stroke-width="3.4" stroke-linejoin="round"/>
+    parts.push(`<polyline points="${d}" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
       <g class="marker"><path d="M${x(i)} 5V${h-30}" stroke="#8190a1" stroke-dasharray="3 3"/>
-      <circle cx="${x(i)}" cy="${y(ADL[i])}" r="5" stroke="white" stroke-width="1.2" fill="${color}"/>`);
+      <circle cx="${x(i)}" cy="${y(ADL[i])}" r="5" stroke="white" stroke-width="1.2" fill="currentColor"/>`);
     svg.innerHTML = parts.join('') + '</g>';
   }
 
@@ -125,7 +124,7 @@
   svg.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const i = indexAt(e);
-    preview.innerHTML = `Pick ${i+1}<div class="all-adl">All ADL <b>${number(ADL[i])}</b></div>`;
+    preview.innerHTML = `Pick ${i+1}<div><b>${number(ADL[i])}</b> points</div>`;
     preview.hidden = false;
     const x = axes.x(i);
     preview.style.left = (x + 14 + preview.offsetWidth <= svg.clientWidth ? x + 14 : x - 14 - preview.offsetWidth) + 'px';
