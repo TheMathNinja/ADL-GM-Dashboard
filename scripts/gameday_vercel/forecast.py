@@ -335,24 +335,43 @@ def full_refresh(active, week, context):
     return snapshot
 
 
+def fresh_result(job, timeout):
+    result = job.result(timeout=timeout)
+    if not 0 <= age(result["clockDiagnostics"]["mflCheckedAt"]) <= 30:
+        raise ValueError("Full refresh took too long")
+    return result
+
+
 def refresh(version, active, context):
     global pending
-    if pending is None or pending[1].done() or pending[0] != version:
+    # The caller holds lock. Consume late results once, only for this publication.
+    if pending and pending[0] == version and pending[1].done():
+        _, completed = pending
+        pending = None
+        try:
+            return fresh_result(completed, 0)
+        except Exception:
+            pass
+    if pending is None or pending[0] != version:
         pending = version, workers.submit(full_refresh, active, version[1], context)
     job = pending[1]
+    deadline = monotonic() + 20
     try:
-        result = job.result(timeout=6)
-        if age(result["clockDiagnostics"]["mflCheckedAt"]) > 30:
-            raise ValueError("Full refresh took too long")
-        return result
+        result = fresh_result(job, 6)
     except Exception as exc:
-        print("Checking cached inputs:", type(exc).__name__, str(exc)[:120] if isinstance(exc,ValueError) else "", flush=True)
+        print("Checking cached inputs:", type(exc).__name__, flush=True)
         try:
             return recover(version, context)
         except Exception:
-            if job.done() and not job.exception() and age(job.result()["clockDiagnostics"]["mflCheckedAt"]) <= 30:
-                return job.result()
-            raise
+            # No usable cache. Let the same collector finish without a second fan-out.
+            try:
+                result = fresh_result(job, max(0, deadline - monotonic()))
+            except Exception:
+                if job.done() and job.exception() is not None:
+                    pending = None
+                raise
+    pending = None
+    return result
 
 
 def forecast(requested_week):
