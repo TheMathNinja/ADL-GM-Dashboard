@@ -9,6 +9,9 @@ from playwright.sync_api import sync_playwright, expect
 root = Path(__file__).resolve().parents[1] / 'docs'
 feed = json.loads((root / 'war-room/snapshot.json').read_text())
 feed.pop('nflRoundStarts')  # MFL supplies only the within-round pick.
+# An older live feed must retain the snapshot's colleges.
+for rookie in feed['players']:
+    rookie.pop('school', None)
 first = feed['results']['NFC'][0]
 player = next(p for p in feed['players'] if p['id'] == first['player'])
 
@@ -82,6 +85,11 @@ with sync_playwright() as engine:
         [r.cells[0].textContent, r.querySelector('strong').textContent, r.querySelector('small').textContent,
          r.cells[2].textContent, r.cells[3].textContent])''')
     assert rendered == expected
+    badges = page.locator('#wr-players strong + img.wr-college')
+    assert badges.evaluate_all('imgs => imgs.map(i => i.title)') == [p['school'] for p in prospects]
+    expect(badges.first).to_have_attribute('src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/197.png')
+    expect(badges.nth(1)).to_have_attribute('src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/194.png')
+    expect(page.locator('#wr-order .wr-college')).to_have_count(0)
     projected_positions = {p['pos'] for p in prospects}
     expect(page.locator('#wr-position option')).to_have_text(
         [positions[0]] + [p for p in positions if p in projected_positions])
@@ -157,6 +165,8 @@ with sync_playwright() as engine:
     page.fill('#wr-search', player['name'])
     expect(page.locator('#wr-board h2')).to_contain_text('Draftable Players')
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
+    expect(badges.first).to_have_attribute('alt', 'Indiana')
+    expect(badges.first).to_have_attribute('src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/84.png')
     expect(page.locator('#wr-players td')).to_have_text(['1', 'Fernando Mendoza LVR QB', '1 (1-1)', '—'])
     first['player'] = selected
     page.click('#wr-refresh')

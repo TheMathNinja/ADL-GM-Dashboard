@@ -10,9 +10,24 @@
   }) + ' ET' : 'unavailable';
   const empty = (message, columns = 4) => `<tr><td colspan="${columns}" class="wr-empty">${message}</td></tr>`;
   const positionOrder = ['QB', 'RB', 'WR', 'TE', 'PK', 'PN', 'DT', 'DE', 'LB', 'CB', 'S'];
-  function playerLabel(p) {
+  // Older live feeds omit colleges. Only match fallback IDs within the same draft.
+  let savedSeason;
+  const savedSchools = new Map();
+  function collegeLogo(p) {
+    const school = p.school || (data.season === savedSeason && savedSchools.get(p.id));
+    const logo = window.ADL_COLLEGE_LOGOS?.[school];
+    if (!school || !logo) return '';
+    const src = typeof logo === 'number' ? `https://a.espncdn.com/i/teamlogos/ncaa/500/${logo}.png` : logo;
+    return `<img class="wr-college" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"
+      src="${escape(src)}" title="${escape(school)}" alt="${useMocks ? '' : escape(school)}">`;
+  }
+  el('players').addEventListener('error', event => {
+    if (event.target.matches('.wr-college')) event.target.hidden = true;
+  }, true);
+
+  function playerLabel(p, logo = '') {
     const details = [p.nfl, p.pos].filter(Boolean).join(' ');
-    return `<strong>${escape(p.name)}</strong>` + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
+    return `<strong>${escape(p.name)}</strong>` + logo + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
   }
   const pickDate = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
@@ -193,7 +208,7 @@
         const picks = Object.values(p.picks);
         const mean = picks.reduce((sum, n) => sum + n, 0) / picks.length;
         const details = Object.entries(p.picks).map(([source, n]) => source + ' #' + n).join(' · ');
-        rows.push(`<tr><td>${i+1}</td><td>${playerLabel(p)}<small>${escape(p.school)}</small></td>
+        rows.push(`<tr><td>${i+1}</td><td>${playerLabel(p, collegeLogo(p))}<small>${escape(p.school)}</small></td>
           <td title="${escape(details)}">${mean.toFixed(1)}</td><td title="${escape(details)}">${picks.length}</td></tr>`);
       });
       el('available').textContent = rows.length + (rows.length === 1 ? ' prospect' : ' prospects');
@@ -215,7 +230,7 @@
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
       const drafted = taken.get(p.id);
-      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p)}</td>
+      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p, collegeLogo(p))}</td>
         <td>${escape(nflPick(p))}</td>
         <td>${drafted ? escape(drafted.slot + ' · ' + drafted.owner) : '—'}</td></tr>`;
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.');
@@ -514,9 +529,11 @@
     }
   }
   read('snapshot.json').then(saved => {
+    savedSeason = saved.season;
+    for (const p of saved.players || []) if (p.school) savedSchools.set(p.id, p.school);
     if (!data) receive({...saved, loading:true});
-    else if (data.season === saved.season && !data.nflRoundStarts) {
-      data.nflRoundStarts = saved.nflRoundStarts;
+    else if (data.season === saved.season) {
+      data.nflRoundStarts ??= saved.nflRoundStarts;
       drawBoard();
     }
   }).catch(() => {}); // The live response works independently of the saved copy.

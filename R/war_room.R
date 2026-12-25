@@ -31,12 +31,26 @@ war_teams <- function(league, branding) {
   teams
 }
 
+war_college <- function(p, season) {
+  school <- p$college %||% ""
+  # The Vikings and Packers list the colleges missing from these 2026 MFL profiles.
+  if (!nzchar(school) && season == 2026) {
+    school <- switch(as.character(p$id), "17753" = "James Madison", "17765" = "Miami (FL)", "")
+  }
+  switch(school,
+    "Colordado State" = "Colorado State", "Culvr-Stck" = "Culver-Stockton College",
+    "Miami" = , "Miami (Fla.)" = "Miami (FL)", "Miami (Ohio)" = "Miami (OH)",
+    "Mississippi" = "Ole Miss", "Minnesota State-Moorhead" = "Minnesota St Moorhead",
+    "Kenya" = , "Nigeria" = "", school)
+}
+
 war_players <- function(data, season) {
   players <- Filter(function(p) identical(p$draft_year, as.character(season)) &&
     p$position %in% c("QB","RB","WR","TE","PK","PN","DT","DE","LB","CB","S"), data$player)
   # MFL's draft_pick is the pick WITHIN the NFL round.
   lapply(players, function(p) list(id = p$id, name = sub("^([^,]+), (.*)$", "\\2 \\1", p$name),
     pos = p$position, nfl = mfl_player_team(p$draft_team %||% p$team),
+    school = war_college(p, season),
     round = as.integer(p$draft_round %||% NA), pick = as.integer(p$draft_pick %||% NA)))
 }
 

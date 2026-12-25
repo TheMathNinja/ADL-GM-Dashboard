@@ -8,6 +8,11 @@ for (conf in war_conferences) {
     stopifnot(length(slots) == 96L, !anyDuplicated(slots), !is.unsorted(slots))
   }
 }
+stopifnot(war_college(list(college = "Miami (Ohio)"), 2026) == "Miami (OH)",
+          war_college(list(college = "Miami (Fla.)"), 2026) == "Miami (FL)",
+          war_college(list(id = "17753"), 2026) == "James Madison",
+          war_college(list(id = "17753"), 2027) == "",
+          war_college(list(id = "17753", college = "Indiana"), 2026) == "Indiana")
 # Out-of-order units, multi-hop ownership, a skip and an upcoming pick.
 pick <- function(n, owner, player = "", time = "0", comments = "")
   list(round = "01", pick = as.character(n), franchise = owner, player = player,
