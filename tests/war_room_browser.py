@@ -241,10 +241,7 @@ with sync_playwright() as engine:
     svg = page.locator('#wr-chart svg')
     x_labels = svg.locator('.x-axis text')
     expect(page.locator('#wr-charts select, #wr-charts .topline p')).to_have_count(0)
-    zoom = page.locator('#wr-chart').get_by_role('group', name='Zoom', exact=True)
-    expect(zoom.locator('#zoom-label')).to_have_text('Zoom')
-    expect(zoom.locator('#zoom-label')).to_be_visible()
-    zoom_in, zoom_out = zoom.locator('#zoom-in'), zoom.locator('#zoom-out')
+    expect(page.locator('#wr-chart button, #wr-charts [id^="zoom"]')).to_have_count(0)
     expect(page.locator('#wr-chart .numbers')).to_have_text(re.compile(r'^[0-9,]+ points$'))
     navy = 'rgb(24, 47, 73)'
     expect(svg.locator('polyline')).to_have_css('stroke', navy)
@@ -252,17 +249,17 @@ with sync_playwright() as engine:
     assert svg.locator('polyline').get_attribute('stroke-dasharray') in (None, 'none')
     expect(page.locator('#wr-chart .numbers')).to_have_css('color', navy)
     expect(page.locator('#wr-charts .hint')).to_have_count(0)
-    expect(zoom_out).to_be_disabled()
-    def check_window(first, last):
-        expect(x_labels.first).to_have_text(str(first))
-        expect(x_labels.last).to_have_text(str(last))
-        expect(page.locator('#zoom-level')).to_have_text(f'{96 // (last - first + 1)}×')
 
-    check_window(1, 96)
+    def check_full_chart():
+        expect(x_labels).to_have_text(['1', '16', '32', '48', '64', '80', '96'])
+        expect(svg.locator('.y-axis text')).to_have_text(['0', '200', '400', '600', '800', '1,000'])
+        assert svg.locator('polyline').evaluate('line => line.points.length') == 96
+
+    check_full_chart()
     page.locator('#pick').fill('1')
-    check_window(1, 96)
+    check_full_chart()
     page.locator('#pick').fill('48')
-    check_window(1, 96)
+    check_full_chart()
     # Verify that every visible point uses the same linear transformation.
     def check_linear():
         ticks = svg.locator('.y-axis text').evaluate_all(
@@ -278,7 +275,7 @@ with sync_playwright() as engine:
 
     prices = page.evaluate('window.ADL_PICK_CHARTS.ADL')
     check_linear()
-    # Hover previews without moving the selected pick. A click preserves zoom.
+    # Hover previews without moving the selected pick or rescaling the chart.
     x = svg.locator('polyline').first.evaluate('line => line.points.getItem(75).x')
     svg.hover(position={'x': x, 'y': 60})
     expect(page.locator('#wr-chart .preview')).to_contain_text('Pick 76')
@@ -287,14 +284,10 @@ with sync_playwright() as engine:
     expect(page.locator('#pick')).to_have_value('48')
     svg.click(position={'x': x, 'y': 60})
     expect(page.locator('#pick')).to_have_value('76')
-    check_window(1, 96)
-    for first, last in [(49, 96), (64, 87), (70, 81), (73, 78)]:
-        zoom_in.click()
-        check_window(first, last)
-        check_linear()
-    expect(zoom_in).to_be_disabled()
+    check_full_chart()
+    check_linear()
     page.locator('#pick').fill('1')
-    check_window(1, 6)
+    check_full_chart()
     check_linear()
     expect(page.locator('#wr-charts polyline')).to_have_count(1)
     expect(page.locator('#wr-charts h2')).to_have_text(['ADL Interactive Trade Chart', 'ADL Trade Chart'])
@@ -304,29 +297,26 @@ with sync_playwright() as engine:
     expect(picks).to_have_count(96)
     picks.last.click()
     expect(page.locator('#pick')).to_have_value('96')
-    check_window(91, 96)
+    check_full_chart()
     check_linear()
-    for first in [85, 73, 49, 1]:
-        zoom_out.click()
-        check_window(first, 96)
-        check_linear()
-    expect(zoom_out).to_be_disabled()
     expect(page.locator('#wr-chart')).to_be_visible()
     expect(picks.locator('span')).to_have_text([str(i) for i in range(1, 97)])
     expect(picks.locator('b')).to_have_text([f'{value:,}' for value in prices])
     expect(picks.last).to_have_attribute('aria-current', 'true')
-    check_window(1, 96)
+    check_full_chart()
     picks.last.press('ArrowLeft')
     expect(picks.nth(79)).to_be_focused()
     expect(page.locator('#pick')).to_have_value('80')
-    for width, height in [(568, 320), (320, 568), (375, 667), (720, 680), (1280, 720)]:
+    for width, height in [(568, 320), (320, 568), (375, 667), (720, 680), (900, 660), (980, 700), (1280, 720)]:
         page.set_viewport_size({'width': width, 'height': height})
-        header = page.locator('#wr-chart .chart-header').bounding_box()
-        values = page.locator('#wr-chart .numbers').bounding_box()
-        controls = zoom.bounding_box()
-        assert values['width'] <= 330 and values['x'] + values['width'] < controls['x'], width
-        assert abs(header['x'] + header['width'] - controls['x'] - controls['width']) < 1, width
-        assert controls['y'] + controls['height'] <= svg.bounding_box()['y'], width
+        chart = page.locator('#wr-chart .chart-body').bounding_box()
+        table = grid.bounding_box()
+        if width >= 900:
+            assert chart['x'] + chart['width'] < table['x'], width
+            assert abs(chart['y'] - table['y']) < 1 and abs(chart['height'] - table['height']) < 1, width
+        else:
+            assert chart['y'] + chart['height'] < table['y'], width
+        check_full_chart()
         page.click('#find')
         expect(page.locator('#wr-all-values')).to_be_in_viewport(ratio=1)
         assert grid.evaluate("""grid => {
@@ -396,7 +386,7 @@ with sync_playwright() as engine:
     expect(give_changes).to_have_text(['(-212 / -21.2%)'])
     check_colors()
     expect(page.locator('#pick')).to_have_value('1')
-    check_window(1, 96)
+    check_full_chart()
     check_linear()
     page.click('[data-conf=NFC]')
     page.click('#wr-refresh')
@@ -503,10 +493,9 @@ with sync_playwright() as engine:
     for rnd, overall in enumerate([1, 17, 33, 54, 75], 1):
         year_round.select_option(f'1-{rnd}')
         expect(page.locator('#pick')).to_have_value(str(overall))
-    zoom_in.click()
     future.fill('16')
     expect(page.locator('#pick')).to_have_value('90')
-    check_window(49, 96)
+    check_full_chart()
     expect(get_total).to_have_text(['6'])
     for bad in ['0', '17', '1.5', '-1', '2e1']:
         future.fill(bad)
@@ -515,8 +504,7 @@ with sync_playwright() as engine:
     year_round.select_option('1-1')
     future.fill('08')
     expect(get_total).to_have_text(['288'])
-    zoom_out.click()
-    expect(get_total).to_have_text(['288'])
+    check_full_chart()
     page.click('#wr-give .wr-add-future')
     page.locator('#wr-give .wr-future-pick input').fill('8')
     expect(page.locator('#wr-pick-error')).to_contain_text('2028 1.08')

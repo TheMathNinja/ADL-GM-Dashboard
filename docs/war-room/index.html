@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
-<link rel="stylesheet" href="room.css?v=12">
+<link rel="stylesheet" href="room.css?v=13">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js?v=5" defer></script>
 <script src="future-values.js?v=2" defer></script>
-<script src="room.js?v=11" defer></script>
+<script src="room.js?v=12" defer></script>
 <link rel="stylesheet" href="tracker.css?v=18">
 <script src="college-logos.js?v=2" defer></script>
 <script src="mock-draft.js?v=2" defer></script>
@@ -109,35 +109,25 @@
       </section>
     </div>
     <div id="wr-charts">
-      <h2 id="interactive-title">ADL Interactive Trade Chart</h2>
       <div class="picker">
         <label for="pick">Pick <output id="number" for="pick">16</output></label>
         <input id="pick" type="range" min="1" max="96" value="16">
         <button id="find" type="button">Find in table ↓</button>
       </div>
       <section id="wr-chart" aria-labelledby="interactive-title">
-        <div class="chart-header">
+        <h2 id="interactive-title">ADL Interactive Trade Chart</h2>
+        <div class="chart-body">
           <div class="numbers"><b></b> points</div>
-          <div class="chart-zoom" role="group" aria-labelledby="zoom-label">
-            <span id="zoom-label">Zoom</span>
-            <div class="zoom-controls">
-              <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
-              <output id="zoom-level" aria-label="Zoom level">1×</output>
-              <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
-            </div>
+          <div class="plot">
+            <svg role="img" aria-label="Draft pick values"></svg>
+            <div class="preview" aria-hidden="true" hidden></div>
           </div>
         </div>
-        <div class="plot">
-          <svg role="img" aria-label="Draft pick values"></svg>
-          <div class="preview" aria-hidden="true" hidden></div>
-        </div>
       </section>
-      <div id="wr-all-values">
-        <div class="topline">
-          <h2 id="values-title">ADL Trade Chart</h2>
-        </div>
+      <section id="wr-all-values" aria-labelledby="values-title">
+        <h2 id="values-title">ADL Trade Chart</h2>
         <div id="pick-grid" role="group" aria-labelledby="values-title"></div>
-      </div>
+      </section>
     </div>
   </section>
 </div>
