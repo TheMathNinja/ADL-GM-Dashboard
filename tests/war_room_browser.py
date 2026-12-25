@@ -1,5 +1,6 @@
 """Exercise the ADL Pages module without network access or a running Shiny app."""
 import json
+import re
 from pathlib import Path
 import shutil
 
@@ -52,6 +53,11 @@ with sync_playwright() as engine:
     expect(page.locator('#season')).to_have_text('2027')
     position = page.locator('#wr-draft-position')
     expect(position).to_be_disabled()
+    app = (root.parent / 'app.R').read_text()
+    order = re.search(r'^position_order <- c\(([^)]+)\)', app, re.M).group(1)
+    positions = ['All positions', *re.findall(r'"([A-Z]+)"', order)]
+    for dropdown in [position, page.locator('#wr-position')]:
+        expect(dropdown.locator('option')).to_have_text(positions)
     for conference in ('AFC', 'NFC'):
         page.click(f'[data-conf={conference}]')
         check_origins(page, feed['future'][conference])
@@ -62,6 +68,17 @@ with sync_playwright() as engine:
         expect(page.locator('#wr-last')).to_have_text('Selection')
         expect(page.locator('#wr-order td:last-child')).to_have_text(['—'] * 96)
         expect(page.locator('#wr-order time')).to_have_count(0)
+    for code, accent, navy in [('CHI', '#c83803', 'rgb(11, 22, 42)'), ('SEA', '#69be28', 'rgb(0, 34, 68)')]:
+        cell = page.locator(f'#wr-order tr[data-owner={code}] td:first-child').first
+        expect(cell).to_have_css('border-left-color', navy)
+        assert cell.evaluate('''(td, accent) => {
+            const sample = document.createElement('div');
+            sample.style.backgroundColor = 'color-mix(in srgb, ' + accent + ' 14%, white)';
+            document.body.append(sample);
+            const matches = getComputedStyle(td).backgroundColor === getComputedStyle(sample).backgroundColor;
+            sample.remove();
+            return matches;
+        }''', accent)
     page.select_option('#wr-year', 'results')
     check_origins(page, feed['results']['NFC'])
     expect(page.locator('#season')).to_have_text('2026')
@@ -78,6 +95,12 @@ with sync_playwright() as engine:
     page.click('#wr-refresh')
     expect(page.locator('#wr-players')).not_to_contain_text(player['name'])
     expect(selection).to_have_text('Fernando Mendoza LVR QB')
+    expect(selection.locator('strong')).to_have_text('Fernando Mendoza')
+    expect(selection.locator('strong')).to_have_css('font-weight', '700')
+    expect(selection.locator('.wr-details')).to_have_text('LVR QB')
+    expect(selection.locator('.wr-details')).to_have_css('font-weight', '400')
+    expect(page.locator('#wr-order .wr-club').first).to_have_css('font-weight', '400')
+    expect(page.locator('#wr-order .wr-trade .wr-club').first).to_have_css('font-weight', '400')
     expect(timestamp).to_be_visible()
     expect(timestamp).to_have_text('Tue Apr 28 8:00:48 a.m. ET 2026')
     expect(timestamp).to_have_attribute('datetime', '2026-04-28T12:00:48.000Z')

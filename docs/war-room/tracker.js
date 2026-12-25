@@ -9,7 +9,11 @@
     timeZone: 'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'
   }) + ' ET' : 'unavailable';
   const empty = (message, columns = 4) => `<tr><td colspan="${columns}" class="wr-empty">${message}</td></tr>`;
-  const playerLabel = p => escape([p.name, p.nfl, p.pos].filter(Boolean).join(' '));
+  const positionOrder = ['QB', 'RB', 'WR', 'TE', 'PK', 'PN', 'DT', 'DE', 'LB', 'CB', 'S'];
+  function playerLabel(p) {
+    const details = [p.nfl, p.pos].filter(Boolean).join(' ');
+    return `<strong>${escape(p.name)}</strong>` + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
+  }
   const pickDate = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
     hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
@@ -144,7 +148,7 @@
         player ? playerLabel(player) :
         'MFL #' + escape(p.player);
       const star = p.projected ? '<sup title="Projected team">*</sup>' : '';
-      return `<tr class="${p === next ? 'wr-next' : ''}" style="--club:${teams.get(p.owner)?.color || '#667085'}">
+      return `<tr class="${p === next ? 'wr-next' : ''}" data-owner="${escape(p.owner)}" style="--club:${teams.get(p.owner)?.color || '#667085'}">
         <td>${i+1}</td><td><b>${escape(p.slot)}</b></td><td>${club(p.owner)}${star}</td>
         <td>${pickOrigin(p.origin)}</td><td><span>${selection}</span>${selectionTime(p)}</td></tr>`;
     }).join('') || empty('No picks for this selection.', 5);
@@ -169,7 +173,7 @@
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
       const drafted = taken.get(p.id);
-      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td><b>${playerLabel(p)}</b></td>
+      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p)}</td>
         <td>${escape(nflPick(p))}</td>
         <td>${drafted ? escape(drafted.slot + ' · ' + drafted.owner) : '—'}</td></tr>`;
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.');
@@ -420,7 +424,10 @@
     const pool = (data.players || []).sort((a,b) => (a.round || 99)-(b.round || 99) ||
       (a.pick || 99)-(b.pick || 99) || a.name.localeCompare(b.name));
     players = new Map(pool.map(p => [p.id,p]));
-    const positions = [...new Set(pool.map(p => p.pos))].sort();
+    const available = new Set(pool.map(p => p.pos).filter(Boolean));
+    const positions = positionOrder.filter(pos => available.has(pos));
+    const extra = [...available].filter(pos => !positionOrder.includes(pos)).sort();
+    positions.push(...extra);
     for (const id of ['position','draft-position']) options(id, 'All positions', positions);
     el('warning').hidden = !data.errors?.length;
     el('warning').textContent = data.errors?.length ? 'Refresh unavailable for ' + data.errors.join(', ') +
