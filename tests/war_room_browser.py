@@ -414,10 +414,10 @@ with sync_playwright() as engine:
     expect(get_asset.first.locator('optgroup option')).to_have_count(sum(map(len, expected['NYG'])))
     expect(page.locator('#wr-capital-grid b')).to_have_text(
         ['Total', f"{totals['CHI']:,} pts", f"{totals['NYG']:,} pts"])
-    give_asset.first.select_option(label='2.05 · #21 ⇄ ATL')
+    give_asset.first.select_option(label='2.05 · #21 (⇄ ATL)')
     expect(page.locator('#pick')).to_have_value('21')
-    expect(give_asset.last.locator('option:disabled')).to_have_text(['2.05 · #21 ⇄ ATL'])
-    give_asset.last.select_option(label='2028 Rd 4 · NYG')
+    expect(give_asset.last.locator('option:disabled')).to_have_text(['2.05 · #21 (⇄ ATL)'])
+    give_asset.last.select_option(label='2028 Rd 4 (⇄ NYG)')
     give_slot = page.locator('#wr-give .wr-slot')
     expect(give_slot).to_have_value('')
     team_total = page.locator('#wr-give .wr-total span')

@@ -457,8 +457,8 @@
         for (const row of group.rows) {
           const from = row.origin.startsWith('via ') ? row.origin.slice(4) : entry.team.code;
           const key = [group.year, row.slot, row.origin].join('|');
-          const label = offset ? `${group.year} ${row.slot} · ${from}` :
-            `${row.slot} · #${row.overall}` + (from !== entry.team.code ? ' ⇄ ' + from : '');
+          const pick = offset ? `${group.year} ${row.slot}` : `${row.slot} · #${row.overall}`;
+          const label = pick + (from !== entry.team.code ? ` (⇄ ${from})` : offset ? ` · ${from}` : '');
           entry.assets.set(key, {...row, key, label, offset, year:group.year});
         }
       });
