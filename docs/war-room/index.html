@@ -162,4 +162,23 @@
     </div>
   </section>
 </div>
-</main></div></body></html>
+</main></div><script>
+  // Keep embedded lists compact even on a tall MFL homepage.
+  if (window.self !== window.top) {
+    for (const [id, count] of [['wr-order', 7], ['wr-players', 6]]) {
+      const body = document.getElementById(id);
+      const table = body.closest('table');
+      const pane = table.closest('.wr-scroll');
+      function fitRows() {
+        const row = body.rows[count - 1];
+        if (!row || !table.offsetWidth) return;
+        const height = row.getBoundingClientRect().bottom - table.getBoundingClientRect().top;
+        const scrollbar = pane.offsetHeight - pane.clientHeight;
+        pane.style.maxHeight = Math.ceil(height + scrollbar) + 'px';
+      }
+      new ResizeObserver(fitRows).observe(table);
+      new MutationObserver(fitRows).observe(body, {childList: true});
+    }
+  }
+</script>
+</body></html>
