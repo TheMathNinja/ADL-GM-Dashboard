@@ -58,6 +58,8 @@
 #wr-search{width:130px;flex:auto;min-width:100px}
 #wr-only{accent-color:var(--blue);height:16px;width:16px}
 #war-room .wr-scroll{max-height:clamp(300px,calc(100dvh - 430px),770px);overflow:auto}
+/* Let the live board position the rows when selection times wrap or logos load. */
+#war-room [aria-label="Draft order"]{overflow-anchor:none}
 #war-room .wr-panel table{width:100%;border-spacing:0;border-collapse:separate;color:var(--ink);font-size:13px;line-height:1.35}
 #war-room .wr-panel :is(th,td){text-align:left;padding:7px 9px;border-bottom:1px solid #e7edf2;vertical-align:middle}
 #war-room .wr-panel th{position:sticky;top:0;z-index:1;background:var(--soft);color:#405973;font-size:12px;white-space:nowrap}

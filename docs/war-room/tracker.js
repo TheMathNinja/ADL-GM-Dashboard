@@ -195,7 +195,7 @@
     el('status').textContent = (saved ? 'Saved · ' : 'Last updated: ') + stamp(data.updated?.[key]);
     drawOrder(!reset);
     drawBoard();
-    if (reset) all('.wr-scroll').forEach(box => box.scrollTop = 0);
+    if (reset) el('player-list').scrollTop = 0;
   }
 
   function pickOrigin(origin, index) {
@@ -210,10 +210,41 @@
       </svg>${club(team, 'origin-' + index)}</span>`;
   }
 
+  const order = el('order');
+  const orderBox = order.closest('.wr-scroll');
+  const orderFilters = ['round', 'team', 'draft-position'];
+  let liveTop = null;
+
+  // Measure the actual rows: player names and selection times wrap on small screens.
+  // Only move the board, never the whole page or a GM browsing other picks.
+  function fitLivePicks(reset = false) {
+    const current = order.querySelector('.wr-next');
+    const clock = data?.clocks?.[conf];
+    const started = picks?.some(p => p.player) || clock?.start <= data?.serverTime;
+    if (!current || !started || orderFilters.some(id => el(id).value)) {
+      liveTop = null;
+      orderBox.style.maxHeight = '';
+      if (reset) orderBox.scrollTop = 0;
+      return;
+    }
+    const follow = reset || liveTop === null || Math.abs(orderBox.scrollTop - liveTop) <= 1;
+    const rows = order.rows;
+    const first = Math.max(0, Math.min(current.sectionRowIndex - 3, rows.length - 7));
+    const last = Math.min(first + 6, rows.length - 1);
+    const top = rows[first].getBoundingClientRect().top;
+    const height = rows[last].getBoundingClientRect().bottom - top;
+    const header = order.closest('table').tHead.getBoundingClientRect().height;
+    const scrollbar = orderBox.offsetHeight - orderBox.clientHeight;
+    orderBox.style.maxHeight = Math.ceil(header + height + scrollbar) + 'px';
+    liveTop = top - order.getBoundingClientRect().top;
+    if (follow) orderBox.scrollTop = liveTop;
+  }
+  new ResizeObserver(() => fitLivePicks()).observe(order);
+
   function drawOrder(refresh = false) {
     if (!refresh) closeMenu();
     const position = el('draft-position').value;
-    el('order').innerHTML = picks.map((p, i) => {
+    order.innerHTML = picks.map((p, i) => {
       if ((el('team').value && p.owner !== el('team').value) || !p.slot.startsWith(el('round').value)) return '';
       const player = players.get(p.player);
       if (position && player?.pos !== position) return '';
@@ -223,7 +254,8 @@
         <td>${i+1}</td><td><b>${escape(p.slot)}</b></td><td>${club(p.owner, 'owner-' + i)}${star}</td>
         <td>${pickOrigin(p.origin, i)}</td><td><span>${selection}</span>${selectionTime(p)}</td></tr>`;
     }).join('') || empty('No picks for this selection.', 5);
-    // Keep the open team and scroll position through a background feed update.
+    fitLivePicks(!refresh);
+    // Keep the open team through a background feed update.
     if (anchor) {
       const replacement = document.getElementById(anchor.id);
       if (!replacement?.offsetWidth || replacement.dataset.club !== anchor.dataset.club) return closeMenu();
@@ -967,23 +999,13 @@
       return draft(true);
     }
     if (button === el('next')) {
-      el('team').value = '';
-      resetOrder();
-      root.querySelector('.wr-next')?.scrollIntoView({block:'center'});
+      for (const id of orderFilters) el(id).value = '';
+      drawOrder();
     }
   });
-  function resetOrder() {
-    el('round').value = '';
-    el('draft-position').value = '';
-    drawOrder();
-    el('order').closest('.wr-scroll').scrollTop = 0;
-  }
   root.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.hidden = true; }, true);
   el('year').onchange = () => draft(true);
-  for (const id of ['round','team','draft-position']) el(id).onchange = () => {
-    drawOrder();
-    el('order').closest('.wr-scroll').scrollTop = 0;
-  };
+  for (const id of orderFilters) el(id).onchange = () => drawOrder();
   for (const id of ['search','only','position']) el(id).oninput = () => {
     drawBoard();
     el('player-list').scrollTop = 0;

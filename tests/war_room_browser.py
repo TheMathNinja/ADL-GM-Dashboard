@@ -30,6 +30,64 @@ def check_origins(page, picks):
         o[4:] for o in origins if o.startswith('via ')]
 
 
+def check_live_window(browser, base, route_request):
+    # Replay real pick heights and timestamps with the two conferences at different slots.
+    live = dict(feed, season=2027, results={}, serverTime=1809732000,
+                clocks={c: dict(start=1809731900, limit=6000) for c in ('NFC', 'AFC')})
+    page = browser.new_page()
+    page.route('**/*', route_request)
+    page.route(re.compile(r'\?tool=war-room-feed'), lambda route: route.fulfill(
+        json=live, headers={'Access-Control-Allow-Origin': 'https://themathninja.github.io'}))
+    box = page.locator('[aria-label="Draft order"]')
+
+    def advance(conference, overall):
+        live['results'][conference] = [
+            p if i < overall else dict(p, player='', time=0)
+            for i, p in enumerate(feed['results'][conference], 1)]
+
+    def window(current, first):
+        expect(page.locator('#wr-order .wr-next td').first).to_have_text(str(current))
+        expect(page.locator('#wr-order tr')).to_have_count(96)
+        # The first row must start below the sticky header and the seventh must fit fully.
+        page.wait_for_function("""first => {
+          const body = document.querySelector('#wr-order');
+          const top = body.closest('table').querySelector('th').getBoundingClientRect().bottom;
+          const bottom = body.closest('.wr-scroll').getBoundingClientRect().bottom;
+          return Math.abs(body.rows[first-1].getBoundingClientRect().top - top) < 2 &&
+                 Math.abs(body.rows[first+5].getBoundingClientRect().bottom - bottom) < 2;
+        }""", arg=first, timeout=3000)
+
+    advance('NFC', 45)
+    advance('AFC', 17)
+    page.goto(base + 'war-room/')
+    window(45, 42)
+    assert page.evaluate('window.scrollY') == 0
+    for width in (375, 320, 1280):
+        page.set_viewport_size({'width': width, 'height': 900})
+        window(45, 42)
+    advance('NFC', 46)
+    page.click('#wr-refresh')
+    window(46, 43)
+    box.evaluate('el => el.scrollTop = 100')
+    advance('NFC', 47)
+    page.click('#wr-refresh')
+    expect(page.locator('#wr-order .wr-next td').first).to_have_text('47')
+    assert box.evaluate('el => el.scrollTop') == 100
+    page.click('#wr-next')
+    window(47, 44)
+    page.click('[data-conf=AFC]')
+    window(17, 14)
+    page.select_option('#wr-round', '1')
+    assert box.evaluate('el => el.scrollTop') == 0
+    page.click('#wr-next')
+    window(17, 14)
+    for current, first in [(1, 1), (96, 90)]:
+        advance('AFC', current)
+        page.click('#wr-refresh')
+        window(current, first)
+    page.close()
+
+
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=shutil.which('chromium'))
     page = browser.new_page(has_touch=True)
@@ -45,6 +103,8 @@ with sync_playwright() as engine:
             route.fulfill(json=feed, headers={'Access-Control-Allow-Origin': 'https://themathninja.github.io'})
         else:
             route.abort()
+
+    check_live_window(browser, base, route_request)
 
     # The league countdown stays on 2027 even for an earlier board and a non-Eastern GM.
     preview = browser.new_page(timezone_id='America/Los_Angeles', viewport={'width': 320, 'height': 700})
