@@ -1,8 +1,9 @@
 """Archive the email's combined playoff swing, plus confirmed published GoTW."""
 if __package__:
-    from .mfl_budget import guarded_open
+    from .mfl_budget import guarded_open, CoordinationError
 else:
-    from mfl_budget import guarded_open
+    from mfl_budget import guarded_open, CoordinationError
+import time
 import csv,json,re,urllib.request,math
 from html.parser import HTMLParser
 from pathlib import Path
@@ -47,6 +48,39 @@ class GameOfTheWeekBanner(HTMLParser):
             )
 
 
+def current_selection(path, data, league, season):
+    index = path.with_name('index.json')
+    if not index.exists():
+        return False
+    manifest = json.loads(index.read_text(encoding='utf8'))
+    week = manifest.get('currentWeek')
+    if (manifest.get('league') != league or manifest.get('season') != season
+            or data.get('league') != league or data.get('season') != season
+            or type(week) is not int or not 1 <= week <= 18):
+        return False
+    rows = [r for r in data.get('gamesOfTheWeek', []) if r.get('week') == week]
+    return (len(rows) == 1 and all(isinstance(rows[0].get(k), str) and rows[0][k].strip()
+                                  for k in ('team_a', 'team_b', 'blurb'))
+            and rows[0]['team_a'].strip().upper() != rows[0]['team_b'].strip().upper())
+
+
+def editorial_page(req, path, data, league, season):
+    for attempt in range(2):
+        try:
+            with guarded_open(urllib.request.urlopen, req, timeout=15) as response:
+                return response.read().decode('utf8', errors='replace')
+        except CoordinationError as error:
+            if str(error) not in ('MFL coordinator unavailable; request withheld',
+                                  'MFL permit deadline exceeded; request withheld'):
+                raise
+            if current_selection(path, data, league, season):
+                print('::warning::MFL read withheld. Retained official current-week selection. Changes unverified.')
+                return ''
+            if attempt:
+                raise
+            time.sleep(65)
+
+
 def build(root,league,season):
     path=root/'docs/bonus-games/matchups/stakes.json'
     data=json.loads(path.read_text(encoding='utf8')) if path.exists() else dict(league=league,season=season,weeks={},gamesOfTheWeek=[])
@@ -59,7 +93,7 @@ def build(root,league,season):
     host,lid={'ADL':('www46','60206'),'FAFL':('www43','22686')}[league]
     try:
         req=urllib.request.Request(f'https://{host}.myfantasyleague.com/{season}/home/{lid}',headers={'User-Agent':'GM-Dashboard-Weekly-Matchups'})
-        with guarded_open(urllib.request.urlopen, req,timeout=15) as response:page=response.read().decode('utf8',errors='replace')
+        page=editorial_page(req, path, data, league, season)
         banner=GameOfTheWeekBanner(league)
         banner.feed(page)
         if banner.selection:
