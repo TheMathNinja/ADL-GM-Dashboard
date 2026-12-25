@@ -439,7 +439,7 @@
 
   function syncTeams() {
     if (!data) {
-      el('trade-conf').disabled = el('swap').disabled = el('clear').disabled = true;
+      el('trade-conf').disabled = el('clear').disabled = true;
       el('discount').hidden = true;
       drawTotals([[], []], new Set());
       return;
@@ -558,7 +558,6 @@
       return values;
     });
     el('discount').hidden = !hasFuture;
-    el('swap').disabled = !partners().some(side => side.code);
     el('clear').disabled = partners().every(side => side.rows.length === 2 && !side.rows.some(r => r.key));
     drawTotals(packages, errors);
   }
@@ -666,6 +665,143 @@
     return {panel, body, addRow, total: panel.querySelector('.wr-total')};
   });
 
+  // Reorder the actual panels so focus follows the layout. The give/get model never changes.
+  function enablePanelOrder(grid) {
+    const key = 'adl.war-room.panels';
+    const panels = [...grid.children];
+    const visible = () => [...grid.children].filter(panel => !panel.hidden);
+    const grip = panel => panel.querySelector('.wr-grip');
+    let drag, open, dragged = false;
+    try {
+      const order = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(order) && order.length === panels.length && panels.every(p => order.includes(p.id))) {
+        for (const id of order) grid.append(document.getElementById(id));
+      }
+    } catch { /* Reordering also works without browser storage. */ }
+
+    function closePositions() {
+      if (!open) return;
+      open.querySelector('.wr-positions').hidden = true;
+      grip(open).setAttribute('aria-expanded', 'false');
+      open = null;
+    }
+
+    function move(panel, index) {
+      closePositions();
+      const list = visible(), target = list[index];
+      if (!target || panel === target) return;
+      if (index < list.indexOf(panel)) target.before(panel);
+      else target.after(panel);
+      grip(panel).focus({preventScroll:true});
+      try {
+        localStorage.setItem(key, JSON.stringify([...grid.children].map(p => p.id)));
+      } catch { /* Keep the new order for this visit. */ }
+    }
+
+    for (const panel of panels) {
+      const header = panel.querySelector('h3');
+      const title = header.querySelector('b').textContent;
+      const button = document.createElement('button');
+      button.className = 'wr-grip';
+      button.title = 'Drag to reorder or choose a position';
+      button.setAttribute('aria-label', 'Move ' + title);
+      button.setAttribute('aria-expanded', 'false');
+      header.prepend(button);
+      const menu = document.createElement('div');
+      menu.className = 'wr-positions';
+      menu.hidden = true;
+      header.after(menu);
+      button.onclick = e => {
+        if (dragged && e.detail) return;
+        if (open === panel) return closePositions();
+        closePositions();
+        open = panel;
+        button.setAttribute('aria-expanded', 'true');
+        const list = visible();
+        menu.replaceChildren(...list.map((p, i) => {
+          const option = document.createElement('button');
+          option.textContent = ['First', 'Middle', 'Last'][i === list.length - 1 ? 2 : i];
+          option.disabled = p === panel;
+          option.onclick = () => move(panel, i);
+          return option;
+        }));
+        menu.hidden = false;
+      };
+      button.onkeydown = e => {
+        const step = {ArrowLeft:-1, ArrowUp:-1, ArrowRight:1, ArrowDown:1}[e.key];
+        if (!step) return;
+        e.preventDefault();
+        move(panel, visible().indexOf(panel) + step);
+      };
+      header.onpointerdown = e => {
+        if (!e.isPrimary || e.button !== 0 || e.target.closest('select')) return;
+        dragged = false;
+        const list = visible();
+        const boxes = list.map(p => p.getBoundingClientRect());
+        drag = {panel, list, boxes, id:e.pointerId, x:e.clientX, y:e.clientY,
+          horizontal:boxes.every(box => box.top === boxes[0].top), index:list.indexOf(panel)};
+        (e.target.closest('button') || header).setPointerCapture(e.pointerId);
+      };
+    }
+
+    grid.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const {panel, list, boxes, horizontal} = drag;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!dragged && Math.hypot(dx,dy) < 5) return;
+      dragged = true;
+      closePositions();
+      const bounds = grid.getBoundingClientRect();
+      const start = list.indexOf(panel), box = boxes[start];
+      const x = Math.max(bounds.left-box.left, Math.min(bounds.right-box.right, dx));
+      const y = horizontal ? 0 : Math.max(bounds.top-box.top, Math.min(bounds.bottom-box.bottom, dy));
+      panel.classList.add('wr-moving');
+      panel.style.transform = `translate(${x}px,${y}px)`;
+      // Use the original slots throughout a drag, even as adjacent panels slide aside.
+      const distances = boxes.map(b => Math.hypot(
+        Math.max(b.left-e.clientX, e.clientX-b.right, 0),
+        horizontal ? 0 : Math.max(b.top-e.clientY, e.clientY-b.bottom, 0)));
+      drag.index = distances.indexOf(Math.min(...distances));
+      const preview = list.slice();
+      preview.splice(start, 1);
+      preview.splice(drag.index, 0, panel);
+      list.forEach((p, i) => {
+        if (p === panel) return;
+        if (horizontal) p.style.transform = `translateX(${boxes[preview.indexOf(p)].left - boxes[i].left}px)`;
+        else p.classList.toggle('wr-target', i === drag.index);
+      });
+    });
+
+    function finish(commit) {
+      if (!drag) return;
+      const {panel, list, index} = drag;
+      drag = null;
+      for (const p of list) {
+        p.classList.remove('wr-moving', 'wr-target');
+        p.style.removeProperty('transform');
+      }
+      if (commit && dragged) move(panel, index);
+    }
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      grid.addEventListener(name, e => {
+        if (drag?.id === e.pointerId) finish(name === 'pointerup');
+      });
+    }
+    for (const name of ['pointerdown', 'focusin']) {
+      document.addEventListener(name, e => {
+        if (open && !e.target.closest('.wr-positions, .wr-grip')) closePositions();
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      finish(false);
+      if (open) grip(open).focus();
+      closePositions();
+    });
+    window.addEventListener('resize', () => finish(false));
+  }
+  enablePanelOrder(el('ledgers'));
+
   function readPick(input) {
     const select = input.parentElement.querySelector('select');
     const [years, round] = select ? select.value.split('-').map(Number) : [0, 0];
@@ -716,8 +852,8 @@
       return picks;
     });
 
-    el('swap').disabled = !hasFuture && !inputs.some(input => input.value);
-    el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
+    el('clear').disabled = !hasFuture && !inputs.some(input => input.value) &&
+      ledgers.every(({body}) => body.rows.length === 2);
     drawTotals(packages, errors);
   }
 
@@ -745,17 +881,6 @@
     });
   }
 
-  el('swap').onclick = () => {
-    if (withTeam) {
-      partners().reverse();
-      return syncTeams();
-    }
-    const [give, get] = ledgers.map(({body}) => body);
-    const rows = [...give.rows];
-    give.replaceChildren(...get.rows);
-    get.replaceChildren(...rows);
-    drawTrades();
-  };
   function clearTrades() {
     for (const {body, addRow} of ledgers) {
       body.replaceChildren();
