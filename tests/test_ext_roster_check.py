@@ -110,3 +110,21 @@ class PendingTerms(unittest.TestCase):
         self.case.clubs[0]["player"] = [self.player]
         with self.assertRaises(ValueError):
             self.case.check()
+
+class CoordinatorRecovery(unittest.TestCase):
+    def test_retry_only_withheld_permit(self):
+        import io
+        from unittest.mock import patch
+        from scripts import check_ext_rosters as check
+        error = check.CoordinationError
+        down = error("MFL coordinator unavailable; request withheld")
+        for failure in [down, error("MFL permit deadline exceeded; request withheld"),
+                        error("MFL Actions secret missing; request withheld")]:
+            with patch.object(check, "guarded_open", side_effect=[failure, down]) as guarded, patch.object(check.time, "sleep") as sleep:
+                with self.assertRaises(error):
+                    check.fetch(2026, "league")
+                self.assertEqual(guarded.call_count, 2 if failure is down else 1)
+                self.assertEqual(sleep.call_count, 1 if failure is down else 0)
+        with patch.object(check, "guarded_open", side_effect=[down, io.BytesIO(b'{"league":{"id":"60206"}}')]), patch.object(check.time, "sleep") as sleep:
+            self.assertEqual(check.fetch(2026, "league")["league"]["id"], "60206")
+            sleep.assert_called_once_with(65)

@@ -1,8 +1,8 @@
 """Compare the published roster with MFL before starting a costly rebuild."""
 if __package__:
-    from .mfl_budget import guarded_open
+    from .mfl_budget import guarded_open, CoordinationError
 else:
-    from mfl_budget import guarded_open
+    from mfl_budget import guarded_open, CoordinationError
 import csv
 import json
 import os
@@ -26,6 +26,12 @@ def fetch(season, endpoint):
             if endpoint == "league" and str(result["league"]["id"]) != "60206":
                 raise ValueError("Unexpected MFL league")
             return result
+        except CoordinationError as exc:
+            # One delayed probe only. Every send still needs a fresh permit.
+            if attempt or str(exc) != "MFL coordinator unavailable; request withheld":
+                raise
+            print("Temporary coordinator outage. Retrying the guarded read once in 65 seconds.")
+            time.sleep(65)
         except (OSError, URLError, IncompleteRead, json.JSONDecodeError) as exc:
             if isinstance(exc, HTTPError):
                 exc.close()
