@@ -184,7 +184,9 @@ with sync_playwright() as engine:
         }''', accent)
     origin = page.locator('#wr-order .wr-trade button').first
     origin.hover()
-    expect(page.locator('#wr-holdings-filter')).to_have_text('Show ' + origin.get_attribute('data-club') + ' picks')
+    origin_team = next(t for t in feed['teams'].values() if t['code'] == origin.get_attribute('data-club'))
+    expect(page.locator('#wr-holdings-title')).to_have_text(origin_team['name'])
+    expect(menu.locator('.wr-holdings-foot button, .wr-holdings-foot a')).to_have_count(0)
     page.mouse.move(0, 0)
     expect(menu).to_be_hidden()
     code = 'CHI'
@@ -196,8 +198,11 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-holdings-note')).to_be_hidden()
     expect(menu).not_to_contain_text('Projected')
     team.click()
-    page.click('#wr-holdings-filter')
+    expect(menu).not_to_contain_text('Show CHI picks')
+    page.click('#wr-holdings-close')
     expect(menu).to_be_hidden()
+    expect(page.locator('#wr-team')).to_have_value('')
+    page.select_option('#wr-team', code)
     expect(page.locator('#wr-team')).to_have_value(code)
     expect(page.locator('#wr-order tr')).to_have_count(sum(p['owner'] == code for p in feed['future']['NFC']))
     page.select_option('#wr-team', '')

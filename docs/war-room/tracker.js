@@ -341,7 +341,6 @@
     note.textContent = complete ? 'Points used on selections in this draft.' :
       years.some(g => !g.available) ? 'Missing years excluded.' : '';
     note.hidden = !note.textContent;
-    el('holdings-filter').textContent = 'Show ' + code + ' picks';
   }
 
   function positionMenu() {
@@ -405,12 +404,6 @@
     trigger?.focus({preventScroll:true});
   }
   el('holdings-close').onclick = dismissMenu;
-  el('holdings-filter').onclick = () => {
-    el('team').value = anchor.dataset.club;
-    closeMenu();
-    resetOrder();
-    el('team').focus({preventScroll:true});
-  };
   document.addEventListener('keydown', e => {
     if (anchor && e.key === 'Escape') dismissMenu();
   });
