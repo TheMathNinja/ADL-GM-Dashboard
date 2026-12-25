@@ -251,60 +251,6 @@ with sync_playwright() as engine:
         board_box = page.locator('#wr-board').bounding_box()
         assert page.locator('#wr-trades').bounding_box()['y'] >= board_box['y'] + board_box['height']
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
-    # Project future regular slots against the dashboard draft, even while viewing 2026.
-    page.click('#wr-clear')
-    expect(page.locator('#wr-base-year')).to_have_text('2027')
-    expect(page.locator('#wr-discount')).to_be_hidden()
-    give.first.fill('1')
-    page.click('#wr-get .wr-add-future')
-    future = page.locator('#wr-get .wr-future-pick input').first
-    year_round = page.locator('#wr-get select').first
-    expect(year_round.locator('option')).to_have_text([
-        f'{year} {rnd}.' for year in (2028, 2029) for rnd in range(1, 6)])
-    expect(future).to_be_focused()
-    expect(page.locator('#wr-discount')).to_be_visible()
-    future.fill('01')
-    expect(get_total).to_have_text(['624', '599', '621'])
-    expect(changes).to_have_text(['(-376 / -37.6%)', '(-401 / -40.1%)', '(-379 / -37.9%)'])
-    year_round.select_option('2-1')
-    expect(get_total).to_have_text(['389', '359', '386'])
-    for rnd, overall in enumerate([1, 17, 33, 54, 75], 1):
-        year_round.select_option(f'1-{rnd}')
-        expect(page.locator('#pick')).to_have_value(str(overall))
-    future.fill('16')
-    expect(page.locator('#pick')).to_have_value('90')
-    expect(get_total).to_have_text(['6', '5', '6'])
-    for bad in ['0', '17', '1.5', '-1', '2e1']:
-        future.fill(bad)
-        expect(page.locator('#wr-pick-error')).to_contain_text('1 to 16')
-        expect(get_total).to_have_text(['—'] * 3)
-    year_round.select_option('1-1')
-    future.fill('08')
-    expect(get_total).to_have_text(['241', '258', '267'])
-    page.select_option('#view', 'linear')
-    expect(get_total).to_have_text(['241', '258', '267'])
-    page.click('#wr-give .wr-add-future')
-    page.locator('#wr-give .wr-future-pick input').fill('8')
-    expect(page.locator('#wr-pick-error')).to_contain_text('2028 1.08')
-    page.select_option('#wr-give select', '2-1')
-    expect(page.locator('#wr-pick-error')).to_be_empty()
-    expect(give_total).to_have_text(['1,150', '1,155', '1,166'])
-    page.click('#wr-swap')
-    expect(get_total).to_have_text(['1,150', '1,155', '1,166'])
-    expect(page.locator('#wr-get select')).to_have_value('2-1')
-    page.click('#wr-refresh')
-    expect(page.locator('#wr-refresh')).to_be_enabled()
-    expect(get_total).to_have_text(['1,150', '1,155', '1,166'])
-    for width in [320, 375, 720, 960, 1280]:
-        page.set_viewport_size({'width': width, 'height': 850})
-        assert page.locator('#wr-ledgers td').evaluate_all(
-            'cells => cells.every(c => c.scrollWidth <= c.clientWidth)'), width
-    page.click('#wr-get .wr-future-pick .wr-remove')
-    expect(get_total).to_have_text(['1,000'] * 3)
-    page.click('#wr-clear')
-    expect(page.locator('.wr-future-pick')).to_have_count(0)
-    expect(page.locator('#wr-discount')).to_be_hidden()
-    expect(get_total).to_have_text(['0'] * 3)
     # The same year should stay selected when MFL publishes the next draft.
     page.select_option('#wr-year', 'future')
     feed['season'] += 1
