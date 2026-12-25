@@ -83,6 +83,28 @@
   }
 
   let ticker, receivedAt;
+  // Bylaws IX-B: 8 a.m. Eastern on the Tuesday after the NFL Draft (April 29–May 1).
+  // Keep the league countdown independent of the board year and each MFL pick clock.
+  const draftStart = Date.parse(el('start').dateTime);
+  const openingTime = el('start').textContent;
+  let countdownTick, serverOffset;
+  function showCountdown() {
+    clearTimeout(countdownTick);
+    const clock = el('countdown');
+    const now = serverOffset == null ? Date.now() : serverOffset + performance.now();
+    const seconds = Math.ceil((draftStart - now) / 1000);
+    if (clock.hidden !== (seconds <= 0)) {
+      clock.hidden = seconds <= 0;
+      el('start').textContent = clock.hidden ? 'Started ' + openingTime : openingTime;
+    }
+    if (clock.hidden) return;
+    const pad = n => String(n).padStart(2, '0');
+    const hours = Math.floor(seconds / 3600);
+    clock.textContent = `${Math.floor(hours / 24)}d ${pad(hours % 24)}h ${pad(Math.floor(seconds / 60) % 60)}m ${pad(seconds % 60)}s`;
+    countdownTick = setTimeout(showCountdown, 1000);
+  }
+  showCountdown();
+
   function showClock(projected, complete) {
     clearInterval(ticker);
     const [current, following] = picks.filter(p => !p.player);
@@ -1021,7 +1043,12 @@
     el('refresh').disabled = true;
     el('status').textContent = 'Checking MFL…';
     try {
-      receive(await read(endpoint + (manual ? '&refresh=1' : '')));
+      const feed = await read(endpoint + (manual ? '&refresh=1' : ''));
+      if (Number.isFinite(feed.serverTime)) {
+        serverOffset = feed.serverTime * 1000 - performance.now();
+        showCountdown();
+      }
+      receive(feed);
     } catch {
       if (data) receive({...data, errors: ['results', 'players', 'future']});
       else {

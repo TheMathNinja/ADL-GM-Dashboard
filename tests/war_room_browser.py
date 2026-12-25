@@ -46,6 +46,30 @@ with sync_playwright() as engine:
         else:
             route.abort()
 
+    # The league countdown stays on 2027 even for an earlier board and a non-Eastern GM.
+    preview = browser.new_page(timezone_id='America/Los_Angeles', viewport={'width': 320, 'height': 700})
+    preview.route('**/*', route_request)
+    preview.clock.install(time='2027-05-03T11:59:50Z')
+    preview.clock.pause_at('2027-05-03T11:59:59Z')
+    preview.goto(base + 'war-room/')
+    countdown = preview.locator('#wr-countdown')
+    expect(countdown).to_have_text('1d 00h 00m 01s')
+    expect(preview.locator('#wr-start')).to_have_text('May 4 at 8 a.m. ET')
+    assert preview.locator('#wr-opening').evaluate('e => e.getBoundingClientRect().right <= innerWidth')
+    preview.select_option('#wr-year', 'results')
+    preview.locator('[data-conf=AFC]').dispatch_event('click')
+    preview.clock.fast_forward(2000)
+    expect(countdown).to_have_text('0d 23h 59m 59s')
+    # Simulate a device running behind the server and verify the exact start boundary.
+    feed['serverTime'] = 1809431999
+    preview.locator('#wr-refresh').dispatch_event('click')
+    expect(countdown).to_have_text('0d 00h 00m 01s')
+    preview.clock.fast_forward(1000)
+    expect(countdown).to_be_hidden()
+    expect(preview.locator('#wr-start')).to_have_text('Started May 4 at 8 a.m. ET')
+    preview.close()
+    del feed['serverTime']
+
     selected = first['player']
     first['player'] = ''
     page.route('**/*', route_request)
