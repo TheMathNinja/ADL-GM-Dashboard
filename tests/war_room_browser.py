@@ -298,6 +298,8 @@ with sync_playwright() as engine:
     # Project future regular slots against the dashboard draft, even while viewing 2026.
     page.click('#wr-clear')
     expect(page.locator('#wr-base-year')).to_have_text('2027')
+    expect(page.locator('#wr-rates')).to_be_visible()
+    expect(page.locator('#wr-rates')).to_have_text('Annual discount NFC 30.21% · AFC 36.63% · Combo 32.99%')
     expect(page.locator('#wr-discount')).to_be_hidden()
     give.first.fill('1')
     page.click('#wr-get .wr-add-future')
@@ -307,6 +309,7 @@ with sync_playwright() as engine:
         f'{year} {rnd}.' for year in (2028, 2029) for rnd in range(1, 6)])
     expect(future).to_be_focused()
     expect(page.locator('#wr-discount')).to_be_visible()
+    expect(page.locator('#wr-discount')).to_contain_text('51.30% for NFC, 59.85% for AFC and 55.09% for Combo')
     future.fill('01')
     expect(get_total).to_have_text(['698', '634', '670'])
     expect(changes).to_have_text(['(-302 / -30.2%)', '(-366 / -36.6%)', '(-330 / -33.0%)'])
