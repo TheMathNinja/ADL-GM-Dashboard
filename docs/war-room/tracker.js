@@ -272,10 +272,10 @@
       const draftYear = year + offset;
       const rights = data.rights?.[draftYear];
       // MFL opens only two future years. The next unopened class is untraded.
-      const projected = !rights && draftYear === data.season + 3;
-      const available = !offset || projected || !!rights;
+      const unopened = !rights && draftYear === data.season + 3;
+      const available = !offset || unopened || !!rights;
       for (const entry of holdings.values()) {
-        entry.years.push({year:draftYear, projected, available, rows:[], points:0});
+        entry.years.push({year:draftYear, available, rows:[], points:0});
       }
       function add(owner, row, points) {
         const entry = holdings.get(owner);
@@ -293,7 +293,7 @@
         });
       } else if (available) {
         const values = roundMeans[offset-1];
-        const pool = projected ? clubs.flatMap(t => values.map((_, i) =>
+        const pool = unopened ? clubs.flatMap(t => values.map((_, i) =>
           ({owner:t.code, from:t.code, round:i+1}))) : [...rights];
         pool.sort((a,b) => a.round - b.round || a.from.localeCompare(b.from));
         for (const p of pool) {
@@ -320,7 +320,7 @@
       return `<tr><td>${pick}</td><td>${detail}${used && origin ? ` <small>${escape(origin)}</small>` : ''}</td>
         ${complete ? '' : `<td>${value}</td>`}</tr>`;
     }).join('');
-    return `<tbody data-year="${group.year}"><tr><th colspan="2">${group.year}${group.projected ? ' · Projected' : ''}
+    return `<tbody data-year="${group.year}"><tr><th colspan="2">${group.year}
       <small> · ${group.rows.length} ${group.rows.length === 1 ? 'pick' : 'picks'}</small></th>
       ${complete ? '' : `<th>${group.available ? number(group.points) : '—'}</th>`}</tr>
       ${body || `<tr><td colspan="${complete ? 2 : 3}">${group.available ? 'No picks' : 'Ownership unavailable'}</td></tr>`}</tbody>`;
@@ -337,10 +337,10 @@
       + years.map(group => menuRows(group, complete)).join('');
     el('holdings-total').textContent = number(total) + ' pts';
     el('holdings-rank').textContent = conf + ' #' + rank + ' of ' + capital.size;
-    el('holdings-note').textContent = complete ? 'Points used on selections in this draft.' :
-      'Unspent picks only. Future rounds use discounted averages.' +
-      (years.some(g => g.projected) ? ' Projected picks assume original ownership.' : '') +
-      (years.some(g => !g.available) ? ' Missing years excluded.' : '');
+    const note = el('holdings-note');
+    note.textContent = complete ? 'Points used on selections in this draft.' :
+      years.some(g => !g.available) ? 'Missing years excluded.' : '';
+    note.hidden = !note.textContent;
     el('holdings-filter').textContent = 'Show ' + code + ' picks';
   }
 

@@ -192,7 +192,9 @@ with sync_playwright() as engine:
     team.hover()
     expect(menu).to_be_visible()
     expect(years.nth(1)).to_contain_text('⇄ NYG')
-    expect(years.last).to_contain_text('2029 · Projected')
+    expect(years.last.locator('th').first).to_have_text('2029 · 5 picks')
+    expect(page.locator('#wr-holdings-note')).to_be_hidden()
+    expect(menu).not_to_contain_text('Projected')
     team.click()
     page.click('#wr-holdings-filter')
     expect(menu).to_be_hidden()
@@ -592,7 +594,7 @@ with sync_playwright() as engine:
     # The same year should stay selected when MFL publishes the next draft.
     page.select_option('#wr-year', 'future')
     feed['season'] += 1
-    feed['rights']['2029'] = feed['rights']['2028']
+    feed['rights']['2029'] = [dict(pick, owner=pick['from']) for pick in feed['rights']['2028']]
     feed['results'] = feed.pop('future')
     feed['players'] = [dict(player, id='test', name='Test Rookie')]
     page.click('#wr-refresh')
@@ -602,7 +604,17 @@ with sync_playwright() as engine:
     feed['serverTime'] = 1000
     feed['clocks'] = {'NFC': {'start': 900, 'limit': 160}, 'AFC': {'state': 'Paused'}}
     page.locator('#wr-order button').first.press('Enter')
-    expect(years.last).not_to_contain_text('Projected')
+    expect(years.last.locator('th').first).to_have_text('2029 · 5 picks')
+    # A newly reported trade must replace the original right and refresh the open menu.
+    buyer = feed['results']['NFC'][0]['owner']
+    traded = next(p for p in feed['rights']['2029']
+                  if p['round'] == 1 and p['owner'] in ('CHI', 'NYG') and p['owner'] != buyer)
+    traded['owner'] = buyer
+    page.evaluate("document.getElementById('wr-refresh').click()")
+    expect(years.last.locator('th').first).to_have_text('2029 · 6 picks')
+    expect(years.last).to_contain_text('⇄ ' + traded['from'])
+    expect(years.last.locator('th').last).to_have_text(str(sum(means[1]) + means[1][0]))
+    expect(page.locator('#wr-holdings-note')).to_be_hidden()
     total_before = int(page.inner_text('#wr-holdings-total').split()[0].replace(',', ''))
     feed['results']['NFC'][0]['player'] = 'test'
     page.evaluate("document.getElementById('wr-refresh').click()")
