@@ -360,7 +360,7 @@
     (!force&&cache.get(chosen))||getJSON(matchupUrl(`week-${String(chosen).padStart(2,'0')}.json?v=${Date.now()}`)),
     needBracket?getJSON(new URL('../playoff-picture/bracket-data.json?v='+Date.now(),location.href)).catch(()=>null):null,
     needStandings?getJSON('../bonus-games/snapshots.json?v='+Date.now()).catch(()=>null):null,
-    chosen<=12?getJSON(matchupUrl('stakes.json?v='+Date.now())).catch(()=>null):null
+    getJSON(matchupUrl('stakes.json?v='+Date.now())).catch(()=>null)
    ]);
    if(seq!==request)return;
    if(latestStakes)stakes=latestStakes;
