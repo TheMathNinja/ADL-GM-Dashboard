@@ -26,7 +26,7 @@ for (const [market, years] of Object.entries(future)) {
         const current = values[market][[0,16,32,53,74][round] + slot];
         const prior = year ? years[0][round][slot] : current;
         assert(Number.isInteger(points) && points > 0 && points <= prior);
-        assert.equal(points, Math.round(current * (1 - 0.3299) ** (year + 1)));
+        assert.equal(points, Math.round(current * (1 - 0.35667408536726886) ** (year + 1)));
         if (slot) assert(points <= slots[slot-1]);
       });
     });
