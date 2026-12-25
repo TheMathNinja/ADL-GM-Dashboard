@@ -18,7 +18,13 @@
 <script src="mock-draft.js?v=2" defer></script>
 <script src="tracker.js?v=43" defer></script>
 <style>
-  #war-room #wr-wait-body.wr-embedded-waits td { height: 36px; }
+  #war-room #wr-waits:has(.wr-embedded-waits),
+  #war-room #wr-wait-body.wr-embedded-waits {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  #war-room #wr-wait-body.wr-embedded-waits td { height: 41px; }
 </style>
 </head>
 <body><div id="bonus-design">
