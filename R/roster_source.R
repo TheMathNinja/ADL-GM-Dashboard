@@ -137,9 +137,18 @@ normalize_rosters <- function(rosters, franchises = NULL) {
 }
 
 retry_roster_read <- function(read, sleep = Sys.sleep) {
+  permit_retried <- FALSE
   for (attempt in seq_len(3L)) {
     result <- tryCatch(read(), error = identity)
     if (!inherits(result, "error")) return(result)
+    # Let one coordinator window pass. Never bypass the permit or replay publication.
+    if (identical(conditionMessage(result), "MFL permit unavailable; request withheld")) {
+      if (permit_retried || attempt == 3L) stop(result)
+      permit_retried <- TRUE
+      message("Roster read withheld. Retrying through the coordinator once in 65 seconds.")
+      sleep(65)
+      next
+    }
     # ffscrapr can surface an empty login response as an indexing error.
     call <- paste(deparse(conditionCall(result)), collapse = "")
     missing_cookie <- identical(conditionMessage(result), "subscript out of bounds") &&

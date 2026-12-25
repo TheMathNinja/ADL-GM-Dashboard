@@ -11,6 +11,12 @@ exercise <- function(values) {
   }, sleep = function(seconds) delays <<- c(delays, seconds)), error = identity)
   list(calls = calls, delays = delays, result = result)
 }
+withheld <- simpleError("MFL permit unavailable; request withheld")
+resumed <- exercise(list(withheld, "fresh"))
+blocked <- exercise(list(withheld, withheld, "unexpected"))
+stopifnot(identical(resumed$result, "fresh"), identical(resumed$delays, 65),
+          identical(blocked$result, withheld), blocked$calls == 2L,
+          exercise(list(simpleError("timeout"), withheld, withheld))$calls == 3L)
 outage <- simpleError("MFL API request failed with <Server error: (503) Service Unavailable>")
 recovered <- exercise(list(outage, outage, data.frame(player_id = "123")))
 stopifnot(recovered$calls == 3L, identical(recovered$delays, c(10, 30)),
