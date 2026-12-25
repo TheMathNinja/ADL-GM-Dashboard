@@ -89,6 +89,7 @@ with sync_playwright() as engine:
     expect(selection).to_have_text('—')
     expect(timestamp).to_have_count(0)
     page.fill('#wr-search', player['name'])
+    expect(page.locator('#wr-board h2')).to_contain_text('Draftable Players')
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
     expect(page.locator('#wr-players td')).to_have_text(['1', 'Fernando Mendoza LVR QB', '1 (1-1)', '—'])
     first['player'] = selected
