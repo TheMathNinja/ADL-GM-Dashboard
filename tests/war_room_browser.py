@@ -222,7 +222,11 @@ with sync_playwright() as engine:
     expect(zoom.locator('#zoom-label')).to_have_text('Zoom')
     expect(zoom.locator('#zoom-label')).to_be_visible()
     zoom_in, zoom_out = zoom.locator('#zoom-in'), zoom.locator('#zoom-out')
-    expect(page.locator('#wr-chart .numbers span')).to_have_text(['NFC', 'AFC', 'All ADL'])
+    expect(page.locator('#wr-chart .numbers span')).to_have_text(['All ADL', 'NFC', 'AFC'])
+    assert svg.locator('polyline').evaluate_all(
+        "lines => lines.map(l => [l.getAttribute('stroke'), l.getAttribute('stroke-dasharray')])"
+    ) == [['#713bb3', 'none'], ['#155eae', '9 6'], ['#b13237', '4 5']]
+    expect(page.locator('#wr-chart .numbers .all-adl')).to_have_css('color', 'rgb(113, 59, 179)')
     expect(page.locator('#wr-charts .hint')).to_have_count(0)
     expect(zoom_out).to_be_disabled()
     def check_window(first, last):
@@ -244,7 +248,7 @@ with sync_playwright() as engine:
         lines = svg.locator('polyline').evaluate_all(
             "lines => lines.map(l => Array.from(l.points, p => p.y))")
         assert len(lines) == 3
-        for name, line in zip(('NFC', 'AFC', 'ADL'), lines):
+        for name, line in zip(('ADL', 'NFC', 'AFC'), lines):
             assert len(line) == int(x_labels.last.text_content()) - start
             for i, y in enumerate(line):
                 value = prices[name][start + i]
@@ -257,7 +261,10 @@ with sync_playwright() as engine:
     x = svg.locator('polyline').first.evaluate('line => line.points.getItem(75).x')
     svg.hover(position={'x': x, 'y': 60})
     expect(page.locator('#wr-chart .preview')).to_contain_text('Pick 76')
-    expect(page.locator('#wr-chart .preview')).to_contain_text('All ADL')
+    expect(page.locator('#wr-chart .preview div')).to_have_text(
+        [f"{name} {prices[key][75]}" for name, key in [('All ADL', 'ADL'), ('NFC', 'NFC'), ('AFC', 'AFC')]])
+    expect(page.locator('#wr-chart .numbers b')).to_have_text(
+        [str(prices[key][47]) for key in ('ADL', 'NFC', 'AFC')])
     expect(page.locator('#pick')).to_have_value('48')
     svg.click(position={'x': x, 'y': 60})
     expect(page.locator('#pick')).to_have_value('76')

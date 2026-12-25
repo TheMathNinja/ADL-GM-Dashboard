@@ -1,11 +1,13 @@
 (() => {
   'use strict';
   const { NFC, AFC, ADL } = window.ADL_PICK_CHARTS;
-  const markets = ['NFC', 'AFC', 'All ADL'];
-  const series = [NFC, AFC, ADL];
-  const lines = [0, 1, 2];
-  const dashes = ['none', '12 6', '4 5'];
-  const colors = ['#155eae', '#b13237', '#1c324c'];
+  // Draw the solid curve first so the conference dashes stay visible where values coincide.
+  const lines = [
+    {name: 'All ADL', values: ADL, color: '#713bb3', dash: 'none', width: 3.4},
+    {name: 'NFC', values: NFC, color: '#155eae', dash: '9 6', width: 2.2},
+    {name: 'AFC', values: AFC, color: '#b13237', dash: '4 5', width: 2.2}
+  ];
+  const tabValues = {'tab-nfc': NFC, 'tab-afc': AFC, 'tab-adl': ADL};
   const panel = document.getElementById('wr-chart');
   const svg = panel.querySelector('svg');
   const byId = id => document.getElementById(id);
@@ -45,11 +47,12 @@
       tab.setAttribute('aria-selected', j === index);
       tab.tabIndex = j === index ? 0 : -1;
     });
-    grid.setAttribute('aria-labelledby', tabs[index].id);
+    const tab = tabs[index];
+    grid.setAttribute('aria-labelledby', tab.id);
     cells.forEach((cell, i) => {
-      const value = number(series[index][i]);
+      const value = number(tabValues[tab.id][i]);
       cell.lastElementChild.textContent = value;
-      cell.setAttribute('aria-label', `Pick ${i + 1}, ${markets[index]} ${value} points`);
+      cell.setAttribute('aria-label', `Pick ${i + 1}, ${tab.textContent} ${value} points`);
     });
   }
   tabs.forEach((tab, i) => {
@@ -90,14 +93,14 @@
     const count = NFC.length / zoomLevels[zoom];
     const first = Math.max(0, Math.min(i - Math.floor(count / 2), NFC.length - count));
     const last = first + count - 1;
-    const visible = j => series[j].slice(first, last + 1);
+    const visible = line => line.values.slice(first, last + 1);
     const ticks = zoom > 0 ? ticksFor(lines.flatMap(visible)) : [0, 200, 400, 600, 800, 1000];
     const min = ticks[0], max = ticks.at(-1);
     const x = index => left + (index - first) * (w - left - right) / (last - first);
     const y = value => 14 + (max - value) * (h - 46) / (max - min);
     axes = {x, first, last};
     preview.hidden = true;
-    svg.setAttribute('aria-label', `NFC, AFC and All ADL points for picks ${first + 1} to ${last + 1}, linear scale. Selected pick ${i + 1}.`);
+    svg.setAttribute('aria-label', `All ADL, NFC and AFC points for picks ${first + 1} to ${last + 1}, linear scale. Selected pick ${i + 1}.`);
     const parts = ['<g class="y-axis" fill="#52667c" font-size="11">'];
     for (const t of ticks) {
       parts.push(`<path d="M${left} ${y(t)}H${w-right}" stroke="${t === 0 ? '#9cabbc' : '#dee5ed'}"/>
@@ -112,16 +115,16 @@
       parts.push(`<text x="${x(k)}" y="${h-10}" text-anchor="middle" ${k === i ? 'fill="white" font-weight="700"' : ''}>${k+1}</text>`);
     }
     parts.push('</g>');
-    for (const j of lines) {
-      const d = visible(j).map((v,k) => x(first+k) + ',' + y(v)).join(' ');
-      parts.push(`<polyline points="${d}" fill="none" stroke="${colors[j]}" stroke-width="2.4"
-        stroke-linejoin="round" stroke-dasharray="${dashes[j]}"/>`);
+    for (const line of lines) {
+      const d = visible(line).map((v,k) => x(first+k) + ',' + y(v)).join(' ');
+      parts.push(`<polyline points="${d}" fill="none" stroke="${line.color}" stroke-width="${line.width}"
+        stroke-linejoin="round" stroke-dasharray="${line.dash}"/>`);
     }
     parts.push(`<g class="marker"><path d="M${x(i)} 5V${h-30}" stroke="#8190a1" stroke-dasharray="3 3"/>`);
     // Concentric markers keep coincident market values visible at their true height.
-    for (const j of lines) {
-      const overlaps = lines.filter(k => k > j && Math.abs(y(series[j][i]) - y(series[k][i])) < 4).length;
-      parts.push(`<circle cx="${x(i)}" cy="${y(series[j][i])}" r="${4 + overlaps*3}" stroke="white" stroke-width="1.2" fill="${colors[j]}"/>`);
+    for (const [j, line] of lines.entries()) {
+      const overlaps = lines.slice(j + 1).filter(other => Math.abs(y(line.values[i]) - y(other.values[i])) < 4).length;
+      parts.push(`<circle cx="${x(i)}" cy="${y(line.values[i])}" r="${4 + overlaps*3}" stroke="white" stroke-width="1.2" fill="${line.color}"/>`);
     }
     svg.innerHTML = parts.join('') + '</g>';
   }
@@ -136,9 +139,9 @@
     }
     cells[i].setAttribute('aria-current', 'true');
     cells[i].tabIndex = 0;
-    panel.querySelector('.numbers').innerHTML = markets.map((name,j) =>
+    panel.querySelector('.numbers').innerHTML = lines.map(({name, values}) =>
       `<div class="${css(name)}"><span>${name}</span>
-      <b>${number(series[j][i])}</b></div>`).join('');
+      <b>${number(values[i])}</b></div>`).join('');
     draw(i);
   }
 
@@ -164,8 +167,8 @@
   svg.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     const i = indexAt(e);
-    preview.innerHTML = `Pick ${i+1}` + markets.map((name,j) =>
-      `<div class="${css(name)}">${name} <b>${number(series[j][i])}</b></div>`).join('');
+    preview.innerHTML = `Pick ${i+1}` + lines.map(({name, values}) =>
+      `<div class="${css(name)}">${name} <b>${number(values[i])}</b></div>`).join('');
     preview.hidden = false;
     const x = axes.x(i);
     preview.style.left = (x + 14 + preview.offsetWidth <= svg.clientWidth ? x + 14 : x - 14 - preview.offsetWidth) + 'px';
