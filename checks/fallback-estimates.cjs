@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+require('../docs/assets/bonus-live-watch.js');
+const {emergencyScores}=globalThis.BonusLiveWatchCore;
+const now=Date.UTC(2026,11,25),at=new Date(now).toISOString();
+const teams=Array.from({length:32},(_,i)=>({id:String(i),starters:[{id:String(i),nflTeam:'CHI',position:'RB',kickoff:now/1000+3600,gameStatus:'Pregame',seconds:3600,score:0,pregameProjection:6,liveProjection:7,liveProjectionModel:'model'}],bench:[]}));
+const base={teams,league:'ADL',season:2026,week:16,generatedAt:new Date(now-600000).toISOString(),fetchedAt:new Date(now-500000).toISOString(),liveProbabilityModel:{id:'model'}};
+const rows=teams.map(({id})=>({id,score:0,players:[{id,status:'starter',score:0,gameSecondsRemaining:3600}]}));
+const fresh={...base,teams:rows,rosters:rows,checkedAt:at,scoresCheckedAt:at,lineupsCheckedAt:at,rostersCheckedAt:at,profiles:Object.fromEntries(rows.map(({id})=>[id,{team:'CHI',position:'RB',injuryStatus:''}]))};
+const get=()=>emergencyScores(base,fresh,now).teams[0];
+assert.equal(get().projectedScore,7);
+assert.deepEqual(get().liveMatchups,{});
+for(const [o,k,v] of [[fresh.profiles[0],'injuryStatus','Out'],[fresh.profiles[0],'team','BUF'],[base,'generatedAt','2026-12-10'],[base.liveProbabilityModel,'id','other'],[teams[0].starters[0],'kickoff',now/1000],[rows[0].players[0],'gameSecondsRemaining',1234]]){
+ const before=o[k];o[k]=v;assert.equal(get().projectedScore,null,k);o[k]=before;
+}

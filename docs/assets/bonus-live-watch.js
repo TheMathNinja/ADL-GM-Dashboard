@@ -338,6 +338,13 @@
   const r=await fetcher('https://mfl-live-refresh.fili-mikey.chatgpt.site/live?'+new URLSearchParams({league:base.league,week:String(base.week),refresh:String(Date.now())}),{cache:'no-store',signal:AbortSignal.timeout(35000)}),fresh=await r.json();if(!r.ok)throw Error(fresh.error||'Fresh MFL scrape unavailable');return recover?emergencyScores(base,fresh):applyMflRefresh(base,fresh,refreshGamedayProjection);
  }
 
+ // A fallback total covers only confirmed finals and unchanged pregame
+ // estimates. Never imply that a running game has been simulated.
+ function fallbackTotal(starters){
+  if(!starters.length||!starters.every(p=>Number.isFinite(p.liveProjection)&&
+     (p.gameStatus==='Final'||(p.gameStatus==='Pregame'&&p.cachedKickoffEstimate))))return null;
+  return Math.round(starters.reduce((sum,p)=>sum+p.liveProjection,0)*1e6)/1e6;
+ }
  // An independent score read cannot certify a forecast or advance its timestamp.
  function emergencyScores(base,fresh,now=Date.now()){
   const times=[fresh.scoresCheckedAt,fresh.lineupsCheckedAt,fresh.rostersCheckedAt,fresh.checkedAt].map(x=>Date.parse(x));
@@ -354,10 +361,23 @@
   const result=applyMflRefresh(base,{...fresh,scoringDetails:{}},true);
   for(const t of result.teams){
    if(!t.starters.length||Math.abs(t.score-t.mflReportedScore)>0.001)throw Error('MFL totals do not reconcile');
-   t.postseasonWin=undefined;t.projectedScore=null;t.potential=null;
-   for(const p of [...t.starters,...t.bench]){p.liveProjection=null;p.scoringDetails=null;p.unitOnField=false;p.nflScoreboard=[];}
+   t.postseasonWin=undefined;t.potential=null;
+   for(const p of [...t.starters,...t.bench]){
+    const meta=fresh.profiles?.[p.id];
+    const available=meta&&typeof meta.injuryStatus==='string'&&
+     !['I','H','S','O','IR','IR-R','PUP','NFI','IR-PUP','IR-NFI'].includes(injuryBadge(meta.injuryStatus));
+    const age=now-Date.parse(base.generatedAt);
+    p.cachedKickoffEstimate=!!(age>=0&&age<=48*3600000&&available&&
+     base.liveProbabilityModel?.id&&base.liveProbabilityModel.id===p.liveProjectionModel&&
+     p.gameStatus==='Pregame'&&p.seconds===3600&&p.score===0&&p.kickoff*1000>now&&
+     Number.isFinite(p.liveProjection)&&Number.isFinite(p.pregameProjection)&&
+     p.nflTeam===meta.team&&p.position===meta.position);
+    if(!p.cachedKickoffEstimate)p.liveProjection=p.gameStatus==='Final'?p.score:null;
+    p.scoringDetails=null;p.unitOnField=false;p.nflScoreboard=[];
+   }
+   t.projectedScore=fallbackTotal(t.starters);
   }
-  return {...result,fetchedAt:new Date(oldest).toISOString()};
+  return {...result,estimatePublishedAt:base.generatedAt,fetchedAt:new Date(oldest).toISOString()};
  }
  function applyConfirmedNflFinals(data,events,contract,recorded=[]){
   const verified=new Map(recorded.map(game=>[game.game,game])),teams=new Set(contract?.teams||[]);
@@ -395,7 +415,7 @@
    changed=true;
    if(update)affected.add(t.id);
    return {...t,starters,bench,projectedPotential:null,
-    projectedScore:data.forecastsPending?null:update?starters.reduce((sum,p)=>sum+p.liveProjection,0):t.projectedScore};
+    projectedScore:data.forecastsPending?(data.estimatePublishedAt?fallbackTotal(starters):null):update?starters.reduce((sum,p)=>sum+p.liveProjection,0):t.projectedScore};
   });
   if(!changed)return data;
   // Suppress odds that depended on fictitious overtime until the server resimulates.
@@ -1050,7 +1070,7 @@ function teamStatRows(team,week){
     label.textContent='Live';
     $('status').replaceChildren(label,$('status').textContent.slice(4));
   }
-  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?(gameday?'Lineups and scores refreshed. Win probabilities and any missing projections will update with the next forecast.':'Lineups and scores are fresh · model projections and odds await the next complete collector update.'):watchActive()?'Scores re-scraped about once per minute during live hours.':'Lineups refresh hourly outside live hours.<br>Click Refresh to update lineups, scores, and forecasts.'}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
+  $('race-summary').hidden=false;$('race-summary').innerHTML=`<span>${intro}</span><div class="gm-live-refresh-controls"><div class="gm-live-refresh-copy"><span>${shown?.forecastsPending?(gameday?(shown.generatedAt&&shown.teams.some(t=>t.starters.some(p=>p.cachedKickoffEstimate))?'MFL scores with confirmed finals and cached pregame estimates from '+escape(new Date(shown.generatedAt).toLocaleString())+'. Incomplete totals and live odds are withheld.':'Lineups and scores refreshed. Win probabilities and any missing projections will update with the next forecast.'):'Lineups and scores are fresh · model projections and odds await the next complete collector update.'):watchActive()?'Scores re-scraped about once per minute during live hours.':'Lineups refresh hourly outside live hours.<br>Click Refresh to update lineups, scores, and forecasts.'}</span></div><button type="button" class="gm-live-refresh" data-live-refresh ${busy?'disabled aria-busy="true"':''}>${busy?'Refreshing…':'Refresh'}</button></div>`;
  }
  const activeLiveTab=()=>gameday?window.WeeklyMatchups?.isLiveWeek():state.race==='Live';
  const announce=()=>document.dispatchEvent(new CustomEvent('bonus-live-update'));
