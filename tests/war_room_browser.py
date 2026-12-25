@@ -89,7 +89,9 @@ with sync_playwright() as engine:
         [r.cells[0].textContent, r.querySelector('strong').textContent, r.querySelector('small').textContent,
          r.cells[2].textContent, r.cells[3].textContent])''')
     assert rendered == expected
-    badges = page.locator('#wr-players strong + img.wr-college')
+    badges = page.locator('#wr-players small > img.wr-college:first-child')
+    expect(page.locator('#wr-players small > img + span')).to_have_text([p['school'] for p in prospects])
+    expect(page.locator('#wr-players strong + img')).to_have_count(0)
     assert badges.evaluate_all('imgs => imgs.map(i => i.title)') == [p['school'] for p in prospects]
     expect(page.locator('#wr-players img[title="Oklahoma State"]').first).to_have_attribute(
         'src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/197.png')
@@ -216,9 +218,10 @@ with sync_playwright() as engine:
     page.fill('#wr-search', player['name'])
     expect(page.locator('#wr-board h2')).to_contain_text('Draftable Players')
     expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
-    expect(badges.first).to_have_attribute('alt', 'Indiana')
+    expect(badges.first).to_have_attribute('alt', '')
+    expect(page.locator('#wr-players small img + span')).to_have_text('Indiana')
     expect(badges.first).to_have_attribute('src', 'https://a.espncdn.com/i/teamlogos/ncaa/500/84.png')
-    expect(page.locator('#wr-players td')).to_have_text(['1', 'Fernando Mendoza LVR QB', '1 (1-1)', '—'])
+    expect(page.locator('#wr-players td')).to_have_text(['1', 'Fernando Mendoza LVR QB Indiana', '1 (1-1)', '—'])
     first['player'] = selected
     page.click('#wr-refresh')
     expect(page.locator('#wr-players')).not_to_contain_text(player['name'])

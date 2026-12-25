@@ -221,7 +221,7 @@
 #wr-consensus strong{font-size:13px;color:var(--ink)}
 #wr-consensus a{color:#15558f;font-weight:650;text-underline-offset:2px}
 #wr-consensus a:hover{color:#0b345a}
-#wr-players .wr-college{vertical-align:middle;object-fit:contain;margin-left:5px;width:1.7em;height:1.7em}
-#wr-players small{display:block;color:#52677a;font-size:12px;margin-top:2px}
+#wr-players .wr-college{object-fit:contain;flex:none;width:18px;height:18px}
+#wr-players small{display:flex;align-items:center;gap:5px;color:#52677a;font-size:12px;margin-top:2px}
 #wr-board:has(#wr-consensus:not([hidden])) :is(td,th):nth-last-child(-n+2){text-align:center}
 #wr-calculator{min-width:0;container-type:inline-size}

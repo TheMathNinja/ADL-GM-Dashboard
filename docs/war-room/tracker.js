@@ -13,21 +13,25 @@
   // Older live feeds omit colleges. Only match fallback IDs within the same draft.
   let savedSeason;
   const savedSchools = new Map();
-  function collegeLogo(p) {
+  function schoolLabel(p) {
     const school = p.school || (data.season === savedSeason && savedSchools.get(p.id));
+    if (!school) return '';
+    return ` <small>${collegeLogo(school)}<span>${escape(school)}</span></small>`;
+  }
+  function collegeLogo(school) {
     const logo = window.ADL_COLLEGE_LOGOS?.[school];
-    if (!school || !logo) return '';
+    if (!logo) return '';
     const src = typeof logo === 'number' ? `https://a.espncdn.com/i/teamlogos/ncaa/500/${logo}.png` : logo;
-    return `<img class="wr-college" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"
-      src="${escape(src)}" title="${escape(school)}" alt="${useMocks ? '' : escape(school)}">`;
+    return `<img class="wr-college" width="18" height="18" loading="lazy" referrerpolicy="no-referrer"
+      src="${escape(src)}" title="${escape(school)}" alt="">`;
   }
   el('players').addEventListener('error', event => {
     if (event.target.matches('.wr-college')) event.target.hidden = true;
   }, true);
 
-  function playerLabel(p, logo = '') {
+  function playerLabel(p) {
     const details = [p.nfl, p.pos].filter(Boolean).join(' ');
-    return `<strong>${escape(p.name)}</strong>` + logo + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
+    return `<strong>${escape(p.name)}</strong>` + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
   }
   const pickDate = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
@@ -214,7 +218,7 @@
       mock.players.forEach((p, i) => {
         if ((pos && p.pos !== pos) || !p.name.toLowerCase().includes(query)) return;
         const details = `PFN pick range · ${p.low}–${p.high} across ${p.mocks} mocks`;
-        rows.push(`<tr><td>${i+1}</td><td>${playerLabel(p, collegeLogo(p))}<small>${escape(p.school)}</small></td>
+        rows.push(`<tr><td>${i+1}</td><td>${playerLabel(p)}${schoolLabel(p)}</td>
           <td title="${escape(details)}">${p.avg.toFixed(1)}</td><td title="${escape(details)}">${p.mocks}</td></tr>`);
       });
       el('available').textContent = rows.length + (rows.length === 1 ? ' prospect' : ' prospects');
@@ -236,7 +240,7 @@
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
       const drafted = taken.get(p.id);
-      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p, collegeLogo(p))}</td>
+      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p)}${schoolLabel(p)}</td>
         <td>${escape(nflPick(p))}</td>
         <td>${drafted ? escape(drafted.slot + ' · ' + drafted.owner) : '—'}</td></tr>`;
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.');
