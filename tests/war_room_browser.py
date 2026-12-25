@@ -138,6 +138,7 @@ with sync_playwright() as engine:
         page.click(f'[data-conf={conference}]')
         picks = feed['future'][conference]
         check_origins(page, picks)
+        expect(page.locator('#wr-note')).to_have_text('* Projected team.')
         codes = [t['code'] for t in feed['teams'].values() if t['conf'] == conference]
         assert len(codes) == 16
         expected = {}

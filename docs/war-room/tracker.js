@@ -158,7 +158,7 @@
     if (position.disabled) position.value = '';
     options('team', 'All teams', [...teams.values()].filter(t => t.conf === conf).map(t => t.code).sort());
     el('note').textContent = projected ?
-      '* Projected team. (t) Tied awards. Order from Playoff Picture and the Compensatory Picks Tracker.' :
+      '* Projected team.' :
       'MFL draft results · ' + (complete ? 'Checks every 5 minutes.' : 'Checks every 30 seconds.');
     const key = el('year').value;
     const saved = data.loading || data.errors?.includes(key);
