@@ -301,7 +301,26 @@
   });
   return {...prior,teams,injuries,injuriesCheckedAt:fresh.injuriesCheckedAt??prior.injuriesCheckedAt,fetchedAt:fresh.checkedAt,scoresCheckedAt:fresh.scoresCheckedAt,lineupsCheckedAt:fresh.lineupsCheckedAt,forecastAsOf:prior.forecastAsOf||prior.fetchedAt,forecastsPending:true,manualFreshAt:fresh.checkedAt,liveProbabilityUnavailable:true,liveBonusProbabilityBasis:null,source:fresh.source};
  }
- async function readGamedayForecast(base,fetcher=fetch){
+ // Only automatic forecast reads back off. Keep reading publications and
+ // checking independent score evidence during a provider outage.
+ let outageKey='', retryAt=0, delayMs=0;
+ async function readGamedayForecast(base,fetcher=fetch,manual=false){
+  const key=JSON.stringify([base.league,base.season,base.week,base.generatedAt]);
+  if(!manual&&key===outageKey&&Date.now()<retryAt)
+   throw Object.assign(Error('Forecast retry pending'),{forecastStatus:503});
+  try{
+   const result=await fetchForecast(base,fetcher);
+   outageKey='';retryAt=delayMs=0;
+   return result;
+  }catch(e){
+   if(e.forecastStatus===503){
+    delayMs=key===outageKey?Math.min(300000,delayMs*2):60000;
+    outageKey=key;retryAt=Date.now()+delayMs;
+   }
+   throw e;
+  }
+ }
+ async function fetchForecast(base,fetcher){
   const url='https://'+base.league.toLowerCase()+'-gameday-forecast.vercel.app/api/forecast?'+new URLSearchParams({league:base.league,week:String(base.week)});
   const response=await fetcher(url,{cache:'no-store',signal:AbortSignal.timeout(30000)});
   if(!response.ok)throw Object.assign(Error('Complete forecast temporarily unavailable'),{forecastStatus:response.status});
@@ -1113,7 +1132,7 @@ function teamStatRows(team,week){
   try{if(full&&(matchup||snapshot)){
    const sameWeek=snapshot&&matchup&&sameCalibration(matchup,snapshot)&&snapshot.league===matchup.league&&snapshot.season===matchup.season&&snapshot.week===matchup.week;
    const base=matchup&&(!sameWeek||Date.parse(matchup.fetchedAt)>Date.parse(snapshot.fetchedAt))?matchup:snapshot;
-   note('Requesting MFL refresh',base);await acceptSnapshot(await (gameday?readGamedayForecast(base):readMflRefresh(base)));error='';refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(snapshot.fetchedAt));return;}const snapshotFile=gameday?'gameday.json':'live.json';const url=`https://raw.githubusercontent.com/TheMathNinja/${DATA.league}-GM-Dashboard/live-bonus-watch/${snapshotFile}?${force?'refresh='+Date.now()+'-'+Math.random().toString(36).slice(2):'minute='+minute}`;note('Requesting published snapshot',null,force?'manual':'poll');const pending=firstRead;
+   note('Requesting MFL refresh',base);await acceptSnapshot(await (gameday?readGamedayForecast(base,fetch,true):readMflRefresh(base)));error='';refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(snapshot.fetchedAt));return;}const snapshotFile=gameday?'gameday.json':'live.json';const url=`https://raw.githubusercontent.com/TheMathNinja/${DATA.league}-GM-Dashboard/live-bonus-watch/${snapshotFile}?${force?'refresh='+Date.now()+'-'+Math.random().toString(36).slice(2):'minute='+minute}`;note('Requesting published snapshot',null,force?'manual':'poll');const pending=firstRead;
    firstRead=null;
    const r=pending&&Date.now()-firstReadAt<20000?((await pending)||{ok:false}):await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});
    if(!r.ok){
