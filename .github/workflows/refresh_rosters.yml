@@ -120,22 +120,22 @@ jobs:
           Rscript tests/test_ext_free_agents.R
           Rscript tests/test_partial_robust_ppg.R
           node tests/test_pr_popover_position.js
-      - env:
+      - name: Refresh NFL schedule cache
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
-        name: Refresh NFL schedule cache
         run: Rscript scripts/cache_nfl_schedule.R
 
-      - env:
+      - name: Refresh rosters, EXT and Salary Cap Manager data
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
-        name: Refresh rosters, EXT and Salary Cap Manager data
         run: Rscript scripts/refresh_rosters_and_ext_data.R
 
-      - env:
+      - name: Refresh compensatory picks
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
-        name: Refresh compensatory picks
         run: Rscript scripts/prepare_comp_data.R
 
       - name: Commit generated data

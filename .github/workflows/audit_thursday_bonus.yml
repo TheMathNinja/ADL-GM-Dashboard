@@ -40,9 +40,9 @@ jobs:
           node tests/test_bonus_mfl.cjs
           node tests/test_bonus_direct.cjs
           node tests/test_bonus_q3.cjs
-      - env:
+      - name: Read deployed bridge readiness
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-        name: Read deployed bridge readiness
         run: |
           python - <<'PY'
           import json
@@ -63,18 +63,18 @@ jobs:
           Path('artifacts/bonus-bridge-health.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result,indent=2))
           PY
-      - env:
+      - name: Capture exact currently published source
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-        name: Capture exact currently published source
         run: python scripts/bonus_source_snapshot.py --league ADL --out artifacts/bonus-mfl-source/bonus-mfl-source.json
       - uses: actions/upload-artifact@v6
         with:
           name: bonus-mfl-source-${{ github.run_id }}
           path: artifacts/bonus-mfl-source/bonus-mfl-source.json
           if-no-files-found: error
-      - env:
+      - name: Exercise parent-to-child handoff and MFL readback without writes
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-        name: Exercise parent-to-child handoff and MFL readback without writes
         run: |
           gh workflow run verify_bonus_mfl.yml --ref main -f week="$READY_WEEK" -f mode=preview -f source_run_id="$GITHUB_RUN_ID" -f source_attempt="$GITHUB_RUN_ATTEMPT"
           run_id=""

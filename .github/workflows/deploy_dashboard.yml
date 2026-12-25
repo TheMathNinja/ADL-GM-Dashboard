@@ -124,12 +124,12 @@ jobs:
         if: inputs.rebuild_ext_scores != true
         timeout-minutes: 20
         run: Rscript scripts/deploy_shinyapps.R
-      - env:
-          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
-        name: Rebuild and deploy confirmed EXT scores
+      - name: Rebuild and deploy confirmed EXT scores
         if: inputs.rebuild_ext_scores == true
         timeout-minutes: 25
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
         run: |
           Rscript scripts/prepare_ext_data.R
           Rscript scripts/deploy_shinyapps.R

@@ -221,24 +221,24 @@ jobs:
         with:
           name: model-build-${{ github.run_attempt }}
           path: artifacts/model-build.log
-      - env:
-          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-        name: Rebuild bracket using existing official Elo
+      - name: Rebuild bracket using existing official Elo
         if: github.event_name == 'workflow_dispatch'
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
         run: |
           pip install numpy==2.3.5 openpyxl==3.1.5
           python3 scripts/bracket.py --league ADL
-      - env:
+      - name: Rebuild Trophy Room from canonical history
+        if: github.event_name == 'workflow_dispatch'
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
-        name: Rebuild Trophy Room from canonical history
-        if: github.event_name == 'workflow_dispatch'
         run: Rscript scripts/build_trophy_room.R
 
-      - env:
-          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-        name: Rebuild Bonus Games from the same quarterly model
+      - name: Rebuild Bonus Games from the same quarterly model
         if: github.event_name == 'workflow_dispatch'
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
         run: |
           python -m unittest discover -s tests -p test_bonus_outlook_archive.py -v
           python scripts/bonus_module.py --league ADL --root . --out docs/bonus-games --simulations 12000

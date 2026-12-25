@@ -14,9 +14,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
-      - env:
+      - name: Require reviewed bracket and matching Gameday feed
+        env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-        name: Require reviewed bracket and matching Gameday feed
         run: |
           sha256sum -c <<'HASH'
           17403fa5f74fe04059c8b311e885a06816e1d6c06f0b1e4803bbaddeb6aa46ec  docs/playoff-picture/bracket-data.json

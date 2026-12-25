@@ -60,10 +60,10 @@ jobs:
           path: artifacts/bonus-mfl-source
           github-token: ${{ github.token }}
           run-id: ${{ inputs.source_run_id }}
-      - env:
-          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-        name: Validate and synchronize Bonus Games
+      - name: Validate and synchronize Bonus Games
         timeout-minutes: 8
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
         run: |
           pip install gspread==6.2.1
           python -m unittest tests.test_score_corrections tests.test_apps_script_bridge tests.test_bonus_receipt tests.test_bonus_source_snapshot tests.test_thursday_workflow_contract
