@@ -3,6 +3,7 @@
   const { NFC, AFC, ADL } = window.ADL_PICK_CHARTS;
   const markets = ['NFC', 'AFC', 'Combo', 'Gap'];
   const series = [NFC, AFC, ADL, AFC.map((v, i) => v - NFC[i])];
+  const dashes = ['none', '12 6', '4 5', 'none'];
   const colors = ['#155eae', '#b13237', '#1c324c', '#00685f'];
   const panel = document.getElementById('wr-chart');
   const svg = panel.querySelector('svg');
@@ -26,36 +27,65 @@
     row.addEventListener('click', () => select(i));
   }
 
-  let axes;
+  const preview = panel.querySelector('.preview');
   const left = 42, right = 16;
-  function draw() {
+  let following = true, axes;
+
+  // Use a single linear scale across the visible series, including when values tie.
+  function ticksFor(values) {
+    const low = Math.min(...values), high = Math.max(...values);
+    const step = [1, 2, 5, 10, 20, 25, 50, 100, 200].find(n => high - low <= 5 * n);
+    let min = Math.floor(low / step) * step;
+    let max = Math.ceil(high / step) * step;
+    if (max - min < 4 * step) {
+      min = Math.floor((low + high) / 2) - 2 * step;
+      max = min + 4 * step;
+    }
+    return Array.from({length: (max - min) / step + 1}, (_, k) => min + k * step);
+  }
+
+  function draw(i) {
     const w = svg.clientWidth, h = svg.clientHeight;
-    const log = view.value === 'log', gap = view.value === 'gap';
-    const ticks = gap ? [-10, 0, 10, 20, 30, 40, 50, 60] :
-      log ? [5, 10, 25, 50, 100, 250, 500, 1000] : [0, 200, 400, 600, 800, 1000];
-    const scale = log ? Math.log : n => n;
-    const min = scale(ticks[0]), max = scale(ticks.at(-1));
-    const x = i => left + i * (w - left - right) / 95;
-    const y = v => 14 + (max - scale(v)) * (h - 46) / (max - min);
+    const gap = view.value === 'gap';
     const lines = gap ? [3] : [0, 1, 2];
-    axes = {x, y, lines};
-    svg.setAttribute('aria-label', gap ? 'AFC minus NFC points for picks 1 to 96' :
-      'NFC, AFC and combined ADL values for picks 1 to 96');
-    const parts = ['<g fill="#52667c" font-size="11">'];
+    // Keep the steep early picks from compressing the differences between markets.
+    const radius = i < 6 ? 2 : 3;
+    const first = following ? Math.max(0, i - radius) : 0;
+    const last = following ? Math.min(95, i + radius) : 95;
+    const visible = j => series[j].slice(first, last + 1);
+    const ticks = following ? ticksFor(lines.flatMap(visible)) :
+      gap ? [-10, 0, 10, 20, 30, 40, 50, 60] : [0, 200, 400, 600, 800, 1000];
+    const min = ticks[0], max = ticks.at(-1);
+    const x = index => left + (index - first) * (w - left - right) / (last - first);
+    const y = value => 14 + (max - value) * (h - 46) / (max - min);
+    axes = {x, first, last, lines};
+    preview.hidden = true;
+    const title = gap ? 'AFC minus NFC' : 'NFC, AFC and combined ADL';
+    svg.setAttribute('aria-label', `${title} points for picks ${first + 1} to ${last + 1}, linear scale. Selected pick ${i + 1}.`);
+    const parts = ['<g class="y-axis" fill="#52667c" font-size="11">'];
     for (const t of ticks) {
       parts.push(`<path d="M${left} ${y(t)}H${w-right}" stroke="${t === 0 ? '#9cabbc' : '#dee5ed'}"/>
         <text x="${left-8}" y="${y(t)+4}" text-anchor="end">${t.toLocaleString('en-US')}</text>`);
     }
-    for (const t of [1, 16, 32, 48, 64, 80, 96]) {
-      parts.push(`<text x="${x(t-1)}" y="${h-10}" text-anchor="middle">${t}</text>`);
+    parts.push('</g><g class="x-axis" fill="#52667c" font-size="12">');
+    const labels = following ? Array.from({length:last-first+1}, (_, k) => first+k) : [0,15,31,47,63,79,95];
+    for (const k of labels) {
+      if (k === i) parts.push(`<rect x="${x(k)-14}" y="${h-25}" width="28" height="21" rx="5" fill="#192f49"/>`);
+      parts.push(`<text x="${x(k)}" y="${h-10}" text-anchor="middle" ${k === i ? 'fill="white" font-weight="700"' : ''}>${k+1}</text>`);
     }
     parts.push('</g>');
     for (const j of lines) {
-      const d = series[j].map((v,i) => x(i) + ',' + y(v)).join(' ');
+      const d = visible(j).map((v,k) => x(first+k) + ',' + y(v)).join(' ');
       parts.push(`<polyline points="${d}" fill="none" stroke="${colors[j]}" stroke-width="2.4"
-        stroke-linejoin="round" stroke-dasharray="${j === 2 ? '5 4' : 'none'}"/>`);
+        stroke-linejoin="round" stroke-dasharray="${dashes[j]}"/>`);
     }
-    svg.innerHTML = parts.join('') + '<g class="marker"></g>';
+    parts.push(`<g class="marker"><path d="M${x(i)} 5V${h-30}" stroke="#8190a1" stroke-dasharray="3 3"/>`);
+    // Concentric markers keep coincident market values visible at their true height.
+    for (const j of lines) {
+      const overlaps = lines.filter(k => k > j && Math.abs(y(series[j][i]) - y(series[k][i])) < 4).length;
+      parts.push(`<circle cx="${x(i)}" cy="${y(series[j][i])}" r="${4 + overlaps*3}" stroke="white" stroke-width="1.2" fill="${colors[j]}"/>`);
+    }
+    svg.innerHTML = parts.join('') + '</g>';
   }
 
   function select(i) {
@@ -63,26 +93,44 @@
     byId('number').textContent = i + 1;
     body.querySelector('.active')?.classList.remove('active');
     body.rows[i].classList.add('active');
-    const {x, y, lines} = axes;
     panel.querySelector('.numbers').innerHTML = markets.map((name,j) =>
-      `<div class="${css(name)}"><span>${['━ NFC','━ AFC','┅ Combo','AFC − NFC'][j]}</span>
+      `<div class="${css(name)}"><span>${j === 3 ? 'AFC − NFC' : name}</span>
       <b>${number(series[j][i],j)}</b></div>`).join('');
-    svg.querySelector('.marker').innerHTML =
-      `<path d="M${x(i)} 10V${svg.clientHeight-30}" stroke="#8190a1" stroke-dasharray="3 3"/>` +
-      lines.map(j => `<circle cx="${x(i)}" cy="${y(series[j][i])}" r="4" stroke="white" stroke-width="1.4" fill="${colors[j]}"/>`).join('');
+    draw(i);
   }
+
   function render() {
-    draw();
     select(Number(pick.value)-1);
   }
-  function choose(e) {
-    const rect = svg.getBoundingClientRect();
-    const index = Math.round(95 * (e.clientX - rect.left - left)/(rect.width - left - right));
-    select(Math.max(0, Math.min(95, index)));
+  function setRange(follow) {
+    following = follow;
+    byId('follow').setAttribute('aria-pressed', String(follow));
+    byId('overview').setAttribute('aria-pressed', String(!follow));
+    render();
   }
-  svg.addEventListener('click', choose);
-  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') choose(e); });
-  pick.addEventListener('input', () => select(Number(pick.value)-1));
+  function indexAt(e) {
+    const rect = svg.getBoundingClientRect();
+    const fraction = (e.clientX - rect.left - left)/(rect.width - left - right);
+    return axes.first + Math.round((axes.last - axes.first) * Math.max(0, Math.min(1, fraction)));
+  }
+  byId('follow').addEventListener('click', () => setRange(true));
+  byId('overview').addEventListener('click', () => setRange(false));
+  svg.addEventListener('click', e => {
+    pick.value = indexAt(e) + 1;
+    setRange(true);
+  });
+  // Hover is transient. Moving the domain on pointermove would chase the cursor.
+  svg.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const i = indexAt(e);
+    preview.innerHTML = `Pick ${i+1}` + axes.lines.map(j =>
+      `<div class="${css(markets[j])}">${j === 3 ? 'AFC − NFC' : markets[j]} <b>${number(series[j][i],j)}</b></div>`).join('');
+    preview.hidden = false;
+    const x = axes.x(i);
+    preview.style.left = (x + 14 + preview.offsetWidth <= svg.clientWidth ? x + 14 : x - 14 - preview.offsetWidth) + 'px';
+  });
+  svg.addEventListener('pointerleave', () => { preview.hidden = true; });
+  pick.addEventListener('input', render);
   view.addEventListener('change', render);
   byId('find').addEventListener('click', () => {
     byId('wr-all-values').open = true;

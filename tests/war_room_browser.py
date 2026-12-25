@@ -133,15 +133,57 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-basis')).to_have_count(0)
     expect(page.locator('#wr-charts svg')).to_have_count(1)
     expect(page.locator('#wr-charts polyline')).to_have_count(3)
-    page.select_option('#view', 'linear')
-    expect(page.locator('#wr-charts polyline')).to_have_count(3)
+    svg = page.locator('#wr-chart svg')
+    x_labels = svg.locator('.x-axis text')
+    expect(page.locator('#view')).to_have_value('linear')
+    expect(page.locator('#view option[value=log]')).to_have_count(0)
+    expect(page.locator('#follow')).to_have_attribute('aria-pressed', 'true')
+    expect(x_labels).to_have_text([str(n) for n in range(13, 20)])
+    page.locator('#pick').fill('48')
+    expect(x_labels).to_have_text([str(n) for n in range(45, 52)])
+    # Verify that every visible point uses the same linear transformation.
+    def check_linear():
+        ticks = svg.locator('.y-axis text').evaluate_all(
+            "ts => ts.map(t => [Number(t.textContent.replace(',', '')), Number(t.getAttribute('y')) - 4])")
+        (low, bottom), (high, top) = ticks[0], ticks[-1]
+        start = int(x_labels.first.text_content()) - 1
+        lines = svg.locator('polyline').evaluate_all(
+            "lines => lines.map(l => Array.from(l.points, p => p.y))")
+        assert len(lines) == 3
+        for name, line in zip(('NFC', 'AFC', 'ADL'), lines):
+            assert len(line) == int(x_labels.last.text_content()) - start
+            for i, y in enumerate(line):
+                value = prices[name][start + i]
+                assert low <= value <= high
+                assert abs(y - (bottom + (top - bottom) * (value - low) / (high - low))) < 0.01
+
+    prices = page.evaluate('window.ADL_PICK_CHARTS')
+    check_linear()
+    page.click('#overview')
+    expect(x_labels.first).to_have_text('1')
+    expect(x_labels.last).to_have_text('96')
+    check_linear()
+    # Hover previews without moving the selected pick. A click recenters the plot.
+    x = svg.locator('polyline').first.evaluate('line => line.points.getItem(75).x')
+    svg.hover(position={'x': x, 'y': 60})
+    expect(page.locator('#wr-chart .preview')).to_contain_text('Pick 76')
+    expect(page.locator('#pick')).to_have_value('48')
+    svg.click(position={'x': x, 'y': 60})
+    expect(page.locator('#pick')).to_have_value('76')
+    expect(x_labels).to_have_text([str(n) for n in range(73, 80)])
+    check_linear()
     page.select_option('#view', 'gap')
     expect(page.locator('#wr-charts polyline')).to_have_count(1)
-    page.select_option('#view', 'log')
+    page.select_option('#view', 'linear')
+    page.click('#wr-all-values summary')
+    page.locator('#wr-all-values tbody tr').last.click()
+    expect(page.locator('#pick')).to_have_value('96')
+    expect(x_labels.last).to_have_text('96')
+    check_linear()
+    page.click('#wr-all-values summary')
     assert page.locator('#wr-charts tbody tr').count() == 96
     expect(page.locator('#wr-chart')).to_be_visible()
     expect(page.locator('#wr-all-values th[scope=col]')).to_have_text(['Pick', 'NFC', 'AFC', 'Combo', 'AFC − NFC'])
-    prices = page.evaluate('window.ADL_PICK_CHARTS')
     rows = page.locator('#wr-charts tbody tr').evaluate_all(
         "rows => rows.map(r => Array.from(r.cells, c => Number(c.textContent.replace(',', ''))))")
     for i, row in enumerate(rows):
@@ -187,6 +229,8 @@ with sync_playwright() as engine:
     expect(changes).to_have_text(['(+250 / +25.0%)', '(+214 / +21.4%)', '(+212 / +21.2%)'])
     expect(page.locator('#wr-give .wr-total small')).to_have_count(0)
     expect(page.locator('#pick')).to_have_value('1')
+    expect(x_labels.first).to_have_text('1')
+    check_linear()
     page.click('[data-conf=NFC]')
     page.click('#wr-refresh')
     expect(page.locator('#wr-refresh')).to_be_enabled()
@@ -273,6 +317,7 @@ with sync_playwright() as engine:
         expect(page.locator('#pick')).to_have_value(str(overall))
     future.fill('16')
     expect(page.locator('#pick')).to_have_value('90')
+    expect(x_labels).to_have_text([str(n) for n in range(87, 94)])
     expect(get_total).to_have_text(['6', '6', '6'])
     for bad in ['0', '17', '1.5', '-1', '2e1']:
         future.fill(bad)

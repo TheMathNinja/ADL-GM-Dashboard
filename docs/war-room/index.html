@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
-<link rel="stylesheet" href="room.css?v=4">
+<link rel="stylesheet" href="room.css?v=5">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js?v=4" defer></script>
 <script src="future-values.js?v=1" defer></script>
-<script src="room.js?v=4" defer></script>
+<script src="room.js?v=5" defer></script>
 <link rel="stylesheet" href="tracker.css?v=14">
 <script src="tracker.js?v=17" defer></script>
 </head>
@@ -102,10 +102,16 @@
       <div class="topline">
         <div><h2>Pick values by market</h2>
         <p>Combo uses trades from both conferences. Each market values pick 1 at 1,000 points.</p></div>
-        <label>Chart view <select id="view">
-          <option value="log">Points · log scale</option><option value="linear">Points · linear scale</option>
-          <option value="gap">AFC minus NFC</option>
-        </select></label>
+        <div class="chart-controls">
+          <div class="wr-toggle" role="group" aria-label="Pick range">
+            <button id="follow" type="button" aria-pressed="true">Follow pick</button>
+            <button id="overview" type="button" aria-pressed="false">All 96</button>
+          </div>
+          <select id="view" aria-label="Chart view">
+            <option value="linear">Market points</option>
+            <option value="gap">AFC minus NFC</option>
+          </select>
+        </div>
       </div>
       <div class="picker">
         <label for="pick">Pick <output id="number" for="pick">16</output></label>
@@ -114,9 +120,12 @@
       </div>
       <section id="wr-chart" aria-label="Pick values by market">
         <div class="numbers"></div>
-        <svg role="img" aria-label="NFC, AFC and combined ADL values for picks 1 to 96"></svg>
+        <div class="plot">
+          <svg role="img" aria-label="NFC, AFC and combined ADL pick values"></svg>
+          <div class="preview" aria-hidden="true" hidden></div>
+        </div>
       </section>
-      <p class="hint">A positive gap means the AFC value is higher. NFC picks 1–4 are estimates based on limited trades.</p>
+      <p class="hint">Select a point to zoom in. A positive gap means the AFC value is higher. NFC picks 1–4 are estimates based on limited trades.</p>
       <details id="wr-all-values">
         <summary>All 96 pick values</summary>
         <div class="scroll" role="region" aria-label="Pick values by market" tabindex="0">
