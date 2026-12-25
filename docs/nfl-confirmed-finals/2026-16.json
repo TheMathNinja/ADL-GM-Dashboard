@@ -1,0 +1,24 @@
+{
+  "season": 2026,
+  "week": 16,
+  "games": [
+    {
+      "game": "HOU|PHI",
+      "kickoff": 1798161300,
+      "period": 4,
+      "scoreboard": [
+        {
+          "team": "PHI",
+          "score": 13,
+          "possession": false
+        },
+        {
+          "team": "HOU",
+          "score": 17,
+          "possession": false
+        }
+      ],
+      "source": "https://www.espn.com/nfl/game/_/gameId/401873140"
+    }
+  ]
+}

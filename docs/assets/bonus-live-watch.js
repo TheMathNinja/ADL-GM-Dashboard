@@ -240,6 +240,8 @@
   const age=now-Date.parse(data?.fetchedAt);
   if(!Number.isFinite(age)||age< -60000||age>6*3600000)return false;
   if(age<=5*60000)return true;
+  // A scoreboard final cannot extend the lifetime of MFL fantasy scores.
+  if(data.unverifiedFinalScores)return false;
   return !data.teams.some(t=>(t.starters||[]).some(p=>
    p.gameStatus!=='Bye'&&p.gameStatus!=='Final'&&p.kickoff>0&&p.kickoff*1000<=now&&
    !playerUnavailableForLiveDisplay(p)));
@@ -396,7 +398,7 @@
   }
   return {...result,cachedPlayers:undefined,estimatePublishedAt:base.generatedAt,fetchedAt:new Date(oldest).toISOString()};
  }
- function applyConfirmedNflFinals(data,events,contract,recorded=[]){
+ function applyConfirmedNflFinals(data,events,contract,recorded=[],now=Date.now()){
   const verified=new Map(recorded.map(game=>[game.game,game])),teams=new Set(contract?.teams||[]);
   for(const event of events){
    if(Number(event.season?.year)!==data.season||Number(event.week?.number)!==data.week)continue;
@@ -418,7 +420,8 @@
   if(!verified.size)return data;
   const finish=player=>{
    if(player.gameStatus==='Final'||player.gameStatus==='Bye')return player;
-   if(data.publicationGeneratedAt&&!player.gameStatus?.startsWith('Awaiting'))return player;
+   if(data.publicationGeneratedAt&&!player.gameStatus?.startsWith('Awaiting')&&
+      !(now-Date.parse(data.fetchedAt)>90000&&player.kickoff>0&&player.kickoff*1000<=now))return player;
    const game=verified.get(player.nflGame);
    if(!game||!Number.isFinite(game.kickoff)||!Number.isFinite(player.kickoff)||Math.abs(player.kickoff-game.kickoff)>3600)return player;
    return {...player,gameStatus:'Final',seconds:0,projectionSeconds:0,liveProjection:player.score,nflGamePhase:'final',unitOnField:false,nflScoreboard:game.scoreboard};
@@ -436,7 +439,7 @@
   });
   if(!changed)return data;
   // Suppress odds that depended on fictitious overtime until the server resimulates.
-  return {...data,teams:corrected.map(t=>{
+  return {...data,unverifiedFinalScores:data.unverifiedFinalScores||affected.size>0,teams:corrected.map(t=>{
    const impacted=affected.has(t.id)||(t.opponentIds||[]).some(id=>affected.has(id));
    const series=Object.keys(t.postseasonWin?.banked||{}).some(id=>affected.has(id));
    return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
@@ -501,7 +504,7 @@
  async function reconcileNflFinals(data){
   // Published forecasts can also lose their NFL scoreboard during an outage.
   const now=Date.now(),stale=now-Date.parse(data.fetchedAt)>90000;
-  if(!data.teams?.some(t=>[...(t.starters||[]),...(t.bench||[])].some(p=>p.nflGame&&(p.gameStatus?.startsWith('Awaiting')||(!data.publicationGeneratedAt&&stale&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&p.kickoff>0&&p.kickoff*1000<=now)))))return data;
+  if(!data.teams?.some(t=>[...(t.starters||[]),...(t.bench||[])].some(p=>p.nflGame&&(p.gameStatus?.startsWith('Awaiting')||(stale&&p.gameStatus!=='Final'&&p.gameStatus!=='Bye'&&p.kickoff>0&&p.kickoff*1000<=now)))))return data;
   const get=async url=>{
    const response=await fetch(url,{signal:AbortSignal.timeout(4500)});
    if(!response.ok)throw Error('NFL final lookup unavailable');
