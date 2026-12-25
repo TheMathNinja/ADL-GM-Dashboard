@@ -57,7 +57,15 @@
 #war-room label{display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px}
 #wr-search{width:130px;flex:auto;min-width:100px}
 #wr-only{accent-color:var(--blue);height:16px;width:16px}
-#war-room .wr-scroll{max-height:clamp(300px,calc(100dvh - 430px),770px);overflow:auto}
+#wr-draft .wr-panes{align-items:start;--wr-footer:17px}
+#war-room #wr-note{margin-block:0;line-height:var(--wr-footer)}
+@media(min-width:941px){
+  #wr-board{padding-bottom:var(--wr-footer)}
+}
+#war-room .wr-scroll{
+  --wr-list-height:clamp(300px,calc(100dvh - 430px),770px);
+  max-height:var(--wr-embed-height,var(--wr-list-height));overflow:auto
+}
 /* Let the live board position the rows when selection times wrap or logos load. */
 #war-room [aria-label="Draft order"]{overflow-anchor:none}
 #war-room .wr-panel table{width:100%;border-spacing:0;border-collapse:separate;color:var(--ink);font-size:13px;line-height:1.35}
@@ -190,7 +198,7 @@
 }
 @media(max-width:940px){
   #war-room .wr-panes{grid-template-columns:1fr}
-  #war-room .wr-scroll{max-height:52vh}
+  #war-room .wr-scroll{--wr-list-height:52vh}
   #war-room .wr-bar{gap:8px;padding-bottom:8px}
 }
 @media(max-width:640px){

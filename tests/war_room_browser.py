@@ -201,6 +201,10 @@ with sync_playwright() as engine:
         page.set_viewport_size({'width': width, 'height': 850})
         draft, listing, calculator = [page.locator(selector).bounding_box()
             for selector in ['#wr-draft .wr-panel:first-child', '#wr-board', '#wr-calculator']]
+        footers = page.locator('#wr-draft .wr-scroll').evaluate_all("""lists => lists.map(list =>
+            list.parentElement.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom -
+            parseFloat(getComputedStyle(list.parentElement).borderBottomWidth))""")
+        assert footers == [17, 17 if width > 940 else 0], (width, footers)
         if width >= 980:
             assert draft['y'] == listing['y'] and draft['x'] + draft['width'] <= listing['x']
         else:
