@@ -101,11 +101,13 @@
 #war-room #wr-ledgers .wr-add{border:0;color:var(--blue);background:var(--soft);font-size:13px}
 #war-room #wr-ledgers .wr-add:hover{background:#dae9f5}
 #wr-pick-error:not(:empty){margin-top:12px;padding:10px 14px;border-radius:6px;background:#ffeded;color:#9c2430}
-#war-room .wr-results{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:10px}
-#war-room #wr-calculator .wr-results :is(th,td){text-align:center;border-bottom:1px solid var(--rule);text-wrap:balance}
-#war-room #wr-calculator .wr-results th:first-child{width:18%;text-align:left}
-#war-room .wr-results thead th{font-size:12px;color:#405973}
-#wr-comparison tr:last-child td{font-size:13px}
+#war-room #wr-ledgers .wr-total td{padding-inline:3px}
+#wr-ledgers .wr-total td+td:not(:last-child){border-left:1px solid var(--rule)}
+#wr-ledgers .wr-total small{display:inline-block;margin-left:4px;font-size:11px;line-height:1.3;text-wrap:balance}
+@media(max-width:1199px){
+  #wr-ledgers .wr-total small{display:block;margin-left:0}
+  #war-room #wr-ledgers:has(.wr-total small) .wr-total td{height:61px}
+}
 #war-room .wr-positive{color:#006856;font-weight:bold}
 #war-room .wr-negative{color:#ad3137;font-weight:bold}
 @media(max-width:719px){
@@ -145,4 +147,24 @@
   #war-room #wr-trades .wr-bar .wr-actions{gap:5px}
   #wr-trades .wr-bar :is(button,select){padding:6px}
   #war-room .wr-bar h2{font-size:19px}
+}
+
+#war-room #wr-discount{margin:-4px 0 12px;font-size:12px;color:#405973}
+#wr-ledgers:has(.wr-future-pick) .wr-ledger th:first-child{width:158px}
+#war-room #wr-ledgers .wr-future-pick td:first-child{white-space:nowrap}
+#war-room #wr-ledgers .wr-future-pick select{
+  appearance:none;padding:5px 4px 5px 18px;width:84px;font-size:14px;font-weight:650;
+  border-radius:6px 0 0 6px;border-right:0;vertical-align:middle;cursor:pointer;
+  background:#edf3f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23225888' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat 5px center}
+#wr-ledgers .wr-future-pick input{width:50px;height:36px;vertical-align:middle;border-radius:0 6px 6px 0;text-align:center}
+#war-room #wr-ledgers .wr-add-future{margin-left:4px}
+@media(max-width:440px),(min-width:720px) and (max-width:900px){
+  #wr-ledgers:has(.wr-future-pick) .wr-ledger th:first-child{width:125px}
+  #war-room #wr-ledgers .wr-future-pick select{width:76px;font-size:13px;padding-left:16px}
+  #wr-ledgers .wr-future-pick input{width:40px}
+}
+@media(max-width:360px){
+  #wr-ledgers:has(.wr-future-pick) .wr-ledger th:last-child{width:28px}
+  #war-room #wr-ledgers .wr-remove{width:22px}
+  #war-room #wr-ledgers .wr-total :is(th,td){font-size:12px}
 }
