@@ -418,7 +418,7 @@
     Math.round(slots.reduce((total, value) => total + value, 0) / slots.length)));
 
   // A future right follows its original team, even if it has changed hands repeatedly.
-  function tradedPick(asset, year) {
+  function tradedPick(asset, year, picksOnly) {
     const {slot, round, from} = asset;
     const order = (asset.year === data.season ? data.results :
       asset.year === data.season + 1 ? data.future : null)?.[conf] || [];
@@ -428,7 +428,7 @@
     const pick = order[index];
     const offset = asset.year - year;
     const discounted = offset > 0;
-    const points = discounted ? roundMeans[offset - 1]?.[round - 1] : ADL[index];
+    const points = !picksOnly ? null : discounted ? roundMeans[offset - 1]?.[round - 1] : ADL[index];
     const label = asset.year + ' ' + (pick?.slot || slot || 'Rd ' + round) +
       (from ? ' (' + from + ')' : '');
     const pickLabel = escape(label) + (pick?.projected ? '<sup title="Projected slot">*</sup>' : '');
@@ -463,20 +463,20 @@
     const html = trades.map(t => {
       const outcomes = [];
       const lines = t.sides.map(side => {
-        let total = 0, count = 0, missing = false;
+        const picksOnly = side.receives.length > 0 && side.receives.every(asset => asset.year);
+        let total = 0, missing = false;
         const assets = side.receives.map(asset => {
           if (!asset.year) return escape(asset.player || 'Other asset');
-          const item = tradedPick(asset, year);
+          const item = tradedPick(asset, year, picksOnly);
           outcomes.push(item.outcome);
-          count++;
           if (item.points == null) missing = true;
           else total += item.points;
           return `<b>${item.label}</b>`;
         });
-        const value = count && !missing ? number(total) + ' pts' : '—';
+        const value = picksOnly && !missing ? number(total) + ' pts' : '—';
         return `<div class="wr-deal-side"><strong>${teamBadge(teams.get(side.team))}</strong>
           <div><span>receives</span> ${assets.join(' · ') || 'no listed assets'}</div>
-          <strong title="ADL chart points for picks only">${value}</strong></div>`;
+          <strong title="Chart value applies only to teams receiving picks alone">${value}</strong></div>`;
       }).join('');
       return `<article>${lines}<details data-time="${t.time}">
         <summary><time datetime="${new Date(t.time * 1000).toISOString()}">${stamp(t.time)}</time>
