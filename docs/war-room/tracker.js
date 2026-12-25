@@ -192,7 +192,7 @@
       'MFL draft results · ' + (complete ? 'Checks every 5 minutes.' : 'Checks every 30 seconds.');
     const key = el('year').value;
     const saved = data.loading || data.errors?.includes(key);
-    el('status').textContent = (saved ? 'Saved · ' : 'MFL · ') + stamp(data.updated?.[key]);
+    el('status').textContent = (saved ? 'Saved · ' : 'Last updated: ') + stamp(data.updated?.[key]);
     drawOrder(!reset);
     drawBoard();
     if (reset) all('.wr-scroll').forEach(box => box.scrollTop = 0);

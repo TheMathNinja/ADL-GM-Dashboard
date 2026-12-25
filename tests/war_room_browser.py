@@ -51,7 +51,9 @@ with sync_playwright() as engine:
     preview.route('**/*', route_request)
     preview.clock.install(time='2027-05-03T11:59:50Z')
     preview.clock.pause_at('2027-05-03T11:59:59Z')
+    feed['updated']['future'] = 1798177920  # Dec 25, 2026 at 05:52 UTC
     preview.goto(base + 'war-room/')
+    expect(preview.locator('#wr-status')).to_have_text('Last updated: Dec 25, 12:52 AM ET')
     countdown = preview.locator('#wr-countdown')
     expect(countdown).to_have_text('1d 00h 00m 01s')
     expect(preview.locator('#wr-start')).to_have_text('May 4 at 8 a.m. ET')
