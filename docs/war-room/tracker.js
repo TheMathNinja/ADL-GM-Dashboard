@@ -48,8 +48,7 @@
       `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(name)}</a>`).join(' · ');
   }
   const future = () => el('year').value === 'future';
-  const { NFC, AFC, ADL } = window.ADL_PICK_CHARTS;
-  const capital = { NFC, AFC, ADL };
+  const { ADL } = window.ADL_PICK_CHARTS;
 
   function press(key, selected) {
     all('[data-' + key + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === selected));
@@ -223,12 +222,12 @@
   }
 
   function drawCapital() {
-    el('cap-label').textContent = conf + ' chart';
+    el('cap-label').textContent = 'All ADL';
     const totals = [...teams.values()].filter(t => t.conf === conf).map(t => {
       let points = 0;
       const owned = picks.filter((p, i) => {
         if (p.owner !== t.code) return false;
-        points += capital[conf][i];
+        points += ADL[i];
         return true;
       });
       return {team:t.code, count:owned.length, first:owned[0]?.slot || '—', points};
@@ -241,7 +240,7 @@
 
   // The ADL Draft Pick Trade Chart uses these overall offsets for modern drafts.
   const roundOffsets = [0,16,32,53,74];
-  const futurePoints = window.ADL_FUTURE_PICK_CHARTS;
+  const futurePoints = window.ADL_FUTURE_PICK_CHARTS.ADL;
   // The dashboard draft stays fixed while browsing historical boards.
   const baseYear = Number(document.querySelector('[data-gm-module-header]').dataset.season);
   el('base-year').textContent = baseYear;
@@ -263,15 +262,15 @@
     panel.innerHTML = `
       <h3>${name} <span></span></h3>
       <table aria-label="${name}">
-        <thead><tr><th>Pick</th><th>NFC</th><th>AFC</th><th>All ADL</th><th aria-label="Remove"></th></tr></thead>
+        <thead><tr><th>Pick</th><th>ADL points</th><th aria-label="Remove"></th></tr></thead>
         <tbody></tbody>
         <tfoot>
-          <tr class="wr-add-row"><td colspan="5">
+          <tr class="wr-add-row"><td colspan="3">
             <button class="wr-add" aria-label="Add current pick to ${name}">+ Current pick</button>
             <button class="wr-add wr-add-future" aria-label="Add future pick to ${name}">+ Future pick</button>
           </td></tr>
           <tr class="wr-total" aria-live="polite"><th scope="row">Total</th>
-            <td><span></span></td><td><span></span></td><td><span></span></td><td></td></tr>
+            <td><span></span></td><td></td></tr>
         </tfoot>
       </table>`;
     el('ledgers').append(panel);
@@ -280,7 +279,7 @@
       const before = isFuture ? null : body.querySelector('.wr-future-pick');
       const row = body.insertRow(before?.sectionRowIndex ?? -1);
       row.innerHTML = `<td><input type="text" inputmode="numeric" placeholder="1–96" autocomplete="off"></td>
-        <td></td><td></td><td></td><td><button class="wr-remove">×</button></td>`;
+        <td></td><td><button class="wr-remove">×</button></td>`;
       const input = row.querySelector('input');
       if (isFuture) {
         row.classList.add('wr-future-pick');
@@ -329,7 +328,6 @@
   }
 
   function drawTrades(edited) {
-    const markets = Object.entries(capital);
     const inputs = Array.from(all('.wr-ledger input'));
     const entries = new Map(inputs.map(input => [input, readPick(input)]));
     const counts = new Map();
@@ -358,13 +356,10 @@
         input.setAttribute('aria-describedby', error ? 'wr-pick-error' : 'wr-instructions');
         const valid = input.value && !error;
         // Future values already include the chart’s discount for the selected year.
-        const points = markets.map(([chart, curve], j) => {
-          const value = !valid ? null : years
-            ? futurePoints[chart][years - 1][round - 1][slot - 1]
-            : curve[overall - 1];
-          row.cells[j + 1].textContent = valid ? number(value) : '—';
-          return value;
-        });
+        const points = !valid ? null : years
+          ? futurePoints[years - 1][round - 1][slot - 1]
+          : ADL[overall - 1];
+        row.cells[1].textContent = valid ? number(points) : '—';
         if (valid) picks.push(points);
         if (valid && (input === edited || select === edited)) {
           const slider = document.getElementById('pick');
@@ -377,25 +372,23 @@
     });
 
     el('pick-error').textContent = [...errors].join(' ');
-    markets.forEach((_, j) => {
-      const totals = packages.map(group => group.reduce((sum, points) => sum + points[j], 0));
-      const [give, get] = totals;
-      const net = get - give;
-      // Both sides use the GM's outcome for color, but each shows its own relative value.
-      const outcome = net > 0 ? 'wr-positive' : net < 0 ? 'wr-negative' : '';
-      ledgers.forEach(({total}, side) => {
-        const cell = total.cells[j + 1];
-        cell.firstElementChild.textContent = errors.size ? '—' : number(totals[side]);
-        cell.querySelector('small')?.remove();
-        if (errors.size || !give || !get) return;
-        const difference = side === 0 ? give - get : net;
-        const sign = difference > 0 ? '+' : '';
-        const percentage = (100 * difference / Math.max(give, get)).toFixed(1);
-        const delta = document.createElement('small');
-        delta.className = outcome;
-        delta.textContent = `(${sign}${number(difference)} / ${sign}${percentage}%)`;
-        cell.append(delta);
-      });
+    const totals = packages.map(group => group.reduce((sum, points) => sum + points, 0));
+    const [give, get] = totals;
+    const net = get - give;
+    // Both sides use the GM's outcome for color, but each shows its own relative value.
+    const outcome = net > 0 ? 'wr-positive' : net < 0 ? 'wr-negative' : '';
+    ledgers.forEach(({total}, side) => {
+      const cell = total.cells[1];
+      cell.firstElementChild.textContent = errors.size ? '—' : number(totals[side]);
+      cell.querySelector('small')?.remove();
+      if (errors.size || !give || !get) return;
+      const difference = side === 0 ? give - get : net;
+      const sign = difference > 0 ? '+' : '';
+      const percentage = (100 * difference / Math.max(give, get)).toFixed(1);
+      const delta = document.createElement('small');
+      delta.className = outcome;
+      delta.textContent = `(${sign}${number(difference)} / ${sign}${percentage}%)`;
+      cell.append(delta);
     });
     el('swap').disabled = !hasFuture && !inputs.some(input => input.value);
     el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);

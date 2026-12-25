@@ -91,7 +91,7 @@
 #war-room #wr-calculator :is(th,td):first-child{text-align:left}
 #wr-ledgers .wr-ledger{display:grid;grid-template-rows:auto 1fr}
 #war-room #wr-ledgers table{table-layout:fixed;height:100%}
-#wr-ledgers .wr-ledger th:first-child{width:26%}
+#wr-ledgers .wr-ledger th:first-child{width:42%}
 #wr-ledgers .wr-ledger th:last-child{width:48px}
 #war-room #wr-ledgers .wr-ledger :is(th,td):last-child:not(:only-child){padding:4px;text-align:center}
 #wr-ledgers input{border:1px solid #b5c6d6;border-radius:6px;width:80px;max-width:100%;
@@ -109,7 +109,6 @@
 #war-room #wr-ledgers .wr-add:hover{background:#dae9f5}
 #wr-pick-error:not(:empty){margin-top:12px;padding:10px 14px;border-radius:6px;background:#ffeded;color:#9c2430}
 #war-room #wr-ledgers .wr-total td{padding-inline:3px}
-#wr-ledgers .wr-total td+td:not(:last-child){border-left:1px solid var(--rule)}
 #wr-ledgers .wr-total small{display:inline-block;margin-left:4px;font-size:11px;line-height:1.3;text-wrap:balance}
 @container(max-width:1127px){
   #wr-ledgers .wr-total small{display:block;margin-left:0}
@@ -123,7 +122,7 @@
 @container(max-width:856px){
   #war-room #wr-calculator :is(th,td){padding:6px 4px;font-size:12px}
   #war-room #wr-calculator th{font-size:11px}
-  #wr-ledgers .wr-ledger th:first-child{width:25%}
+  #wr-ledgers .wr-ledger th:first-child{width:42%}
   #wr-ledgers .wr-ledger th:last-child{width:40px}
   #war-room #wr-ledgers .wr-add-row td{padding:6px}
   #wr-ledgers input{padding:6px}
@@ -156,7 +155,8 @@
   #war-room .wr-bar h2{font-size:19px}
 }
 
-#war-room #wr-discount{margin:-4px 0 12px;font-size:12px;color:#405973}
+#war-room #wr-rates{margin:0 0 12px;font-size:14px;color:#56318b}
+#war-room #wr-discount{margin:-4px 0 12px;font-size:13px;color:#405973}
 #wr-ledgers:has(.wr-future-pick) .wr-ledger th:first-child{width:158px}
 #war-room #wr-ledgers .wr-future-pick td:first-child{white-space:nowrap}
 #war-room #wr-ledgers .wr-future-pick select{

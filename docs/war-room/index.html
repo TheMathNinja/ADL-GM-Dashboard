@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
-<link rel="stylesheet" href="room.css?v=10">
+<link rel="stylesheet" href="room.css?v=11">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
-<script src="values.js?v=4" defer></script>
-<script src="future-values.js?v=1" defer></script>
-<script src="room.js?v=9" defer></script>
-<link rel="stylesheet" href="tracker.css?v=16">
+<script src="values.js?v=5" defer></script>
+<script src="future-values.js?v=2" defer></script>
+<script src="room.js?v=10" defer></script>
+<link rel="stylesheet" href="tracker.css?v=17">
 <script src="mock-draft.js" defer></script>
-<script src="tracker.js?v=22" defer></script>
+<script src="tracker.js?v=23" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -93,8 +93,8 @@
           </div>
         </div>
         <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
-        <p id="wr-rates"><strong>Annual discount</strong> &nbsp; NFC&nbsp;30.21% &nbsp;·&nbsp; AFC&nbsp;36.63% &nbsp;·&nbsp; All ADL&nbsp;32.99%</p>
-        <p id="wr-discount" hidden>Points already include the discount. Two years out, the total discount is 51.30% for NFC, 59.85% for AFC and 55.09% for All ADL.</p>
+        <p id="wr-rates">All ADL · <strong>32.99% annual discount</strong></p>
+        <p id="wr-discount" hidden>Future pick points already include the discount. It compounds to 55.09% over two years.</p>
         <div id="wr-ledgers" class="wr-panes"></div>
         <div id="wr-pick-error" role="alert"></div>
       </div>
@@ -116,7 +116,7 @@
       </div>
       <section id="wr-chart" aria-labelledby="interactive-title">
         <div class="chart-header">
-          <div class="numbers"></div>
+          <div class="numbers"><div class="all-adl"><span>All ADL</span> <b></b> points</div></div>
           <div class="chart-zoom" role="group" aria-labelledby="zoom-label">
             <span id="zoom-label">Zoom</span>
             <div class="zoom-controls">
@@ -127,20 +127,15 @@
           </div>
         </div>
         <div class="plot">
-          <svg role="img" aria-label="All ADL, NFC and AFC pick values"></svg>
+          <svg role="img" aria-label="All ADL pick values"></svg>
           <div class="preview" aria-hidden="true" hidden></div>
         </div>
       </section>
       <div id="wr-all-values">
         <div class="topline">
           <h2 id="values-title">ADL Trade Chart</h2>
-          <div class="wr-toggle" role="tablist" aria-labelledby="values-title">
-            <button type="button" role="tab" id="tab-nfc" aria-controls="pick-grid" aria-selected="false" tabindex="-1">NFC</button>
-            <button type="button" role="tab" id="tab-afc" aria-controls="pick-grid" aria-selected="false" tabindex="-1">AFC</button>
-            <button type="button" role="tab" id="tab-adl" aria-controls="pick-grid" aria-selected="true">All ADL</button>
-          </div>
         </div>
-        <div id="pick-grid" role="tabpanel" aria-labelledby="tab-adl"></div>
+        <div id="pick-grid" role="group" aria-labelledby="values-title"></div>
       </div>
     </div>
   </section>
