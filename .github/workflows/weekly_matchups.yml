@@ -24,9 +24,13 @@ jobs:
           python -m unittest discover -s tests -p test_pooled_start_counts.py -v
       - name: Check shared view contracts
         run: node tests/test_shared_live_views.cjs
-      - name: Build published-week matchups
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Build published-week matchups
         run: python scripts/build_weekly_matchups.py --league ADL --root .
-      - name: Backfill lineup submission times
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Backfill lineup submission times
         run: python scripts/lineup_submissions.py --league ADL --root .
       - name: Publish matchup data
         run: |

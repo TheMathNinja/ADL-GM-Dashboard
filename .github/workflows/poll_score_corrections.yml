@@ -80,6 +80,7 @@ jobs:
       - name: Compare MFL player scores and refresh on changes
         if: steps.timing.outputs.should_run == 'true'
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           LEAGUE_ID: "60206"
           WORKER_WORKFLOW: "refresh_extension_calculator.yml"
           GH_TOKEN: ${{ github.token }}

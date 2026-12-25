@@ -95,12 +95,15 @@ jobs:
       - name: Decide score status and season window
         id: schedule
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           SCORE_STATUS: ${{ inputs.score_status || 'manual' }}
           FORCE: ${{ inputs.force || 'false' }}
         run: python3 scripts/score_schedule.py
-      - name: Validate season inputs before any league writes
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Validate season inputs before any league writes
         if: steps.schedule.outputs.should_run == 'true'
         run: |
           python3 scripts/check_season_inputs.py ADL --archive-previous
@@ -224,7 +227,9 @@ jobs:
         run: |
           python -m pip install -r requirements-playoff-browser.txt
           python scripts/prepare_playoff_browser.py
-      - name: Capture player-score baseline before refresh
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Capture player-score baseline before refresh
         if: inputs.ready_week != '' && steps.schedule.outputs.should_run == 'true'
         run: |
           python3 scripts/correction_impact.py capture --league ADL --week "$READY_WEEK"
@@ -244,12 +249,17 @@ jobs:
         if: steps.schedule.outputs.should_run == 'true'
         timeout-minutes: 10
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
           ADL_SCORE_STATUS: ${{ steps.schedule.outputs.score_status }}
           ADL_FORCE_SCORE_REFRESH: ${{ inputs.ready_week != '' && 'TRUE' || steps.schedule.outputs.force_refresh }}
           ADL_GM_FORCE_LIVE_ROSTERS: "TRUE"
         run: Rscript scripts/cache_current_scores.R
 
-      - name: Validate the shared MFL snapshot
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
+        name: Validate the shared MFL snapshot
         if: steps.schedule.outputs.should_run == 'true'
         timeout-minutes: 5
         run: Rscript scripts/prepare_adl_weekly_source.R
@@ -315,6 +325,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
           LEAGUE: ADL
           APPS_SCRIPT_BRIDGE_URL: ${{ secrets.APPS_SCRIPT_BRIDGE_URL }}
           APPS_SCRIPT_BRIDGE_TOKEN: ${{ secrets.APPS_SCRIPT_BRIDGE_TOKEN }}
@@ -334,7 +346,9 @@ jobs:
         if: steps.schedule.outputs.should_run == 'true' && steps.elo.outcome == 'failure'
         run: git restore data/elo_ratings.csv data/google_weekly_sync_metadata.csv data/elo_shadow_comparison.csv 2>/dev/null || true
 
-      - name: Capture exact Bonus Games verification source
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Capture exact Bonus Games verification source
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.schedule.outputs.score_status == 'official' && steps.elo.outcome == 'success'
         run: python scripts/bonus_source_snapshot.py --league ADL --out artifacts/bonus-mfl-source/bonus-mfl-source.json
 
@@ -353,6 +367,7 @@ jobs:
         timeout-minutes: 10
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.schedule.outputs.score_status == 'official' && steps.elo.outcome == 'success'
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           GH_TOKEN: ${{ secrets.ADL_GITHUB_WORKFLOW_TOKEN || github.token }}
         run: |
           gh workflow run verify_bonus_mfl.yml --ref main -f week="$READY_WEEK" -f mode=official \
@@ -376,7 +391,10 @@ jobs:
           cp "$receipt" data/bonus_mfl_sync_metadata.json
           python scripts/verify_bonus_receipt.py --league ADL --source-snapshot artifacts/bonus-mfl-source/bonus-mfl-source.json
 
-      - name: Refresh Extension Calculator data
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
+        name: Refresh Extension Calculator data
         id: ext
         if: steps.schedule.outputs.should_run == 'true'
         continue-on-error: true
@@ -387,11 +405,17 @@ jobs:
         if: steps.schedule.outputs.should_run == 'true' && steps.ext.outcome == 'failure'
         run: git restore -- $(git ls-files data/ext_candidates.csv data/ext_free_agents.csv data/salary_curves.csv data/ext_pr_summary.csv data/pr_history.csv data/pr_weekly_snapshots.csv data/ext_score_publication.rds)
 
-      - name: Refresh Salary Cap Manager data
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
+        name: Refresh Salary Cap Manager data
         if: steps.schedule.outputs.should_run == 'true'
         run: Rscript scripts/prepare_cap_manager.R
 
-      - name: Build playoff forecast and Tuesday Game of the Week swing data
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
+        name: Build playoff forecast and Tuesday Game of the Week swing data
         id: playoffs
         if: steps.schedule.outputs.should_run == 'true'
         continue-on-error: true
@@ -400,14 +424,18 @@ jobs:
           python scripts/fit_adl_scoring.py --season "${CURRENT_SEASON}"
           Rscript scripts/refresh_playoff_picture.R
 
-      - name: Build and reconcile dashboard Payouts
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Build and reconcile dashboard Payouts
         id: payouts
         continue-on-error: true
         timeout-minutes: 15
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && inputs.ready_week != '' && fromJSON(inputs.ready_week) < 12 && steps.elo.outcome == 'success' && steps.playoffs.outcome == 'success'
         run: python scripts/build_payouts.py --league ADL
 
-      - name: Build playoff bracket from official workbook Elo
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Build playoff bracket from official workbook Elo
         id: bracket
         continue-on-error: true
         timeout-minutes: 5
@@ -417,6 +445,7 @@ jobs:
       - name: Reconcile completed three-team postseason matchups in MFL
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.schedule.outputs.score_status == 'official' && inputs.score_revision != '' && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 13 && fromJSON(inputs.ready_week) <= 17
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
           MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
           OFFICIAL_WEEK: ${{ inputs.ready_week }}
@@ -430,6 +459,7 @@ jobs:
       - name: Enter and verify next postseason schedule in MFL
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && ((inputs.score_revision == '' && steps.schedule.outputs.score_status == 'unofficial') || (inputs.score_revision != '' && steps.schedule.outputs.score_status == 'official')) && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 12 && fromJSON(inputs.ready_week) < 17
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
           MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
           OFFICIAL_WEEK: ${{ inputs.ready_week }}
@@ -446,7 +476,9 @@ jobs:
           fi
           python scripts/write_mfl.py "${args[@]}" --verified-plan "$RUNNER_TEMP/verified-postseason-plan.json"
 
-      - name: Build selected Bonus Games dashboard
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Build selected Bonus Games dashboard
         id: bonus_dashboard
         continue-on-error: true
         timeout-minutes: 10
@@ -458,7 +490,9 @@ jobs:
             python scripts/verify_gameday_schedule.py "$RUNNER_TEMP/verified-postseason-plan.json"
           fi
 
-      - name: Build and reconcile dashboard Payouts
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Build and reconcile dashboard Payouts
         id: payouts_postseason
         continue-on-error: true
         timeout-minutes: 15
@@ -479,12 +513,16 @@ jobs:
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true
         run: python3 scripts/publication_marker.py
 
-      - name: Refresh Top Weekly Scores from completed MFL weeks
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Refresh Top Weekly Scores from completed MFL weeks
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true
         continue-on-error: true
         run: python3 scripts/import_top_performances.py --league ADL --cache artifacts/top-performance-cache
 
-      - name: Refresh Top Seasonlong Scores from completed MFL weeks
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Refresh Top Seasonlong Scores from completed MFL weeks
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true
         continue-on-error: true
         run: python3 scripts/import_seasonlong_performances.py --league ADL --cache artifacts/top-performance-cache
@@ -586,6 +624,7 @@ jobs:
       - name: Confirm weekly publication and record processed scores
         if: inputs.ready_week != '' && inputs.authorize_official_writes == true && success()
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           SCORE_STATUS: ${{ steps.schedule.outputs.score_status }}
           COMPONENT_OUTCOMES: "${{ steps.bonus_dashboard.outcome }} ${{ steps.schedule.outputs.score_status != 'official' && 'success' || steps.bonus_mfl.outcome }} ${{ steps.payouts.outcome == 'success' && 'success' || steps.payouts_postseason.outcome }} ${{ steps.ext.outcome }} ${{ steps.playoffs.outcome }} ${{ steps.elo.outcome }} ${{ steps.bracket.outcome }} ${{ (inputs.score_revision != '' || inputs.capture_cap_snapshot != true) && 'success' || steps.cap_dispatch.outcome }} ${{ (inputs.score_revision != '' || inputs.capture_cap_snapshot != true) && 'success' || steps.cap_snapshot.outcome }}"
         run: |
@@ -636,6 +675,8 @@ jobs:
     needs: refresh
     if: needs.refresh.result == 'success' && inputs.authorize_official_writes == true && inputs.ready_week != '' && inputs.score_revision != ''
     uses: ./.github/workflows/live_bonus_watch.yml
+    secrets:
+      MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
     with:
       rollover_week: ${{ inputs.ready_week }}
       source_run: ${{ github.run_id }}

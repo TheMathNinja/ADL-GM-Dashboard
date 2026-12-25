@@ -17,7 +17,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
-      - name: Refresh ownership-independent official NFL catalog
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Refresh ownership-independent official NFL catalog
         run: python3 scripts/refresh_player_photos.py
       - name: Validate canonical headshots
         run: |

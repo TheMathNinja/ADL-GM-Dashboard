@@ -1,0 +1,75 @@
+name: Verify shared MFL coordinator
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/mfl_budget.py
+      - scripts/mfl_actions.R
+      - .github/workflows/verify_mfl_coordinator.yml
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/mfl_actions.R
+            scripts/mfl_budget.py
+      - name: Verify ADL and FAFL through the Python client
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json, urllib.request
+          import mfl_budget as client
+          if not client._remote():
+              raise SystemExit('Missing shared client')
+          control = client._control
+          reports = []
+          def checked(path, data, timeout):
+              result = control(path, data, timeout)
+              if path == 'report' and result is True:
+                  reports.append(data['status'])
+              return result
+          client._control = checked
+          for league, host, number in [('ADL', 'www46', '60206'), ('FAFL', 'www43', '22686')]:
+              url = f'https://{host}.myfantasyleague.com/2026/export?TYPE=league&JSON=1&L={number}'
+              request = urllib.request.Request(url, headers={'User-Agent':'LeagueReferenceReader/1.0'})
+              opener = urllib.request.urlopen if league == 'ADL' else urllib.request.build_opener(urllib.request.HTTPCookieProcessor()).open
+              reports.clear()
+              with client.guarded_open(opener, request, timeout=15) as response:
+                  teams = json.load(response)['league']['franchises']['franchise']
+              if len(teams) != 32 or reports != [200]:
+                  raise SystemExit(league + ' verification failed')
+              print(league, 'verified 32 teams and accepted coordinator feedback')
+          PY
+      - name: Install the R HTTP client
+        if: always() && !cancelled()
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends r-base-core r-cran-httr r-cran-jsonlite
+      - name: Verify the R client using an anonymous ADL read
+        if: always() && !cancelled()
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
+        run: |
+          Rscript - <<'RS'
+          stopifnot(exists(".mfl_actions"))
+          reported <- FALSE
+          original <- .mfl_actions$report
+          .mfl_actions$report <- function(id, r) {
+            notices <- capture.output(original(id, r), type="message")
+            reported <<- !length(notices) && identical(as.integer(r$status_code), 200L)
+          }
+          result <- httr::GET("https://www46.myfantasyleague.com/2026/export?TYPE=league&JSON=1&L=60206",
+            httr::user_agent("LeagueReferenceReader/1.0"), httr::timeout(15), httr::config(followlocation=0L))
+          teams <- jsonlite::fromJSON(rawToChar(result$content),simplifyVector=FALSE)$league$franchises$franchise
+          stopifnot(reported, length(teams)==32L)
+          message("ADL verified 32 teams and accepted R coordinator feedback")
+          RS

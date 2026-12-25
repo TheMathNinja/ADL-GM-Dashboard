@@ -26,6 +26,7 @@ jobs:
           persist-credentials: false
       - name: Refresh the private snapshot
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           CHI_ROLLOVER_ONLY: ${{ github.event.schedule == '10 0 * * 2' || inputs.rollover_only }}
           CHI_SITE_SERVICE_TOKEN: ${{ secrets.CHI_SITE_SERVICE_TOKEN }}
         run: |

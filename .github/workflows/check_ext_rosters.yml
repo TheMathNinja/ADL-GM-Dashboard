@@ -23,7 +23,9 @@ jobs:
             data/current_rosters.csv
             data/roster_metadata.csv
           sparse-checkout-cone-mode: false
-      - id: roster
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        id: roster
         run: python3 scripts/check_ext_rosters.py
       - if: github.event_name == 'schedule' && steps.roster.outputs.changed == 'true'
         env:

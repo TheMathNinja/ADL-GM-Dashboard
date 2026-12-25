@@ -30,5 +30,6 @@ jobs:
           python-version: '3.12'
       - name: Validate the ADL payout rebuild
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           READY_WEEK: ${{ inputs.ready_week }}
         run: python scripts/build_payouts.py --league ADL --check

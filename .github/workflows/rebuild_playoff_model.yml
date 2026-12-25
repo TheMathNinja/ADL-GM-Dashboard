@@ -202,6 +202,8 @@ jobs:
       - name: Rebuild forecasts from the shared weekly snapshot
         if: github.event_name == 'workflow_dispatch'
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
           ADL_FORCE_SCORE_REFRESH: "TRUE"
         run: |
           mkdir -p artifacts
@@ -219,16 +221,23 @@ jobs:
         with:
           name: model-build-${{ github.run_attempt }}
           path: artifacts/model-build.log
-      - name: Rebuild bracket using existing official Elo
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Rebuild bracket using existing official Elo
         if: github.event_name == 'workflow_dispatch'
         run: |
           pip install numpy==2.3.5 openpyxl==3.1.5
           python3 scripts/bracket.py --league ADL
-      - name: Rebuild Trophy Room from canonical history
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
+        name: Rebuild Trophy Room from canonical history
         if: github.event_name == 'workflow_dispatch'
         run: Rscript scripts/build_trophy_room.R
 
-      - name: Rebuild Bonus Games from the same quarterly model
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Rebuild Bonus Games from the same quarterly model
         if: github.event_name == 'workflow_dispatch'
         run: |
           python -m unittest discover -s tests -p test_bonus_outlook_archive.py -v

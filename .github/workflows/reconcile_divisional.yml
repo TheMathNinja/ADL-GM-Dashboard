@@ -14,7 +14,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
-      - name: Require reviewed bracket and matching Gameday feed
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Require reviewed bracket and matching Gameday feed
         run: |
           sha256sum -c <<'HASH'
           17403fa5f74fe04059c8b311e885a06816e1d6c06f0b1e4803bbaddeb6aa46ec  docs/playoff-picture/bracket-data.json
@@ -25,13 +27,15 @@ jobs:
           import json, urllib.request
           from preview import plan
           from verify_gameday_schedule import verify
-          with urllib.request.urlopen('https://api.myfantasyleague.com/2026/export?TYPE=league&L=60206&JSON=1',timeout=30) as response:
+          from mfl_budget import guarded_open
+          with guarded_open(urllib.request.urlopen, 'https://api.myfantasyleague.com/2026/export?TYPE=league&L=60206&JSON=1',timeout=30) as response:
               league=json.load(response)
           verify(plan(json.load(open('docs/playoff-picture/bracket-data.json')),league,14),
                  json.load(open('docs/bonus-games/matchups/week-15.json')))
           PY
       - name: Correct only the known preliminary schedule before kickoff and verify
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
           MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
         run: python3 scripts/write_mfl.py --league ADL --official-week 14 --previous-bracket docs/playoff-picture/bracket-data.json

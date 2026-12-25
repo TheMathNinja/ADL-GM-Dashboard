@@ -60,7 +60,9 @@ jobs:
           path: artifacts/bonus-mfl-source
           github-token: ${{ github.token }}
           run-id: ${{ inputs.source_run_id }}
-      - name: Validate and synchronize Bonus Games
+      - env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+        name: Validate and synchronize Bonus Games
         timeout-minutes: 8
         run: |
           pip install gspread==6.2.1

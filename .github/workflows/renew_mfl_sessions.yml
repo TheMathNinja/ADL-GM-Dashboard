@@ -30,6 +30,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Renew owner sessions and read-only trade snapshots for both leagues
         env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
           MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
           MFL_USER_AGENT: ${{ secrets.MFL_USER_AGENT }}
