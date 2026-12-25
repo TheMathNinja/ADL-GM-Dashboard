@@ -8,6 +8,29 @@
  function publicationChanged(a,b){return !!a&&['generatedAt','publishedThroughWeek','modelId'].some(k=>String(a[k]??'')!==String(b[k]??''));}
  function pairs(teams){const byId=new Map(teams.map(t=>[t.id,t])),seen=new Set(),out=[];for(const t of teams)for(const id of t.opponentIds||[]){const other=byId.get(id),key=[t.id,id].sort().join('-');if(other&&id!==t.id&&!seen.has(key)){seen.add(key);out.push([t,other])}}return out}
  const verifiedScore=value=>typeof value==='number'&&Number.isFinite(value)?value:null;
+ function orderGames(games,week,bracket,conferences){
+  const side=clubs=>conferences[clubs[0].id]==='NFC'?0:1;
+  const elo=clubs=>clubs.reduce((sum,t)=>sum+(Number.isFinite(t.elo)?t.elo:-Infinity),0);
+  if(week<=12)return games.sort((a,b)=>side(a)-side(b)||elo(b)-elo(a));
+  const seeds=new Map();
+  for(const g of bracket)if(g.week===13||g.week===week){
+   for(const t of g.teams)if(Number.isInteger(t.seed)&&(g.week===13||!seeds.has(g.conference+':'+t.name)))seeds.set(g.conference+':'+t.name,t.seed);
+  }
+  const best=clubs=>Math.min(...clubs.map(t=>seeds.get(conferences[t.id]+':'+t.name)??Infinity));
+  function priority(clubs){
+   const game=postseasonGame(bracket,week,clubs);
+   if(game?.category==='championship')return 0;
+   if(game?.category==='placement')return Number.parseInt(game.title,10)||50;
+   const rung=ladderNumber(bracket,week,clubs);
+   return rung?100+rung:200;
+  }
+  return games.sort((a,b)=>side(a)-side(b)||priority(a)-priority(b)||best(a)-best(b));
+ }
+ function conferenceColumns(entries,conferences){
+  const nfc=[],afc=[];
+  for(const entry of entries)(conferences[entry.clubs[0].id]==='NFC'?nfc:afc).push(entry);
+  return Array.from({length:Math.max(nfc.length,afc.length)},(_,i)=>[nfc[i],afc[i]]).flat().filter(Boolean);
+ }
  function ladderNumber(games,week,clubs){
   // Earlier rounds show just the MFL pair for the three-team bottom rung.
   const game=games.find(g=>g.week===week&&g.category==='ladder'&&clubs.every(t=>g.teams.some(p=>p.name===t.name)));
@@ -59,7 +82,7 @@
   return {shift,rank:1+values.filter(v=>rounded(v)>rounded(shift)).length,total:teams.size,hue:120*Math.max(0,shift)/Math.max(1e-9,...values)};
  }
  const {submissionTime,activeLineup,matchupStarted,teamAbbr}=globalThis.BonusLiveWatchCore||window.BonusLiveLineup;
- if(typeof document==='undefined'){globalThis.WeeklyMatchupsCore={ladderNumber,rankingWeek,standingsForWeek,publicationChanged,pairs,postseasonScoring,submissionTime,nextKickoff,kickoffClock,activeLineup,stakeStanding,matchupStarted};return}
+ if(typeof document==='undefined'){globalThis.WeeklyMatchupsCore={orderGames,conferenceColumns,ladderNumber,rankingWeek,standingsForWeek,publicationChanged,pairs,postseasonScoring,submissionTime,nextKickoff,kickoffClock,activeLineup,stakeStanding,matchupStarted};return}
  const panel=document.getElementById('weekly-matchups');
  if(!panel)return;
  const toolbar=document.getElementById('gameday-week-toolbar')||panel;
@@ -190,7 +213,7 @@
   }
   return odds;
  }
- function cardTeam(t,other,bye=false,postseason=null){
+ function cardTeam(t,other,bye=false,postseason=null,participants=[t,other]){
   const final=data.final,weeklyProb=(final?t.pregameMatchups:t.liveMatchups)?.[other?.id],projection=final?t.pregameProjectedScore:t.projectedScore,hue=120*Math.max(0,Math.min(1,weeklyProb?.win??.5));
   const scoring=postseason?.scores.get(t.id);
   const prob=scoring&&!postseason.rematch?cumulativeProbability(t,postseason):weeklyProb;
@@ -199,7 +222,7 @@
   const roundProjection=twoLeg&&scoring.bank!=null&&secondLegProjection!=null?scoring.bank+secondLegProjection:null;
   const headline=scoring?postseason.rematch?scoring.record:fmt(scoring.total):null;
   const seriesMarkup=scoring?`<strong class="wm-score"><span class="wm-projection-anchor"${postseason.rematch?'':` data-score-key="team:${t.id}" data-score-value="${headline}"`}>${headline}${lineupDot(t)}</span><small>${postseason.rematch?(final?'Series record · Final':'Series record'):(final?'Final':'Points')}</small></strong><div class="wm-week-breakdown">${scoring.weeks.map(([w,points])=>`<span>Week ${w}: ${final&&w===week?actualMoneyMarker(t):''}<span${final&&w===week&&actualMoneyLeader(t)?' class="wm-final-money-score wm-money-leader"':''}>${w===week?teamScore(t):fmt(points)}</span>${w===week?finalScoreRank(t):''}</span>`).join('')}</div>`:null;
-  return `<div class="wm-team"><div class="wm-team-heading">${seasonRank(t)}${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}<div><button type="button" class="wm-team-strength" data-wm-strength="${escape(t.id)}" data-wm-strength-name="${escape(t.name)}" aria-describedby="wm-strength-popup" aria-expanded="false">${escape(t.name)}<span class="wm-muted">${escape(String(t.record??'').replace(/^(\d+)-(\d+)-0$/, '$1-$2'))} · Elo ${t.elo==null?'—':Math.round(t.elo)}</span></button></div></div><div class="wm-numbers">${seriesMarkup??`<strong class="wm-score${actualMoneyLeader(t)?' wm-money-score-block':''}"><span class="wm-projection-anchor" data-score-key="team:${t.id}" data-score-value="${teamScore(t)}">${final?actualMoneyMarker(t):''}${teamScore(t)}${lineupDot(t)}${finalScoreRank(t,true)}</span><small>${final?'Final':'Points'}</small></strong>`}${progressMarkup(t,other)}${twoLeg&&!final?`<span>Proj. points ${fmt(roundProjection)}${roundProjection!=null?` (W${week} ${fmt(secondLegProjection)}${projectionRank(t,false,false)})`:''}</span>`:`<span>${final?'Pregame proj. '+fmt(projection)+projectionRank(t):'Proj. points '+fmt(t.projectedScore)+projectionRank(t)}</span>`}${!other&&!bye&&!twoLeg?'':bye?'<span class="wm-bye-label"><b>BYE</b></span>':`<span class="wm-win" style="color:light-dark(hsl(${hue} 65% 28%),hsl(${hue} 68% 72%))">${twoLeg?'Win probability':scoring?'Weekly win probability':final?'Pregame win':'Win probability'} <b>${shared().probabilityText(prob?.win,!final&&shared().matchupDone([t,other]))}</b>${shared().tieMarkup(prob)}</span>`}</div></div>`;
+  return `<div class="wm-team"><div class="wm-team-heading">${seasonRank(t)}${t.logo?`<img src="${escape(t.logo)}" alt="">`:''}<div><button type="button" class="wm-team-strength" data-wm-strength="${escape(t.id)}" data-wm-strength-name="${escape(t.name)}" aria-describedby="wm-strength-popup" aria-expanded="false">${escape(t.name)}<span class="wm-muted">${escape(String(t.record??'').replace(/^(\d+)-(\d+)-0$/, '$1-$2'))} · Elo ${t.elo==null?'—':Math.round(t.elo)}</span></button></div></div><div class="wm-numbers">${seriesMarkup??`<strong class="wm-score${actualMoneyLeader(t)?' wm-money-score-block':''}"><span class="wm-projection-anchor" data-score-key="team:${t.id}" data-score-value="${teamScore(t)}">${final?actualMoneyMarker(t):''}${teamScore(t)}${lineupDot(t)}${finalScoreRank(t,true)}</span><small>${final?'Final':'Points'}</small></strong>`}${progressMarkup(t,other)}${twoLeg&&!final?`<span>Proj. points ${fmt(roundProjection)}${roundProjection!=null?` (W${week} ${fmt(secondLegProjection)}${projectionRank(t,false,false)})`:''}</span>`:`<span>${final?'Pregame proj. '+fmt(projection)+projectionRank(t):'Proj. points '+fmt(t.projectedScore)+projectionRank(t)}</span>`}${!other&&!bye&&!twoLeg?'':bye?'<span class="wm-bye-label"><b>BYE</b></span>':`<span class="wm-win" style="color:light-dark(hsl(${hue} 65% 28%),hsl(${hue} 68% 72%))">${twoLeg?'Win probability':scoring?'Weekly win probability':final?'Pregame win':'Win probability'} <b>${shared().probabilityText(prob?.win,!final&&shared().matchupDone(participants))}</b>${shared().tieMarkup(prob)}</span>`}</div></div>`;
  }
  const lineupColumns='<colgroup><col style="width:36%"><col style="width:12%"><col style="width:24%"><col style="width:15%"><col style="width:13%"></colgroup>';
  let lineupStats=null;
@@ -245,7 +268,8 @@
  }
  function gamedayPairs(){
   const games=pairs(data.teams);
-  if(!postseasonGameday()||!postseasonBracket)return games;
+  if(!location.pathname.split('/').includes('gameday'))return games;
+  if(!postseasonGameday()||!postseasonBracket)return orderGames(games,week,[],CONFERENCES);
   for(const game of postseasonBracket.games||[]){
    if(game.week!==week||game.teams.length!==3||!(game.category==='placement'||(week>=15&&game.category==='ladder')))continue;
    const clubs=game.teams.map(p=>data.teams.find(t=>t.name===p.name&&CONFERENCES[t.id]===game.conference));
@@ -253,20 +277,9 @@
    for(let i=games.length-1;i>=0;i--)if(games[i].some(t=>clubs.includes(t)))games.splice(i,1);
    games.push(clubs);
   }
-  const seeds=new Map();
-  for(const game of postseasonBracket.games||[]){
-   if(game.week!==13)continue;
-   for(const team of game.teams){
-    if(Number.isInteger(team.seed))seeds.set(game.conference+':'+team.name,team.seed);
-   }
-  }
-  const conference=([team])=>CONFERENCES[team.id];
-  const order=game=>conference(game)==='NFC'?0:conference(game)==='AFC'?1:2;
-  const best=game=>Math.min(...game.map(team=>seeds.get(CONFERENCES[team.id]+':'+team.name)??17));
-  const ladder=clubs=>ladderNumber(postseasonBracket.games||[],week,clubs);
-  return games.sort((a,b)=>order(a)-order(b)||ladder(a)-ladder(b)||best(a)-best(b));
+  return orderGames(games,week,postseasonBracket.games||[],CONFERENCES);
  }
- function gamedayEntries(){
+ function gamedayEntries(columns=false){
   const games=gamedayPairs(),entries=games.map(clubs=>({clubs}));
   if(location.pathname.split('/').includes('gameday')&&Number(data.week??week)>12){
    const scheduled=new Set(games.flat().map(t=>t.id));
@@ -278,7 +291,7 @@
     entries.splice(after<0?entries.length:after+1,0,...cards);
    }
   }
-  return entries;
+  return columns&&location.pathname.split('/').includes('gameday')?conferenceColumns(entries,CONFERENCES):entries;
  }
  const matchupKey=clubs=>clubs.map(t=>t.id).sort().join('-');
  const scoreEvent=clubs=>postseasonGameday()?postseasonScoring(postseasonBracket?.games||[],week,clubs,data.final):null;
@@ -326,7 +339,7 @@
    panel.innerHTML=(toolbar===panel?controls:'')+'<p class="wm-muted" role="status">'+escape(message)+'</p>';
    return;
   }
-  panel.innerHTML=`${toolbar===panel?controls:''}${error?`<p role="alert">${escape(error)}</p>`:''}${miniMatchups()}<div class="wm-grid">${data?gamedayEntries().map(({clubs,bye})=>{if(bye)return byeCard(clubs);const [a,b]=clubs,duel=clubs.length===2,postseason=scoreEvent(clubs),key=matchupKey(clubs),game=postseasonGameday()?(postseasonGame(postseasonBracket?.games||[],week,clubs)||(postseasonBracket?.games||[]).find(g=>g.week===week&&g.category==='ladder'&&g.teams.length===3&&duel&&clubs.every(t=>g.teams.some(p=>p.name===t.name)))):null,roundTitle=postseasonGameday()&&mixedByeCard(postseasonBracket?.games||[],week,clubs)?'Byes':game?.category==='ladder'?game.title.replace(/^Consolation Game (\d+)$/,'Consolation Ladder Game $1'):game?.title,caption=data.final?'Results':shared().matchupCaption(clubs,data),liveIndicator=caption.match(/<span class="gm-live-live-key">.*<\/span>$/)?.[0]||'',statusCaption=caption.replace(liveIndicator,'').trim();return `<details class="wm-card" data-wm-match="${key}" data-wm-started="${data.final||shared().weekStarted(data)}" ${expanded.has(week+':'+key)?'open':''}><summary><div class="wm-caption"><span>${roundTitle?'<strong>'+escape(roundTitle)+'</strong><br>':''}Week ${week} · ${statusCaption}</span><span class="wm-caption-center">${duel?goldStar(a,b):''}<span data-wm-kickoff="${key}">${kickoffMarkup(...clubs)}</span></span><span class="wm-caption-actions">${liveIndicator}</span></div><div class="wm-preview${duel?'':' wm-multi-preview'}">${duel?`${cardTeam(a,b,false,postseason)}<span class="wm-vs">vs.</span>${cardTeam(b,a,false,postseason)}`:clubs.map(t=>cardTeam(t,null,false,postseason)).join('')}</div>${duel?matchupStakes(a,b):''}</summary><div class="wm-lineups">${clubs.map(lineup).join('')}</div></details>`}).join(''):busy?'<p>Loading matchups…</p>':'<p>Matchups are unavailable. Use Refresh to try again.</p>'}</div>`;
+  panel.innerHTML=`${toolbar===panel?controls:''}${error?`<p role="alert">${escape(error)}</p>`:''}${miniMatchups()}<div class="wm-grid">${data?gamedayEntries(true).map(({clubs,bye})=>{if(bye)return byeCard(clubs);const [a,b]=clubs,duel=clubs.length===2,postseason=scoreEvent(clubs),key=matchupKey(clubs),game=postseasonGameday()?(postseasonGame(postseasonBracket?.games||[],week,clubs)||(postseasonBracket?.games||[]).find(g=>g.week===week&&g.category==='ladder'&&g.teams.length===3&&duel&&clubs.every(t=>g.teams.some(p=>p.name===t.name)))):null,roundTitle=postseasonGameday()&&mixedByeCard(postseasonBracket?.games||[],week,clubs)?'Byes':game?.category==='ladder'?game.title.replace(/^Consolation Game (\d+)$/,'Consolation Ladder Game $1'):game?.title,caption=data.final?'Results':shared().matchupCaption(clubs,data),liveIndicator=caption.match(/<span class="gm-live-live-key">.*<\/span>$/)?.[0]||'',statusCaption=caption.replace(liveIndicator,'').trim();return `<details class="wm-card" data-wm-match="${key}" data-wm-started="${data.final||shared().weekStarted(data)}" ${expanded.has(week+':'+key)?'open':''}><summary><div class="wm-caption"><span>${roundTitle?'<strong>'+escape(roundTitle)+'</strong><br>':''}Week ${week} · ${statusCaption}</span><span class="wm-caption-center">${duel?goldStar(a,b):''}<span data-wm-kickoff="${key}">${kickoffMarkup(...clubs)}</span></span><span class="wm-caption-actions">${liveIndicator}</span></div><div class="wm-preview${duel?'':' wm-multi-preview'}">${duel?`${cardTeam(a,b,false,postseason)}<span class="wm-vs">vs.</span>${cardTeam(b,a,false,postseason)}`:clubs.map(t=>cardTeam(t,null,false,postseason,clubs)).join('')}</div>${duel?matchupStakes(a,b):''}</summary><div class="wm-lineups">${clubs.map(lineup).join('')}</div></details>`}).join(''):busy?'<p>Loading matchups…</p>':'<p>Matchups are unavailable. Use Refresh to try again.</p>'}</div>`;
   $('footer').textContent=data?.final?'Pregame estimates use the current calibration and historical starting lineups. Record and Elo are entering the selected week.':'Projections and probabilities use the same player model as Live Bonus Game Watch. MFL starting lineups can change before kickoff.';
   if(data&&isLiveWeek()){
    const live=liveService().getSnapshot();

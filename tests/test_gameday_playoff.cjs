@@ -61,3 +61,29 @@ test('ladder order follows the current bracket, including partial bottom-rung pa
   const rank = names => ladderNumber(games,14,names.map(name=>({name})));
   assert.deepEqual([rank(['A','B']),rank(['C','D']),rank(['E','G']),rank(['E','F','G']),rank(['H','I'])],[2,1,4,4,0]);
 });
+
+test('regular-season Elo order runs across mini rows and down conference columns',()=>{
+ const {orderGames,conferenceColumns}=globalThis.WeeklyMatchupsCore;
+ const sides={}, game=(side,id,elo)=>elo.map((n,i)=>{
+  const key=id+i;sides[key]=side;return {id:key,elo:n};
+ });
+ const a=game('AFC','a',[1700,1200]),b=game('NFC','b',[1800,1100]);
+ const c=game('NFC','c',[1500,1501]),d=game('AFC','d',[1600,1500]);
+ const ordered=orderGames([a,b,c,d],12,[],sides);
+ assert.deepEqual(ordered,[c,b,d,a]);
+ assert.deepEqual(conferenceColumns(ordered.map(clubs=>({clubs})),sides).map(e=>e.clubs),[c,d,b,a]);
+});
+
+test('championship games sort by best seed ahead of placement and numbered ladder games',()=>{
+ const {orderGames}=globalThis.WeeklyMatchupsCore;
+ const sides={},bracket=[];
+ function make(category,title,seeds){
+  const teams=seeds.map(seed=>({name:'team'+seed,seed}));
+  bracket.push({week:15,conference:'NFC',category,title,teams});
+  return teams.map(({name})=>{sides[name]='NFC';return {name,id:name}});
+ }
+ const a=make('championship','Divisional Round',[6,1]),b=make('championship','Divisional Round',[2,4]);
+ const c=make('placement','5th Place Game',[3,5,7]);
+ const d=make('ladder','Consolation Game 1',[10,13]),e=make('ladder','Consolation Game 2',[8,11]);
+ assert.deepEqual(orderGames([e,c,b,d,a],15,bracket,sides),[a,b,c,d,e]);
+});
