@@ -113,6 +113,10 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then args+=(--once --dry-run); fi
           if [ -n "$PREVIEW_WEEK" ]; then args+=(--preview-week "$PREVIEW_WEEK"); fi
           if [ -n "$ROLLOVER_WEEK" ]; then args+=(--once --rollover-after-week "$ROLLOVER_WEEK" --source-run "$SOURCE_RUN"); fi
+          # Offline fixtures must never request real MFL permits.
+          (
+            set -e
+            unset MFL_ACTIONS_TOKEN GH_TOKEN
           python3 -m unittest discover -s tests -p test_player_availability.py -v
           python3 -m unittest discover -s tests -p test_live_bonus.py -v
           python3 -m unittest discover -s tests -p test_live_rollover.py -v
@@ -129,5 +133,6 @@ jobs:
           node tests/test_shared_live_views.cjs
           node tests/test_live_manual_refresh.cjs
           python3 -m unittest discover -s tests -p test_live_continuous_nig.py -v
+          )
           python3 scripts/collect_live_bonus.py --league ADL "${args[@]}"
 

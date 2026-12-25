@@ -206,3 +206,15 @@ class LiveFailoverTests(unittest.TestCase):
             self.assertEqual(read.call_count, len(active.read_timeouts))
 
 if __name__=='__main__':unittest.main()
+
+class WatchIsolation(unittest.TestCase):
+ def test_offline_watch_steps_cannot_use_live_permits(self):
+  workflow=(Path(__file__).resolve().parents[1]/'.github/workflows/live_bonus_watch.yml').read_text()
+  step=workflow.split('name: Refresh public MFL live scores',1)[1]
+  before,offline=step.split('unset MFL_ACTIONS_TOKEN GH_TOKEN',1)
+  self.assertIn('MFL_ACTIONS_TOKEN: $'+'{{ secrets.MFL_ACTIONS_TOKEN }}',before)
+  self.assertNotIn('python3 -m unittest',before)
+  tests,live=offline.split('\n          )\n',1)
+  self.assertIn('test_live_bonus.py',tests)
+  self.assertNotIn('python3 -m unittest',live)
+  self.assertIn('python3 scripts/collect_live_bonus.py',live)
