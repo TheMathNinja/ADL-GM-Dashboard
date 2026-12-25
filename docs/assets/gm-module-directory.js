@@ -36,6 +36,7 @@
   }
 
   for (const nav of document.querySelectorAll('[data-gm-menu] nav')) {
+    const focused = nav.contains(document.activeElement) && document.activeElement.href;
     const overview = nav.querySelector('.gm-overview-link');
     nav.replaceChildren();
     if (overview) nav.append(overview);
@@ -57,6 +58,10 @@
       home.href = 'https://www43.myfantasyleague.com/2026/home/22686';
       home.textContent = 'FAFL league ↗';
       (nav.lastElementChild || nav).append(home);
+    }
+    if (focused) {
+      const link = [...nav.querySelectorAll('a')].find(a => a.href === focused);
+      (link || nav.closest('[data-gm-menu]').querySelector('summary'))?.focus({preventScroll: true});
     }
   }
 

@@ -2,6 +2,12 @@
 
 Player-facing tools for ADL general managers.
 
+## Dashboard navigation
+
+Register new modules in `docs/assets/gm-module-directory.js`. The directory sorts each section by label for the dashboard, module menus and hosted calculator. Use the same deferred `gm-menu.js` script as the dashboard in new module pages and their source templates. The loader requests the current directory on each visit and checks again when a page menu opens after a minute. Adding a module requires no script version changes.
+
+Run `python tests/gm_directory_browser.py` with Playwright and Chromium or Chrome before publishing navigation changes. The **Check ADL dashboard navigation** workflow runs this test for relevant pull requests and pushes. It discovers module pages, compares their links with the dashboard, checks template script versions and simulates a new module appearing while Gameday stays open.
+
 ## War Room
 
 Open [Team Management → War Room](https://themathninja.github.io/ADL-GM-Dashboard/war-room/) or use `?tool=war-room` in the Shiny app. Switch conferences and draft years to see the current MFL draft and the projected order for next year. Filter picks by round or team. For drafts with player selections, you can also filter by position independently of the Draftable Players panel.

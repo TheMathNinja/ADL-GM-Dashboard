@@ -1,12 +1,29 @@
 /* Native details menu with keyboard and outside-click dismissal. */
 (()=>{const menus=[...document.querySelectorAll('[data-gm-menu]')];for(const menu of menus){const button=menu.querySelector('summary');button.setAttribute('aria-expanded',String(menu.open));menu.addEventListener('toggle',()=>{button.setAttribute('aria-expanded',String(menu.open));if(menu.open)for(const other of menus)if(other!==menu)other.open=false});menu.addEventListener('click',e=>{if(e.target.closest('nav a'))menu.open=false})}document.addEventListener('click',e=>{for(const menu of menus)if(!menu.contains(e.target))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of menus)if(menu.open){menu.open=false;menu.querySelector('summary').focus()}})})();
 
-// Load the directory shared with the hosted EXT Calculator.
+// Keep module releases independent of cached HTML and this loader. Fetch the
+// directory once per visit, then on demand for tabs left open during a game.
 (() => {
-  const directory = document.createElement('script');
-  directory.src = 'https://themathninja.github.io/ADL-GM-Dashboard/assets/gm-module-directory.js?v=alphabetical-1';
-  directory.dataset.gmDirectoryLeague = 'ADL';
-  document.head.append(directory);
+  const source = 'https://themathninja.github.io/ADL-GM-Dashboard/assets/gm-module-directory.js';
+  let pending = false, lastLoaded = 0;
+  function loadDirectory() {
+    if (pending || Date.now() - lastLoaded < 60000) return;
+    pending = true;
+    const directory = document.createElement('script');
+    directory.src = source + '?visit=' + Date.now();
+    directory.dataset.gmDirectoryLeague = 'ADL';
+    directory.onload = directory.onerror = event => {
+      if (event.type === 'load') lastLoaded = Date.now();
+      pending = false;
+      directory.remove();
+    };
+    document.head.append(directory);
+  }
+  loadDirectory();
+  for (const menu of document.querySelectorAll('[data-gm-menu]')) {
+    menu.addEventListener('toggle', () => { if (menu.open) loadDirectory(); });
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) loadDirectory(); });
 })();
 
 // Keep the current shared module and tab when changing leagues.
