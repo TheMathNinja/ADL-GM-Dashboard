@@ -276,6 +276,7 @@
 #wr-capital-grid>:nth-child(3n+1){justify-content:flex-start;color:#405973;font-weight:600}
 #wr-capital-grid :is(strong,b){background:var(--soft)}
 #wr-capital-grid small{color:#52677a;font-size:11px}
+#wr-capital-grid>div:has(small){flex-wrap:wrap;row-gap:1px}
 #wr-capital-grid img,.wr-ledger h3 img{object-fit:contain;width:24px;height:24px}
 #wr-ledgers .wr-ledger h3 b{display:flex;align-items:center;gap:7px}
 .wr-ledger h3 img{border-radius:50%;background:white;padding:2px;pointer-events:none}

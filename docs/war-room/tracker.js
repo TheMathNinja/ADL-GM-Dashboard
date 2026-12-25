@@ -723,7 +723,7 @@
     el('capital-grid').innerHTML = cells('Year', 'strong', entry => teamBadge(entry.team)) +
       [0,1,2].map(index => cells(baseYear + index, 'div', entry => {
         const group = entry.years[index], count = group.rows.length;
-        return group.available ? `<small>${count} ${count === 1 ? 'pick' : 'picks'} ·</small> ${number(group.points)}` : '—';
+        return group.available ? `<small>${count} ${count === 1 ? 'pick' : 'picks'} ·</small> ${number(group.points)} pts` : '—';
       })).join('') + cells('Total', 'b', entry => number(entry.total) + ' pts') +
       cells(conf + ' rank', 'div', entry => '#' + entry.rank + ' of ' + inventory.size);
   }

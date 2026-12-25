@@ -606,6 +606,9 @@ with sync_playwright() as engine:
     expect(get_asset.first.locator('optgroup option')).to_have_count(sum(map(len, expected['NYG'])))
     expect(page.locator('#wr-capital-grid b')).to_have_text(
         ['Total', f"{totals['CHI']:,} pts", f"{totals['NYG']:,} pts"])
+    expect(page.locator('#wr-capital-grid > div:has(small)')).to_have_text([
+        f"{len(group)} {'pick' if len(group) == 1 else 'picks'} · {sum(group):,} pts"
+        for year in range(3) for group in (expected['CHI'][year], expected['NYG'][year])])
     give_asset.first.select_option(label='2.05 · #21 (⇄ ATL)')
     expect(page.locator('#pick')).to_have_value('21')
     expect(give_asset.last.locator('option:disabled')).to_have_text(['2.05 · #21 (⇄ ATL)'])
