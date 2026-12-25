@@ -327,7 +327,8 @@
 #war-room #wr-calculator .wr-bar>.wr-actions{width:auto}
 
 /* One conference ranking, read down the left half and then the right. */
-#wr-waits{margin-top:16px}
+.wr-draft-stack{display:grid;min-width:0;gap:16px}
+#wr-waits{container:waits / inline-size;--wait-green:#afeac7;--wait-yellow:#ffe580;--wait-red:#ffa6a3}
 .wr-wait-header{display:flex;align-items:center;gap:14px;background:var(--ink);color:white;padding:0 16px}
 #war-room #wr-wait-title{padding:0}
 #war-room #wr-wait-toggle{display:flex;align-items:center;gap:9px;background:none;border:0;padding:12px 0;color:white}
@@ -337,49 +338,58 @@
 #wr-wait-season{color:#e1eef9;background:#ffffff1c;font-size:12px;font-weight:650;padding:3px 9px;border-radius:5px}
 #wr-wait-source{display:flex;align-items:center;gap:5px;margin-left:auto;color:#e1eef9;font-size:13px;text-decoration:none}
 #wr-wait-source:hover,#wr-wait-body a:hover{text-decoration:underline}
-#wr-wait-body{display:grid;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1040px){
-  #wr-wait-body{grid-template-columns:1fr 1fr}
-  #wr-wait-body table+table{border-left:1px solid #c0cedb}
-}
+#wr-wait-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#wr-wait-body>p{grid-column:1/-1}
+#wr-wait-body table+table{border-left:1px solid #b4c6d8}
 #war-room #wr-wait-body table{table-layout:fixed}
-#war-room #wr-wait-body :is(td,th){padding:6px 12px;text-align:right}
-#war-room #wr-wait-body :is(td,th):first-child{text-align:left;width:45%;padding-left:16px}
-#war-room #wr-wait-body :is(td,th):last-child{width:15%;padding-right:16px}
-#war-room #wr-wait-body th{position:static;padding-block:0}
-#war-room #wr-wait-body th button{background:none;border:0;padding:0;white-space:nowrap}
+#war-room #wr-wait-body :is(td,th){padding:0 3px;text-align:center;white-space:nowrap}
+#war-room #wr-wait-body :is(td,th):first-child{text-align:left;width:31%;padding-left:10px}
+#war-room #wr-wait-body :is(td,th):last-child{width:19%}
+#war-room #wr-wait-body th{position:static}
+#war-room #wr-wait-body th button{background:none;border:0;padding:0;white-space:nowrap;width:100%;text-align:inherit}
 #wr-wait-body th button::after{content:" ↕";color:#70879b}
 #wr-wait-body th[aria-sort=ascending] button::after{content:" ↑";color:inherit}
 #wr-wait-body th[aria-sort=descending] button::after{content:" ↓";color:inherit}
 #war-room #wr-wait-body th:not([aria-sort=none]){color:#174f82;background:#dcebf8}
-#wr-wait-body a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600}
+#wr-wait-body a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:650}
 #wr-wait-body img{object-fit:contain;flex:none}
-#wr-wait-body abbr{display:none;text-decoration:none}
-#wr-wait-body strong{color:#174f82}
-.wr-wait-bar{display:block;height:4px;margin-top:3px;background:#dce6ef;border-radius:4px}
-.wr-wait-bar i{display:block;height:100%;background:#367caf;border-radius:inherit}
+#wr-wait-body abbr{text-decoration:none}
+.wr-duration{display:block;padding:5px 0;border-radius:5px}
+#wr-wait-body td:nth-child(3){font-weight:700}
 #war-room #wr-wait-body tbody tr:last-child td{border-bottom:0}
-@media(min-width:1040px) and (max-width:1199px){
-  #wr-wait-body a{font-size:12px;gap:6px}
+@container waits (max-width:590px){
+  #war-room #wr-wait-body table{font-size:12px}
+  #war-room #wr-wait-body th{font-size:11px}
+  #war-room #wr-wait-body :is(td,th){padding-inline:2px}
+  #war-room #wr-wait-body :is(td,th):first-child{padding-left:6px}
+  #wr-wait-body a{gap:4px}
+  #wr-wait-body img{width:21px;height:21px}
+  #wr-wait-body th[aria-sort=none] button::after{display:none}
 }
-@media(max-width:600px){
+@container waits (max-width:490px){
   .wr-wait-header{gap:6px;flex-wrap:wrap;padding:6px 9px}
   #war-room #wr-wait-toggle{font-size:14px;gap:6px;padding:0}
   #wr-wait-season,#wr-wait-source{font-size:11px}
   #wr-wait-season{padding:3px 5px}
-  #war-room #wr-wait-body :is(td,th){padding-inline:5px}
-  #war-room #wr-wait-body :is(td,th):first-child{width:30%;padding-left:9px}
-  #war-room #wr-wait-body :is(td,th):last-child{width:17%;padding-right:9px}
-  #wr-wait-body a{gap:6px}
-  #wr-wait-body a span{display:none}
-  #wr-wait-body abbr{display:inline}
+  #wr-wait-source span span,.wr-duration span{display:none}
 }
-@media(max-width:410px){
-  #wr-wait-source span span{display:none}
-}
-@media(max-width:360px){
+@container waits (max-width:420px){
+  #wr-wait-body img{display:none}
+  #war-room #wr-wait-body :is(td,th):first-child{width:26%;padding-left:4px}
+  #war-room #wr-wait-body :is(td,th):last-child{width:21%}
   #war-room #wr-wait-body th{font-size:10px}
   #war-room #wr-wait-toggle{font-size:13px}
   .wr-wait-header{padding-inline:7px;gap:4px}
   #wr-wait-toggle svg{display:none}
+  #wr-wait-body th[aria-sort=ascending] button::after{content:"↑"}
+  #wr-wait-body th[aria-sort=descending] button::after{content:"↓"}
+}
+@container waits (max-width:360px){
+  #war-room #wr-wait-body :is(td,th){padding-inline:1px}
+  #wr-wait-body th button{position:relative}
+  #wr-wait-body th button::after{position:absolute;inset:auto 0 0;text-align:center;line-height:1}
+}
+@container waits (max-width:292px){
+  #wr-wait-source svg{display:none}
+  #war-room #wr-wait-toggle{font-size:12px}
 }

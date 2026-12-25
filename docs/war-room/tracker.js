@@ -199,13 +199,19 @@
     if (reset) el('player-list').scrollTop = 0;
   }
 
-  const waitColumns = {name:'Franchise', total:'Total wait', average:'Avg. wait', picks:'Picks'};
-  const wideWaits = matchMedia('(min-width: 1040px)');
+  const waitColumns = {name:'Team', total:'Total', average:'Avg.', picks:'Picks'};
   let waitSort = 'average', waitDirection = 1, lastWaitTables;
-  function waitTime(seconds) {
-    if (seconds >= 86400) return seconds / 86400 + (seconds === 86400 ? ' day' : ' days');
-    if (seconds >= 3600) return seconds / 3600 + (seconds === 3600 ? ' hr' : ' hrs');
-    return seconds >= 60 ? seconds / 60 + ' min' : seconds + ' sec';
+  function waitTime(seconds, picks) {
+    if (!picks) return '—';
+    const [amount, unit] = seconds >= 86400 ? [seconds / 86400, seconds === 86400 ? 'day' : 'days'] :
+      seconds >= 3600 ? [seconds / 3600, seconds === 3600 ? 'hr' : 'hrs'] :
+      seconds >= 60 || seconds === 0 ? [seconds / 60, 'min'] : [seconds, 'sec'];
+    // Use the same fixed scale across both conferences, regardless of the slowest pick.
+    const hours = Math.min(seconds / 3600, 4);
+    const end = hours <= 2 ? 'green' : 'red';
+    const weight = Math.abs(hours - 2) * 50;
+    return `<span class="wr-duration" style="background:color-mix(in srgb,var(--wait-${end}) ${weight}%,var(--wait-yellow))">
+      ${amount} ${unit[0]}<span>${unit.slice(1)}</span></span>`;
   }
 
   function drawWaits() {
@@ -231,26 +237,24 @@
       return;
     }
     rows.sort((a, b) => {
-      const byName = a.name.localeCompare(b.name);
+      const byName = a.code.localeCompare(b.code);
       if (waitSort === 'name') return byName * waitDirection;
       if (waitSort !== 'picks' && Boolean(a.picks) !== Boolean(b.picks)) return a.picks ? -1 : 1;
       return (a[waitSort] - b[waitSort]) * waitDirection || byName;
     });
-    const max = Math.max(1, ...rows.map(t => t.average || 0));
     const heading = Object.entries(waitColumns).map(([key, label]) => {
       const direction = key === waitSort ? (waitDirection === 1 ? 'ascending' : 'descending') : 'none';
       return `<th scope="col" aria-sort="${direction}"><button type="button" data-sort="${key}">${label}</button></th>`;
     }).join('');
     const split = Math.ceil(rows.length / 2);
-    const groups = wideWaits.matches ? [rows.slice(0, split), rows.slice(split)] : [rows];
+    const groups = [rows.slice(0, split), rows.slice(split)];
     const tables = groups.map((group, index) => {
       const lines = group.map(t => `<tr>
         <td><a href="${url}&amp;F=${escape(t.id)}&amp;O=01" target="_blank" rel="noopener noreferrer" aria-label="${escape(t.name)}">
           <img src="${escape(t.logo)}" alt="" referrerpolicy="no-referrer" width="26" height="26">
-          <span>${escape(t.name)}</span><abbr title="${escape(t.name)}">${escape(t.code)}</abbr></a></td>
-        <td>${t.picks ? waitTime(t.total) : '—'}</td>
-        <td>${t.picks ? `<strong>${waitTime(t.average)}</strong>
-          <span class="wr-wait-bar" aria-hidden="true"><i style="width:${100 * t.average / max}%"></i></span>` : '—'}</td>
+          <abbr title="${escape(t.name)}">${escape(t.code)}</abbr></a></td>
+        <td>${waitTime(t.total, t.picks)}</td>
+        <td>${waitTime(t.average, t.picks)}</td>
         <td>${t.picks}</td></tr>`).join('');
       return `<table aria-label="${season} ${conf} wait times, franchises ${index * split + 1}–${index * split + group.length}">
         <thead><tr>${heading}</tr></thead><tbody>${lines}</tbody></table>`;
@@ -262,7 +266,6 @@
     lastWaitTables = tables;
     if (focused >= 0) body.querySelectorAll(buttons)[focused]?.focus({preventScroll:true});
   }
-  wideWaits.addEventListener('change', drawWaits);
   el('wait-body').addEventListener('click', event => {
     const key = event.target.closest('[data-sort]')?.dataset.sort;
     if (!key) return;
