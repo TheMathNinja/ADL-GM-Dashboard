@@ -35,17 +35,15 @@ NFC,DAL,Dallas Cowboys,15814,"Thomas, Cameron ATL DE","Thomas, Cameron",ATL,DE,A
 NFC,DAL,Dallas Cowboys,13848,"Johnston, Cam PIT PN","Johnston, Cam",PIT,PN,Active,1.1,1,2026 UFA,,johnston
 NFC,DAL,Dallas Cowboys,12802,"Reader, D.J. NYG DT","Reader, D.J.",NYG,DT,Active,1.1,1,2026 UFA,,reader
 NFC,DAL,Dallas Cowboys,15445,"Lenoir, Deommodore SFO CB","Lenoir, Deommodore",SFO,CB,Active,1.1,1,2026 UFA,,lenoir
-NFC,DAL,Dallas Cowboys,11706,"Clowney, Jadeveon HOU DE","Clowney, Jadeveon",HOU,DE,Active,2,1,2026 UFA,,clowney
 NFC,DAL,Dallas Cowboys,14086,"Hill, Justice BAL RB","Hill, Justice",BAL,RB,Active,2,1,2026 UFA,,hill
 NFC,DAL,Dallas Cowboys,15124,"Pierre, James MIN CB","Pierre, James",MIN,CB,Active,1.1,1,2026 UFA,,pierre
 NFC,DAL,Dallas Cowboys,17652,"Randall, Adam BAL RB","Randall, Adam",BAL,RB,Active,1,4,2026 4.25,,randall
 NFC,DAL,Dallas Cowboys,13303,"Elliott, Jake PHI PK","Elliott, Jake",PHI,PK,Active,1.1,1,2026 UFA,,elliott
 NFC,DAL,Dallas Cowboys,14467,"Phillips, Del'Shawn LAC LB","Phillips, Del'Shawn",LAC,LB,Active,1.1,1,2026 UFA,,phillips
-NFC,DAL,Dallas Cowboys,16311,"Howden, Jordan NOS S","Howden, Jordan",NOS,S,Active,1.1,1,2026 UFA,,howden
-NFC,DAL,Dallas Cowboys,17062,"Sanders, Raheim CLE RB","Sanders, Raheim",CLE,RB,Active,2,1,2026 UFA,,sanders
 NFC,DAL,Dallas Cowboys,16165,"Spears, Tyjae TEN RB","Spears, Tyjae",TEN,RB,Active,1.47,1,2023 3.07,,spears
-NFC,DAL,Dallas Cowboys,17148,"Collins, Alfred SFO DT","Collins, Alfred",SFO,DT,INJURED_RESERVE,1.14,3,2025 4.04,,collins
-NFC,DAL,Dallas Cowboys,13839,"Sieler, Zach MIA DT","Sieler, Zach",MIA,DT,INJURED_RESERVE,16.5,2,2025 RRFA,,sieler
+NFC,DAL,Dallas Cowboys,17148,"Collins, Alfred SFO DT","Collins, Alfred",SFO,DT,Active,1.14,3,2025 4.04,,collins
+NFC,DAL,Dallas Cowboys,13839,"Sieler, Zach MIA DT","Sieler, Zach",MIA,DT,Active,16.5,2,2025 RRFA,,sieler
+NFC,DAL,Dallas Cowboys,16311,"Howden, Jordan NOS S","Howden, Jordan",NOS,S,Taxi,1.1,1,2026 UFA,,howden
 NFC,NYG,New York Giants,14779,"Herbert, Justin LAC QB","Herbert, Justin",LAC,QB,Active,16.65,3,2023 iEXT,,herbert
 NFC,NYG,New York Giants,16251,"Gonzalez, Christian NEP CB","Gonzalez, Christian",NEP,CB,Active,2.02,3,2026 iEXT,,gonzalez
 NFC,NYG,New York Giants,14832,"Lamb, CeeDee DAL WR","Lamb, CeeDee",DAL,WR,Active,41.5,2,2024 NEFToff,,lamb
@@ -1179,7 +1177,6 @@ AFC,HOU,Houston Texans,16664,"Trotter Jr., Jeremiah PHI LB","Trotter Jr., Jeremi
 AFC,HOU,Houston Texans,16207,"Iosivas, Andrei CIN WR","Iosivas, Andrei",CIN,WR,Active,1.17,1,2023 5.09,,iosivas
 AFC,HOU,Houston Texans,14472,"Dodson, Tyrel CAR LB","Dodson, Tyrel",CAR,LB,Active,2,1,2026 UFA,,dodson
 AFC,HOU,Houston Texans,15140,"Lewis, Cam CHI S","Lewis, Cam",CHI,S,Active,1.2,1,2026 UFA,,lewis
-AFC,HOU,Houston Texans,16773,"Jordan, Jawhar HOU RB","Jordan, Jawhar",HOU,RB,Active,1.1,1,2026 UFA,,jordan
 AFC,HOU,Houston Texans,15749,"Pacheco, Isiah DET RB","Pacheco, Isiah",DET,RB,Active,5.3,1,2026 UFA,,pacheco
 AFC,HOU,Houston Texans,17140,"Mondon, Smael PHI LB","Mondon, Smael",PHI,LB,Active,1.1,1,2026 UFA,,mondon
 AFC,HOU,Houston Texans,14871,"Parkinson, Colby LAR TE","Parkinson, Colby",LAR,TE,Active,1.1,1,2026 UFA,,parkinson
@@ -1189,6 +1186,7 @@ AFC,HOU,Houston Texans,15768,"Pierce, Alec IND WR","Pierce, Alec",IND,WR,INJURED
 AFC,HOU,Houston Texans,17617,"Rolder, Jimmy DET LB","Rolder, Jimmy",DET,LB,INJURED_RESERVE,1.02,4,2026 4.20,,rolder
 AFC,HOU,Houston Texans,15805,"Hutchinson, Aidan DET DE","Hutchinson, Aidan",DET,DE,INJURED_RESERVE,10.26,5,2025 iEXT,,hutchinson
 AFC,HOU,Houston Texans,14104,"Brown, A.J. NEP WR","Brown, A.J.",NEP,WR,INJURED_RESERVE,23.12,1,2022 iEXT,,brown
+AFC,HOU,Houston Texans,16773,"Jordan, Jawhar HOU RB","Jordan, Jawhar",HOU,RB,Taxi,1.1,1,2026 UFA,,jordan
 AFC,IND,Indianapolis Colts,15846,"Walker, Quay LVR LB","Walker, Quay",LVR,LB,Active,5.52,3,2025 iEXT,,walker
 AFC,IND,Indianapolis Colts,15761,"Shakir, Khalil BUF WR","Shakir, Khalil",BUF,WR,Active,7.11,1,2025 iEXT,,shakir
 AFC,IND,Indianapolis Colts,14149,"Gary, Rashan DAL DE","Gary, Rashan",DAL,DE,Active,7.43,2,2025 iEXT,,gary
@@ -1376,16 +1374,15 @@ AFC,DEN,Denver Broncos,16294,"Wooden, Colby NOS DT","Wooden, Colby",NOS,DT,Activ
 AFC,DEN,Denver Broncos,16628,"McMillan, Jalen TBB WR","McMillan, Jalen",TBB,WR,Active,1.19,2,2024 4.05,,mcmillan
 AFC,DEN,Denver Broncos,17201,"James, Shemar DAL LB","James, Shemar",DAL,LB,Active,1.1,1,2026 UFA,,james
 AFC,DEN,Denver Broncos,17595,"Onyedim, Tyler DEN DT","Onyedim, Tyler",DEN,DT,Active,1.1,1,2026 UFA,,onyedim
-AFC,DEN,Denver Broncos,17680,"Spears-Jennings, Robert PIT S","Spears-Jennings, Robert",PIT,S,Active,1.1,1,2026 UFA,,spears-jennings
 AFC,DEN,Denver Broncos,15875,"Belton, Dane NYJ S","Belton, Dane",NYJ,S,Active,1.1,1,2026 UFA,,belton
 AFC,DEN,Denver Broncos,14918,"Terrell, A.J. ATL CB","Terrell, A.J.",ATL,CB,Active,1.1,1,2026 UFA,,terrell
 AFC,DEN,Denver Broncos,15394,"Adebo, Paulson NYG CB","Adebo, Paulson",NYG,CB,Active,1.1,1,2026 UFA,,adebo
 AFC,DEN,Denver Broncos,15835,"Brisker, Jaquan PIT S","Brisker, Jaquan",PIT,S,Active,1.1,1,2026 UFA,,brisker
+AFC,DEN,Denver Broncos,17472,"Love, Jeremiyah ARI RB","Love, Jeremiyah",ARI,RB,Active,11.67,4,2026 1.01,,love
 AFC,DEN,Denver Broncos,17612,"Proctor, Kaleb ARI DT","Proctor, Kaleb",ARI,DT,INJURED_RESERVE,0.94,3,2026 UDFA,,proctor
 AFC,DEN,Denver Broncos,17596,"Crawford, Keyron LVR DE","Crawford, Keyron",LVR,DE,INJURED_RESERVE,0.94,3,2026 UDFA,,crawford
 AFC,DEN,Denver Broncos,17196,"Phillips, Jordan MIA DT","Phillips, Jordan",MIA,DT,INJURED_RESERVE,1.1,1,2026 UFA,,phillips
 AFC,DEN,Denver Broncos,16725,"Mustapha, Malik SFO S","Mustapha, Malik",SFO,S,INJURED_RESERVE,1.1,1,2026 UFA,,mustapha
-AFC,DEN,Denver Broncos,17472,"Love, Jeremiyah ARI RB","Love, Jeremiyah",ARI,RB,INJURED_RESERVE,11.67,4,2026 1.01,,love
 AFC,KCC,Kansas City Chiefs,14836,"Jefferson, Justin MIN WR","Jefferson, Justin",MIN,WR,Active,43.12,3,2024 iEXT,,jefferson
 AFC,KCC,Kansas City Chiefs,16616,"Odunze, Rome CHI WR","Odunze, Rome",CHI,WR,Active,5.43,2,2024 1.05,,odunze
 AFC,KCC,Kansas City Chiefs,17144,"Emmanwori, Nick SEA S","Emmanwori, Nick",SEA,S,Active,1.57,3,2025 2.16,,emmanwori
