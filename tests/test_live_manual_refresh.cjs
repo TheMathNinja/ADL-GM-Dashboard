@@ -23,3 +23,25 @@ console.log('PASS: manual scrape moves starters, refreshes raw scores and roster
 (async()=>{let calls=0;const freshResult=await globalThis.BonusLiveWatchCore.readMflRefresh(prior,async url=>{calls++;assert.ok(url.startsWith('https://mfl-live-refresh.fili-mikey.chatgpt.site/live?'));return {ok:true,json:async()=>fresh};});assert.equal(calls,1);assert.equal(freshResult.fetchedAt,fresh.checkedAt);await assert.rejects(()=>globalThis.BonusLiveWatchCore.readMflRefresh(prior,async()=>({ok:false,json:async()=>({error:'MFL down'})})),/MFL down/);console.log('PASS: manual Refresh requests MFL service directly without any GitHub/CDN dependency; failed reads are rejected.');})().catch(e=>{console.error(e);process.exitCode=1;});
 
 const fs=require('node:fs');assert.ok(fs.readFileSync(require('node:path').join(__dirname,'../docs/assets/weekly-matchups.js'),'utf8').includes('forecastsPending:!!live.forecastsPending'),'Matchup status must explain pending model forecasts after a direct MFL refresh');
+
+// A failed forecast must not strand the scores behind a stale fourth-quarter clock.
+{
+ const {emergencyScores}=globalThis.BonusLiveWatchCore;
+ const now=Date.now(),at=new Date(now).toISOString();
+ const teams=Array.from({length:32},(_,i)=>({id:String(i),starters:[{id:'p'+i,seconds:22,gameStatus:'4Q 0:22',liveProjection:7}],bench:[],postseasonWin:{},liveMatchups:{x:1}}));
+ const base={league:'ADL',week:16,season:2026,fetchedAt:new Date(now-600000).toISOString(),teams};
+ const live={league:'ADL',week:16,season:2026,checkedAt:at,lineupsCheckedAt:at,scoresCheckedAt:at,rostersCheckedAt:at,profiles:{},
+  teams:teams.map(t=>({id:t.id,score:5,players:[{id:'p'+t.id,status:'starter',score:5,gameSecondsRemaining:0}]}))};
+ live.rosters=live.teams;
+ const result=emergencyScores(base,live,now);
+ assert.equal(result.teams[0].score,5);
+ assert.equal(result.teams[0].starters[0].gameStatus,'Awaiting final status');
+ assert.equal(result.teams[0].projectedScore,null);
+ assert.equal(result.teams[0].postseasonWin,undefined);
+ assert.deepEqual(result.teams[0].liveMatchups,{});
+ assert.equal(result.forecastsPending,true);
+ assert.equal(base.teams[0].starters[0].seconds,22);
+ for(const change of [{week:15},{league:'FAFL'},{teams:live.teams.slice(1)},{scoresCheckedAt:base.fetchedAt},{lineupsCheckedAt:null},{teams:live.teams.map(t=>({...t,score:8}))}])
+  assert.throws(()=>emergencyScores(base,{...live,...change},now));
+}
+assert.equal(globalThis.BonusLiveWatchCore.matchupDone([{starters:[{gameStatus:'Final'}]},null]),false);
