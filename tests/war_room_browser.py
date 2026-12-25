@@ -136,7 +136,10 @@ with sync_playwright() as engine:
     svg = page.locator('#wr-chart svg')
     x_labels = svg.locator('.x-axis text')
     expect(page.locator('#wr-charts select, #wr-charts .topline p')).to_have_count(0)
-    zoom_in, zoom_out = page.locator('#zoom-in'), page.locator('#zoom-out')
+    zoom = page.locator('#wr-chart').get_by_role('group', name='Zoom', exact=True)
+    expect(zoom.locator('#zoom-label')).to_have_text('Zoom')
+    expect(zoom.locator('#zoom-label')).to_be_visible()
+    zoom_in, zoom_out = zoom.locator('#zoom-in'), zoom.locator('#zoom-out')
     expect(page.locator('#wr-chart .numbers span')).to_have_text(['NFC', 'AFC', 'All ADL'])
     expect(page.locator('#wr-charts .hint')).to_have_count(0)
     expect(zoom_out).to_be_disabled()
@@ -220,6 +223,12 @@ with sync_playwright() as engine:
     expect(page.locator('#pick')).to_have_value('80')
     for width, height in [(568, 320), (320, 568), (375, 667), (720, 680), (1280, 720)]:
         page.set_viewport_size({'width': width, 'height': height})
+        header = page.locator('#wr-chart .chart-header').bounding_box()
+        values = page.locator('#wr-chart .numbers').bounding_box()
+        controls = zoom.bounding_box()
+        assert values['width'] <= 330 and values['x'] + values['width'] < controls['x'], width
+        assert abs(header['x'] + header['width'] - controls['x'] - controls['width']) < 1, width
+        assert controls['y'] + controls['height'] <= svg.bounding_box()['y'], width
         page.click('#find')
         expect(page.locator('#wr-all-values')).to_be_in_viewport(ratio=1)
         assert grid.evaluate("""grid => {

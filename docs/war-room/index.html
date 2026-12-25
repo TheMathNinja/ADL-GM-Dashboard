@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1">
 <link rel="stylesheet" href="../assets/gm-menu.css?v=module-header-2">
 <link rel="stylesheet" href="../assets/gm-module-header.css?v=1">
-<link rel="stylesheet" href="room.css?v=8">
+<link rel="stylesheet" href="room.css?v=9">
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js?v=4" defer></script>
 <script src="future-values.js?v=1" defer></script>
@@ -100,21 +100,24 @@
       <div id="wr-pick-error" role="alert"></div>
     </div>
     <div id="wr-charts">
-      <div class="topline">
-        <h2 id="interactive-title">ADL Interactive Trade Chart</h2>
-        <div class="chart-zoom" role="group" aria-label="Chart zoom">
-          <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
-          <output id="zoom-level" aria-label="Zoom level">1×</output>
-          <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
-        </div>
-      </div>
+      <h2 id="interactive-title">ADL Interactive Trade Chart</h2>
       <div class="picker">
         <label for="pick">Pick <output id="number" for="pick">16</output></label>
         <input id="pick" type="range" min="1" max="96" value="16">
         <button id="find" type="button">Find in table ↓</button>
       </div>
       <section id="wr-chart" aria-labelledby="interactive-title">
-        <div class="numbers"></div>
+        <div class="chart-header">
+          <div class="numbers"></div>
+          <div class="chart-zoom" role="group" aria-labelledby="zoom-label">
+            <span id="zoom-label">Zoom</span>
+            <div class="zoom-controls">
+              <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+              <output id="zoom-level" aria-label="Zoom level">1×</output>
+              <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
         <div class="plot">
           <svg role="img" aria-label="NFC, AFC and All ADL pick values"></svg>
           <div class="preview" aria-hidden="true" hidden></div>
