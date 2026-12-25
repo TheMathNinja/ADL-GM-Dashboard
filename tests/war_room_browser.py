@@ -445,9 +445,15 @@ with sync_playwright() as engine:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         assert page.locator('#wr-ledgers td, #wr-ledgers th, #wr-capital-grid').evaluate_all(
             'cells => cells.every(c => c.scrollWidth <= c.clientWidth + 1)'), width
+        capital, outgoing, incoming = [page.locator(selector).bounding_box()
+                                       for selector in ('#wr-assets', '#wr-give', '#wr-get')]
         if width >= 1000:
-            left, right, comparison = [panel.bounding_box() for panel in page.locator('#wr-ledgers > *').all()]
-            assert left['x'] < right['x'] < comparison['x'] and left['y'] == right['y'] == comparison['y']
+            assert capital['x'] < outgoing['x'] < incoming['x']
+            assert capital['y'] == outgoing['y'] == incoming['y']
+        elif width >= 720:
+            assert capital['y'] < outgoing['y'] == incoming['y'] and outgoing['x'] < incoming['x']
+        else:
+            assert capital['y'] < outgoing['y'] < incoming['y']
     page.select_option('#wr-trade-conf', 'AFC')
     expect(own).to_have_value('')
     expect(own.locator('option[value=CHI]')).to_have_count(0)

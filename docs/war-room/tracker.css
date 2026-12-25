@@ -230,7 +230,7 @@
 .wr-trade-modes{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 #war-room .wr-toggle [data-mode][aria-pressed=true]{background:var(--blue);color:white}
 #war-room #wr-team-instructions{margin:12px 0;color:#405973;font-size:13px}
-#war-room #wr-ledgers.wr-team-mode{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(315px,.95fr)}
+#war-room #wr-ledgers.wr-team-mode{grid-template-columns:minmax(315px,.95fr) repeat(2,minmax(0,1fr))}
 #wr-assets{display:flex;flex-direction:column}
 #war-room #wr-assets h3{padding-block:7px;min-height:46px}
 #war-room #wr-trade-conf{font-size:13px;min-height:30px;padding:2px 8px;color:var(--ink)}
@@ -258,7 +258,7 @@
 #war-room .wr-team-mode .wr-ledger .wr-slot{margin-top:4px;color:var(--blue);background:var(--soft);min-height:30px;font-size:12px}
 @container(max-width:945px){
   #war-room #wr-ledgers.wr-team-mode{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #wr-assets{order:-1;grid-column:1/-1}
+  #wr-assets{grid-column:1/-1}
 }
 @container(min-width:650px) and (max-width:945px){
   #wr-assets{display:grid;grid-template-columns:34% 1fr}

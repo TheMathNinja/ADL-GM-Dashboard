@@ -608,7 +608,7 @@
             <td><span></span></td><td></td></tr>
         </tfoot>
       </table>`;
-    el('assets').before(panel);
+    el('ledgers').append(panel);
     const body = panel.querySelector('tbody');
     function addRow(isFuture = false) {
       const before = isFuture ? null : body.querySelector('.wr-future-pick');
