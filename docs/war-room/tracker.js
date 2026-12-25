@@ -34,12 +34,8 @@
   let conf = 'NFC';
   const sides = ['I give', 'I get'];
   const future = () => el('year').value === 'future';
-  const curves = mode => {
-    const {NFC, AFC, ADL} = window.ADL_PICK_CHARTS;
-    return {NFC: NFC[mode], AFC: AFC[mode], Combo: ADL[mode]};
-  };
-  const capital = curves('current');
-  const valuation = () => curves(el('basis').value);
+  const { NFC, AFC, ADL } = window.ADL_PICK_CHARTS;
+  const capital = { NFC, AFC, Combo: ADL };
 
   function press(key, selected) {
     all('[data-' + key + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === selected));
@@ -250,7 +246,7 @@
   }
 
   function drawTrades(edited) {
-    const markets = Object.entries(valuation());
+    const markets = Object.entries(capital);
     const inputs = Array.from(all('.wr-ledger input'));
     const counts = new Map();
     for (const input of inputs) {
@@ -309,9 +305,6 @@
     ).join('');
     el('swap').disabled = !inputs.some(input => input.value);
     el('clear').disabled = el('swap').disabled && ledgers.every(({body}) => body.rows.length === 2);
-    for (const panel of all('#wr-charts .charts section')) {
-      panel.classList.toggle('in-use', panel.id === el('basis').value);
-    }
   }
 
   el('swap').onclick = () => {
@@ -330,7 +323,6 @@
     drawTrades();
   }
   el('clear').onclick = clearTrades;
-  el('basis').onchange = () => drawTrades();
   clearTrades();
 
   root.addEventListener('click', e => {
