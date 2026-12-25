@@ -74,7 +74,7 @@
 #war-room #wr-capital button{padding:0;border:0;min-height:26px;background:transparent}
 #wr-trades{margin-top:12px}
 #war-room #wr-instructions{margin:12px 0;color:#405973;font-size:13px}
-#war-room #wr-ledgers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#war-room #wr-ledgers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #war-room #wr-calculator h3{display:flex;align-items:center;justify-content:space-between;
   padding:11px 16px;margin:0;background:var(--ink);color:white;font-size:16px}
 #war-room #wr-give h3{background:var(--blue)}
@@ -82,10 +82,11 @@
 #wr-ledgers h3 span{font-size:13px;font-weight:500}
 #war-room #wr-calculator :is(th,td){text-align:right;padding:7px 8px}
 #war-room #wr-calculator :is(th,td):first-child{text-align:left}
-#war-room #wr-ledgers table{table-layout:fixed}
+#wr-ledgers .wr-ledger{display:grid;grid-template-rows:auto 1fr}
+#war-room #wr-ledgers table{table-layout:fixed;height:100%}
 #wr-ledgers .wr-ledger th:first-child{width:26%}
 #wr-ledgers .wr-ledger th:last-child{width:48px}
-#war-room #wr-ledgers .wr-ledger :is(th,td):last-child{padding:4px;text-align:center}
+#war-room #wr-ledgers .wr-ledger :is(th,td):last-child:not(:only-child){padding:4px;text-align:center}
 #wr-ledgers input{border:1px solid #b5c6d6;border-radius:6px;width:80px;max-width:100%;
   padding:6px 9px;font:inherit;font-size:16px;font-weight:650;color:var(--ink);background:white}
 #wr-ledgers input::placeholder{font-weight:400;font-size:13px;color:#65798b}
@@ -93,30 +94,29 @@
 #war-room #wr-ledgers .wr-remove{border:0;background:transparent;font-size:19px;color:#52677a;
   padding:2px;width:34px;min-height:34px;line-height:1}
 #war-room #wr-ledgers .wr-remove:hover{color:#ad3137;background:#ffeded}
-#war-room #wr-ledgers .wr-add{margin:8px 14px;border:0;color:var(--blue);background:var(--soft);font-size:13px}
+#wr-ledgers tfoot{height:100%}
+#war-room #wr-ledgers .wr-add-row td{height:100%;vertical-align:top;padding:8px 14px}
+#war-room #wr-ledgers .wr-total :is(th,td){position:static;background:var(--soft);color:var(--ink);
+  border-bottom:0;font-size:14px;font-weight:700}
+#war-room #wr-ledgers .wr-add{border:0;color:var(--blue);background:var(--soft);font-size:13px}
 #war-room #wr-ledgers .wr-add:hover{background:#dae9f5}
 #wr-pick-error:not(:empty){margin-top:12px;padding:10px 14px;border-radius:6px;background:#ffeded;color:#9c2430}
-#war-room #wr-comparison th{position:static;background:transparent;color:var(--ink);font-size:inherit}
-#war-room #wr-comparison td{height:35px}
-#war-room #wr-comparison tr:last-child td{height:48px}
-#war-room #wr-comparison tr:last-child td{font-size:12px;text-wrap:balance}
-#wr-calculator > p:last-child{margin:10px 0}
-#war-room .wr-results tbody tr:last-child{background:#edf3f8;font-weight:700}
+#war-room .wr-results{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:10px}
+#war-room #wr-calculator .wr-results :is(th,td){text-align:center;border-bottom:1px solid var(--rule);text-wrap:balance}
+#war-room #wr-calculator .wr-results th:first-child{width:18%;text-align:left}
+#war-room .wr-results thead th{font-size:12px;color:#405973}
+#wr-comparison tr:last-child td{font-size:13px}
 #war-room .wr-positive{color:#006856;font-weight:bold}
 #war-room .wr-negative{color:#ad3137;font-weight:bold}
-@media(min-width:720px) and (max-width:959px){
-  #war-room #wr-ledgers{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #wr-ledgers .wr-results{grid-column:1/-1}
-}
 @media(max-width:719px){
   #war-room #wr-ledgers{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:440px),(min-width:960px) and (max-width:1180px){
+@media(max-width:440px),(min-width:720px) and (max-width:900px){
   #war-room #wr-calculator :is(th,td){padding:6px 4px;font-size:12px}
   #war-room #wr-calculator th{font-size:11px}
   #wr-ledgers .wr-ledger th:first-child{width:25%}
   #wr-ledgers .wr-ledger th:last-child{width:40px}
-  #war-room #wr-ledgers .wr-add{margin:6px}
+  #war-room #wr-ledgers .wr-add-row td{padding:6px}
   #wr-ledgers input{padding:6px}
 }
 @media(max-width:1080px){
@@ -138,7 +138,7 @@
   #wr-summary small{font-size:11px}
   #war-room .wr-filters,#war-room .wr-panel h2{padding:9px}
   #war-room #wr-draft .wr-filters select{padding-inline:4px}
-  #war-room :is(th,td),#war-room .wr-results :is(th,td){padding:5px 4px;font-size:11px}
+  #war-room :is(th,td){padding:5px 4px;font-size:11px}
   #war-room .wr-panel th{white-space:normal}
   #war-room .wr-club{gap:3px}
   #war-room .wr-club img{width:19px;height:19px}

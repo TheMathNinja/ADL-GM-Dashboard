@@ -137,12 +137,23 @@ with sync_playwright() as engine:
     expect(page.locator('#current.in-use')).to_be_visible()
     give = page.locator('#wr-give input')
     get = page.locator('#wr-get input')
+    expect(page.locator('#wr-ledgers > section')).to_have_count(2)
+    expect(page.get_by_text('Trade Summary', exact=True)).to_have_count(0)
+    give_total = page.locator('#wr-give tfoot .wr-total td:not(:last-child)')
+    get_total = page.locator('#wr-get tfoot .wr-total td:not(:last-child)')
+    for cells in [give_total, get_total]:
+        expect(cells).to_have_text(['0'] * 3)
+        assert cells.evaluate_all('cells => cells.every(c => Number(getComputedStyle(c).fontWeight) >= 700)')
     combo = page.locator('#wr-comparison tr').last.locator('td').last
     give.first.fill('2')
     get.first.fill('7')
     get.last.fill('13')
+    expect(give_total).to_have_text(['750', '786', '788'])
+    expect(get_total).to_have_text(['695', '777', '774'])
     expect(combo).to_have_text('Lose 1.8% by chart')
     page.click('#wr-swap')
+    expect(give_total).to_have_text(['695', '777', '774'])
+    expect(get_total).to_have_text(['750', '786', '788'])
     expect(combo).to_have_text('Gain 1.8% by chart')
     page.click('#wr-clear')
     give.first.fill('70')
@@ -157,10 +168,12 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-give tbody tr').first.locator('td')).to_have_text(['', '750', '786', '788', '×'])
     get.first.fill('1')
     expect(page.locator('#wr-get tbody tr').first.locator('td')).to_have_text(['', '1,000', '1,000', '1,000', '×'])
-    expect(page.locator('.wr-results thead th')).to_have_text(['Totals', 'NFC', 'AFC', 'Combo'])
-    expect(page.locator('#wr-comparison th')).to_have_text(['I give', 'I get', 'Net', 'Balance'])
+    expect(give_total).to_have_text(['750', '786', '788'])
+    expect(get_total).to_have_text(['1,000'] * 3)
+    expect(page.locator('.wr-results thead th')).to_have_text(['', 'NFC', 'AFC', 'Combo'])
+    expect(page.locator('#wr-comparison th')).to_have_text(['Net', 'Balance'])
     expect(page.locator('#wr-comparison td:nth-child(2)')).to_have_text(
-        ['750', '1,000', '+250', 'Gain 25.0% by chart'])
+        ['+250', 'Gain 25.0% by chart'])
     for delta in ['+250', '+214', '+212']:
         assert delta in page.inner_text('#wr-comparison')
     expect(page.locator('#pick')).to_have_value('1')
@@ -179,6 +192,7 @@ with sync_playwright() as engine:
     expect(get.first).to_have_value('2')
     get.nth(1).fill('96')
     assert '-244' in page.inner_text('#wr-comparison')
+    expect(get_total).to_have_text(['756', '776', '779'])
     expect(page.locator('#number')).to_have_text('96')
     page.click('#find')
     expect(page.locator('#wr-all-values tr.active th')).to_have_text('96')
@@ -193,7 +207,9 @@ with sync_playwright() as engine:
     for bad in ['0', '97', '-2', '1.5', '2e1']:
         get.last.fill(bad)
         expect(page.locator('#wr-pick-error')).to_contain_text('whole number')
-        expect(page.locator('#wr-comparison td')).to_have_text(['—'] * 12)
+        expect(give_total).to_have_text(['—'] * 3)
+        expect(get_total).to_have_text(['—'] * 3)
+        expect(page.locator('#wr-comparison td')).to_have_text(['—'] * 6)
     get.last.fill('3')
     expect(page.locator('#wr-pick-error')).to_be_empty()
     page.locator('#wr-get .wr-remove').last.click()
@@ -208,17 +224,21 @@ with sync_playwright() as engine:
     expect(give).to_have_count(2)
     expect(get).to_have_count(2)
     assert all(not field.input_value() for field in page.locator('#wr-ledgers input').all())
-    expect(page.locator('#wr-comparison td')).to_have_text(['0'] * 6 + ['—'] * 6)
-    for width in [375, 1280]:
+    expect(give_total).to_have_text(['0'] * 3)
+    expect(get_total).to_have_text(['0'] * 3)
+    expect(page.locator('#wr-comparison td')).to_have_text(['—'] * 6)
+    page.click('#wr-get .wr-add')
+    for width in [375, 720, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
         for selector in ['#wr-draft', '#wr-board', '#wr-trades', '#wr-charts', '#wr-ledgers', '#wr-comparison']:
             expect(page.locator(selector)).to_be_visible()
-        left, middle, right = [panel.bounding_box() for panel in page.locator('#wr-ledgers > section').all()]
-        if width == 1280:
-            assert left['y'] == middle['y'] == right['y']
-            assert left['x'] < middle['x'] < right['x']
+        left, right = [panel.bounding_box() for panel in page.locator('#wr-ledgers > section').all()]
+        if width >= 720:
+            assert left['y'] == right['y'] and left['x'] < right['x']
+            assert give_total.first.bounding_box()['y'] == get_total.first.bounding_box()['y']
         else:
-            assert left['y'] < middle['y'] < right['y']
+            assert left['y'] + left['height'] <= right['y']
+        assert page.locator('.wr-results').bounding_box()['y'] >= right['y'] + right['height']
         board_box = page.locator('#wr-board').bounding_box()
         assert page.locator('#wr-trades').bounding_box()['y'] >= board_box['y'] + board_box['height']
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width

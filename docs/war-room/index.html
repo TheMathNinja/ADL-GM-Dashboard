@@ -12,8 +12,8 @@
 <script src="../assets/gm-menu.js?v=shared-directory-4" defer></script>
 <script src="values.js" defer></script>
 <script src="room.js?v=3" defer></script>
-<link rel="stylesheet" href="tracker.css?v=10">
-<script src="tracker.js?v=12" defer></script>
+<link rel="stylesheet" href="tracker.css?v=11">
+<script src="tracker.js?v=13" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -97,16 +97,12 @@
     </div>
     <div id="wr-calculator">
       <p id="wr-instructions">Enter overall pick numbers from 1 to 96. Each pick can appear once per trade.</p>
-      <div id="wr-ledgers" class="wr-panes">
-        <section class="wr-panel wr-results">
-          <h3>Trade Summary</h3>
-          <table aria-label="Trade summary">
-            <thead><tr><th>Totals</th><th>NFC</th><th>AFC</th><th>Combo</th></tr></thead>
-            <tbody id="wr-comparison" aria-live="polite"></tbody>
-          </table>
-        </section>
-      </div>
+      <div id="wr-ledgers" class="wr-panes"></div>
       <div id="wr-pick-error" role="alert"></div>
+      <table class="wr-results" aria-label="Net and balance by chart">
+        <thead><tr><th></th><th>NFC</th><th>AFC</th><th>Combo</th></tr></thead>
+        <tbody id="wr-comparison" aria-live="polite"></tbody>
+      </table>
     </div>
     <div id="wr-charts">
       <div class="topline">

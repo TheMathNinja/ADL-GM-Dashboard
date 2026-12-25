@@ -205,9 +205,12 @@
       <table aria-label="${name}">
         <thead><tr><th>Overall pick</th><th>NFC</th><th>AFC</th><th>Combo</th><th aria-label="Remove"></th></tr></thead>
         <tbody></tbody>
-      </table>
-      <button class="wr-add" aria-label="Add pick to ${name}">+ Add pick</button>`;
-    el('ledgers').querySelector('.wr-results').before(panel);
+        <tfoot>
+          <tr class="wr-add-row"><td colspan="5"><button class="wr-add" aria-label="Add pick to ${name}">+ Add pick</button></td></tr>
+          <tr class="wr-total" aria-live="polite"><th scope="row">Total</th><td></td><td></td><td></td><td></td></tr>
+        </tfoot>
+      </table>`;
+    el('ledgers').append(panel);
     const body = panel.querySelector('tbody');
     function addRow() {
       const row = body.insertRow();
@@ -238,7 +241,7 @@
       drawTrades();
       (body.rows[index] || body.lastElementChild).querySelector('input').focus();
     });
-    return {panel, body, addRow};
+    return {panel, body, addRow, total: panel.querySelector('.wr-total')};
   });
 
   function pickNumber(input) {
@@ -286,20 +289,22 @@
     });
 
     el('pick-error').textContent = [...errors].join(' ');
-    const columns = markets.map(([, curve]) => {
-      const [give, get] = packages.map(group => group.reduce((sum, n) => sum + curve[n - 1], 0));
+    const columns = markets.map(([, curve], j) => {
+      const [give, get] = packages.map((group, side) => {
+        const sum = group.reduce((total, n) => total + curve[n - 1], 0);
+        ledgers[side].total.cells[j + 1].textContent = errors.size ? '—' : number(sum);
+        return sum;
+      });
       const net = get - give, ready = !errors.size && give && get;
       const balance = !ready ? '—' : !net ? 'Even' :
         `${net > 0 ? 'Gain' : 'Lose'} ${(100 * Math.abs(net) / Math.max(give, get)).toFixed(1)}% by chart`;
       const tone = ready && net ? (net > 0 ? 'wr-positive' : 'wr-negative') : '';
       return [
-        `<td>${errors.size ? '—' : number(give)}</td>`,
-        `<td>${errors.size ? '—' : number(get)}</td>`,
         `<td class="${tone}">${ready ? (net > 0 ? '+' : '') + number(net) : '—'}</td>`,
         `<td class="${tone}">${balance}</td>`
       ];
     });
-    el('comparison').innerHTML = [...sides, 'Net', 'Balance'].map((label, i) =>
+    el('comparison').innerHTML = ['Net', 'Balance'].map((label, i) =>
       `<tr><th scope="row">${label}</th>${columns.map(column => column[i]).join('')}</tr>`
     ).join('');
     el('swap').disabled = !inputs.some(input => input.value);
