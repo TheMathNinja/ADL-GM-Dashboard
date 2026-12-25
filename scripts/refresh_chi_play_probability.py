@@ -1,3 +1,5 @@
+from chi_read_recovery import guarded
+from http.client import IncompleteRead
 import collections
 import datetime as dt
 import html
@@ -15,6 +17,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
+@guarded
 def request(endpoint, query='', value=None):
     token = os.environ['CHI_SITE_SERVICE_TOKEN'].removeprefix('Bearer ').strip()
     if not token:
@@ -109,19 +112,19 @@ for id,p in by_id.items():
     count+=1
 
 batch=dict(version=1,season=targets['season'],week=week,generatedAt=now.isoformat(),players=list(reviewed.values()))
+if not reviewed and already.get('players'):
+    verify_shared(targets,already,request('play-probabilities','&week='+str(week)+'&view=shared'),already['generatedAt'])
+    print(f'Verified existing Week {week} coverage on both paths without replacing reviews.')
+    raise SystemExit(0)
 try:
-    if not reviewed and already.get('players'):
-        # The service rejects empty replacement reviews. Only accept a current readback.
-        verify_shared(targets,already,request('play-probabilities','&week='+str(week)+'&view=shared'),already['generatedAt'])
-        print(f'Verified existing Week {week} coverage on both paths without replacing reviews.')
-        raise SystemExit(0)
-    reply=request(ENDPOINT,value=batch)
+    request(ENDPOINT,value=batch)
 except urllib.error.HTTPError as error:
-    if error.code not in (400,409,429,502,503,504):
+    if error.code not in (400,409,408,500,502,503,504) or error.headers.get('Retry-After') is not None:
         raise
-    # A newer snapshot or a game starting can invalidate a batch. Confirm a
-    # successful write before retrying the whole job against fresh targets.
-    reply={}
+    error.close()
+except (urllib.error.URLError,TimeoutError,ConnectionError,IncompleteRead):
+    # A lost response may follow a committed batch. Only read back.
+    pass
 shared=get('&view=shared').get('snapshot')
 feed=request('play-probabilities','&week='+str(week)+'&view=shared')
 verify_shared(targets,shared,feed,batch['generatedAt'])

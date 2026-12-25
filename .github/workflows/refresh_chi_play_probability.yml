@@ -29,9 +29,4 @@ jobs:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           CHI_ROLLOVER_ONLY: ${{ github.event.schedule == '10 0 * * 2' || inputs.rollover_only }}
           CHI_SITE_SERVICE_TOKEN: ${{ secrets.CHI_SITE_SERVICE_TOKEN }}
-        run: |
-          for attempt in 1 2; do
-            if python3 scripts/refresh_chi_play_probability.py; then exit 0; fi
-            if [ "$attempt" = 1 ]; then sleep 5; fi
-          done
-          exit 1
+        run: python3 scripts/refresh_chi_play_probability.py
