@@ -185,6 +185,31 @@
 </main></div><script>
   // Keep embedded lists compact even on a tall MFL homepage.
   if (window.self !== window.top) {
+    const waits = document.getElementById('wr-wait-body');
+    waits.style.overflow = 'auto';
+    waits.tabIndex = 0;
+    waits.setAttribute('aria-label', 'Draft Pick Wait Times');
+    function fitWaits() {
+      const table = waits.querySelector('table');
+      const seventh = table?.tBodies[0]?.rows[6];
+      if (!seventh || !table.offsetWidth) return;
+      const height = seventh.getBoundingClientRect().bottom - table.getBoundingClientRect().top;
+      waits.style.maxHeight = Math.ceil(height + waits.offsetHeight - waits.clientHeight) + 'px';
+    }
+    const waitSize = new ResizeObserver(fitWaits);
+    function bindWaits() {
+      waitSize.disconnect();
+      for (const table of waits.querySelectorAll('table')) {
+        waitSize.observe(table);
+        for (const cell of table.querySelectorAll('thead th')) {
+          Object.assign(cell.style, {position: 'sticky', top: '0', zIndex: '1', background: 'var(--soft)'});
+        }
+      }
+      fitWaits();
+    }
+    new MutationObserver(bindWaits).observe(waits, {childList: true, subtree: true});
+    bindWaits();
+
     for (const [id, count] of [['wr-order', 7], ['wr-players', 6]]) {
       const body = document.getElementById(id);
       const table = body.closest('table');
