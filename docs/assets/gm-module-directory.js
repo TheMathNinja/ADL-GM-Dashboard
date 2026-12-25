@@ -20,6 +20,11 @@
   const league = document.currentScript.dataset.gmDirectoryLeague;
   const dashboard = `https://themathninja.github.io/${league}-GM-Dashboard/`;
   const currentPath = location.pathname.split('/');
+  // Sort once for tiles, page menus and hosted tabs, regardless of registration order.
+  const alphabet = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+  for (const group of groups) {
+    group.modules.sort((a, b) => alphabet.compare(a.label, b.label));
+  }
   const itemsFor = group => group.modules.filter(item => !item.leagues || item.leagues.includes(league));
 
   function moduleLink(item) {
@@ -144,22 +149,20 @@
     const placeholder = marker.closest('li');
     if (!menu || !placeholder) continue;
     for (const group of groups) {
-      const external = itemsFor(group).filter(item => {
-        if (!item.tab) return true;
-        const nativeTab = menu.querySelector(`[data-value="${item.tab}"]`);
-        if (nativeTab) nativeTab.textContent = item.label;
-        return false;
-      });
-      if (!external.length) continue;
-      if (!itemsFor(group).some(item => item.tab)) {
-        const row = document.createElement('li');
-        const heading = document.createElement('h6');
-        heading.className = 'dropdown-header';
-        heading.textContent = group.title;
-        row.append(heading);
-        placeholder.before(row);
-      }
-      for (const item of external) {
+      const modules = itemsFor(group);
+      if (!modules.length) continue;
+      const existing = [...menu.querySelectorAll('.dropdown-header')].find(h => h.textContent.trim() === group.title);
+      const heading = existing?.closest('li') || document.createElement('li');
+      if (!existing) heading.append(element('h6', 'dropdown-header', group.title));
+      placeholder.before(heading);
+      for (const item of modules) {
+        // Move Shiny's original rows so tab targets, active state and handlers survive.
+        const nativeTab = item.tab && menu.querySelector(`[data-value="${item.tab}"]`);
+        if (nativeTab) {
+          nativeTab.textContent = item.label;
+          placeholder.before(nativeTab.closest('li'));
+          continue;
+        }
         const row = document.createElement('li');
         const link = moduleLink(item);
         link.className = 'dropdown-item';
