@@ -526,6 +526,8 @@ with sync_playwright() as engine:
     page.click('#wr-clear')
     expect(page.locator('#wr-base-year')).to_have_text('2027')
     expect(page.locator('#wr-rates')).to_be_visible()
+    expect(page.locator('#wr-rates')).to_have_css('color', 'rgb(64, 89, 115)')
+    expect(page.locator('#wr-rates strong')).to_have_css('color', 'rgb(24, 47, 73)')
     expect(page.locator('#wr-rates')).to_have_text('All ADL · 32.99% annual discount')
     expect(page.locator('#wr-discount')).to_be_hidden()
     give.first.fill('1')

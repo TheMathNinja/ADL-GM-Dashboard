@@ -186,7 +186,8 @@
   #war-room .wr-bar h2{font-size:19px}
 }
 
-#war-room #wr-rates{margin:0 0 12px;font-size:14px;color:#56318b}
+#war-room #wr-rates{margin:0 0 12px;font-size:14px;color:#405973}
+#war-room #wr-rates strong{color:var(--ink)}
 #war-room #wr-discount{margin:-4px 0 12px;font-size:13px;color:#405973}
 #wr-ledgers:has(.wr-future-pick) .wr-ledger th:first-child{width:158px}
 #war-room #wr-ledgers .wr-future-pick td:first-child{white-space:nowrap}
