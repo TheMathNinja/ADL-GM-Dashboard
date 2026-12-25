@@ -56,11 +56,60 @@ with sync_playwright() as engine:
     app = (root.parent / 'app.R').read_text()
     order = re.search(r'^position_order <- c\(([^)]+)\)', app, re.M).group(1)
     positions = ['All positions', *re.findall(r'"([A-Z]+)"', order)]
-    for dropdown in [position, page.locator('#wr-position')]:
-        expect(dropdown.locator('option')).to_have_text(positions)
+    expect(position.locator('option')).to_have_text(positions)
+    mock = page.evaluate('window.ADL_MOCK_DRAFT')
+    prospects = mock['players']
+    assert len(prospects) >= 96 and mock['year'] == 2027
+    assert len({p['name'] for p in prospects}) == len(prospects)
+    assert list(mock['sources']) == ['Drafttek', 'Tankathon', 'WalterFootball']
+    links = page.locator('#wr-sources a')
+    expect(links).to_have_text(list(mock['sources']))
+    assert links.evaluate_all('links => links.map(a => a.href)') == list(mock['sources'].values())
+    expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'Avg. pick', 'Mocks'])
+    expect(page.locator('#wr-only')).to_be_hidden()
+    expected = []
+    averages = []
+    for rank, prospect in enumerate(prospects, 1):
+        picks = prospect['picks']
+        assert 2 <= len(picks) <= 3 and picks.keys() <= mock['sources'].keys()
+        assert all(1 <= n <= 300 for n in picks.values())
+        assert prospect['pos'] in positions[1:]
+        mean = sum(picks.values()) / len(picks)
+        averages.append(mean)
+        expected.append([str(rank), prospect['name'], prospect['school'], f'{mean:.1f}', str(len(picks))])
+    assert averages == sorted(averages)
+    rendered = page.locator('#wr-players tr').evaluate_all('''rows => rows.map(r =>
+        [r.cells[0].textContent, r.querySelector('strong').textContent, r.querySelector('small').textContent,
+         r.cells[2].textContent, r.cells[3].textContent])''')
+    assert rendered == expected
+    projected_positions = {p['pos'] for p in prospects}
+    expect(page.locator('#wr-position option')).to_have_text(
+        [positions[0]] + [p for p in positions if p in projected_positions])
+    page.select_option('#wr-position', 'WR')
+    wideouts = [str(i+1) for i, p in enumerate(prospects) if p['pos'] == 'WR']
+    expect(page.locator('#wr-players td:first-child')).to_have_text(wideouts)
+    page.fill('#wr-search', 'no such prospect')
+    expect(page.locator('#wr-players')).to_have_text('No matching prospects.')
+    page.fill('#wr-search', '')
+    page.select_option('#wr-position', '')
+    for width in [375, 980, 1280]:
+        page.set_viewport_size({'width': width, 'height': 850})
+        draft, listing, calculator, capital_box = [page.locator(selector).bounding_box()
+            for selector in ['#wr-draft .wr-panel:first-child', '#wr-board', '#wr-calculator', '#wr-future']]
+        for left, right in [(draft, listing), (calculator, capital_box)]:
+            if width >= 980:
+                assert left['y'] == right['y'] and left['x'] + left['width'] <= right['x']
+            else:
+                assert left['y'] + left['height'] <= right['y']
+        assert calculator['y'] >= listing['y'] + listing['height']
+        assert page.locator('#wr-future .wr-scroll').evaluate('el => el.clientHeight > 150')
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
     for conference in ('AFC', 'NFC'):
         page.click(f'[data-conf={conference}]')
         check_origins(page, feed['future'][conference])
+        expect(page.locator('#wr-cap-label')).to_have_text(conference + ' chart')
+        expect(page.locator('#wr-players tr')).to_have_count(len(prospects))
+        expect(page.locator('#wr-capital tr')).to_have_count(16)
         expect(page.locator('#wr-summary img')).to_have_count(2)
         expect(page.locator('#wr-time')).to_have_text('Not started')
         expect(page.locator('#wr-on-clock')).to_contain_text(feed['future'][conference][0]['owner'])
@@ -79,7 +128,16 @@ with sync_playwright() as engine:
             sample.remove();
             return matches;
         }''', accent)
+    team = page.locator('#wr-capital button').first
+    code = team.get_attribute('data-team')
+    team.click()
+    expect(page.locator('#wr-team')).to_have_value(code)
+    expect(page.locator('#wr-order tr')).to_have_count(sum(p['owner'] == code for p in feed['future']['NFC']))
+    page.select_option('#wr-team', '')
     page.select_option('#wr-year', 'results')
+    expect(page.locator('#wr-position option')).to_have_text(positions)
+    expect(page.locator('#wr-consensus')).to_be_hidden()
+    expect(page.locator('#wr-future')).to_be_hidden()
     check_origins(page, feed['results']['NFC'])
     expect(page.locator('#season')).to_have_text('2026')
     assert page.locator('#wr-order tr').count() == 96
@@ -481,6 +539,8 @@ with sync_playwright() as engine:
     feed['results']['NFC'][0]['player'] = 'test'
     page.click('#wr-refresh')
     expect(selection).to_have_text('Test Rookie LVR QB')
+    expect(page.locator('#wr-consensus')).to_be_hidden()
+    expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'NFL pick', 'ADL pick'])
     expect(timestamp).to_have_count(0)
     timer = page.locator('#wr-time')
     expect(page.locator('#wr-on-clock')).to_contain_text('1.02')
@@ -514,6 +574,10 @@ with sync_playwright() as engine:
     page.click('#wr-refresh')
     expect(page.locator('#wr-count')).to_have_text('Draft completed')
     expect(page.locator('#wr-summary')).to_be_hidden()
+    page.select_option('#wr-year', 'future')
+    expect(page.locator('#wr-year option:checked')).to_have_text('2028')
+    expect(page.locator('#wr-consensus')).to_be_hidden()
+    expect(page.locator('#wr-players')).to_contain_text('Consensus rankings are not yet available')
     assert not errors, errors
     browser.close()
 print('PASS: ADL Pages tracker, feed refresh, tabbed trade chart, calculator and responsive layout.')

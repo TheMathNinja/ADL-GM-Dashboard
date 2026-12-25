@@ -13,8 +13,9 @@
 <script src="values.js?v=4" defer></script>
 <script src="future-values.js?v=1" defer></script>
 <script src="room.js?v=8" defer></script>
-<link rel="stylesheet" href="tracker.css?v=15">
-<script src="tracker.js?v=21" defer></script>
+<link rel="stylesheet" href="tracker.css?v=16">
+<script src="mock-draft.js" defer></script>
+<script src="tracker.js?v=22" defer></script>
 </head>
 <body><div id="bonus-design">
 <header class="gm-mast" data-gm-module-header data-league="ADL" data-logo="../adl-shield.png" data-season="2027" data-season-id="season"><h1>War Room</h1></header><script src="../assets/gm-module-header.js?v=1"></script>
@@ -65,39 +66,46 @@
       </section>
       <section class="wr-panel" id="wr-board">
         <h2>Draftable Players <span id="wr-available"></span></h2>
+        <div id="wr-consensus" hidden>
+          <strong id="wr-mock-title"></strong> · <time id="wr-mock-date"></time>
+          <div>ADL rank by average NFL pick across two or more mocks</div>
+          <div id="wr-sources"></div>
+        </div>
         <div class="wr-actions wr-filters">
           <input type="search" id="wr-search" placeholder="Search players" aria-label="Search players">
           <select id="wr-position" aria-label="Position"></select>
-          <label><input type="checkbox" id="wr-only" checked> Available only</label>
+          <label id="wr-availability"><input type="checkbox" id="wr-only" checked> Available only</label>
         </div>
-        <div class="wr-scroll" tabindex="0" aria-label="Rookies by NFL draft capital">
-          <table><thead><tr><th>Rank</th><th>Player</th><th>NFL pick</th><th>ADL pick</th></tr></thead>
+        <div id="wr-player-list" class="wr-scroll" tabindex="0" aria-label="Rookies by NFL draft capital">
+          <table><thead><tr><th>Rank</th><th>Player</th><th id="wr-nfl-column">NFL pick</th><th id="wr-adl-column">ADL pick</th></tr></thead>
             <tbody id="wr-players"></tbody></table>
         </div>
-      </section>
-      <section class="wr-panel" id="wr-future" hidden>
-        <h2>Projected draft capital <span id="wr-cap-label"></span></h2>
-        <div class="wr-scroll" tabindex="0" aria-label="Projected draft capital by franchise">
-          <table><thead><tr><th>Team</th><th>Picks</th><th>First pick</th><th>Points</th></tr></thead>
-            <tbody id="wr-capital"></tbody></table>
-        </div>
-        <p>Select a team to see its picks. Totals use the conference chart for all five rounds. The Draftable Players panel opens when NFL draft data is available for the new season.</p>
       </section>
     </div>
   </section>
   <section id="wr-trades" aria-labelledby="wr-trade-title">
-    <div class="wr-bar">
-      <h2 id="wr-trade-title">Trade Calculator</h2>
-      <div class="wr-actions">
-        <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
+    <div id="wr-trade-row">
+      <div id="wr-calculator">
+        <div class="wr-bar">
+          <h2 id="wr-trade-title">Trade Calculator</h2>
+          <div class="wr-actions">
+            <button id="wr-swap">Swap sides</button><button id="wr-clear">Clear</button>
+          </div>
+        </div>
+        <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
+        <p id="wr-rates"><strong>Annual discount</strong> &nbsp; NFC&nbsp;30.21% &nbsp;·&nbsp; AFC&nbsp;36.63% &nbsp;·&nbsp; All ADL&nbsp;32.99%</p>
+        <p id="wr-discount" hidden>Points already include the discount. Two years out, the total discount is 51.30% for NFC, 59.85% for AFC and 55.09% for All ADL.</p>
+        <div id="wr-ledgers" class="wr-panes"></div>
+        <div id="wr-pick-error" role="alert"></div>
       </div>
-    </div>
-    <div id="wr-calculator">
-      <p id="wr-instructions">Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
-      <p id="wr-rates"><strong>Annual discount</strong> &nbsp; NFC&nbsp;30.21% &nbsp;·&nbsp; AFC&nbsp;36.63% &nbsp;·&nbsp; All ADL&nbsp;32.99%</p>
-      <p id="wr-discount" hidden>Points already include the discount. Two years out, the total discount is 51.30% for NFC, 59.85% for AFC and 55.09% for All ADL.</p>
-      <div id="wr-ledgers" class="wr-panes"></div>
-      <div id="wr-pick-error" role="alert"></div>
+      <section class="wr-panel" id="wr-future" hidden>
+        <h2>Projected Draft Capital <span id="wr-cap-label"></span></h2>
+        <div class="wr-scroll" tabindex="0" aria-label="Projected draft capital by franchise">
+          <table><thead><tr><th>Team</th><th>Picks</th><th>First pick</th><th>Points</th></tr></thead>
+            <tbody id="wr-capital"></tbody></table>
+        </div>
+        <p>Select a team to see its picks across all five rounds.</p>
+      </section>
     </div>
     <div id="wr-charts">
       <h2 id="interactive-title">ADL Interactive Trade Chart</h2>

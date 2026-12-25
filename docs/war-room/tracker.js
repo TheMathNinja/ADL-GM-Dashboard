@@ -37,6 +37,16 @@
   let data, teams, players, picks, taken, next;
   let conf = 'NFC';
   const sides = ['I give', 'I get'];
+  const mock = window.ADL_MOCK_DRAFT;
+  let useMocks = false;
+  if (mock) {
+    el('mock-title').textContent = mock.year + ' consensus mock draft';
+    el('mock-date').dateTime = mock.date;
+    el('mock-date').textContent = new Date(mock.date + 'T12:00:00').toLocaleDateString('en-US',
+      {month: 'short', day: 'numeric', year: 'numeric'});
+    el('sources').innerHTML = Object.entries(mock.sources).map(([name, url]) =>
+      `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(name)}</a>`).join(' · ');
+  }
   const future = () => el('year').value === 'future';
   const { NFC, AFC, ADL } = window.ADL_PICK_CHARTS;
   const capital = { NFC, AFC, ADL };
@@ -106,7 +116,21 @@
       (picks.length === 96 && picks.every(p => p.player)));
     next = projected || complete ? null : picks.find(p => !p.player);
     showClock(projected, complete);
-    el('board').hidden = projected;
+    // Never reuse a mock for a different class or mix it with conference selections.
+    const showMocks = mock?.year === Number(el('year').selectedOptions[0].text) &&
+      !taken.size && (projected || !players.size);
+    if (useMocks !== showMocks) {
+      el('search').value = '';
+      el('position').value = '';
+    }
+    useMocks = showMocks;
+    el('consensus').hidden = !useMocks;
+    el('availability').hidden = projected || useMocks;
+    el('nfl-column').textContent = useMocks ? 'Avg. pick' : 'NFL pick';
+    el('adl-column').textContent = useMocks ? 'Mocks' : 'ADL pick';
+    el('player-list').setAttribute('aria-label', useMocks ? 'Consensus mock draft rankings' : 'Rookies by NFL draft capital');
+    const pool = useMocks ? mock.players : projected ? [] : [...players.values()];
+    setPositions('position', pool);
     el('future').hidden = !projected;
     el('next').hidden = !next;
     const position = el('draft-position');
@@ -122,7 +146,7 @@
     el('status').textContent = (saved ? 'Saved · ' : 'MFL · ') + stamp(data.updated?.[key]);
     drawOrder();
     if (projected) drawCapital();
-    else drawBoard();
+    drawBoard();
     if (reset) all('.wr-scroll').forEach(box => box.scrollTop = 0);
   }
 
@@ -163,6 +187,25 @@
 
   function drawBoard() {
     const query = el('search').value.trim().toLowerCase(), pos = el('position').value;
+    if (useMocks) {
+      const rows = [];
+      mock.players.forEach((p, i) => {
+        if ((pos && p.pos !== pos) || !p.name.toLowerCase().includes(query)) return;
+        const picks = Object.values(p.picks);
+        const mean = picks.reduce((sum, n) => sum + n, 0) / picks.length;
+        const details = Object.entries(p.picks).map(([source, n]) => source + ' #' + n).join(' · ');
+        rows.push(`<tr><td>${i+1}</td><td>${playerLabel(p)}<small>${escape(p.school)}</small></td>
+          <td title="${escape(details)}">${mean.toFixed(1)}</td><td title="${escape(details)}">${picks.length}</td></tr>`);
+      });
+      el('available').textContent = rows.length + (rows.length === 1 ? ' prospect' : ' prospects');
+      el('players').innerHTML = rows.join('') || empty('No matching prospects.');
+      return;
+    }
+    if (future()) {
+      el('available').textContent = '';
+      el('players').innerHTML = empty('Consensus rankings are not yet available for this draft.');
+      return;
+    }
     if (!picks.length && el('only').checked) {
       el('players').innerHTML = empty('Waiting for the draft order to confirm availability.');
       el('available').textContent = '';
@@ -405,7 +448,17 @@
     drawOrder();
     el('order').closest('.wr-scroll').scrollTop = 0;
   };
-  for (const id of ['search','only','position']) el(id).oninput = drawBoard;
+  for (const id of ['search','only','position']) el(id).oninput = () => {
+    drawBoard();
+    el('player-list').scrollTop = 0;
+  };
+
+  function setPositions(id, pool) {
+    const available = new Set(pool.map(p => p.pos).filter(Boolean));
+    const positions = positionOrder.filter(pos => available.has(pos));
+    positions.push(...[...available].filter(pos => !positionOrder.includes(pos)).sort());
+    options(id, 'All positions', positions);
+  }
 
   function receive(feed) {
     if (!data || feed.season !== data.season) {
@@ -424,11 +477,7 @@
     const pool = (data.players || []).sort((a,b) => (a.round || 99)-(b.round || 99) ||
       (a.pick || 99)-(b.pick || 99) || a.name.localeCompare(b.name));
     players = new Map(pool.map(p => [p.id,p]));
-    const available = new Set(pool.map(p => p.pos).filter(Boolean));
-    const positions = positionOrder.filter(pos => available.has(pos));
-    const extra = [...available].filter(pos => !positionOrder.includes(pos)).sort();
-    positions.push(...extra);
-    for (const id of ['position','draft-position']) options(id, 'All positions', positions);
+    setPositions('draft-position', pool);
     el('warning').hidden = !data.errors?.length;
     el('warning').textContent = data.errors?.length ? 'Refresh unavailable for ' + data.errors.join(', ') +
       '. Showing saved data where available.' : '';
