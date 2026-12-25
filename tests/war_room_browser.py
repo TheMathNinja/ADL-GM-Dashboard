@@ -295,6 +295,22 @@ with sync_playwright() as engine:
         board_box = page.locator('#wr-board').bounding_box()
         assert page.locator('#wr-trades').bounding_box()['y'] >= board_box['y'] + board_box['height']
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), width
+    # Keep empty current slots and append future picks in the order entered.
+    page.click('#wr-clear')
+    for side in ('give', 'get'):
+        panel = page.locator(f'#wr-{side}')
+        expect(panel.locator('.wr-add')).to_have_text(['+ Current pick', '+ Future pick'])
+        panel.locator('.wr-add-future').click()
+        expect(panel.locator('tbody tr')).to_have_count(3)
+        expect(panel.locator('tbody tr:last-child select')).to_have_count(1)
+        panel.locator('.wr-future-pick input').fill('4' if side == 'give' else '5')
+        panel.locator('.wr-add-future').click()
+        panel.get_by_role('button', name=f'Add current pick to I {side}').click()
+        expect(panel.locator('tbody tr:nth-child(3) input')).to_be_focused()
+        expect(panel.locator('tbody tr:nth-child(4) input')).to_have_value('4' if side == 'give' else '5')
+        expect(panel.locator('tbody tr:nth-child(5) select')).to_have_count(1)
+    page.click('#wr-swap')
+    expect(page.locator('#wr-get tbody tr:nth-child(4) input')).to_have_value('4')
     # Project future regular slots against the dashboard draft, even while viewing 2026.
     page.click('#wr-clear')
     expect(page.locator('#wr-base-year')).to_have_text('2027')

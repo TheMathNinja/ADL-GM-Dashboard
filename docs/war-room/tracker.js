@@ -221,7 +221,7 @@
         <tbody></tbody>
         <tfoot>
           <tr class="wr-add-row"><td colspan="5">
-            <button class="wr-add" aria-label="Add pick to ${name}">+ Add pick</button>
+            <button class="wr-add" aria-label="Add current pick to ${name}">+ Current pick</button>
             <button class="wr-add wr-add-future" aria-label="Add future pick to ${name}">+ Future pick</button>
           </td></tr>
           <tr class="wr-total" aria-live="polite"><th scope="row">Total</th>
@@ -230,26 +230,26 @@
       </table>`;
     el('ledgers').append(panel);
     const body = panel.querySelector('tbody');
-    function addRow() {
-      const row = body.insertRow();
+    function addRow(isFuture = false) {
+      const before = isFuture ? null : body.querySelector('.wr-future-pick');
+      const row = body.insertRow(before?.sectionRowIndex ?? -1);
       row.innerHTML = `<td><input type="text" inputmode="numeric" placeholder="1–96" autocomplete="off"></td>
         <td></td><td></td><td></td><td><button class="wr-remove">×</button></td>`;
-      return row.querySelector('input');
+      const input = row.querySelector('input');
+      if (isFuture) {
+        row.classList.add('wr-future-pick');
+        input.placeholder = '–';
+        input.before(futureChoices());
+      }
+      return input;
     }
-    panel.querySelector('.wr-add').onclick = () => {
-      const input = addRow();
-      drawTrades();
-      input.focus();
-    };
-    panel.querySelector('.wr-add-future').onclick = () => {
-      const unused = [...body.querySelectorAll('tr:not(.wr-future-pick) input')].find(field => !field.value);
-      const input = unused || addRow();
-      input.closest('tr').classList.add('wr-future-pick');
-      input.placeholder = '–';
-      input.before(futureChoices());
-      drawTrades();
-      input.focus();
-    };
+    for (const button of panel.querySelectorAll('.wr-add')) {
+      button.onclick = () => {
+        const input = addRow(button.classList.contains('wr-add-future'));
+        drawTrades();
+        input.focus();
+      };
+    }
     body.addEventListener('input', e => drawTrades(e.target));
     body.addEventListener('keydown', e => {
       if (e.key !== 'Enter' || !e.target.matches('input')) return;
