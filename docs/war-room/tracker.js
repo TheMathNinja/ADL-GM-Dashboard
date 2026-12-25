@@ -53,7 +53,8 @@
     select.replaceChildren(new Option(label, ''), ...values.map(v => new Option(v, v)));
     if (values.includes(old)) select.value = old;
   };
-  let data, teams, players, picks, taken, next;
+  const conferences = ['NFC', 'AFC'];
+  let data, teams, players, picks, selections, next;
   let conf = 'NFC';
   const sides = ['I give', 'I get'];
   const mock = window.ADL_MOCK_DRAFT;
@@ -129,15 +130,19 @@
     const projected = future();
     const season = document.getElementById('season');
     if (season) season.textContent = el('year').selectedOptions[0].text;
-    picks = data[el('year').value]?.[conf] || [];
-    taken = new Map(picks.filter(p => p.player && p.player !== '0000').map(p => [p.player, p]));
+    const orders = data[el('year').value] || {};
+    picks = orders[conf] || [];
+    // Each rookie can be selected once in each conference for this draft year.
+    selections = Object.fromEntries(conferences.map(c => [c, new Map(
+      (orders[c] || []).filter(p => p.player && p.player !== '0000').map(p => [p.player, p])
+    )]));
     const complete = !projected && (data.clocks?.[conf]?.over ||
       (picks.length === 96 && picks.every(p => p.player)));
     next = projected || complete ? null : picks.find(p => !p.player);
     showClock(projected, complete);
     // Never reuse a mock for a different class or mix it with conference selections.
     const showMocks = mock?.year === Number(el('year').selectedOptions[0].text) &&
-      !taken.size && (projected || !players.size);
+      (projected || (!players.size && conferences.every(c => !selections[c].size)));
     if (useMocks !== showMocks) {
       el('search').value = '';
       el('position').value = '';
@@ -145,8 +150,10 @@
     useMocks = showMocks;
     el('consensus').hidden = !useMocks;
     el('availability').hidden = projected || useMocks;
-    el('nfl-column').textContent = useMocks ? 'Avg. pick' : 'NFL pick';
-    el('adl-column').textContent = useMocks ? 'Mocks' : 'ADL pick';
+    const columns = useMocks ? '<th>Avg. pick</th><th>Mocks</th>' :
+      '<th>NFL pick</th>' + conferences.map(c =>
+        `<th class="wr-conf-pick" data-conference="${c}" aria-current="${c === conf}">${c} pick</th>`).join('');
+    el('player-columns').innerHTML = '<th>Rank</th><th>Player</th>' + columns;
     el('player-list').setAttribute('aria-label', useMocks ? 'Consensus mock draft rankings' : 'Rookies by NFL draft capital');
     const pool = useMocks ? mock.players : projected ? [] : [...players.values()];
     setPositions('position', pool);
@@ -212,6 +219,12 @@
     return start ? `${start + player.pick - 1} (${slot})` : slot;
   }
 
+  function conferencePick(id, conference) {
+    const pick = selections[conference].get(id);
+    const label = pick ? `${escape(pick.slot)}<span> · </span>${escape(pick.owner)}` : '—';
+    return `<td class="wr-conf-pick">${label}</td>`;
+  }
+
   function drawBoard() {
     const query = el('search').value.trim().toLowerCase(), pos = el('position').value;
     if (useMocks) {
@@ -228,23 +241,25 @@
     }
     if (future()) {
       el('available').textContent = '';
-      el('players').innerHTML = empty('Consensus rankings are not yet available for this draft.');
+      el('players').innerHTML = empty('Consensus rankings are not yet available for this draft.', 5);
       return;
     }
     if (!picks.length && el('only').checked) {
-      el('players').innerHTML = empty('Waiting for the draft order to confirm availability.');
+      el('players').innerHTML = empty('Waiting for the draft order to confirm availability.', 5);
       el('available').textContent = '';
       return;
     }
+    // Only the active conference controls the count, availability filter and strikeout.
+    const taken = selections[conf];
     const pool = [...players.values()].filter(p => !el('only').checked || !taken.has(p.id));
     el('available').textContent = [...players.keys()].filter(id => !taken.has(id)).length + ' available';
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
-      const drafted = taken.get(p.id);
+      const drafted = taken.has(p.id);
       return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p)}${schoolLabel(p)}</td>
         <td>${escape(nflPick(p))}</td>
-        <td>${drafted ? escape(drafted.slot + ' · ' + drafted.owner) : '—'}</td></tr>`;
-    }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.');
+        ${conferences.map(c => conferencePick(p.id, c)).join('')}</tr>`;
+    }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.', 5);
   }
 
   // The ADL Draft Pick Trade Chart uses these overall offsets for modern drafts.
@@ -1017,7 +1032,7 @@
     } finally {
       el('refresh').disabled = false;
       pending = false;
-      const done = ['NFC','AFC'].every(c => data?.clocks?.[c]?.over ||
+      const done = conferences.every(c => data?.clocks?.[c]?.over ||
         (data?.results?.[c]?.length === 96 && data.results[c].every(p => p.player)));
       timer = setTimeout(() => refresh(), done && !data.errors?.length ? 300000 : 30000);
     }
