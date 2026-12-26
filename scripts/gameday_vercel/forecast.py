@@ -179,7 +179,7 @@ def previous_inputs(version):
         return None
 
 
-def cached_inputs(version, locks_only=False):
+def cached_inputs(version, locks_only=False, current=False):
     season, week, generated = version
     if not locks_only and last_success and last_success[0] == version and monotonic() - last_success[1] < 120:
         base = json.loads(last_success[2])
@@ -189,7 +189,7 @@ def cached_inputs(version, locks_only=False):
             base = json.load(response)
     validate(base, season, week)
     origin = base.get("inputsAsOf", base["fetchedAt"])
-    if (not 0 <= age(origin) <= (8*86400 if locks_only else 1800) or origin < generated or
+    if (not 0 <= age(origin) <= (8*86400 if locks_only else 86400 if current else 1800) or origin < generated or
             base.get("publicationGeneratedAt", generated) != generated or
             base["liveProbabilityModel"]["parameters"] != load_model(LEAGUE)):
         raise ValueError("Cached forecast is expired or incompatible")
@@ -292,6 +292,8 @@ def rebuild(base, games, live, details, context):
                 score, source, stamp = current_player_score(row or {}, detail)
                 if not row and not stamp:
                     raise ValueError("Unverified raw points")
+                if not detail and p["gameStatus"]=="Final" and score==p["score"]:
+                    detail=p.get("scoringDetails")
                 p.update(score=score, scoreSource=source, scoreUpdatedAt=stamp,
                          scoringDetails=detail, mflReportedScore=float(row["score"]) if row else None)
             p["liveProjection"] = round(projected_points(p, model), 6)
@@ -304,6 +306,167 @@ def rebuild(base, games, live, details, context):
                     potential=None, projectedPotential=None, potentialComplete=False,
                     liveMatchups={}, **starter_progress(starters), **unit_summary(starters))
     return add_probabilities(snapshot, model, include_bonus=False, postseason_context=context)
+
+
+def current_scores(league, season, week):
+    reader = Collector(league, season)
+    reader.read_timeouts = (2,)
+    try:
+        feed = reader.get("liveScoring", f"&DETAILS=1&W={week}")
+        franchises(feed)
+        if int(feed["week"]) != week:
+            raise ValueError("Unexpected week")
+        return feed, datetime.now(timezone.utc).isoformat(), "MFL"
+    except Exception as exc:
+        print(league, "direct scoring unavailable:", type(exc).__name__, flush=True)
+    # Same independent MFL relay as GameDay. Only accept a fresh scoring sample.
+    url = ("https://mfl-live-refresh.fili-mikey.chatgpt.site/live?"
+           f"league={league}&week={week}&refresh={int(datetime.now().timestamp()*1000)}")
+    with urlopen(Request(url, headers={"Cache-Control":"no-cache"}), timeout=5) as response:
+        data = json.load(response)
+    if (data["league"], data["season"], data["week"]) != (league, season, week):
+        raise ValueError("Wrong relay publication")
+    times = [data[k] for k in ("scoresCheckedAt","lineupsCheckedAt","rostersCheckedAt","checkedAt")]
+    if not all(-3 <= age(t) <= 30 for t in times):
+        raise ValueError("Delayed relay sample")
+    active = {t["id"]:{p["id"] for p in t["players"] if p["status"]=="ROSTER"} for t in data["rosters"]}
+    rows = []
+    for t in data["teams"]:
+        if any(p["id"] not in active[t["id"]] for p in t["players"] if p["status"]=="starter"):
+            raise ValueError("Ineligible starter")
+        rows.append(dict(id=t["id"],score=t["score"],players=dict(player=t["players"])))
+    if len(rows)!=32:
+        raise ValueError("Incomplete relay sample")
+    return dict(week=week,franchise=rows), min(times), "MFL relay"
+
+
+def pregame_reports(base):
+    reader = Collector(LEAGUE,base["season"])
+    reader.read_timeouts = (2,)
+    week = base["week"]
+    jobs = {k:live_workers.submit(reader.get,k,f"&W={week}") for k in ("injuries","projectedScores")}
+    done,_ = wait(jobs.values(),timeout=2.5)
+    reports = {}
+    for key,job in jobs.items():
+        if job not in done or job.exception():
+            continue
+        feed=job.result()
+        if str(feed.get("week"))!=str(week):
+            continue
+        rows=many(feed.get("injury" if key=="injuries" else "playerScore"))
+        if not rows or (key=="projectedScores" and len(rows)<100):
+            continue
+        reports[key]={p["id"]:p for p in rows}
+    return reports
+
+
+def apply_reports(p, reports):
+    from player_availability import status_code
+    pid=p["id"]
+    if "injuries" in reports:
+        injury=reports["injuries"].get(pid,{})
+        status=status_code(injury.get("status"))
+        p.update(injuryStatus=status,injuryDetails=injury.get("details",""))
+    if unavailable_status(p.get("injuryStatus")):
+        p.update(projectionSource="Unavailable — "+p["injuryStatus"],pregameProjection=0.,
+                 calibratedPregameProjection=0.,pregameCalibrationId=None)
+        return
+    projection=reports.get("projectedScores",{}).get(pid,{}).get("score")
+    if projection not in ("",None):
+        p.update(pregameProjection=float(projection),projectionSource="Fantasy Sharks",
+                 fsProjectionFeedAvailable=True)
+    elif p["projectionSource"].startswith("Unavailable —"):
+        raise ValueError("Reactivated player requires new projection inputs")
+
+
+def refresh_lineups(base, feed, peer, checked, reports):
+    from pooled_start_counts import start_counts
+    from fs_pregame_calibration import calibrated_projection, load_calibration
+    calibration = load_calibration(LEAGUE)
+    week = base["week"]
+    local = start_counts(feed, week)
+    other = "FAFL" if LEAGUE=="ADL" else "ADL"
+    remote = start_counts(peer, week) if peer else None
+    if "injuries" in reports:
+        base["injuries"]=reports["injuries"]
+        base["injuriesCheckedAt"]=datetime.now(timezone.utc).isoformat()
+    clubs = franchises(feed)
+    for t in base["teams"]:
+        club = clubs[t["id"]]
+        rows = many(club["players"]["player"])
+        players = t["starters"] + t["bench"]
+        known = {p["id"]:p for p in players}
+        if len(rows)!=len(known) or {p["id"] for p in rows}!=set(known):
+            raise ValueError("Roster changed")
+        was = {p["id"] for p in t["starters"]}
+        ids = {r["id"] for r in rows if r["status"].lower()=="starter"}
+        if not ids or abs(sum(float(r["score"]) for r in rows if r["id"] in ids)-float(club["score"]))>.051:
+            raise ValueError("Starter points do not reconcile")
+        for r in rows:
+            pid = r["id"]
+            p = known[pid]
+            if p.get("kickoffLocked") or p["gameStatus"]!="Pregame" or not p.get("kickoff") or p["kickoff"]<=datetime.now().timestamp():
+                if pid in was ^ ids:
+                    raise ValueError("Locked lineup changed")
+                continue
+            counts = dict(p.get("pooledStarts") or {})
+            counts[LEAGUE] = local.get(pid,0)
+            if remote is not None:
+                counts[other] = remote.get(pid,0)
+            before=(p["projectionSource"],p["pregameProjection"])
+            apply_reports(p,reports)
+            if (before==(p["projectionSource"],p["pregameProjection"]) and
+                    counts==p.get("pooledStarts") and pid not in (was ^ ids)):
+                continue
+            if p["projectionSource"] in ("Fantasy Sharks","YTD PPG"):
+                from fs_pregame_calibration import candidate_b_fit, model_a_week
+                if candidate_b_fit(calibration,p["projectionSource"],p["position"],pid):
+                    p["pregameCalibrationId"]="Candidate-B-2026-v1"
+                elif model_a_week(calibration,p["projectionSource"],p["position"],pid,p["fsProjectionFeedAvailable"],pid in ids):
+                    p["pregameCalibrationId"]="Model-A-2026-v1"
+                else:
+                    p["pregameCalibrationId"]=calibration.get("id")
+                p["calibratedPregameProjection"] = calibrated_projection(
+                    p["pregameProjection"],p["position"],p["projectionSource"],calibration,
+                    p["fsProjectionFeedAvailable"],pid in ids,counts,player_id=pid)
+            p["pooledStarts"]=counts
+            if remote is not None:
+                p["pooledStartsContext"]=dict(season=base["season"],week=week,fetchedAt=checked,source="liveScoring")
+        if ids!=was:
+            t.update(starters=[p for p in players if p["id"] in ids],
+                     bench=[p for p in players if p["id"] not in ids],
+                     lineupSubmittedAt=None,lineupDefaulted=False)
+
+
+def current_refresh(version, context):
+    season, week, _ = version
+    base = cached_inputs(version, current=True)
+    other = "FAFL" if LEAGUE=="ADL" else "ADL"
+    # Isolate live I/O from slow history requests and nested shared feed jobs.
+    clocks = live_workers.submit(scoreboard,base)
+    peer = live_workers.submit(current_scores,other,season,week)
+    primary = live_workers.submit(current_scores,LEAGUE,season,week)
+    reports=live_workers.submit(pregame_reports,base) if any(
+        p["gameStatus"]=="Pregame" for t in base["teams"] for p in t["starters"]+t["bench"]) else None
+    raw=live_workers.submit(raw_details,base,Collector(LEAGUE,season).lid)
+    feed, checked, source = primary.result(timeout=8)
+    games = clocks.result(timeout=5)
+    remote = peer.result()[0] if peer.done() and not peer.exception() else None
+    updates = reports.result(timeout=3) if reports else {}
+    refresh_lineups(base,feed,remote,checked,updates)
+    details=raw.result() if raw.done() and not raw.exception() else {}
+    result = rebuild(base,games,feed,details,context)
+    result["refreshedReports"]=sorted(updates)
+    if not -3<=age(checked)<=30 or age(checked)>age(base["fetchedAt"]):
+        raise ValueError("Expired score sample")
+    result.update(fetchedAt=checked,source=source+" current scores and lineups with cached forecast inputs")
+    result["clockDiagnostics"]["mflCheckedAt"]=checked
+    if "projectedScores" in updates:
+        result["projectionsCheckedAt"]=checked
+    return result
+
+
+live_workers = ThreadPoolExecutor(max_workers=9)
 
 
 def recover(version, context):
@@ -352,6 +515,11 @@ def refresh(version, active, context):
             return fresh_result(completed, 0)
         except Exception:
             pass
+    if active is not None:
+        try:
+            return current_refresh(version, context)
+        except Exception as exc:
+            print("Current forecast unavailable:",type(exc).__name__,flush=True)
     if pending is None or pending[0] != version:
         pending = version, workers.submit(full_refresh, active, version[1], context)
     job = pending[1]

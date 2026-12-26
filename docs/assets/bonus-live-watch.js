@@ -1204,7 +1204,7 @@ function teamStatRows(team,week){
   if(!matchup||matchup.final)return null;
   const latest=canOverlay(matchup,snapshot)?snapshot:matchup;
   const fresh=Date.parse(latest.lineupsCheckedAt??latest.manualFreshAt??latest.fetchedAt);
-  return Number.isFinite(fresh)&&now-fresh>=60*60000?matchup:null;
+  return Number.isFinite(fresh)&&now-fresh>=10*60000?matchup:null;
  }
  // Start the first public score read alongside the matchup manifest.
  // Consume it once, leaving manual refresh and subsequent polling independent.
@@ -1237,6 +1237,18 @@ function teamStatRows(team,week){
    if(gameday&&data?.refreshPolicy==='coherent-v1')lastPublication=data;
    if(gameday&&completeGamedayForecast(data)&&(!lastForecast||Date.parse(data.fetchedAt)>=Date.parse(lastForecast.fetchedAt)))lastForecast=data;
    if(gameday&&!full)previewScore(data,matchup??window.WeeklyMatchups?.refreshContext?.());
+   // An on-demand forecast can be newer than the scheduled file for hours.
+   // Check the age of the displayed lineup before rejecting an older file.
+   if(gameday&&!full&&pregamePoll&&snapshot?.publicationGeneratedAt&&
+      snapshot.week===data.week&&Date.parse(snapshot.fetchedAt)>Date.parse(data.fetchedAt)){
+    const due=stalePregameMatchup(Date.now());
+    if(due){
+     lastPregameCheck=Date.now();
+     await acceptSnapshot(await readGamedayForecast(due));
+     error='';return;
+    }
+    if(!watchActive()&&recentScore(snapshot))return;
+   }
    if(stalledKickoff(data)||((force||watchActive())&&Date.now()-Date.parse(data.fetchedAt)>90000)||(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))){
     // Raw branch URLs can serve an older CDN copy despite cache-busting. Use
     // the public contents API only when that copy is stale or moves backward.
