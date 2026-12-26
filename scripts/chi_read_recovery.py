@@ -15,12 +15,22 @@ def guarded(request):
             try:
                 return request(endpoint, query)
             except (URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
+                minimum = 0
                 if isinstance(exc, HTTPError):
-                    if exc.code not in (408, 500, 502, 503, 504) or exc.headers.get('Retry-After') is not None:
+                    if exc.code not in (408, 500, 502, 503, 504):
                         raise
+                    wait = exc.headers.get('Retry-After')
+                    if wait is not None:
+                        if (exc.code != 503 or query != '&targets=all' or not wait.isascii()
+                                or not wait.isdecimal() or len(wait) > 2 or int(wait) > 60):
+                            raise
+                        minimum = int(wait)
                     exc.close()
                 delay = next(delays, None)
-                if delay is None or time.monotonic() + delay + 25 > deadline:
+                if delay is None:
+                    raise
+                delay = max(delay, minimum)
+                if time.monotonic() + delay + 25 > deadline:
                     raise
                 print(f'CHI snapshot read unavailable. Retrying in {delay}s.', flush=True)
                 time.sleep(delay)

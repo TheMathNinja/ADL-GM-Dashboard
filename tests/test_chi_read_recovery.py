@@ -38,3 +38,12 @@ class Recovery(unittest.TestCase):
         self.assertFalse(allow_readback(error(429,{'Retry-After':'5'})))
         self.assertTrue(allow_readback(error(409)))
         sleep.assert_called_once_with(20)
+
+    def test_directory_backoff(self,sleep):
+        op=Mock(side_effect=[error(503,{'Retry-After':'60'}),error(503,{'Retry-After':'60'}),42])
+        self.assertEqual(guarded(op)('news','&targets=all'),42)
+        self.assertEqual(sleep.call_args_list,[call(60),call(60)])
+        for code,delay in [(503,'61'),(503,'bad'),(401,'60'),(429,'60')]:
+            with self.assertRaises(HTTPError):
+                guarded(Mock(side_effect=error(code,{'Retry-After':delay})))('news','&targets=all')
+        self.assertEqual(sleep.call_count,2)
