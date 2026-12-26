@@ -19,3 +19,22 @@ const restore=source=>emergencyScores(cachedPregameInputs(missing,source,now),fr
 assert.equal(restore(publication).projectedScore,7);
 for(const change of [{week:17},{league:'other'},{publicationGeneratedAt:'old'},{forecastsPending:true},{liveProbabilityModel:{id:'other'}}])
  assert.equal(restore({...publication,...change}).projectedScore,null);
+
+const {retainSettledOdds}=globalThis.BonusLiveWatchCore;
+const context={...base,modelId:'model'};
+const forecast=structuredClone(publication);
+for(const t of forecast.teams)t.score=0;
+Object.assign(forecast.teams[0],{projectedScore:0,liveMatchups:{1:{win:.24}},postseasonWin:{banked:{0:10,1:20,2:30},win:.18}});
+Object.assign(forecast.teams[0].starters[0],{injuryStatus:'O',liveProjection:0});
+function replay(change=()=>{}){
+ const sample=emergencyScores(base,fresh,now);
+ change(sample.teams);
+ retainSettledOdds({...context,forecastsPending:true,fetchedAt:at},sample,forecast,now);
+ return sample.teams[0];
+}
+assert.equal(replay().projectedScore,0);
+assert.equal(replay().liveMatchups[1].win,.24);
+assert.equal(replay().postseasonWin.win,.18);
+assert.equal(replay(t=>t[2].score++).postseasonWin,undefined);
+for(const change of [{seconds:3599},{score:1},{id:'new'},{backupInjury:'Out'}])
+ assert.deepEqual(replay(t=>Object.assign(t[1].starters[0],change)).liveMatchups,{});

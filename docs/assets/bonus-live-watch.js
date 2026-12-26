@@ -373,6 +373,42 @@
   return {...base,teams:base.teams.map(t=>({...t,starters:t.starters.map(enrich),bench:(t.bench||[]).map(enrich)})),
    cachedPlayers:extra};
  }
+ function forecastContext(base){return base.forecastsPending?{...base,fetchedAt:base.generatedAt}:base;}
+ // Keep a separately dated simulation only between games. Validate each
+ // lineup against the independent score sample, including all playoff legs.
+ function retainSettledOdds(base,fresh,publication,now=Date.now()){
+  if(!publication||!canOverlay(forecastContext(base),publication)||!completeGamedayForecast(publication,base)||
+     publication.unverifiedFinalScores||!(Date.parse(publication.fetchedAt)<=Date.parse(fresh.fetchedAt)&&
+     now-Date.parse(publication.fetchedAt)<=24*3600000))return;
+  const verified=new Map();
+  for(const t of fresh.teams){
+   const prior=publication.teams.find(x=>x.id===t.id);
+   if(!prior||prior.score!==t.score||!t.starters.length||prior.starters.length!==t.starters.length)continue;
+   const players=new Map(prior.starters.map(p=>[p.id,p]));
+   if(!t.starters.every(p=>{
+    const q=players.get(p.id);
+    return q&&p.score===q.score&&p.seconds===q.seconds&&p.nflTeam===q.nflTeam&&p.position===q.position&&
+     (q.gameStatus==='Final'&&q.seconds===0||q.gameStatus==='Pregame'&&q.seconds===3600&&
+      q.kickoff*1000>now&&q.score===0&&(!p.backupInjury||injuryCode(p.backupInjury)===injuryCode(q.injuryStatus)));
+   }))continue;
+   for(const p of t.starters){
+    const q=players.get(p.id);
+    Object.assign(p,{injuryStatus:q.injuryStatus,injuryDetails:q.injuryDetails,gameStatus:q.gameStatus,kickoff:q.kickoff,liveProjection:q.liveProjection,
+     cachedKickoffEstimate:q.gameStatus==='Pregame'});
+   }
+   t.projectedScore=prior.projectedScore;
+   verified.set(t.id,prior);
+  }
+  for(const t of fresh.teams){
+   const prior=verified.get(t.id);
+   if(!prior)continue;
+   for(const [id,prob] of Object.entries(prior.liveMatchups||{}))
+    if(verified.has(id))t.liveMatchups[id]=prob;
+   const odds=prior.postseasonWin;
+   if(odds?.banked&&Object.keys(odds.banked).every(id=>verified.has(id)))t.postseasonWin=odds;
+  }
+  if(verified.size)fresh.forecastAsOf=fresh.retainedForecastAt=publication.fetchedAt;
+ }
  function fallbackTotal(starters){
   if(!starters.length||!starters.every(p=>Number.isFinite(p.liveProjection)&&
      (p.gameStatus==='Final'||(p.gameStatus==='Pregame'&&p.cachedKickoffEstimate))))return null;
@@ -397,6 +433,7 @@
    t.postseasonWin=undefined;t.potential=null;
    for(const p of [...t.starters,...t.bench]){
     const meta=fresh.profiles?.[p.id];
+    p.backupInjury=fresh.injuries?.[p.id]?.status||meta?.injuryStatus;
     const available=meta&&typeof meta.injuryStatus==='string'&&
      !['I','H','S','O','IR','IR-R','PUP','NFI','IR-PUP','IR-NFI'].includes(injuryBadge(meta.injuryStatus));
     const age=now-Date.parse(base.generatedAt);
@@ -459,7 +496,7 @@
    return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
   })};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={eligibleBench,reserveLabel,cachedPregameInputs,historyPopupLeft,matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,emergencyScores,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={retainSettledOdds,eligibleBench,reserveLabel,cachedPregameInputs,historyPopupLeft,matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,emergencyScores,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v3:'+DATA.league+':'+DATA.season;
@@ -1095,7 +1132,7 @@ function teamStatRows(team,week){
     (busy?' · Refreshing…':error?' · Refresh failed':'');
   }
   if(gameday&&shown?.forecastsPending&&recentScore(shown)&&!busy&&!error)
-   $('status').textContent='MFL scores '+stamp.format(new Date(shown.fetchedAt))+' · Forecast pending';
+   $('status').textContent='MFL scores '+stamp.format(new Date(shown.fetchedAt))+(shown.retainedForecastAt?' · Last forecast '+stamp.format(new Date(shown.retainedForecastAt))+' · Refresh pending':' · Forecast pending');
   const showLiveStatus=$('status').textContent.startsWith('Live ');
   $('status-dot').parentElement.classList.toggle('gm-live-update',showLiveStatus);
   if(showLiveStatus){
@@ -1181,7 +1218,7 @@ function teamStatRows(team,week){
   if(candidate.teams.some(t=>[...t.starters,...(t.bench||[])].some(p=>p.nflGame&&p.gameStatus?.startsWith('Awaiting'))))return;
   if(window.WeeklyMatchups?.previewScore?.(candidate))sharedScore(candidate);
  }
- let lastRecovery=0,lastPublication;
+ let lastRecovery=0,lastPublication,lastForecast;
  async function refresh(force=false,full=false,pregamePoll=false,matchup=null){
   if(busy||(!force&&!watchActive()&&!pregamePoll)||!activeLiveTab())return;const minute=Math.floor(Date.now()/60000);if(!force&&minute===lastAttempt)return;lastAttempt=minute;busy=true;error='';refreshNotice='';draw();announce();
   try{if(full&&(matchup||snapshot)){
@@ -1198,6 +1235,7 @@ function teamStatRows(team,week){
     note('Published snapshot HTTP error',null,String(r.status));throw Error('Live snapshot unavailable');
    }let data=await r.json();note('Published snapshot received',data);
    if(gameday&&data?.refreshPolicy==='coherent-v1')lastPublication=data;
+   if(gameday&&completeGamedayForecast(data)&&(!lastForecast||Date.parse(data.fetchedAt)>=Date.parse(lastForecast.fetchedAt)))lastForecast=data;
    if(gameday&&!full)previewScore(data,matchup??window.WeeklyMatchups?.refreshContext?.());
    if(stalledKickoff(data)||((force||watchActive())&&Date.now()-Date.parse(data.fetchedAt)>90000)||(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))){
     // Raw branch URLs can serve an older CDN copy despite cache-busting. Use
@@ -1234,6 +1272,10 @@ function teamStatRows(team,week){
     lastRecovery=Date.now();
     try{
      const fresh=await readMflRefresh(cachedPregameInputs(context,lastPublication),fetch,true,true);
+     const prior=[snapshot,lastForecast,context].filter(x=>x&&canOverlay(forecastContext(context),x)&&completeGamedayForecast(x,context))
+      .sort((a,b)=>Date.parse(b.fetchedAt)-Date.parse(a.fetchedAt))[0];
+     retainSettledOdds(context,fresh,prior);
+     if(prior)lastForecast=prior;
      if(canOverlay(context,fresh)&&!(snapshot?.week===fresh.week&&Date.parse(snapshot.fetchedAt)>Date.parse(fresh.fetchedAt))){
       snapshot=fresh;error='';note('MFL scores verified, forecast pending',fresh);return;
      }

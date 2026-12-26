@@ -110,7 +110,7 @@
    return !fresh || String(fresh.opponentIds)!==String(t.opponentIds);
   }))return false;
   service.note?.('Matchup overlay applied',live);
-  const names=new Map(data.teams.map(t=>[t.id,t]));data={...data,fetchedAt:live.fetchedAt,liveProbabilityModel:live.liveProbabilityModel,forecastsPending:!!live.forecastsPending,forecastAsOf:live.forecastAsOf,manualFreshAt:live.manualFreshAt,scoresCheckedAt:live.scoresCheckedAt,lineupsCheckedAt:live.lineupsCheckedAt,teams:live.teams.map(t=>{
+  const names=new Map(data.teams.map(t=>[t.id,t]));data={...data,fetchedAt:live.fetchedAt,liveProbabilityModel:live.liveProbabilityModel,forecastsPending:!!live.forecastsPending,retainedForecastAt:live.retainedForecastAt,forecastAsOf:live.forecastAsOf,manualFreshAt:live.manualFreshAt,scoresCheckedAt:live.scoresCheckedAt,lineupsCheckedAt:live.lineupsCheckedAt,teams:live.teams.map(t=>{
    const previous=names.get(t.id);
    return {...previous,...t,postseasonWin:t.postseasonWin};
   })};cache.set(week,data);return true;
