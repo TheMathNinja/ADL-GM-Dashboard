@@ -45,3 +45,20 @@ const fs=require('node:fs');assert.ok(fs.readFileSync(require('node:path').join(
   assert.throws(()=>emergencyScores(base,{...live,...change},now));
 }
 assert.equal(globalThis.BonusLiveWatchCore.matchupDone([{starters:[{gameStatus:'Final'}]},null]),false);
+
+{
+ const {eligibleBench,reserveLabel,lineupEfficiency}=globalThis.BonusLiveWatchCore;
+ const feed=structuredClone(fresh);
+ for(const roster of feed.rosters){
+  roster.players.find(p=>p.id==='a').status='INJURED_RESERVE';
+  roster.players.find(p=>p.id==='new').status='TAXI_SQUAD';
+ }
+ for(const t of feed.teams)t.players=t.players.filter(p=>p.id!=='a');
+ const team=applyMflRefresh(prior,feed,true).teams[0];
+ assert.deepEqual(team.bench.map(reserveLabel),['IR','Taxi']);
+ assert(team.bench.every(p=>p.seconds===0&&p.projectionSeconds===0&&p.gameStatus===reserveLabel(p)));
+ assert.equal(eligibleBench(team.bench).length,0);
+ assert.equal(eligibleBench([{injuryStatus:'IR',rosterStatus:'ROSTER'}]).length,1);
+ const bench=team.bench.map(p=>({...p,score:999,liveProjection:999,seconds:3600}));
+ assert.deepEqual(lineupEfficiency({...team,bench}),lineupEfficiency({...team,bench:[]}));
+}

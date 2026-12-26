@@ -230,11 +230,11 @@
   const total=data.final?team.pregameProjectedScore:team.projectedScore;
   if(!Number.isFinite(total))return {};
   const project=p=>({...p,score:data.final?(p.calibratedPregameProjection??p.pregameProjection??0):p.liveProjection});
-  const starters=team.starters.map(project),bench=(team.bench||[]).map(project);
+  const starters=team.starters.map(project),bench=shared().eligibleBench(team.bench).map(project);
   if(!starters.every(p=>Number.isFinite(p.score)))return {};
   // Never reuse the actual optimal lineup to choose projected starters.
   const stats=shared().lineupEfficiency({starters,bench,score:total});
-  const best=!data.final&&Number.isFinite(team.projectedPotential)?team.projectedPotential:
+  const best=bench.length===(team.bench||[]).length&&!data.final&&Number.isFinite(team.projectedPotential)?team.projectedPotential:
    bench.every(p=>Number.isFinite(p.score))?stats.potential:null;
   const potential=best==null?null:Math.max(total,best);
   return {...stats,potential,efficiency:potential>0?100*total/potential:null};
