@@ -29,3 +29,12 @@ class Recovery(unittest.TestCase):
         for exc in (error(401),error(429),error(503,{'Retry-After':'180'}),ValueError()):
             with self.assertRaises(type(exc)):guarded(Mock(side_effect=exc))('news')
         sleep.assert_not_called()
+
+    def test_publication_backoff_only_allows_readback(self,sleep):
+        from chi_read_recovery import allow_readback
+        self.assertTrue(allow_readback(error(503,{'Retry-After':'20'})))
+        for delay in ('120','-1','tomorrow'):
+            self.assertFalse(allow_readback(error(503,{'Retry-After':delay})))
+        self.assertFalse(allow_readback(error(429,{'Retry-After':'5'})))
+        self.assertTrue(allow_readback(error(409)))
+        sleep.assert_called_once_with(20)

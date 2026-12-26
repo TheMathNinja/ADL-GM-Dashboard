@@ -25,3 +25,19 @@ def guarded(request):
                 print(f'CHI snapshot read unavailable. Retrying in {delay}s.', flush=True)
                 time.sleep(delay)
     return send
+
+
+def allow_readback(error):
+    """Respect bounded server cooldowns before checking a single PUT's outcome."""
+    if error.code not in (400, 409, 408, 500, 502, 503, 504):
+        return False
+    delay = error.headers.get('Retry-After')
+    if delay is None:
+        return True
+    if (error.code != 503 or not delay.isascii() or not delay.isdecimal()
+            or len(delay) > 2 or int(delay) > 60):
+        return False
+    error.close()
+    print('CHI publication uncertain. Waiting for read-only verification.')
+    time.sleep(int(delay))
+    return True

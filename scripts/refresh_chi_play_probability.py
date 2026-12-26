@@ -1,4 +1,4 @@
-from chi_read_recovery import guarded
+from chi_read_recovery import guarded, allow_readback
 from http.client import IncompleteRead
 import collections
 import datetime as dt
@@ -119,7 +119,7 @@ if not reviewed and already.get('players'):
 try:
     request(ENDPOINT,value=batch)
 except urllib.error.HTTPError as error:
-    if error.code not in (400,409,408,500,502,503,504) or error.headers.get('Retry-After') is not None:
+    if not allow_readback(error):
         raise
     error.close()
 except (urllib.error.URLError,TimeoutError,ConnectionError,IncompleteRead):
