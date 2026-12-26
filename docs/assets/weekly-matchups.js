@@ -69,7 +69,7 @@
  }
  function nextKickoff(teams,now=Date.now()){
   const players=teams.flatMap(t=>[...(t.starters||[]),...(t.bench||[])]),game=p=>p.nflGame||p.nflTeam||p.id;
-  const confirmed=p=>!!p.gameStatus&&!['Pregame','Bye','Postponed','Suspended','Canceled','Cancelled'].includes(p.gameStatus)&&!p.gameStatus.startsWith('Awaiting');
+  const confirmed=p=>!!p.gameStatus&&!['IR','Taxi','Pregame','Bye','Postponed','Suspended','Canceled','Cancelled'].includes(p.gameStatus)&&!p.gameStatus.startsWith('Awaiting');
   const started=new Set(players.filter(confirmed).map(game));
   const eligible=p=>p.gameStatus==='Pregame'&&!started.has(game(p))&&!['H','S','O','I','IR','IR-R','IR-PUP','IR-NFI','PUP','NFI'].includes(String(p.injuryStatus||'').toUpperCase())&&Number.isFinite(Number(p.kickoff))&&Number(p.kickoff)>0;
   const times=teams.flatMap(t=>(t.starters||[]).filter(eligible).map(p=>Number(p.kickoff)));if(!times.length)return null;
@@ -240,7 +240,7 @@
   return {...stats,potential,efficiency:potential>0?100*total/potential:null};
  }
  function lineup(t){
-  const players=shared().sortedStarters(t.starters||[]),bench=shared().sortedStarters((t.bench||[]).filter(p=>shared().reserveLabel(p)!=='IR')),final=data.final,info=activeLineup(players);
+  const players=shared().sortedStarters(t.starters||[]),bench=shared().sortedStarters(shared().eligibleBench(t.bench)),final=data.final,info=activeLineup(players);
   lineupStats??=data.teams.map(team=>({id:team.id,actual:shared().finishedLineupMetrics(team),projected:projectedMetrics(team)}));
   const current=lineupStats.find(row=>row.id===t.id);
   const rankedMetric=(kind,getValue,suffix='')=>{
