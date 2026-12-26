@@ -125,7 +125,7 @@ def attach_h2h_probabilities(teams,model,draws=20000):
 
 def attach_postseason_probabilities(teams, samples, league, season, week, postseason_context=None):
     """Use the existing score draws and banked points for a deciding leg."""
-    if week not in (14, 16):
+    if week not in (13, 14, 15, 16, 17):
         return
     docs = Path(__file__).resolve().parents[1] / 'docs'
     if postseason_context is None:
@@ -141,13 +141,16 @@ def attach_postseason_probabilities(teams, samples, league, season, week, postse
     current = {team['id']: team for team in teams}
     title = 'Wild Card Round' if week == 14 else '5th Place Game'
     for game in bracket['games']:
-        if game['week'] != week or game['title'] != title:
+        if game['week'] != week:
+            continue
+        weekly = len(game['teams']) == 3 and (game.get('category') == 'ladder' or game.get('remainingWeeks') == 2)
+        if not weekly and (week not in (14, 16) or game['title'] != title):
             continue
         entrants = sorted(game['teams'], key=lambda team: team['seed'])
         game_ids = [ids[team['name']] for team in entrants]
         if not all(fid in samples for fid in game_ids):
             continue
-        banked = [int(round(team['bankedPoints'] * 10)) for team in entrants]
+        banked = [0] * len(entrants) if weekly else [int(round(team['bankedPoints'] * 10)) for team in entrants]
         totals = [np.rint(samples[fid] * 10) + bank for fid, bank in zip(game_ids, banked)]
         winners = np.argmax(totals, axis=0)
         for i, fid in enumerate(game_ids):
@@ -242,7 +245,7 @@ def add_probabilities(snapshot,model,draws=20000,include_bonus=True,postseason_c
     align_divisional_opponents(snapshot, postseason_context)
     samples,seed=attach_h2h_probabilities(snapshot["teams"],model,draws)
     attach_seed_watch(snapshot,samples)
-    if snapshot.get('week') in (14, 16):
+    if snapshot.get('week') in (13, 14, 15, 16, 17):
         try:
             attach_postseason_probabilities(snapshot["teams"], samples, snapshot['league'],
                                             snapshot['season'], snapshot['week'], postseason_context)
