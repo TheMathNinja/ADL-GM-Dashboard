@@ -1,6 +1,7 @@
 library(dplyr)
 library(readr)
 source("R/nfl_teams.R")
+source("R/nfl_schedule_read.R")
 
 season <- suppressWarnings(as.integer(Sys.getenv("CURRENT_SEASON", unset = format(Sys.Date(), "%Y"))))
 if (is.na(season)) {
@@ -18,8 +19,9 @@ format_kickoff_et <- function(kickoff) {
   sub("PM ET$", "p ET", label)
 }
 
-schedule <- nflreadr::load_schedules(seasons = season) |>
-  filter(.data$season == season, .data$game_type == "REG") |>
+# Do not memoize a failed download between attempts in this one-shot process.
+options(nflreadr.cache = "off")
+schedule <- read_regular_schedule(season) |>
   mutate(
     gameday = as.Date(.data$gameday),
     gametime = as.character(.data$gametime),
