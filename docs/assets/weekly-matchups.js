@@ -240,7 +240,7 @@
   return {...stats,potential,efficiency:potential>0?100*total/potential:null};
  }
  function lineup(t){
-  const players=shared().sortedStarters(t.starters||[]),bench=shared().sortedStarters(t.bench||[]),final=data.final,info=activeLineup(players);
+  const players=shared().sortedStarters(t.starters||[]),bench=shared().sortedStarters((t.bench||[]).filter(p=>shared().reserveLabel(p)!=='IR')),final=data.final,info=activeLineup(players);
   lineupStats??=data.teams.map(team=>({id:team.id,actual:shared().finishedLineupMetrics(team),projected:projectedMetrics(team)}));
   const current=lineupStats.find(row=>row.id===t.id);
   const rankedMetric=(kind,getValue,suffix='')=>{
