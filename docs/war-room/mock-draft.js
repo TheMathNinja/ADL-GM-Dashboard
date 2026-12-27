@@ -33,7 +33,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 211,
+        "wiki": 211
+      }
     },
     {
       "name": "Drew Mestemaker",
@@ -55,7 +59,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "dlf",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "dlf": 209,
+        "wiki": 209
+      }
     },
     {
       "name": "Colin Simmons",
@@ -76,7 +84,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 210
+      }
     },
     {
       "name": "CJ Carr",
@@ -98,7 +109,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 216,
+        "wiki": 216
+      }
     },
     {
       "name": "Leonard Moore",
@@ -119,7 +134,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 212
+      }
     },
     {
       "name": "Dylan Stewart",
@@ -140,7 +158,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 213
+      }
     },
     {
       "name": "Austin Simmons",
@@ -162,7 +183,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 211,
+        "wiki": 211
+      }
     },
     {
       "name": "Charlie Becker",
@@ -182,7 +207,10 @@ window.ADL_MOCK_DRAFT = {
         "dlf": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 216
+      }
     },
     {
       "name": "Xavier Gilliam",
@@ -234,7 +262,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 210,
+        "wiki": 210
+      }
     },
     {
       "name": "Darian Mensah",
@@ -256,7 +288,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 219,
+        "wiki": 219
+      }
     },
     {
       "name": "Ellis Robinson IV",
@@ -293,7 +329,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 204,
+        "wiki": 204
+      }
     },
     {
       "name": "Boubacar Traore",
@@ -316,7 +356,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 222,
+        "wiki": 222
+      }
     },
     {
       "name": "Arch Manning",
@@ -340,7 +384,12 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageFlag": "age",
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 227,
+        "buzz": 217,
+        "wiki": 227
+      }
     },
     {
       "name": "Nick Marsh",
@@ -362,7 +411,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "dlf",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "dlf": 202,
+        "wiki": 202
+      }
     },
     {
       "name": "Reed Harris",
@@ -413,7 +466,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 228
+      }
     },
     {
       "name": "Jadan Baugh",
@@ -435,7 +491,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 212,
+        "wiki": 212
+      }
     },
     {
       "name": "Kyngstonn Viliamu-Asa",
@@ -456,7 +516,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 208
+      }
     },
     {
       "name": "Trey'Dez Green",
@@ -478,7 +541,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "dlf",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "dlf": 209,
+        "wiki": 209
+      }
     },
     {
       "name": "KJ Bolden",
@@ -499,7 +566,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 209
+      }
     },
     {
       "name": "Trinidad Chambliss",
@@ -522,7 +592,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 24
       },
       "ageSource": "school",
-      "age": 24
+      "age": 24,
+      "ageTenths": {
+        "school": 243,
+        "dlf": 243,
+        "wiki": 243
+      }
     },
     {
       "name": "Yhonzae Pierre",
@@ -545,7 +620,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 222,
+        "wiki": 222
+      }
     },
     {
       "name": "AJ Holmes Jr.",
@@ -568,7 +647,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 231,
+        "wiki": 231
+      }
     },
     {
       "name": "Devan Thompkins",
@@ -590,7 +673,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 229,
+        "wiki": 229
+      }
     },
     {
       "name": "Jelani McDonald",
@@ -642,7 +729,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 211,
+        "wiki": 211
+      }
     },
     {
       "name": "Will Heldt",
@@ -664,7 +755,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "school",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "school": 219,
+        "wiki": 219
+      }
     },
     {
       "name": "Ty Benefield",
@@ -685,7 +780,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 213
+      }
     },
     {
       "name": "Cam Coleman",
@@ -707,7 +805,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "dlf",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "dlf": 204,
+        "wiki": 204
+      }
     },
     {
       "name": "David Stone",
@@ -728,7 +830,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 211
+      }
     },
     {
       "name": "A'Mauri Washington",
@@ -763,7 +868,10 @@ window.ADL_MOCK_DRAFT = {
         "dlf": 19
       },
       "ageSource": "dlf",
-      "age": 19
+      "age": 19,
+      "ageTenths": {
+        "dlf": 199
+      }
     },
     {
       "name": "Luke Reynolds",
@@ -832,7 +940,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 223,
+        "wiki": 223
+      }
     },
     {
       "name": "Kingston Lopa",
@@ -899,7 +1011,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "school",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "school": 214,
+        "wiki": 214
+      }
     },
     {
       "name": "Audavion Collins",
@@ -922,7 +1038,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 236,
+        "wiki": 236
+      }
     },
     {
       "name": "Ify Obidegwu",
@@ -958,7 +1078,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 205
+      }
     },
     {
       "name": "Princewill Umanmielen",
@@ -980,7 +1103,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 219,
+        "wiki": 219
+      }
     },
     {
       "name": "Emmanuel Oyebadejo",
@@ -1001,7 +1128,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 227
+      }
     },
     {
       "name": "Zabien Brown",
@@ -1022,7 +1152,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 221
+      }
     },
     {
       "name": "Jordan Hall",
@@ -1042,7 +1175,10 @@ window.ADL_MOCK_DRAFT = {
         "buzz": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 218
+      }
     },
     {
       "name": "Ahmad Moten Sr.",
@@ -1063,7 +1199,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 227
+      }
     },
     {
       "name": "Matayo Uiagalelei",
@@ -1086,7 +1225,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageFlag": "age",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 225,
+        "wiki": 215
+      }
     },
     {
       "name": "Sebastian Cheeks",
@@ -1109,7 +1252,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 229,
+        "wiki": 229
+      }
     },
     {
       "name": "Kewan Lacy",
@@ -1132,7 +1279,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 205,
+        "dlf": 205,
+        "wiki": 205
+      }
     },
     {
       "name": "Justin Scott",
@@ -1153,7 +1305,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 209
+      }
     },
     {
       "name": "Vicari Swain",
@@ -1174,7 +1329,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 223
+      }
     },
     {
       "name": "Amare Thomas",
@@ -1195,7 +1353,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 211
+      }
     },
     {
       "name": "Junior Sherrill",
@@ -1218,7 +1379,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageFlag": "date",
       "ageSource": "school",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "school": 215,
+        "wiki": 215
+      }
     },
     {
       "name": "Tony Rojas",
@@ -1241,7 +1406,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 217,
+        "wiki": 217
+      }
     },
     {
       "name": "Zeke Berry",
@@ -1263,7 +1432,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 231,
+        "wiki": 231
+      }
     },
     {
       "name": "Rasheem Biles",
@@ -1286,7 +1459,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 211,
+        "wiki": 211
+      }
     },
     {
       "name": "Ryan Wingo",
@@ -1308,7 +1485,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "dlf",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "dlf": 209,
+        "wiki": 209
+      }
     },
     {
       "name": "Andrew Rappleyea",
@@ -1333,7 +1514,12 @@ window.ADL_MOCK_DRAFT = {
       "ageFlag": "age",
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 240,
+        "buzz": 228,
+        "wiki": 228
+      }
     },
     {
       "name": "Jett Jefferson",
@@ -1368,7 +1554,10 @@ window.ADL_MOCK_DRAFT = {
         "buzz": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 229
+      }
     },
     {
       "name": "Sammy Brown",
@@ -1388,7 +1577,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 21
       },
       "ageSource": "school",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "school": 212
+      }
     },
     {
       "name": "Tavion Gadson",
@@ -1425,7 +1617,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 210,
+        "wiki": 210
+      }
     },
     {
       "name": "Dejuan Lane",
@@ -1461,7 +1657,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 213
+      }
     },
     {
       "name": "Fred Johnson",
@@ -1498,7 +1697,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 219
+      }
     },
     {
       "name": "Dylan Riley",
@@ -1520,7 +1722,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "dlf",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "dlf": 205,
+        "wiki": 205
+      }
     },
     {
       "name": "John Nestor",
@@ -1542,7 +1748,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 216,
+        "wiki": 216
+      }
     },
     {
       "name": "Wayshawn Parker",
@@ -1580,7 +1790,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageFlag": "date",
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 232,
+        "wiki": 232
+      }
     },
     {
       "name": "Jide Abasiri",
@@ -1601,7 +1815,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 208
+      }
     },
     {
       "name": "Jalen Mayo",
@@ -1655,7 +1872,12 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageFlag": "age",
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "dlf": 227,
+        "buzz": 237,
+        "wiki": 237
+      }
     },
     {
       "name": "Owen Chambliss",
@@ -1693,7 +1915,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 210,
+        "dlf": 210,
+        "wiki": 210
+      }
     },
     {
       "name": "OJ Frederique Jr.",
@@ -1745,7 +1972,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 229,
+        "wiki": 229
+      }
     },
     {
       "name": "CJ Heard",
@@ -1767,7 +1998,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 205,
+        "wiki": 205
+      }
     },
     {
       "name": "Braden Pegan",
@@ -1787,7 +2022,10 @@ window.ADL_MOCK_DRAFT = {
         "buzz": 23
       },
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 233
+      }
     },
     {
       "name": "Terrance Carter Jr.",
@@ -1854,7 +2092,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 221,
+        "wiki": 221
+      }
     },
     {
       "name": "Sahir West",
@@ -1891,7 +2133,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 215,
+        "wiki": 215
+      }
     },
     {
       "name": "Jamari Sharpe",
@@ -1912,7 +2158,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "wiki",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "wiki": 233
+      }
     },
     {
       "name": "Isaac Brown",
@@ -1934,7 +2183,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 218,
+        "wiki": 218
+      }
     },
     {
       "name": "Earl Little Jr.",
@@ -1956,7 +2209,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 238,
+        "wiki": 238
+      }
     },
     {
       "name": "Teitum Tuioti",
@@ -1992,7 +2249,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 227
+      }
     },
     {
       "name": "Peyton Bowen",
@@ -2014,7 +2274,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 228,
+        "wiki": 228
+      }
     },
     {
       "name": "Brice Pollock",
@@ -2035,7 +2299,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 218
+      }
     },
     {
       "name": "DJ McKinney",
@@ -2058,7 +2325,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 229,
+        "wiki": 229
+      }
     },
     {
       "name": "Whit Weeks",
@@ -2081,7 +2352,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 220,
+        "wiki": 220
+      }
     },
     {
       "name": "Koron Hayward",
@@ -2119,7 +2394,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 220,
+        "wiki": 220
+      }
     },
     {
       "name": "Mateen Ibirogba",
@@ -2140,7 +2419,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 228
+      }
     },
     {
       "name": "Bryant Wesco Jr.",
@@ -2163,7 +2445,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "school",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "school": 213,
+        "dlf": 213,
+        "wiki": 213
+      }
     },
     {
       "name": "Damon Wilson II",
@@ -2186,7 +2473,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 219,
+        "wiki": 219
+      }
     },
     {
       "name": "Mike Matthews",
@@ -2207,7 +2498,11 @@ window.ADL_MOCK_DRAFT = {
         "dlf": 21
       },
       "ageSource": "school",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "school": 212,
+        "dlf": 212
+      }
     },
     {
       "name": "Koi Perich",
@@ -2228,7 +2523,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 213
+      }
     },
     {
       "name": "Nate Frazier",
@@ -2250,7 +2548,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 213,
+        "wiki": 213
+      }
     },
     {
       "name": "Kayin Lee",
@@ -2273,7 +2575,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 222,
+        "wiki": 222
+      }
     },
     {
       "name": "Jackson Bennee",
@@ -2309,7 +2615,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "wiki",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "wiki": 230
+      }
     },
     {
       "name": "Francis Brewu",
@@ -2330,7 +2639,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 209
+      }
     },
     {
       "name": "Easton Messer",
@@ -2351,7 +2663,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 230
+      }
     },
     {
       "name": "Tre Richardson",
@@ -2372,7 +2687,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 222
+      }
     },
     {
       "name": "Jelani Thurman",
@@ -2410,7 +2728,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 233,
+        "wiki": 233
+      }
     },
     {
       "name": "Chris Marshall",
@@ -2434,7 +2756,12 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "dlf",
       "ageSource": "dlf",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "dlf": 231,
+        "buzz": 231,
+        "wiki": 231
+      }
     },
     {
       "name": "Peter Clarke",
@@ -2470,7 +2797,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 228
+      }
     },
     {
       "name": "Justin Bowick",
@@ -2533,7 +2863,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 228,
+        "wiki": 228
+      }
     },
     {
       "name": "Matt Rose",
@@ -2548,7 +2882,10 @@ window.ADL_MOCK_DRAFT = {
         "buzz": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 225
+      }
     },
     {
       "name": "Rocky Beers",
@@ -2574,7 +2911,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 212
+      }
     },
     {
       "name": "Bo Mascoe",
@@ -2601,7 +2941,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 215,
+        "wiki": 215
+      }
     },
     {
       "name": "Collin Dixon",
@@ -2617,7 +2961,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 221
+      }
     },
     {
       "name": "DeSean Bishop",
@@ -2635,7 +2982,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 222,
+        "buzz": 222,
+        "wiki": 222
+      }
     },
     {
       "name": "Devin McCuin",
@@ -2651,7 +3003,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 216
+      }
     },
     {
       "name": "Keyjuan Brown",
@@ -2668,7 +3023,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 223,
+        "wiki": 223
+      }
     },
     {
       "name": "Dezz Ricks",
@@ -2683,7 +3042,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 22
       },
       "ageSource": "school",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "school": 222
+      }
     },
     {
       "name": "Dom Nichols",
@@ -2699,7 +3061,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 209
+      }
     },
     {
       "name": "Raleek Brown",
@@ -2718,7 +3083,12 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageFlag": "date",
       "ageSource": "dlf",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "dlf": 234,
+        "buzz": 234,
+        "wiki": 234
+      }
     },
     {
       "name": "Duce Robinson",
@@ -2736,7 +3106,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 219,
+        "buzz": 219,
+        "wiki": 219
+      }
     },
     {
       "name": "Mark Fletcher Jr.",
@@ -2753,7 +3128,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 222,
+        "wiki": 222
+      }
     },
     {
       "name": "Elija Lofton",
@@ -2780,7 +3159,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 228,
+        "wiki": 228
+      }
     },
     {
       "name": "Elliot Washington II",
@@ -2799,7 +3182,12 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "school",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "school": 230,
+        "buzz": 230,
+        "wiki": 230
+      }
     },
     {
       "name": "Kendrick Raphael",
@@ -2815,7 +3203,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "wiki",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "wiki": 231
+      }
     },
     {
       "name": "Ja'Bril Rawls",
@@ -2842,7 +3233,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 218,
+        "wiki": 218
+      }
     },
     {
       "name": "Christian Alliegro",
@@ -2870,7 +3265,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 240,
+        "wiki": 240
+      }
     },
     {
       "name": "Drake Lindsey",
@@ -2886,7 +3285,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 214
+      }
     },
     {
       "name": "Tyler Thompson",
@@ -2922,7 +3324,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 226
+      }
     },
     {
       "name": "Sam Leavitt",
@@ -2939,7 +3344,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 220,
+        "wiki": 220
+      }
     },
     {
       "name": "Isaiah Sategna III",
@@ -2957,7 +3366,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "dlf",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "dlf": 235,
+        "buzz": 235,
+        "wiki": 235
+      }
     },
     {
       "name": "Carlos Hernandez",
@@ -2973,7 +3387,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 216
+      }
     },
     {
       "name": "Austin Brawley",
@@ -2988,7 +3405,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 22
       },
       "ageSource": "school",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "school": 228
+      }
     },
     {
       "name": "Kameryn Crawford",
@@ -3034,7 +3454,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 222
+      }
     },
     {
       "name": "T.J. Moore",
@@ -3050,7 +3473,11 @@ window.ADL_MOCK_DRAFT = {
         "dlf": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 207,
+        "dlf": 207
+      }
     },
     {
       "name": "Alex Honig",
@@ -3075,7 +3502,10 @@ window.ADL_MOCK_DRAFT = {
         "buzz": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 226
+      }
     },
     {
       "name": "Tayon Holloway",
@@ -3113,7 +3543,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 218,
+        "wiki": 218
+      }
     },
     {
       "name": "Faletau Satuala",
@@ -3159,7 +3593,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 217
+      }
     },
     {
       "name": "Lawson Luckie",
@@ -3178,7 +3615,12 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 222,
+        "buzz": 222,
+        "wiki": 222
+      }
     },
     {
       "name": "J'Koby Williams",
@@ -3226,7 +3668,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 224,
+        "wiki": 224
+      }
     },
     {
       "name": "Nyck Harbor",
@@ -3244,7 +3690,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 215,
+        "buzz": 215,
+        "wiki": 215
+      }
     },
     {
       "name": "Devon Jackson",
@@ -3261,7 +3712,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 226,
+        "wiki": 226
+      }
     },
     {
       "name": "Justin Okoronkwo",
@@ -3286,7 +3741,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 23
       },
       "ageSource": "school",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "school": 233
+      }
     },
     {
       "name": "Conner Weigman",
@@ -3304,7 +3762,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "dlf",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "dlf": 234,
+        "buzz": 234,
+        "wiki": 234
+      }
     },
     {
       "name": "Justice Haynes",
@@ -3322,7 +3785,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 222,
+        "buzz": 222,
+        "wiki": 222
+      }
     },
     {
       "name": "Chase Sowell",
@@ -3338,7 +3806,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 225
+      }
     },
     {
       "name": "Gunner Stockton",
@@ -3354,7 +3825,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 227
+      }
     },
     {
       "name": "Keon Sabb",
@@ -3371,7 +3845,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 24
       },
       "ageSource": "buzz",
-      "age": 24
+      "age": 24,
+      "ageTenths": {
+        "buzz": 243,
+        "wiki": 243
+      }
     },
     {
       "name": "Dwight Phillips Jr.",
@@ -3387,7 +3865,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 210
+      }
     },
     {
       "name": "Jayden Montgomery",
@@ -3404,7 +3885,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 228,
+        "wiki": 228
+      }
     },
     {
       "name": "Hollywood Smothers",
@@ -3422,7 +3907,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 219,
+        "buzz": 219,
+        "wiki": 219
+      }
     },
     {
       "name": "Tamarcus Cooley",
@@ -3450,7 +3940,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 238,
+        "wiki": 238
+      }
     },
     {
       "name": "Khalil Barnes",
@@ -3466,7 +3960,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 218
+      }
     },
     {
       "name": "Adon Shuler",
@@ -3483,7 +3980,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 212,
+        "wiki": 212
+      }
     },
     {
       "name": "Mi'Quise Humphrey-Grace",
@@ -3520,7 +4021,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 209,
+        "wiki": 209
+      }
     },
     {
       "name": "Ansel Din-Mbuh",
@@ -3545,7 +4050,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 22
       },
       "ageSource": "school",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "school": 228
+      }
     },
     {
       "name": "Tawfiq Thomas",
@@ -3581,7 +4089,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 217
+      }
     },
     {
       "name": "Cole Tabb",
@@ -3617,7 +4128,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 24
       },
       "ageSource": "wiki",
-      "age": 24
+      "age": 24,
+      "ageTenths": {
+        "wiki": 242
+      }
     },
     {
       "name": "Eric Singleton Jr.",
@@ -3634,7 +4148,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "dlf",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "dlf": 213,
+        "wiki": 213
+      }
     },
     {
       "name": "Mario Landino",
@@ -3650,7 +4168,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 210
+      }
     },
     {
       "name": "Marques White",
@@ -3696,7 +4217,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "wiki",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "wiki": 208
+      }
     },
     {
       "name": "Tyrique Tucker",
@@ -3745,7 +4269,12 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "school",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "school": 227,
+        "buzz": 227,
+        "wiki": 227
+      }
     },
     {
       "name": "Deuce Blades II",
@@ -3783,7 +4312,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 219,
+        "wiki": 219
+      }
     },
     {
       "name": "Langston Hardy",
@@ -3799,7 +4332,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "wiki",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "wiki": 237
+      }
     },
     {
       "name": "Eli Bowen",
@@ -3835,7 +4371,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 24
       },
       "ageSource": "wiki",
-      "age": 24
+      "age": 24,
+      "ageTenths": {
+        "wiki": 242
+      }
     },
     {
       "name": "Cody Sigler",
@@ -3863,7 +4402,12 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 20
       },
       "ageSource": "school",
-      "age": 20
+      "age": 20,
+      "ageTenths": {
+        "school": 207,
+        "dlf": 207,
+        "wiki": 207
+      }
     },
     {
       "name": "Christian Gray",
@@ -3881,7 +4425,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 216,
+        "wiki": 216
+      }
     },
     {
       "name": "Jaray Bledsoe",
@@ -3926,7 +4474,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 22
       },
       "ageSource": "school",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "school": 222
+      }
     },
     {
       "name": "Kemari Copeland",
@@ -3953,7 +4504,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 228,
+        "wiki": 228
+      }
     },
     {
       "name": "MJ Cannon",
@@ -3990,7 +4545,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 221,
+        "wiki": 221
+      }
     },
     {
       "name": "Marcus Neal Jr.",
@@ -4016,7 +4575,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 24
       },
       "ageSource": "wiki",
-      "age": 24
+      "age": 24,
+      "ageTenths": {
+        "wiki": 242
+      }
     },
     {
       "name": "Xavier Atkins",
@@ -4032,7 +4594,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "wiki",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "wiki": 213
+      }
     },
     {
       "name": "JeRico Washington",
@@ -4057,7 +4622,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 22
       },
       "ageSource": "school",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "school": 228
+      }
     },
     {
       "name": "Jacob Harris",
@@ -4093,7 +4661,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "wiki",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "wiki": 238
+      }
     },
     {
       "name": "Jalen Thompson",
@@ -4108,7 +4679,10 @@ window.ADL_MOCK_DRAFT = {
         "buzz": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 216
+      }
     },
     {
       "name": "Jaden Craig",
@@ -4143,7 +4717,10 @@ window.ADL_MOCK_DRAFT = {
         "buzz": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 228
+      }
     },
     {
       "name": "Marlin Dean",
@@ -4159,7 +4736,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 24
       },
       "ageSource": "wiki",
-      "age": 24
+      "age": 24,
+      "ageTenths": {
+        "wiki": 240
+      }
     },
     {
       "name": "Vernon Glover Jr.",
@@ -4186,7 +4766,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 227,
+        "wiki": 227
+      }
     },
     {
       "name": "Rod Moore",
@@ -4203,7 +4787,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "buzz",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "buzz": 235,
+        "wiki": 235
+      }
     },
     {
       "name": "Jermaine Mathews Jr.",
@@ -4220,7 +4808,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 21
       },
       "ageSource": "buzz",
-      "age": 21
+      "age": 21,
+      "ageTenths": {
+        "buzz": 218,
+        "wiki": 218
+      }
     },
     {
       "name": "Kam Davis",
@@ -4297,7 +4889,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 229,
+        "wiki": 229
+      }
     },
     {
       "name": "Hunter Tipton",
@@ -4312,7 +4908,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 23
       },
       "ageSource": "school",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "school": 230
+      }
     },
     {
       "name": "Josiah Freeman",
@@ -4337,7 +4936,10 @@ window.ADL_MOCK_DRAFT = {
         "school": 23
       },
       "ageSource": "school",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "school": 236
+      }
     },
     {
       "name": "Eli Finley",
@@ -4353,7 +4955,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 221
+      }
     },
     {
       "name": "Tomiwa Durojaiye",
@@ -4371,7 +4976,11 @@ window.ADL_MOCK_DRAFT = {
       },
       "ageLinked": "buzz",
       "ageSource": "buzz",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "buzz": 227,
+        "wiki": 227
+      }
     },
     {
       "name": "Peyton Williams",
@@ -4408,7 +5017,11 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "dlf",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "dlf": 227,
+        "wiki": 227
+      }
     },
     {
       "name": "Eli Gillman",
@@ -4424,7 +5037,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "wiki",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "wiki": 231
+      }
     },
     {
       "name": "Jay'Vion Cole",
@@ -4450,7 +5066,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 23
       },
       "ageSource": "wiki",
-      "age": 23
+      "age": 23,
+      "ageTenths": {
+        "wiki": 233
+      }
     },
     {
       "name": "Santana Hopper",
@@ -4466,7 +5085,10 @@ window.ADL_MOCK_DRAFT = {
         "wiki": 22
       },
       "ageSource": "wiki",
-      "age": 22
+      "age": 22,
+      "ageTenths": {
+        "wiki": 225
+      }
     },
     {
       "name": "Jeremiah Hasley",

@@ -151,3 +151,23 @@ class MockBoardTests(unittest.TestCase):
         resolve(q, direct, tuesday)
         self.assertEqual(q["ageFlag"], "age")
         self.assertEqual(q["ageSources"]["buzz"], 21)
+
+    def test_decimal_age_and_fallback(self):
+        from datetime import date
+        from scripts.war_room_ages import age_tenths, apply_checkpoints, resolve
+        born = date(2004, 1, 1)
+        self.assertEqual(age_tenths(born, date(2026, 1, 1)), 220)
+        self.assertEqual(age_tenths(born, date(2026, 1, 19)), 220)
+        self.assertEqual(age_tenths(born, date(2026, 1, 20)), 221)
+        self.assertEqual(age_tenths(born, date(2026, 12, 31)), 230)
+        self.assertEqual(age_tenths(date(2004, 2, 29), date(2025, 3, 1)), 210)
+        groups = [dict(week="2027-W01", turns=23, sources=["dlf", "wiki"],
+                       startTenths=230, changeWeeks=[5])]
+        p = {"espn": "6"}
+        today = date(2027, 1, 26)
+        apply_checkpoints(p, {}, today, groups)
+        resolve(p, {}, today)
+        self.assertEqual(p["ageTenths"], {"dlf": 231, "wiki": 231})
+        resolve(p, {"wiki": born, "dlf": born}, today)
+        self.assertEqual(p["ageTenths"], {"dlf": 231, "wiki": 231})
+        self.assertEqual(p["age"], 23)

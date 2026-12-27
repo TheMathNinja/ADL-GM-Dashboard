@@ -261,11 +261,22 @@
 #wr-consensus{background:var(--soft);border-bottom:1px solid var(--rule);padding:8px 14px;
   font-size:12px;line-height:1.5;color:#405973}
 #wr-consensus strong{font-size:14px;color:var(--ink)}
-#wr-consensus .wr-rank-line{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:5px}
-#war-room #wr-consensus .wr-toggle button{padding:4px 10px;font-weight:650}
-#war-room #wr-consensus button[aria-pressed=true]{background:var(--blue);color:white}
-#wr-consensus summary{cursor:pointer;color:var(--blue);font-weight:650;margin-top:3px}
+#wr-consensus strong{float:left}
+#wr-consensus summary{cursor:pointer;color:var(--blue);font-weight:650;width:fit-content;margin-left:auto;line-height:21px}
+#wr-consensus details div:first-of-type{clear:both}
 #wr-consensus details div{margin:5px 0}
+#war-room #wr-player-list:has([data-ranking]){
+  max-height:var(--wr-embed-height,max(var(--wr-six-rows,0px),var(--wr-list-height)))}
+#war-room #wr-player-columns th[data-col]{padding:0}
+#war-room #wr-player-columns button{display:block;width:100%;min-height:34px;padding:3px 4px;
+  border:none;background:transparent;font-size:inherit;color:inherit;line-height:1.25}
+#war-room #wr-player-columns button:hover{background:#d8e8f4}
+#wr-player-columns button span{white-space:nowrap}
+#wr-player-columns button span::after{content:"";display:inline-block;vertical-align:middle;
+  width:9px;height:12px;margin:-2px 0 0 4px;background:currentColor;
+  clip-path:polygon(50% 0,100% 41%,0 41%,0 59%,100% 59%,50% 100%,0 59%,0 41%)}
+#wr-player-columns [aria-sort=ascending] span::after{background:linear-gradient(currentColor 50%,#b4c6d7 50%)}
+#wr-player-columns [aria-sort=descending] span::after{background:linear-gradient(#b4c6d7 50%,currentColor 50%)}
 #war-room #wr-board th[aria-sort]{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
 #war-room #wr-board:has(th[aria-sort]) :is(td,th):not(:nth-child(2)){text-align:center}
 #wr-board:has([data-col=rank][aria-sort]) tr td:first-child,
@@ -478,28 +489,39 @@
 }
 
 /* The projected board shares one player column with the live rookie list. */
-.wr-prospect{display:flex;align-items:center;gap:9px}
+.wr-prospect{display:flex;align-items:center;gap:7px;line-height:1.2}
 .wr-prospect>div{min-width:0}
-.wr-portrait{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;
+.wr-portrait{position:relative;display:grid;place-items:center;flex:none;width:34px;height:34px;
   border-radius:50%;overflow:hidden;background:#e4edf6;color:var(--blue);font-weight:650}
 .wr-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#e4edf6}
-.wr-bio{font-size:12px;color:#485e73;margin-top:3px;white-space:nowrap}
-@container rookies (max-width:480px){
+#war-room #wr-player-list:has([data-ranking]) td:not(.wr-empty){padding-block:3px}
+.wr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:1px 7px;font-size:11px;color:#485e73}
+#wr-players .wr-meta small{font-size:inherit;gap:3px;margin:0}
+#wr-players .wr-meta .wr-college{width:14px;height:14px}
+.wr-bio{white-space:nowrap}
+.wr-age-note{color:#485e73;line-height:1.4;white-space:normal}
+.wr-age-note summary{display:grid;place-items:center;cursor:pointer;width:17px;height:17px;
+  color:#784300;background:#ffebb9;font-weight:800;border-radius:50%;list-style:none}
+.wr-age-note summary::-webkit-details-marker{display:none}
+.wr-age-note summary::before{content:"!"}
+.wr-age-note summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wr-age-note[open]{flex-basis:100%;display:flex;align-items:start;gap:4px;margin:3px 0}
+.wr-age-note[open] summary::before{content:"×"}
+.wr-age-note b{color:#784300}
+@container rookies (max-width:580px){
+  #war-room #wr-player-list:has([aria-sort]) :is(th,td){padding-inline:4px}
+  #war-room #wr-player-columns :is(th,button){font-size:11px;white-space:normal}
+  #war-room #wr-player-columns th:not(:nth-child(2)){width:11%}
   .wr-prospect{gap:5px;font-size:12px}
-  .wr-portrait{width:34px;height:34px}
-  .wr-bio{font-size:11px}
-  #wr-players .wr-prospect .wr-college{width:14px;height:14px}
+  .wr-meta{column-gap:4px}
+  #wr-player-columns button span::after{margin-left:2px;width:8px;height:10px}
 }
-@container rookies (max-width:394px){
+@container rookies (max-width:410px){
+  .wr-portrait{width:28px;height:28px}
   .wr-prospect{gap:4px}
+  #war-room #wr-player-columns button{padding:2px 0}
 }
-@container rookies (max-width:340px){
-  .wr-portrait{height:29px;width:29px}
-  .wr-bio{font-size:10px}
+@container rookies (max-width:355px){
+  .wr-meta{font-size:10px}
+  .wr-portrait{width:24px;height:24px}
 }
-
-.wr-age-note{margin-top:3px;max-width:190px;color:#485e73;font-size:11px;line-height:1.45;white-space:normal}
-.wr-age-note summary{width:fit-content;max-width:100%;cursor:pointer;background:#fff1d6;color:#764000;
-  font-weight:700;padding:3px 6px;border-radius:4px}
-.wr-age-note summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.wr-age-note div{margin-top:5px}

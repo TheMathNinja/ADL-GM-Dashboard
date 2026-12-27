@@ -123,7 +123,7 @@ def enrich(players, previous, clubs, today, year):
     missing = {}
     for p in players:
         last = old.get(key(p["name"], p["school"]), {})
-        for field in ("espn", "height", "weight", "article", "ageSources", "ageLinked", "ageFlag"):
+        for field in ("espn", "height", "weight", "article", "ageSources", "ageTenths", "ageLinked", "ageFlag"):
             if field in last:
                 p[field] = last[field]
         if "espn" not in p:

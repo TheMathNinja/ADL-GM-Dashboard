@@ -191,9 +191,17 @@ with sync_playwright() as engine:
     assert mock['source'] == 'https://www.profootballnetwork.com/nfl-draft-hq/mock-draft-index?tab=players&year=2027'
     assert mock['board']['source'] == 'https://nutshellsportz.com/nutshell-weighted-big-board.html'
     expect(page.locator('#wr-source')).to_have_attribute('href', mock['source'])
+    sources = page.locator('#wr-consensus summary')
+    expect(sources).to_have_text('Sources')
+    expect(page.locator('#wr-board-source')).to_be_hidden()
+    sources.click()
+    expect(page.locator('#wr-board-source')).to_be_visible()
+    expect(page.locator('#wr-consensus details a')).to_have_text(['Nutshell Sports','Pro Football Network','Draftanomics'])
+    expect(page.locator('#wr-consensus details a').last).to_have_attribute('href', mock['tracker'])
+    sources.click()
     expect(page.locator('#wr-board-source')).to_have_attribute('href', mock['board']['source'])
     expect(page.locator('#wr-consensus')).to_contain_text(f"{mock['mocks']} mocks in the last month")
-    expect(page.locator('#wr-board th')).to_have_text(['Board #', 'Player', 'Mock #', 'Avg. pick', 'Mocks'])
+    expect(page.locator('#wr-board th')).to_have_text(['Board Rk', 'Player', 'Mock Rk', 'Avg. pick', 'Mocks'])
     expect(page.locator('#wr-only')).to_be_hidden()
     assert pfn == sorted(pfn, key=lambda p: (p['avg'], -p['mocks'], p['name']))
     # The original PFN and Nutshell ranks retain gaps after eligibility filtering.
@@ -205,16 +213,24 @@ with sync_playwright() as engine:
         assert 1 <= prospect['mockRank'] and 2 <= prospect['mocks'] <= mock['mocks']
         assert 1 <= prospect['low'] <= prospect['avg'] <= prospect['high'] <= 300
 
-    def verify_order(primary, other):
-        ordered = sorted(prospects, key=lambda p: (p.get(primary, 9999), p.get(other, 9999)))
-        expect(page.locator('#wr-player-columns [aria-sort=ascending]')).to_have_attribute('data-col', primary)
+    def verify_order(primary, other, reverse=False):
+        ordered = sorted([p for p in prospects if primary in p], key=lambda p: p[primary], reverse=reverse)
+        ordered += sorted([p for p in prospects if primary not in p], key=lambda p: p[other])
+        direction = 'descending' if reverse else 'ascending'
+        expect(page.locator(f'#wr-player-columns [aria-sort={direction}]')).to_have_attribute('data-col', primary)
         rendered = page.locator('#wr-players tr').evaluate_all("""rows => rows.map(r =>
             [r.cells[0].textContent, r.querySelector('strong').textContent, r.querySelector('small').textContent,
              r.cells[2].textContent, r.cells[3].textContent, r.cells[4].textContent])""")
         assert rendered == [[str(p.get('rank','—')), p['name'], p['school'], str(p.get('mockRank','—')),
                              f"{p['avg']:.1f}" if 'avg' in p else '—', str(p.get('mocks','—'))] for p in ordered]
     verify_order('rank', 'mockRank')
+    page.locator('#wr-player-columns [data-ranking=rank]').press('Enter')
+    verify_order('rank', 'mockRank', True)
     page.locator('[data-ranking=mockRank]').press('Space')
+    verify_order('mockRank', 'rank')
+    page.locator('[data-ranking=mockRank]').click()
+    verify_order('mockRank', 'rank', True)
+    page.locator('[data-ranking=mockRank]').click()
     verify_order('mockRank', 'rank')
     first_mock = pfn[0]
     expect(page.locator('#wr-players tr').first.locator('td').nth(3)).to_have_attribute(
@@ -224,7 +240,8 @@ with sync_playwright() as engine:
     bios = page.locator('#wr-players .wr-bio').all_text_contents()
     assert len(bios) == len(prospects)
     for bio, p in zip(bios, prospects):
-        assert bio.endswith(f"Age {p.get('age', '—')}")
+        age = f"{p['ageTenths'][p['ageSource']]/10:.1f}" if 'age' in p else '—'
+        assert bio.endswith(f"Age {age}")
         if 'height' in p and 'weight' in p:
             assert bio.startswith(f"{p['height']//12}′{p['height']%12}″ · {p['weight']} lb")
     flagged = [p for p in prospects if p.get('ageFlag')]
@@ -237,8 +254,8 @@ with sync_playwright() as engine:
     if flagged:
         notes.first.locator('summary').press('Enter')
         expect(notes.first.locator('div')).to_be_visible()
-        for value in flagged[0]['ageSources'].values():
-            expect(notes.first.locator('div')).to_contain_text(str(value))
+        for value in flagged[0]['ageTenths'].values():
+            expect(notes.first.locator('div')).to_contain_text(f"{value/10:.1f}")
         notes.first.locator('summary').press('Enter')
         expect(notes.first.locator('div')).to_be_hidden()
     portraits = page.locator('#wr-players .wr-portrait img').evaluate_all(
@@ -270,6 +287,14 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-future, #wr-capital')).to_have_count(0)
     menu = page.locator('#wr-holdings')
     years = menu.locator('tbody')
+    for width in [320, 375, 390, 980, 1280]:
+        page.set_viewport_size({'width': width, 'height': 720})
+        page.wait_for_function('''() => {
+            const pane = document.getElementById('wr-player-list');
+            return pane.scrollWidth <= pane.clientWidth &&
+                document.getElementById('wr-players').rows[5].getBoundingClientRect().bottom <=
+                pane.getBoundingClientRect().bottom + 1;
+        }''', timeout=3000)
     for width in [375, 980, 1280]:
         page.set_viewport_size({'width': width, 'height': 850})
         draft, listing, calculator = [page.locator(selector).bounding_box()

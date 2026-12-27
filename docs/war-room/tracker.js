@@ -34,15 +34,19 @@
     return `<strong>${escape(p.name)}</strong>` + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
   }
   const ageProviders = {school: 'College bio', dlf: 'DLF', buzz: 'NFL Draft Buzz', wiki: 'Wikipedia'};
+  function ageText(p, key = p.ageSource) {
+    const tenths = p.ageTenths?.[key];
+    return Number.isInteger(tenths) ? (tenths / 10).toFixed(1) : '—';
+  }
   function ageNote(p) {
     if (!p.ageFlag) return '';
-    const reports = Object.entries(p.ageSources).map(([key, value]) =>
-      ageProviders[key] + ' ' + value + (key === p.ageSource ? ' (used)' : '')).join(' · ');
+    const reports = Object.keys(p.ageSources).map(key =>
+      ageProviders[key] + ' ' + ageText(p, key) + (key === p.ageSource ? ' (used)' : '')).join(' · ');
     const shared = p.ageLinked ? ' Wikipedia cites ' + ageProviders[p.ageLinked] + '.' : '';
     const label = p.ageFlag === 'age' ? 'Age disputed' : 'Dates differ';
-    const reason = p.ageFlag === 'date' ? 'Birth dates differ, but ages agree. ' : '';
-    return `<details class="wr-age-note"><summary>${label}</summary>
-      <div>${escape(reason + reports + '.' + shared)}</div></details>`;
+    const reason = p.ageFlag === 'date' ? 'Reported birth dates differ. ' : '';
+    return `<details class="wr-age-note"><summary title="${label}"><span>${label}</span></summary>
+      <div><b>${label}</b> · ${escape(reason + reports + '.' + shared)}</div></details>`;
   }
   function prospectLabel(p) {
     const initials = p.name.split(' ').slice(0, 2).map(w => w[0]).join('');
@@ -51,7 +55,7 @@
     const height = p.height ? `${Math.floor(p.height / 12)}′${p.height % 12}″` : '—';
     const weight = p.weight ? `${p.weight} lb` : '—';
     return `<div class="wr-prospect"><span class="wr-portrait" aria-hidden="true"><span>${escape(initials)}</span>${portrait}</span>
-      <div>${playerLabel(p)}${schoolLabel(p)}<div class="wr-bio">${height} · ${weight} · <span title="${escape(ageProviders[p.ageSource] || 'Age unavailable')}">Age ${p.age ?? '—'}</span></div>${ageNote(p)}</div></div>`;
+      <div>${playerLabel(p)}<div class="wr-meta">${schoolLabel(p)}<div class="wr-bio">${height} · ${weight} · <span title="${escape(ageProviders[p.ageSource] || 'Age unavailable')}">Age ${ageText(p)}</span></div>${ageNote(p)}</div></div></div>`;
   }
   const pickDate = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
@@ -78,7 +82,7 @@
   let conf = 'NFC';
   const sides = ['I give', 'I get'];
   const mock = window.ADL_MOCK_DRAFT;
-  let useMocks = false, ranking = 'rank';
+  let useMocks = false, ranking = 'rank', descending = false;
   if (mock) {
     el('mock-title').textContent = mock.year + ' consensus';
     for (const [id, source] of [['mock', mock], ['board', mock.board]]) {
@@ -92,12 +96,17 @@
     el('board-source').href = mock.board.source;
     el('board-count').textContent = mock.board.boards + ' boards + ' + mock.board.mocks + ' mocks';
   }
-  for (const button of all('[data-ranking]')) button.onclick = () => {
+  function rankHeader(key, label) {
+    return `<th scope="col" data-col="${key}"><button type="button" data-ranking="${key}">${label} <span>Rk</span></button></th>`;
+  }
+  el('player-columns').addEventListener('click', event => {
+    const button = event.target.closest('[data-ranking]');
+    if (!button) return;
+    descending = ranking === button.dataset.ranking && !descending;
     ranking = button.dataset.ranking;
-    press('ranking', ranking);
     drawBoard();
     el('player-list').scrollTop = 0;
-  };
+  });
   const future = () => el('year').value === 'future';
   const { ADL } = window.ADL_PICK_CHARTS;
 
@@ -203,10 +212,10 @@
     useMocks = showMocks;
     el('consensus').hidden = !useMocks;
     el('availability').hidden = projected || useMocks;
-    const columns = useMocks ? '<th data-col="mockRank">Mock #</th><th>Avg. pick</th><th>Mocks</th>' :
+    const columns = useMocks ? rankHeader('mockRank', 'Mock') + '<th>Avg. pick</th><th>Mocks</th>' :
       '<th>NFL pick</th>' + conferences.map(c =>
         `<th class="wr-conf-pick" data-conference="${c}" aria-current="${c === conf}">${c} pick</th>`).join('');
-    el('player-columns').innerHTML = (useMocks ? '<th data-col="rank">Board #</th>' : '<th>Rank</th>') + '<th>Player</th>' + columns;
+    el('player-columns').innerHTML = (useMocks ? rankHeader('rank', 'Board') : '<th>Rank</th>') + '<th>Player</th>' + columns;
     el('player-list').setAttribute('aria-label', useMocks ? 'Consensus big board and mock draft rankings' : 'Rookies by NFL draft capital');
     const pool = useMocks ? mock.players : projected ? [] : [...players.values()];
     setPositions('position', pool);
@@ -399,11 +408,20 @@
       const rows = [];
       const secondary = ranking === 'rank' ? 'mockRank' : 'rank';
       for (const th of all('#wr-player-columns [data-col]')) {
-        if (th.dataset.col === ranking) th.setAttribute('aria-sort', 'ascending');
+        const active = th.dataset.col === ranking;
+        const nextOrder = active && !descending ? 'descending' : 'ascending';
+        const name = th.dataset.col === 'rank' ? 'Board rank' : 'Mock rank';
+        th.querySelector('button').setAttribute('aria-label', name + ', sort ' + nextOrder);
+        if (active) th.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
         else th.removeAttribute('aria-sort');
       }
-      const sorted = [...mock.players].sort((a, b) =>
-        (a[ranking] ?? Infinity) - (b[ranking] ?? Infinity) || a[secondary] - b[secondary]);
+      const sorted = [...mock.players].sort((a, b) => {
+        // Unranked prospects stay last in both directions.
+        if (a[ranking] == null || b[ranking] == null) {
+          return Number(a[ranking] == null) - Number(b[ranking] == null) || a[secondary] - b[secondary];
+        }
+        return (descending ? -1 : 1) * (a[ranking] - b[ranking]);
+      });
       for (const p of sorted) {
         if ((pos && p.pos !== pos) || ![p.name, p.boardName].some(n => n?.toLowerCase().includes(query))) continue;
         const details = p.mocks ? `PFN pick range · ${p.low}–${p.high} across ${p.mocks} mocks` : 'No qualifying PFN projection';
@@ -433,7 +451,7 @@
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
       const drafted = taken.has(p.id);
-      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p)}${schoolLabel(p)}</td>
+      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p)}<div class="wr-meta">${schoolLabel(p)}</td>
         <td>${escape(nflPick(p))}</td>
         ${conferences.map(c => conferencePick(p.id, c)).join('')}</tr>`;
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.', 5);

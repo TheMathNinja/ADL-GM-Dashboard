@@ -2,10 +2,23 @@
   "4603101": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 235,
         "turns": 24,
         "week": "2027-W27"
       }
@@ -20,9 +33,22 @@
   "4683727": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 237,
         "turns": 24,
         "week": "2027-W16"
       }
@@ -33,16 +59,42 @@
   "4685244": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 232,
         "turns": 24,
         "week": "2027-W41"
       },
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 232,
         "turns": 24,
         "week": "2027-W44"
       }
@@ -57,17 +109,43 @@
   "4685268": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 234,
         "turns": 24,
         "week": "2027-W31"
       },
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 234,
         "turns": 24,
         "week": "2027-W31"
       }
@@ -82,10 +160,23 @@
   "4685314": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 229,
         "turns": 23,
         "week": "2027-W06"
       }
@@ -100,10 +191,23 @@
   "4685399": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 226,
         "turns": 23,
         "week": "2027-W21"
       }
@@ -118,10 +222,23 @@
   "4685437": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 238,
         "turns": 24,
         "week": "2027-W11"
       }
@@ -136,17 +253,43 @@
   "4685454": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 237,
         "turns": 24,
         "week": "2027-W14"
       },
       {
+        "changeWeeks": [
+          2,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "dlf"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W14"
       }
@@ -161,10 +304,23 @@
   "4685507": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 243,
         "turns": 25,
         "week": "2027-W38"
       }
@@ -179,11 +335,24 @@
   "4685574": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 234,
         "turns": 24,
         "week": "2027-W32"
       }
@@ -198,9 +367,22 @@
   "4685575": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          15,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W11"
       }
@@ -215,9 +397,22 @@
   "4685578": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W14"
       }
@@ -228,9 +423,22 @@
   "4691315": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 242,
         "turns": 25,
         "week": "2027-W40"
       }
@@ -241,9 +449,22 @@
   "4698710": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 225,
         "turns": 23,
         "week": "2027-W25"
       }
@@ -254,10 +475,23 @@
   "4702828": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 231,
         "turns": 24,
         "week": "2027-W45"
       }
@@ -272,10 +506,23 @@
   "4707184": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 229,
         "turns": 23,
         "week": "2027-W06"
       }
@@ -290,10 +537,24 @@
   "4711065": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          1,
+          6,
+          12,
+          17,
+          22,
+          27,
+          33,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W08"
       }
@@ -308,11 +569,24 @@
   "4717430": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 231,
         "turns": 24,
         "week": "2027-W45"
       }
@@ -327,10 +601,23 @@
   "4794102": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 231,
         "turns": 24,
         "week": "2027-W48"
       }
@@ -345,10 +632,23 @@
   "4804878": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          17,
+          22,
+          27,
+          32,
+          37,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 240,
         "turns": 24,
         "week": "2027-W02"
       }
@@ -363,9 +663,22 @@
   "4807124": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          22,
+          27,
+          32,
+          37,
+          42,
+          48,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 242,
         "turns": 25,
         "week": "2027-W44"
       }
@@ -376,9 +689,22 @@
   "4819256": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 225,
         "turns": 23,
         "week": "2027-W26"
       }
@@ -393,9 +719,22 @@
   "4831986": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          17,
+          22,
+          27,
+          32,
+          37,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W13"
       }
@@ -410,10 +749,23 @@
   "4832028": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 238,
         "turns": 24,
         "week": "2027-W11"
       }
@@ -428,9 +780,22 @@
   "4832823": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 226,
         "turns": 23,
         "week": "2027-W22"
       }
@@ -445,10 +810,23 @@
   "4833594": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 233,
         "turns": 24,
         "week": "2027-W35"
       }
@@ -463,9 +841,22 @@
   "4833626": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          8,
+          13,
+          18,
+          23,
+          28,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W09"
       }
@@ -476,10 +867,23 @@
   "4837460": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 236,
         "turns": 24,
         "week": "2027-W20"
       }
@@ -494,10 +898,23 @@
   "4857878": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W12"
       }
@@ -512,11 +929,24 @@
   "4858848": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          29,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "buzz",
           "school",
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W15"
       }
@@ -535,10 +965,23 @@
   "4868407": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          13,
+          18,
+          23,
+          28,
+          33,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W09"
       }
@@ -553,9 +996,22 @@
   "4869422": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          23,
+          28,
+          33,
+          38,
+          43,
+          49
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 233,
         "turns": 24,
         "week": "2027-W35"
       }
@@ -570,10 +1026,23 @@
   "4869820": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          8,
+          13,
+          18,
+          23,
+          28,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 229,
         "turns": 23,
         "week": "2027-W04"
       }
@@ -588,10 +1057,23 @@
   "4870622": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          48,
+          53
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W18"
       }
@@ -606,10 +1088,23 @@
   "4870625": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W09"
       }
@@ -624,10 +1119,23 @@
   "4870660": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W10"
       }
@@ -642,10 +1150,23 @@
   "4870704": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 218,
         "turns": 22,
         "week": "2027-W12"
       }
@@ -660,10 +1181,23 @@
   "4870708": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          30,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 216,
         "turns": 22,
         "week": "2027-W22"
       }
@@ -678,10 +1212,23 @@
   "4870711": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 215,
         "turns": 22,
         "week": "2027-W24"
       }
@@ -696,10 +1243,23 @@
   "4870736": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          15,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W42"
       }
@@ -710,11 +1270,24 @@
   "4870745": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 215,
         "turns": 22,
         "week": "2027-W27"
       }
@@ -729,11 +1302,24 @@
   "4870760": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W43"
       }
@@ -748,9 +1334,23 @@
   "4870779": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          1,
+          6,
+          12,
+          17,
+          22,
+          27,
+          33,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 218,
         "turns": 22,
         "week": "2027-W08"
       }
@@ -765,10 +1365,23 @@
   "4870850": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          45,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 220,
         "turns": 23,
         "week": "2027-W51"
       }
@@ -783,10 +1396,23 @@
   "4870855": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W40"
       }
@@ -801,10 +1427,23 @@
   "4870858": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          29,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 221,
         "turns": 23,
         "week": "2027-W47"
       }
@@ -819,11 +1458,24 @@
   "4870874": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W43"
       }
@@ -838,17 +1490,43 @@
   "4870906": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W17"
       },
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 217,
         "turns": 22,
         "week": "2027-W17"
       }
@@ -863,11 +1541,24 @@
   "4870922": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W03"
       }
@@ -882,10 +1573,23 @@
   "4870944": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          17,
+          22,
+          27,
+          32,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 218,
         "turns": 22,
         "week": "2027-W13"
       }
@@ -900,10 +1604,23 @@
   "4870970": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W42"
       }
@@ -918,9 +1635,22 @@
   "4870992": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 216,
         "turns": 22,
         "week": "2027-W22"
       }
@@ -935,11 +1665,24 @@
   "4871026": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          13,
+          18,
+          23,
+          28,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "school",
           "wiki"
         ],
+        "startTenths": 230,
         "turns": 24,
         "week": "2027-W51"
       }
@@ -958,10 +1701,23 @@
   "4871034": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          31,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 220,
         "turns": 22,
         "week": "2027-W02"
       }
@@ -976,16 +1732,42 @@
   "4871052": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 225,
         "turns": 23,
         "week": "2027-W27"
       },
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 215,
         "turns": 22,
         "week": "2027-W27"
       }
@@ -1000,11 +1782,24 @@
   "4871053": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W06"
       }
@@ -1019,10 +1814,23 @@
   "4871074": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 215,
         "turns": 22,
         "week": "2027-W28"
       }
@@ -1037,10 +1845,23 @@
   "4871079": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W43"
       }
@@ -1055,10 +1876,23 @@
   "4871089": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W04"
       }
@@ -1073,10 +1907,23 @@
   "4875126": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 224,
         "turns": 23,
         "week": "2027-W30"
       }
@@ -1091,10 +1938,23 @@
   "4878232": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W17"
       }
@@ -1109,10 +1969,23 @@
   "4880937": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 212,
         "turns": 22,
         "week": "2027-W40"
       }
@@ -1127,9 +2000,22 @@
   "4881031": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 233,
         "turns": 24,
         "week": "2027-W39"
       }
@@ -1140,10 +2026,23 @@
   "4899046": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 229,
         "turns": 23,
         "week": "2027-W04"
       }
@@ -1154,9 +2053,22 @@
   "4899368": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          19,
+          24,
+          29,
+          34,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 231,
         "turns": 24,
         "week": "2027-W46"
       }
@@ -1167,10 +2079,23 @@
   "4899483": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 223,
         "turns": 23,
         "week": "2027-W38"
       }
@@ -1185,17 +2110,43 @@
   "4899484": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52
+        ],
         "sources": [
           "dlf"
         ],
+        "startTenths": 240,
         "turns": 24,
         "week": "2027-W01"
       },
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          22,
+          28,
+          33,
+          38,
+          43,
+          48
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W08"
       }
@@ -1210,10 +2161,23 @@
   "4905925": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 229,
         "turns": 23,
         "week": "2027-W07"
       }
@@ -1228,11 +2192,24 @@
   "4911529": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          22,
+          28,
+          33,
+          38,
+          43,
+          49
+        ],
         "sources": [
           "dlf",
           "school",
           "wiki"
         ],
+        "startTenths": 243,
         "turns": 25,
         "week": "2027-W34"
       }
@@ -1247,9 +2224,22 @@
   "4912067": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          14,
+          19,
+          24,
+          29,
+          34,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 225,
         "turns": 23,
         "week": "2027-W26"
       }
@@ -1260,9 +2250,22 @@
   "4914830": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 230,
         "turns": 23,
         "week": "2027-W02"
       }
@@ -1273,10 +2276,23 @@
   "4915980": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W18"
       }
@@ -1287,9 +2303,22 @@
   "4916996": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W17"
       }
@@ -1300,9 +2329,22 @@
   "4917053": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          15,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 233,
         "turns": 24,
         "week": "2027-W37"
       }
@@ -1317,10 +2359,23 @@
   "4917971": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W07"
       }
@@ -1335,10 +2390,23 @@
   "4918098": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          45,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 217,
         "turns": 22,
         "week": "2027-W15"
       }
@@ -1353,10 +2421,23 @@
   "4918445": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W05"
       }
@@ -1371,9 +2452,22 @@
   "4918449": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W35"
       }
@@ -1384,11 +2478,24 @@
   "4921108": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          46,
+          51
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W42"
       }
@@ -1403,9 +2510,22 @@
   "4921116": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          31,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W43"
       }
@@ -1420,9 +2540,22 @@
   "4921117": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          30,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 223,
         "turns": 23,
         "week": "2027-W37"
       }
@@ -1433,10 +2566,23 @@
   "4922981": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 211,
         "turns": 22,
         "week": "2027-W47"
       }
@@ -1451,10 +2597,23 @@
   "4923046": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          31,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 223,
         "turns": 23,
         "week": "2027-W38"
       }
@@ -1469,9 +2628,22 @@
   "4923226": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 221,
         "turns": 23,
         "week": "2027-W47"
       }
@@ -1482,10 +2654,23 @@
   "4941011": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 216,
         "turns": 22,
         "week": "2027-W20"
       }
@@ -1500,9 +2685,22 @@
   "4954453": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          17,
+          22,
+          27,
+          32,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 217,
         "turns": 22,
         "week": "2027-W18"
       }
@@ -1513,10 +2711,23 @@
   "5067875": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          22,
+          28,
+          33,
+          38,
+          43,
+          49
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 221,
         "turns": 23,
         "week": "2027-W45"
       }
@@ -1531,9 +2742,22 @@
   "5075540": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          12,
+          17,
+          22,
+          27,
+          33,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 218,
         "turns": 22,
         "week": "2027-W13"
       }
@@ -1544,9 +2768,22 @@
   "5076950": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W11"
       }
@@ -1557,9 +2794,22 @@
   "5076952": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 216,
         "turns": 22,
         "week": "2027-W21"
       }
@@ -1570,9 +2820,22 @@
   "5077060": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 211,
         "turns": 22,
         "week": "2027-W47"
       }
@@ -1583,9 +2846,22 @@
   "5077638": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W07"
       }
@@ -1596,10 +2872,23 @@
   "5077977": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "school",
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W07"
       }
@@ -1614,16 +2903,42 @@
   "5078165": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 215,
         "turns": 22,
         "week": "2027-W24"
       },
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          29,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 215,
         "turns": 22,
         "week": "2027-W26"
       }
@@ -1638,9 +2953,22 @@
   "5078250": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          8,
+          13,
+          18,
+          23,
+          28,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 218,
         "turns": 22,
         "week": "2027-W09"
       }
@@ -1651,10 +2979,23 @@
   "5078810": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          45,
+          50
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 220,
         "turns": 23,
         "week": "2027-W51"
       }
@@ -1665,9 +3006,22 @@
   "5078910": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 212,
         "turns": 22,
         "week": "2027-W43"
       }
@@ -1678,9 +3032,22 @@
   "5079309": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          30,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W37"
       }
@@ -1691,10 +3058,23 @@
   "5079322": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          30,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 212,
         "turns": 22,
         "week": "2027-W42"
       }
@@ -1705,9 +3085,22 @@
   "5079334": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          17,
+          22,
+          27,
+          32,
+          37,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W08"
       }
@@ -1718,9 +3111,22 @@
   "5079342": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          22,
+          28,
+          33,
+          38,
+          43,
+          48
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 212,
         "turns": 22,
         "week": "2027-W40"
       }
@@ -1735,9 +3141,22 @@
   "5079344": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 221,
         "turns": 23,
         "week": "2027-W45"
       }
@@ -1748,11 +3167,24 @@
   "5079345": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "dlf",
           "school",
           "wiki"
         ],
+        "startTenths": 210,
         "turns": 21,
         "week": "2027-W02"
       }
@@ -1767,10 +3199,23 @@
   "5079349": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 218,
         "turns": 22,
         "week": "2027-W09"
       }
@@ -1781,10 +3226,23 @@
   "5079369": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          30,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 216,
         "turns": 22,
         "week": "2027-W22"
       }
@@ -1795,10 +3253,23 @@
   "5079376": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          31,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 204,
         "turns": 21,
         "week": "2027-W33"
       }
@@ -1809,10 +3280,23 @@
   "5079420": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          17,
+          22,
+          27,
+          32,
+          37,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W08"
       }
@@ -1823,10 +3307,23 @@
   "5079426": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          19,
+          24,
+          29,
+          34,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "school",
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W05"
       }
@@ -1841,10 +3338,23 @@
   "5079471": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52
+        ],
         "sources": [
           "school",
           "wiki"
         ],
+        "startTenths": 205,
         "turns": 21,
         "week": "2027-W27"
       }
@@ -1859,9 +3369,22 @@
   "5079480": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          23,
+          28,
+          33,
+          38,
+          43,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 208,
         "turns": 21,
         "week": "2027-W08"
       }
@@ -1872,9 +3395,22 @@
   "5079518": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          29,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 205,
         "turns": 21,
         "week": "2027-W26"
       }
@@ -1885,9 +3421,22 @@
   "5079561": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          15,
+          20,
+          25,
+          30,
+          35,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 210,
         "turns": 21,
         "week": "2026-W53"
       }
@@ -1898,10 +3447,23 @@
   "5079580": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "dlf",
           "school"
         ],
+        "startTenths": 212,
         "turns": 22,
         "week": "2027-W43"
       }
@@ -1916,10 +3478,23 @@
   "5079600": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 202,
         "turns": 21,
         "week": "2027-W40"
       }
@@ -1930,9 +3505,22 @@
   "5079629": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 212,
         "turns": 22,
         "week": "2027-W44"
       }
@@ -1943,9 +3531,22 @@
   "5079636": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W06"
       }
@@ -1956,9 +3557,22 @@
   "5079656": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W41"
       }
@@ -1973,9 +3587,22 @@
   "5079678": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W05"
       }
@@ -1986,9 +3613,22 @@
   "5079689": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 210,
         "turns": 21,
         "week": "2027-W02"
       }
@@ -1999,9 +3639,22 @@
   "5079709": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W37"
       }
@@ -2012,9 +3665,22 @@
   "5079711": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 211,
         "turns": 22,
         "week": "2027-W47"
       }
@@ -2025,10 +3691,23 @@
   "5079720": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 211,
         "turns": 22,
         "week": "2027-W48"
       }
@@ -2039,9 +3718,22 @@
   "5079748": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          20,
+          26,
+          31,
+          36,
+          41,
+          46,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 208,
         "turns": 21,
         "week": "2027-W11"
       }
@@ -2052,9 +3744,22 @@
   "5080697": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 242,
         "turns": 25,
         "week": "2027-W41"
       }
@@ -2065,11 +3770,24 @@
   "5080703": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          48,
+          53
+        ],
         "sources": [
           "buzz",
           "dlf",
           "wiki"
         ],
+        "startTenths": 235,
         "turns": 24,
         "week": "2027-W28"
       }
@@ -2084,9 +3802,22 @@
   "5081211": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W09"
       }
@@ -2101,9 +3832,22 @@
   "5081821": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "buzz"
         ],
+        "startTenths": 229,
         "turns": 23,
         "week": "2027-W07"
       }
@@ -2118,9 +3862,22 @@
   "5081886": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          20,
+          25,
+          30,
+          35,
+          40,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W42"
       }
@@ -2131,9 +3888,22 @@
   "5081928": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 238,
         "turns": 24,
         "week": "2027-W12"
       }
@@ -2144,9 +3914,22 @@
   "5083308": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W10"
       }
@@ -2161,9 +3944,22 @@
   "5083312": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          15,
+          20,
+          25,
+          30,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 236,
         "turns": 24,
         "week": "2027-W21"
       }
@@ -2178,10 +3974,23 @@
   "5084047": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          12,
+          17,
+          22,
+          27,
+          32,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W39"
       }
@@ -2192,10 +4001,23 @@
   "5084771": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          22,
+          27,
+          32,
+          37,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 211,
         "turns": 22,
         "week": "2027-W49"
       }
@@ -2206,9 +4028,22 @@
   "5086180": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 228,
         "turns": 23,
         "week": "2027-W12"
       }
@@ -2219,11 +4054,24 @@
   "5086388": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "dlf",
           "school",
           "wiki"
         ],
+        "startTenths": 205,
         "turns": 21,
         "week": "2027-W27"
       }
@@ -2238,9 +4086,22 @@
   "5087687": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          9,
+          14,
+          19,
+          24,
+          29,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 231,
         "turns": 24,
         "week": "2027-W47"
       }
@@ -2251,10 +4112,23 @@
   "5095360": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          13,
+          18,
+          23,
+          28,
+          33,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W35"
       }
@@ -2265,11 +4139,24 @@
   "5112674": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "dlf",
           "school",
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W39"
       }
@@ -2284,9 +4171,22 @@
   "5117455": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          14,
+          19,
+          24,
+          29,
+          34,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W36"
       }
@@ -2297,9 +4197,22 @@
   "5120299": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          17,
+          22,
+          27,
+          32,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 217,
         "turns": 22,
         "week": "2027-W18"
       }
@@ -2310,10 +4223,23 @@
   "5121169": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 219,
         "turns": 22,
         "week": "2027-W04"
       }
@@ -2324,9 +4250,22 @@
   "5121453": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 221,
         "turns": 23,
         "week": "2027-W45"
       }
@@ -2337,10 +4276,23 @@
   "5127738": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "school",
           "wiki"
         ],
+        "startTenths": 210,
         "turns": 21,
         "week": "2027-W02"
       }
@@ -2355,11 +4307,24 @@
   "5132629": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "dlf",
           "school",
           "wiki"
         ],
+        "startTenths": 207,
         "turns": 21,
         "week": "2027-W17"
       }
@@ -2374,9 +4339,22 @@
   "5136784": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          22,
+          28,
+          33,
+          38,
+          43,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W03"
       }
@@ -2387,9 +4365,22 @@
   "5138455": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          25,
+          30,
+          35,
+          40,
+          46,
+          51
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 208,
         "turns": 21,
         "week": "2027-W11"
       }
@@ -2400,10 +4391,23 @@
   "5141684": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          18,
+          23,
+          28,
+          33,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 211,
         "turns": 22,
         "week": "2027-W45"
       }
@@ -2414,9 +4418,22 @@
   "5141711": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          15,
+          21,
+          26,
+          31,
+          36,
+          41,
+          47,
+          52
+        ],
         "sources": [
           "dlf"
         ],
+        "startTenths": 199,
         "turns": 20,
         "week": "2027-W06"
       }
@@ -2427,9 +4444,22 @@
   "5142588": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          12,
+          17,
+          22,
+          27,
+          32,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 213,
         "turns": 22,
         "week": "2027-W39"
       }
@@ -2440,9 +4470,22 @@
   "5144959": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          22,
+          27,
+          32,
+          37,
+          42,
+          48,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 214,
         "turns": 22,
         "week": "2027-W34"
       }
@@ -2453,10 +4496,23 @@
   "5146712": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          13,
+          18,
+          23,
+          28,
+          33,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 205,
         "turns": 21,
         "week": "2027-W25"
       }
@@ -2467,9 +4523,22 @@
   "5146735": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          12,
+          17,
+          22,
+          27,
+          32,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "dlf"
         ],
+        "startTenths": 216,
         "turns": 22,
         "week": "2027-W24"
       }
@@ -2480,9 +4549,22 @@
   "5149301": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 210,
         "turns": 21,
         "week": "2027-W02"
       }
@@ -2493,9 +4575,22 @@
   "5150424": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          23,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W15"
       }
@@ -2506,10 +4601,23 @@
   "5150710": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          12,
+          17,
+          22,
+          27,
+          33,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "buzz",
           "wiki"
         ],
+        "startTenths": 218,
         "turns": 22,
         "week": "2027-W13"
       }
@@ -2524,9 +4632,22 @@
   "5150837": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          5,
+          10,
+          16,
+          21,
+          26,
+          31,
+          36,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 233,
         "turns": 24,
         "week": "2027-W38"
       }
@@ -2537,10 +4658,23 @@
   "5152158": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          45,
+          50
+        ],
         "sources": [
           "school",
           "wiki"
         ],
+        "startTenths": 214,
         "turns": 22,
         "week": "2027-W30"
       }
@@ -2555,9 +4689,22 @@
   "5153074": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          22,
+          28,
+          33,
+          38,
+          43,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 216,
         "turns": 22,
         "week": "2027-W19"
       }
@@ -2568,10 +4715,23 @@
   "5197065": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          13,
+          18,
+          24,
+          29,
+          34,
+          39,
+          44,
+          50
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 210,
         "turns": 22,
         "week": "2027-W51"
       }
@@ -2582,10 +4742,23 @@
   "5218633": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          27,
+          32,
+          37,
+          42,
+          47,
+          53
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W07"
       }
@@ -2596,10 +4769,23 @@
   "5218753": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          9,
+          14,
+          19,
+          24,
+          30,
+          35,
+          40,
+          45,
+          51
+        ],
         "sources": [
           "dlf",
           "school"
         ],
+        "startTenths": 207,
         "turns": 21,
         "week": "2027-W16"
       }
@@ -2614,10 +4800,23 @@
   "5218778": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          4,
+          10,
+          15,
+          20,
+          25,
+          30,
+          36,
+          41,
+          46,
+          51
+        ],
         "sources": [
           "school",
           "wiki"
         ],
+        "startTenths": 204,
         "turns": 21,
         "week": "2027-W32"
       }
@@ -2632,10 +4831,24 @@
   "5219834": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          1,
+          7,
+          12,
+          17,
+          22,
+          27,
+          33,
+          38,
+          43,
+          48,
+          53
+        ],
         "sources": [
           "dlf",
           "wiki"
         ],
+        "startTenths": 209,
         "turns": 21,
         "week": "2027-W03"
       }
@@ -2646,9 +4859,22 @@
   "5219993": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 226,
         "turns": 23,
         "week": "2027-W19"
       }
@@ -2659,9 +4885,22 @@
   "5220352": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          14,
+          19,
+          24,
+          29,
+          35,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "school"
         ],
+        "startTenths": 230,
         "turns": 24,
         "week": "2027-W52"
       }
@@ -2676,9 +4915,22 @@
   "5220652": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          8,
+          13,
+          18,
+          23,
+          28,
+          34,
+          39,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 240,
         "turns": 25,
         "week": "2027-W51"
       }
@@ -2689,9 +4941,22 @@
   "5226569": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          2,
+          7,
+          12,
+          17,
+          23,
+          28,
+          33,
+          38,
+          44,
+          49
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 227,
         "turns": 23,
         "week": "2027-W14"
       }
@@ -2702,9 +4967,22 @@
   "5229444": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          3,
+          8,
+          14,
+          19,
+          24,
+          29,
+          34,
+          40,
+          45,
+          50
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 230,
         "turns": 24,
         "week": "2027-W52"
       }
@@ -2715,9 +4993,22 @@
   "5294063": {
     "ageWeeks": [
       {
+        "changeWeeks": [
+          6,
+          11,
+          16,
+          21,
+          26,
+          32,
+          37,
+          42,
+          47,
+          52
+        ],
         "sources": [
           "wiki"
         ],
+        "startTenths": 222,
         "turns": 23,
         "week": "2027-W44"
       }

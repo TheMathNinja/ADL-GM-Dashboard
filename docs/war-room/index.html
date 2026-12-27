@@ -13,10 +13,10 @@
 <script src="values.js?v=6" defer></script>
 <script src="future-values.js?v=4" defer></script>
 <script src="room.js?v=13" defer></script>
-<link rel="stylesheet" href="tracker.css?v=37">
+<link rel="stylesheet" href="tracker.css?v=38">
 <script src="college-logos.js?v=3" defer></script>
-<script src="mock-draft.js?v=5" defer></script>
-<script src="tracker.js?v=47" defer></script>
+<script src="mock-draft.js?v=6" defer></script>
+<script src="tracker.js?v=48" defer></script>
 <style>
   #war-room #wr-waits:has(.wr-embedded-waits),
   #war-room #wr-wait-body.wr-embedded-waits {
@@ -114,23 +114,11 @@
       <section class="wr-panel" id="wr-board">
         <h2>Draftable Players <span id="wr-available"></span></h2>
         <div id="wr-consensus" hidden>
-          <div class="wr-rank-line">
-            <strong id="wr-mock-title"></strong>
-            <div class="wr-toggle" role="group" aria-label="Sort prospects by">
-              <button data-ranking="rank" aria-pressed="true">Big board</button>
-              <button data-ranking="mockRank" aria-pressed="false">Mock draft</button>
-            </div>
-          </div>
-          <div><a id="wr-board-source" target="_blank" rel="noopener noreferrer">Nutshell Sports</a> · <span id="wr-board-count"></span> · <time id="wr-board-date"></time></div>
-          <div><a id="wr-source" target="_blank" rel="noopener noreferrer">Pro Football Network</a> · <span id="wr-mock-count"></span> mocks in the last month · <time id="wr-mock-date"></time></div>
-          <div><a href="https://draftanomics.com/declarations" target="_blank" rel="noopener noreferrer">Draftanomics</a> · <span id="wr-excluded"></span> players excluded</div>
-          <details><summary>How to read the rankings</summary>
-            <div>Board # keeps the overall NFL rank from Nutshell’s top 350, including positions outside ADL. Mock # ranks ADL prospects by average NFL pick across at least two PFN mocks. Ties favor more appearances, then alphabetical order.</div>
-            <div>A dash means the source has no qualifying rank. Those players sort last. Both ranks keep their original numbers after exclusions. Positions are provisional.</div>
-            <div>We exclude players returning to school or transferring. We match by name and school. Players without a decision stay on the board. Bowl opt-outs alone do not remove a player.</div>
-            <div>College headshots and measurements come from ESPN. Age is in completed years as of the last refresh. A dash means age is unavailable.</div>
-            <div>Official college bios take priority. Otherwise we favor agreement across Dynasty League Football (DLF), NFL Draft Buzz and Wikipedia, in that order for ties unless individually reviewed. We count shared citations once.</div>
-            <div>Open <b>Age disputed</b> to compare conflicting ages or <b>Dates differ</b> when birth dates disagree but give the same age.</div>
+          <strong id="wr-mock-title"></strong>
+          <details><summary>Sources</summary>
+            <div><a id="wr-board-source" target="_blank" rel="noopener noreferrer">Nutshell Sports</a> · <span id="wr-board-count"></span> · <time id="wr-board-date"></time></div>
+            <div><a id="wr-source" target="_blank" rel="noopener noreferrer">Pro Football Network</a> · <span id="wr-mock-count"></span> mocks in the last month · <time id="wr-mock-date"></time></div>
+            <div><a href="https://draftanomics.com/declarations" target="_blank" rel="noopener noreferrer">Draftanomics</a> · <span id="wr-excluded"></span> players excluded</div>
           </details>
         </div>
         <div class="wr-actions wr-filters">
@@ -235,8 +223,12 @@
     const waits = document.getElementById('wr-wait-body');
     waits.classList.add('wr-embedded-waits');
     document.getElementById('wr-deals').style.setProperty('--wr-report-height', '374px');
-
+  }
+  // In the standalone consensus view, allow at least six complete rows.
+  {
+    const embedded = window.self !== window.top;
     for (const [id, count] of [['wr-order', 7], ['wr-players', 6]]) {
+      if (!embedded && id === 'wr-order') continue;
       const body = document.getElementById(id);
       const table = body.closest('table');
       const pane = table.closest('.wr-scroll');
@@ -246,7 +238,8 @@
         const height = row.getBoundingClientRect().bottom - table.getBoundingClientRect().top;
         const scrollbar = pane.offsetHeight - pane.clientHeight;
         // The live draft can override max-height without clearing the embedded row limit.
-        pane.style.setProperty('--wr-embed-height', Math.ceil(height + scrollbar) + 'px');
+        pane.style.setProperty(embedded ? '--wr-embed-height' : '--wr-six-rows',
+          Math.ceil(height + scrollbar) + 'px');
       }
       new ResizeObserver(fitRows).observe(table);
       new MutationObserver(fitRows).observe(body, {childList: true});

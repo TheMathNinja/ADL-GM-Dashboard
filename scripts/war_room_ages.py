@@ -22,6 +22,18 @@ def age_on(born, today):
     return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
 
 
+def age_tenths(born, today):
+    """Round the elapsed fraction of the birthday year to the nearest tenth."""
+    years = age_on(born, today)
+    def anniversary(year):
+        if born.month == 2 and born.day == 29:
+            return date(year, 2, 28) + timedelta(days=1)
+        return born.replace(year=year)
+    start = anniversary(born.year + years)
+    duration = (anniversary(born.year + years + 1) - start).days
+    return 10 * years + (20 * (today - start).days + duration) // (2 * duration)
+
+
 def clean(value):
     return re.sub("[^a-z]", "", unicodedata.normalize("NFKD", value.lower()))
 
@@ -87,6 +99,10 @@ def resolve(player, dates, today):
     if "school" in evidence:
         pick = "school"
     player["ageSources"] = {s: evidence[s] for s in SOURCES if s in evidence}
+    # Keep whole years for the original source vote and dispute flags.
+    tenths = dict(player.get("ageTenths", {}))
+    tenths.update({k: age_tenths(d, today) for k, d in fresh.items()})
+    player["ageTenths"] = {k: tenths[k] for k in player["ageSources"] if k in tenths}
     player["ageSource"] = pick
     player["age"] = evidence[pick]
     if len(set(evidence.values())) > 1:
@@ -97,6 +113,10 @@ def resolve(player, dates, today):
         player.pop("ageFlag", None)
     elif player.get("ageFlag"):
         player["ageFlag"] = "date"
+
+
+# First Tuesday of the review week. Week zero holds the Dec 27 snapshot.
+REVIEW_WEEK = date(2026, 12, 22)
 
 
 def apply_checkpoints(player, fresh, today, groups):
@@ -112,9 +132,24 @@ def apply_checkpoints(player, fresh, today, groups):
         sources = group["sources"]
         confirmed = any(k in fresh and age_on(fresh[k], today) == turns
                         for k in sources)
+        # A reviewed group agreed on the original date. During an outage use
+        # a live match, or Tuesday checkpoints with no individual birth dates.
+        rounded = {age_tenths(fresh[k], today) for k in sources
+                   if k in fresh and 18 <= age_on(fresh[k], today) <= 32}
+        fallback = None
+        if len(rounded) == 1:
+            fallback = next(iter(rounded))
+        elif "startTenths" in group:
+            elapsed = (today - REVIEW_WEEK).days // 7
+            fallback = group["startTenths"] + sum(w <= elapsed for w in group["changeWeeks"])
         for k in sources:
             if k in fresh and 18 <= age_on(fresh[k], today) <= 32:
                 continue
+            if fallback is not None:
+                prior = player.setdefault("ageTenths", {}).get(k)
+                # Do not roll back an earlier live update during a daily run.
+                if rounded or prior != fallback + 1:
+                    player["ageTenths"][k] = fallback
             previous = player.get("ageSources", {}).get(k)
             if previous is None or previous == turns - 1:
                 player.setdefault("ageSources", {})[k] = (
@@ -131,6 +166,7 @@ def refresh(athletes, today, year, get, dates):
     # Recheck individual profiles around birthdays, through the next weekly run,
     # and whenever their evidence is missing or disputed. Rotate the rest.
     months = {today.month, (today - timedelta(days=7)).month}
+    next_week = (today - REVIEW_WEEK).days // 7 + 1
     pending = []
     reviewed = {}
     for pid, player in athletes.items():
@@ -149,6 +185,8 @@ def refresh(athletes, today, year, get, dates):
                 continue
             due = record[kind]["month"] in months or kind not in known or changed
             # Use a period coprime to seven so Tuesday runs cycle through all groups.
+            due |= any(kind in g["sources"] and next_week in g["changeWeeks"]
+                       and not any(k in fresh for k in g["sources"]) for g in reviewed[pid])
             if due or player.get("ageFlag") or int(pid) % 29 == today.toordinal() % 29:
                 pending.append((not due, pid, kind))
     deadline = time.monotonic() + 60
