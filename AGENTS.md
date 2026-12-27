@@ -27,3 +27,5 @@ refresh_chi_play_probability.yml with verify_only=true and rollover_only=false.
 Use the read-only receipt for the expected season and week. It checks one shared
 ADL/FAFL publication. It cannot prove a particular PUT succeeded. Never replay
 a writer or disclose credentials or player data. Record stale or absent evidence.
+
+During Gameday monitoring, check the existing Watch samples and score-only hover path for every nonzero starter and bench score. Verify scoringDetails week, player, event sum and total. Record persistent gaps in the private repair ledger even when team totals pass. Avoid additional provider calls.

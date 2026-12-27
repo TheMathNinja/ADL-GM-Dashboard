@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+require('../docs/assets/bonus-live-watch.js');
+const {hoverBreakdown}=global.BonusLiveWatchCore;
+const source={league:'ADL',season:2026,week:16},p={id:'1',score:3};
+const detail={week:16,total:3,rows:[{points:3}]};
+const sample={...source,teams:[{id:'CHI',bench:[{...p,scoringDetails:detail}]}]};
+const show=(player=p,data=sample)=>hoverBreakdown(player,source,'CHI',[null,data]);
+assert.equal(show(),detail);
+for(const patch of [{week:15},{league:'FAFL'},{season:2025}])assert.equal(show(p,{...sample,...patch}),null);
+for(const patch of [{score:4},{id:'2'},{scoringDetails:{...detail,total:5}}])assert.equal(show({...p,...patch}),null);
+detail.rows[0].points=1;
+assert.equal(show(),null);
