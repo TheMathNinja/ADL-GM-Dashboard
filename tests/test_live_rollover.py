@@ -14,6 +14,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import collect_live_bonus as c
 
 
+class ScheduledBudget(unittest.TestCase):
+    def test_watch_uses_existing_collector_only(self):
+        from unittest.mock import Mock
+        collector = Mock(league="ADL", season=2026, minimum_week=16)
+        with patch.object(c.urllib.request, "urlopen") as hosted, patch.object(Path, "read_text") as files:
+            result = c.scheduled_forecast(collector, Path("."))
+            files.assert_not_called()
+            hosted.assert_not_called()
+        collector.collect.assert_called_once_with()
+        self.assertIs(result, collector.collect.return_value)
+        self.assertIs(result, collector.kickoff_snapshot)
+
+
 class RolloverTests(unittest.TestCase):
     def test_withheld_permit_rechecks_once(self):
         from mfl_budget import CoordinationError

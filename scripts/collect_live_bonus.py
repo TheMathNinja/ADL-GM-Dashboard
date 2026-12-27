@@ -720,46 +720,11 @@ def publish(repo,token,snapshot):
             head=github(repo+'/git/ref/heads/'+BRANCH,token)['object']['sha']
 
 def scheduled_forecast(collector, root):
-    """Use Vercel's Gameday snapshot, then attach the scheduled league outputs."""
-    league = collector.league
-    try:
-        manifest = json.loads((root / 'docs/bonus-games/matchups/index.json').read_text(encoding='utf-8'))
-        week = manifest['currentWeek']
-        if ((manifest['league'], manifest['season']) != (league, collector.season)
-                or not collector.minimum_week <= week <= 17 or manifest['publishedThroughWeek'] != week - 1):
-            raise ValueError('No open, verified Gameday week')
-        host = f'{league.lower()}-gameday-forecast.vercel.app'
-        url = f'https://{host}/api/forecast?league={league}&week={week}'
-        with urllib.request.urlopen(url, timeout=30) as response:
-            snapshot = json.load(response)
-        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(snapshot['fetchedAt'])
-        version = dt.datetime.fromisoformat(snapshot['publicationGeneratedAt'])
-        expected = dt.datetime.fromisoformat(manifest['generatedAt'])
-        if ((snapshot['league'], snapshot['season'], snapshot['week']) != (league, collector.season, week)
-                or version != expected or not dt.timedelta(0) <= age <= dt.timedelta(seconds=60)
-                or not usable_forecast(snapshot)):
-            raise ValueError('Incomplete, stale, or mismatched Vercel forecast')
-        from live_win_probability import add_probabilities, attach_completed_bonus, load_model
-        model = load_model(league)
-        if snapshot['liveProbabilityModel'].get('parameters') != model:
-            raise ValueError('Vercel model differs from the official model')
-        if week > 12:
-            attach_completed_bonus(snapshot)
-            ensure_live_seed_watch(snapshot, model)
-        else:
-            # Bonus/Playoff trajectories are built from the official local model artifacts.
-            odds = {team['id']: team['liveMatchups'] for team in snapshot['teams']}
-            add_probabilities(snapshot, model)
-            if any(team['liveMatchups'] != odds[team['id']] for team in snapshot['teams']):
-                raise ValueError('Vercel and official probability replay differ')
-        collector.kickoff_snapshot=snapshot
-        print('Using verified Vercel Gameday forecast.', flush=True)
-        return snapshot
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        print('Vercel Gameday forecast unavailable; running the full collector:', type(error).__name__, flush=True)
-        data=collector.collect()
-        collector.kickoff_snapshot=data
-        return data
+    """Use the running Watch collector and its cached inputs, without a Vercel invocation."""
+    data = collector.collect()
+    collector.kickoff_snapshot = data
+    return data
+
 
 def fresh_forecast(snapshot, league, season, minimum, now):
     # A manual scores-only refresh also advances watch-state.json.
