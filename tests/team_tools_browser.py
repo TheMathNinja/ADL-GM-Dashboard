@@ -21,10 +21,24 @@ with sync_playwright() as p:
     page.route('**/*',route)
     for tool in ['ext','comp','cap']:
         page.goto(base+tool+'/?conference=NFC&player_id=14247')
+        if tool=='ext':
+            page.get_by_role('button',name='Results',exact=True).click()
         page.wait_for_selector('#output tbody tr',timeout=5000)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         if tool=='ext':
+            page.get_by_role('button',name='Inputs',exact=True).click()
+            assert page.locator('.week-grid .slider-tick').count()==17
+            assert page.locator('.week-current').inner_text().strip().startswith(str(data['week']))
+            assert page.locator('.years-grid .slider-tick').count()==int(page.locator('.ext-years-slider input').get_attribute('max'))
+            year=page.locator('.ext-years-slider input')
+            if year.is_enabled():
+                year.press('End')
+                assert page.locator('.ext-years-slider .ext-bubble').inner_text()==year.get_attribute('max')
+                year.press('Home')
+                assert page.locator('.ext-years-slider .ext-bubble').inner_text()=='1'
+            assert not page.locator('#output').is_visible()
             assert page.locator('select').first.input_value()=='MIN' and page.get_by_role('combobox',name='Player').input_value()=='Greenlaw, Dre SFO LB'
+            page.get_by_role('button',name='Results',exact=True).click()
             for target, highlighted in [
                 ('[data-points-metric="total"]','.rank-selected'),
                 ('[data-points-metric="avg"]','.rank-selected'),
@@ -52,6 +66,13 @@ with sync_playwright() as p:
             color='e=>getComputedStyle(e).color'
             for width in (390,1366):
                 page.set_viewport_size(dict(width=width,height=840))
+                if width==390:page.get_by_role('button',name='Inputs',exact=True).click()
+                if width==1366:
+                    selected=picker.input_value()
+                    page.get_by_role('button',name='Hide calculator inputs').click()
+                    assert not picker.is_visible()
+                    page.get_by_role('button',name='Show calculator inputs').click()
+                    assert picker.input_value()==selected
                 picker.click()
                 menu=page.locator('#ext-choices')
                 assert menu.is_visible() and menu.evaluate('e=>e.getBoundingClientRect().right<=innerWidth')

@@ -55,4 +55,18 @@ result <- list(season=season,week=week,scoreDate=meta$refreshed_at[1],rosterDate
                comp=comp[c("brands","rates","award_year","built_at","teams","events","below_threshold_events","cancel","conferences")])
 source("scripts/ext_views.R")
 result$extDisplay <- ext_display()
+# Sidebar reference data only. Keep the official pricing snapshot unchanged.
+schedule_file <- sprintf("data/nfl_schedule_%d.csv", season)
+if (file.exists(schedule_file)) {
+  games <- read.csv(schedule_file, stringsAsFactors=FALSE)
+  games <- games[games$season == season & games$week %in% 1:18, ]
+  bye <- games[games$is_bye %in% TRUE, ]
+  played <- hi[hi$season == season, ]
+  result$extCalendar <- list(
+    byes=as.list(setNames(bye$week, bye$mfl_team)),
+    gp=as.list(setNames(played$gp, as.character(played$player_id))),
+    kickoffs=as.list(setNames(games$kickoff_label,paste(games$mfl_team,games$week,sep="-"))),
+    firstThursday=as.character(min(as.Date(games$kickoff_et[games$week==1],format="%Y-%m-%d"),na.rm=TRUE))
+  )
+}
 jsonlite::write_json(result,"docs/team-tools/board.json",auto_unbox=TRUE,digits=NA,na="null",null="null")
