@@ -61,6 +61,7 @@ function extension(d){
  function teams(conf){
   team.replaceChildren();add(team,'option','All teams').value='';
   for(const id of [...new Set(d.quotes.filter(q=>!conf||q.conference===conf).map(q=>q.team))].sort())add(team,'option',id).value=id;
+  if(conf&&team.options.length>1)team.selectedIndex=1;
   search.value='';filter(conf);
  }
  let conference='';
@@ -69,15 +70,81 @@ function extension(d){
   radio.type='radio';radio.value=c;radio.name='conference';radio.checked=c==='All';
   add(label,'span',c);radio.onchange=()=>{conference=c==='All'?'':c;teams(conference)};
  }
- function filter(conf=conference){
-  player.replaceChildren();
-  d.quotes.forEach((q,i)=>{
-   if((!conf||conf===q.conference)&&(!team.value||team.value===q.team)&&q.name.toLowerCase().includes(search.value.trim().toLowerCase()))
-    add(player,'option',q.team+' · '+q.name).value=i;
-  });
-  reset();
+ // Keep the board index as the identity. The same NFL player can appear in both conferences.
+ const positions=['QB','RB','WR','TE','PK','PN','DT','DE','LB','CB','S'];
+ const ordered=d.quotes.map((q,i)=>({q,i,pos:positions.indexOf(q.name.split(' ').at(-1))}))
+  .sort((a,b)=>a.pos-b.pos||a.q.name.localeCompare(b.q.name));
+ const field=search.parentElement;
+ field.firstChild.textContent='Player';
+ field.className='selectize-control';
+ player.parentElement.hidden=true;
+ const menu=add(field,'div',null,'selectize-dropdown');
+ menu.id='ext-choices';menu.role='listbox';menu.hidden=true;
+ search.role='combobox';search.autocomplete='off';
+ search.setAttribute('aria-controls',menu.id);
+ search.setAttribute('aria-autocomplete','list');
+ search.setAttribute('aria-label','Player');
+ function close(){
+  menu.hidden=true;search.setAttribute('aria-expanded','false');
+  search.removeAttribute('aria-activedescendant');
+  const current=player.selectedOptions[0];
+  search.title=current?.classList.contains('ext-ineligible-option')?d.quotes[current.value].note:'';
+  search.value=current?.textContent||'';
+  search.classList.toggle('ext-ineligible-selected',!!current?.classList.contains('ext-ineligible-option'));
  }
- function reset(){option.value='0';years.value=1;draw()}
+ let active;
+ function highlight(item){
+  active?.classList.remove('active');active=item;
+  if(!item)return search.removeAttribute('aria-activedescendant');
+  item.classList.add('active');search.setAttribute('aria-activedescendant',item.id);
+  item.scrollIntoView({block:'nearest'});
+ }
+ function open(query=''){
+  const term=query.trim().toLowerCase();
+  const fragment=document.createDocumentFragment();
+  let selected;
+  for(const option of player.options){
+   if(!option.textContent.toLowerCase().includes(term))continue;
+   const item=add(fragment,'div',option.textContent,option.className);
+   item.id='choice-'+option.value;item.role='option';item.dataset.value=option.value;
+   item.setAttribute('aria-selected',String(option.selected));
+   if(option.selected)selected=item;
+   if(!team.value){
+    const q=d.quotes[option.value];
+    add(item,'small',q.conference+' · '+q.team);
+   }
+  }
+  menu.replaceChildren(fragment);menu.hidden=false;search.setAttribute('aria-expanded','true');
+  highlight(term?menu.firstElementChild:selected||menu.firstElementChild);
+  if(!active)add(menu,'div','No matching players','empty');
+ }
+ function choose(item){
+  if(!item)return;
+  player.value=item.dataset.value;reset();search.select();
+ }
+ menu.onmousedown=e=>e.preventDefault();
+ menu.onclick=e=>{e.preventDefault();choose(e.target.closest('[role=option]'))};
+ search.onclick=()=>{if(menu.hidden){open();search.select()}};
+ search.onblur=close;
+ search.oninput=()=>{search.classList.remove('ext-ineligible-selected');open(search.value)};
+ search.onkeydown=e=>{
+  if(e.key==='Escape'){close();search.select()}
+  if(e.key==='Enter'&&!menu.hidden){e.preventDefault();choose(active)}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();
+   if(menu.hidden){open();search.select()}
+   else if(active)highlight((e.key==='ArrowDown'?active.nextElementSibling:active.previousElementSibling)||active);
+  }
+ };
+ function filter(conf=conference){
+  const options=document.createDocumentFragment();
+  for(const {q,i} of ordered){
+   if((conf&&conf!==q.conference)||(team.value&&team.value!==q.team))continue;
+   add(options,'option',q.name,/^Ineligible/.test(q.note)?'ext-ineligible-option':'').value=i;
+  }
+  player.replaceChildren(options);reset();
+ }
+ function reset(){close();option.value='0';years.value=1;draw()}
  function draw(){
   out.replaceChildren();
   const q=d.quotes[player.value],v=bank.views[player.value];
@@ -125,8 +192,13 @@ function extension(d){
   table('Extension estimates · Week '+d.week,['Years added','Total years','Extension rate','New salary'],prices.map(([n,s,e])=>[n,n+q.years,money(e),money(s)]));
   compare.append(out.querySelector('.section-heading'),out.querySelector('.scroll'));
  }
- team.onchange=search.oninput=()=>filter();player.onchange=reset;option.onchange=years.oninput=draw;
- teams('');if(start){player.value=d.quotes.indexOf(start);draw()}
+ team.onchange=()=>filter();player.onchange=reset;option.onchange=years.oninput=draw;
+ {
+  conference=start?.conference||(['NFC','AFC'].includes(params.get('conference'))?params.get('conference'):'NFC');
+  group.querySelector('input[value="'+conference+'"]').checked=true;
+ }
+ teams(conference);
+ if(start){team.value=start.team;filter();player.value=d.quotes.indexOf(start);reset()}
 }
 function timeline(parent,q,week,years,salary,rate,option,season){
  const wrap=add(parent,'div',null,'smoothing-table-wrap'),main=add(wrap,'div',null,'smoothing-table-main');

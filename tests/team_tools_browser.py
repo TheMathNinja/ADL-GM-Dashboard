@@ -24,7 +24,7 @@ with sync_playwright() as p:
         page.wait_for_selector('#output tbody tr',timeout=5000)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         if tool=='ext':
-            assert 'MIN' in page.locator('select').nth(1).locator('option:checked').inner_text()
+            assert page.locator('select').first.input_value()=='MIN' and page.get_by_role('combobox',name='Player').input_value()=='Greenlaw, Dre SFO LB'
             for target, highlighted in [
                 ('[data-points-metric="total"]','.rank-selected'),
                 ('[data-points-metric="avg"]','.rank-selected'),
@@ -46,9 +46,37 @@ with sync_playwright() as p:
                     assert page.locator('#adl-rank-popover tbody tr').count()>0
                     assert page.locator('#adl-rank-popover').evaluate('p=>p.getBoundingClientRect().right<=innerWidth')
                     page.keyboard.press('Escape')
+            assert page.locator('header h1').inner_text()=='EXT Calculator'
+            picker=page.get_by_role('combobox',name='Player')
+            red='rgb(180, 35, 24)'
+            color='e=>getComputedStyle(e).color'
+            for width in (390,1366):
+                page.set_viewport_size(dict(width=width,height=840))
+                picker.click()
+                menu=page.locator('#ext-choices')
+                assert menu.is_visible() and menu.evaluate('e=>e.getBoundingClientRect().right<=innerWidth')
+                rows=menu.locator('[role=option]')
+                for row in rows.all():
+                    q=data['quotes'][int(row.get_attribute('data-value'))]
+                    assert q['team']=='MIN' and q['conference']=='NFC' and row.inner_text()==q['name']
+                    assert (row.evaluate(color)==red)==q['note'].startswith('Ineligible')
+                sample=rows.nth(1)
+                name=sample.inner_text()
+                sample.click()
+                assert not menu.is_visible() and picker.input_value()==name
+                assert picker.evaluate(color)==sample.evaluate(color)
+                picker.click()
+                picker.fill('greenlaw')
+                picker.press('Enter')
+                assert picker.input_value()=='Greenlaw, Dre SFO LB'
+                picker.click()
+                picker.fill('not a player')
+                picker.press('Escape')
+                assert picker.input_value()=='Greenlaw, Dre SFO LB'
+            page.locator('input[value=All]').check(force=True)
             for i in range(0,len(data['quotes']),37):
                 q=data['quotes'][i]
-                page.locator('select').nth(1).select_option(str(i))
+                page.locator('select').nth(1).select_option(str(i),force=True)
                 assert page.locator('details .scroll tbody tr td:last-child').all_text_contents()==['$%.2fM'%v[1] for v in q['prices']]
         else:
             for x in (data['teams'] if tool=='cap' else data['comp']['teams']):

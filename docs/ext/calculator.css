@@ -43,3 +43,12 @@ body[data-tool=ext] #filters{align-content:start}
 #output .robust-season-row{min-width:0}
 #filters input[value=All]:checked + span{background:#475569;color:white}
 body[data-tool=ext] #filters label{flex:none;align-content:start}
+#filters .selectize-control{position:relative;grid-column:1/-1;min-width:0}
+#filters .selectize-control input,.selectize-dropdown{font:400 15px/1.5 Inter,system-ui,sans-serif}
+#filters .selectize-control input.ext-ineligible-selected{color:#b42318}
+#filters .selectize-control::after{content:"";position:absolute;right:14px;bottom:19px;border:5px solid transparent;border-top-color:#444;border-bottom:0;pointer-events:none}
+#filters .selectize-control input{padding-right:30px;text-overflow:ellipsis}
+.selectize-dropdown{position:absolute;top:100%;left:0;right:0;z-index:20;background:white;border:1px solid #ced4da;border-radius:4px;box-shadow:0 6px 12px #0002;max-height:min(240px,40vh);overflow:auto;cursor:pointer}
+.selectize-dropdown>div{padding:5px 10px}
+.selectize-dropdown .active,.selectize-dropdown>div:hover{background:#e9ecef}
+.selectize-dropdown small{display:block;color:#536171}
