@@ -16,7 +16,7 @@ function control(label,choices,initial){
   return node;
 }
 function table(title,head,rows){
-  add(out,'h2',title);
+  add(out,'h2',title,'section-heading');
   if(!rows.length)return add(out,'p','No matching records.');
   const tab=add(add(out,'div',null,'scroll'),'table'), h=add(add(tab,'thead'),'tr');
   head.forEach(x=>add(h,'th',x));
@@ -27,8 +27,8 @@ function table(title,head,rows){
   }
 }
 function stats(obj){
-  const div=add(out,'div',null,'stats');
-  for(const [k,v] of Object.entries(obj))add(add(div,'div',k),'strong',v);
+  const div=add(out,'div',null,'cap-metrics');
+  for(const [k,v] of Object.entries(obj)){const tile=add(div,'div',null,'cap-metric');add(tile,'span',k);add(tile,'strong',v);}
 }
 function extension(d){
   const team=control('Franchise',[['','All teams'],...d.teams.map(t=>[t.id,t.id]).sort()]);
@@ -42,8 +42,22 @@ function extension(d){
     options.parentElement.hidden=!q?.option;
     if(!q)return add(out,'p','No matching rostered player. Try another team or name.');
     const prices=q.option&&options.value==='1'?q.option:q.prices;
-    stats({'Current salary':money(q.salary),'Contract years':q.years,'Base value':money(prices[0]?.[3])});
-    add(out,'p',q.note);
+    const stack=add(add(out,'div',null,'current-contract-line'),'div',null,'player-contract-stack');
+    const icon=add(stack,'div',null,'player-identity');
+    if(q.photo?.startsWith('https://static.www.nfl.com/')){
+      const img=add(icon,'img',null,'player-headshot');img.alt='';img.src=q.photo;
+      img.onerror=()=>img.remove();
+    }
+    add(icon,'span',q.name,'player-name');
+    const detail=add(stack,'div',null,'contract-details-block');
+    add(detail,'span','ADL Contract Details','contract-details-heading');
+    const fields=add(detail,'div',null,'contract-details-row');
+    for(const [label,value] of Object.entries({Salary:money(q.salary),Years:q.years,Contract:q.contract})){
+      const item=add(fields,'span',null,'contract-field');
+      add(item,'span',label,'contract-label');add(item,'span',value,'contract-value');
+    }
+    add(detail,'p',q.note,'contract-eligibility-line');
+    add(out,'p','Base value · '+money(prices[0]?.[3]));
     table('Extension estimates · Week '+d.week,['Years added','Total years','Extension rate','New salary'],prices.map(([y,s,e])=>[y,y+q.years,money(e),money(s)]));
     add(out,'p','Estimates do not establish eligibility. Use the original tool for different scoring weeks, free agents and salary timelines.');
   }
@@ -86,7 +100,31 @@ function comp(d){
     out.replaceChildren();
     const own=x=>x.franchise_id===choice.value;
     const t=s.cancel.team_net.find(own), board=s.conferences[t.conference].display;
-    stats({'Lost':t.n_lost,'Gained':t.n_gained,'Net losses':t.net_cfas_lost,'Maximum picks':t.max_comp_picks});
+    const banner=add(out,'div',null,'comp-hero comp-team-banner');
+    const brand=s.brands?.find(x=>x.franchise_name===t.franchise_name);
+    for(const [key,value] of [['primary',brand?.team_color||'#203d5c'],['secondary',brand?.team_color2||'#d65757']]){
+      if(!/^#[0-9a-f]{6}$/i.test(value))continue;
+      const L=value.slice(1).match(/../g).reduce((n,v,i)=>{
+        const x=parseInt(v,16)/255;
+        return n+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+      },0);
+      banner.style.setProperty('--comp-'+key,value);
+      banner.style.setProperty('--comp-'+key+'-text',(L+.05)**2>=.0525?'#000000':'#FFFFFF');
+    }
+    const identity=add(banner,'div',null,'comp-team-identity');
+    if(brand?.team_logo_espn?.startsWith('https://a.espncdn.com/')){
+      const img=add(add(identity,'div',null,'comp-team-logo'),'img');img.alt='';img.onerror=()=>img.parentNode?.remove();img.src=brand.team_logo_espn;
+    }
+    add(identity,'h2',t.franchise_name);
+    add(add(banner,'div',null,'comp-total'),'strong',s.conferences[t.conference].picks.filter(own).length);
+    add(banner,'div','Projected '+s.award_year+' Compensatory Draft Picks','comp-team-footer');
+    const strip=add(out,'div',null,'comp-threshold-strip');
+    (s.rates||[]).forEach((v,i)=>{
+      const tile=add(strip,'div',null,'comp-threshold comp-threshold-'+(i+3));
+      add(tile,'span','ROUND '+(i+3)+' · ESTIMATE');add(tile,'strong','$'+v.toFixed(2)+'m+');
+      add(tile,'small','Current '+[90,80,65][i]+'th percentile ADL salary');
+    });
+    add(out,'p',t.n_lost+' lost · '+t.n_gained+' gained · '+t.net_cfas_lost+' net losses · '+t.max_comp_picks+' maximum picks');
     table(t.conference+' · '+s.award_year+' projected picks',['Pick','Team','Player','Salary'],board.map(x=>[x.Pick,x.Team,x.Player,x.Salary]));
     table('Cancellations',['Lost','Gained'],s.cancel.cancels.filter(own).map(x=>[x.lost_player_name,x.gained_player_name]));
     for(const [title,events] of [['Qualifying activity',s.events],['Below threshold',s.below_threshold_events]])

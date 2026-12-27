@@ -16,6 +16,12 @@ byId <- split(sn,sn$player_id)
 hist <- split(hi,hi$player_id)
 cap <- jsonlite::fromJSON("data/cap_manager.json")
 comp <- readRDS("data/comp_picks.rds")
+brands <- unique(players[c("franchise_name","franchise")])
+visuals <- players[!duplicated(players$player_team),c("player_team","team_logo_espn","team_color","team_color2")]
+brands$player_team <- mfl_player_team(brands$franchise)
+comp$brands <- left_join(brands,visuals,by="player_team")
+threshold <- function(p) as.numeric(sub("$","",comp$thresholds$thresholds$Salary[comp$thresholds$thresholds[["ADL Percentile"]] == p],fixed=TRUE))
+comp$rates <- c(threshold(90),threshold(80),comp$thresholds$meta$cfa_cutoff_m)
 stopifnot(week %in% 1:16,season==cap$season,comp$season==season,nrow(comp$teams)==32,
           length(unique(cap$teams$franchise))==32,nrow(cap$finals)==32,ncol(cap$finals)==17,
           nrow(players)>0,all(cap$teams$franchise %in% players$franchise))
@@ -40,11 +46,11 @@ quotes <- lapply(seq_len(nrow(players)),function(i){
     stopifnot(is.finite(q$new_salary))
     c(y,q$new_salary,q$extended_years_salary,q$base_epv)
   })
-  list(id=id,team=x$franchise,name=x$player,conference=x$conference,salary=x$prev_salary,
+  list(photo=x$player_headshot,contract=x$contract,id=id,team=x$franchise,name=x$player,conference=x$conference,salary=x$prev_salary,
        years=x$prev_years,note=x$eligibility_note,prices=prices(opt),
        option=if(isTRUE(row$fifth_year_option_available)&&is.finite(row$fifth_year_option_salary))prices(row$fifth_year_option_salary) else NULL)
 })
 result <- list(season=season,week=week,scoreDate=meta$refreshed_at[1],rosterDate=cap$refreshed_at,
                minimum=cap_vet_min(season),leagueCap=cap$league_cap,teams=tools,quotes=quotes,
-               comp=comp[c("award_year","built_at","teams","events","below_threshold_events","cancel","conferences")])
+               comp=comp[c("brands","rates","award_year","built_at","teams","events","below_threshold_events","cancel","conferences")])
 jsonlite::write_json(result,"docs/team-tools/board.json",auto_unbox=TRUE,digits=NA,na="null",null="null")

@@ -1,0 +1,1769 @@
+
+    body.bslib-page-sidebar {
+
+      background: #f8fafc;
+
+    }
+
+    .navbar.navbar-static-top {
+
+      background: linear-gradient(90deg, #8b8b8b 0%, #a3a9ae 10%, #c9ced3 28%, #d8dde2 44%, #d8dde2 100%);
+
+      border: 0;
+
+      border-bottom: 2px solid #c83a3f;
+
+      box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06);
+
+      min-height: 6.4rem;
+
+      margin-bottom: 0;
+
+    }
+
+    .navbar.navbar-static-top .container-fluid {
+
+      min-height: 6.4rem;
+
+      display: flex;
+
+      align-items: center;
+
+      padding: 0 1.35rem;
+
+    }
+
+    .bslib-page-title.navbar-brand {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 0.8rem;
+
+      margin: 0;
+
+      padding: 0;
+
+      color: #1f2937;
+
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      font-size: 2.75rem !important;
+
+      line-height: 1;
+
+      font-weight: 800;
+
+      letter-spacing: 0;
+
+    }
+
+    .app-title {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 2.1rem;
+
+    }
+
+    .app-title-shield {
+
+      width: 5.15rem;
+
+      height: 6.1rem;
+
+      object-fit: contain;
+
+      display: inline-block;
+
+    }
+
+    .app-title-text {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      color: #1f2937;
+
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      font-size: 2.95rem !important;
+
+      font-weight: 800;
+
+      line-height: 1;
+
+      white-space: nowrap;
+
+    }
+
+    .selectize-dropdown .ext-ineligible-option {
+
+      color: #b42318;
+
+    }
+
+    .selectize-control .ext-ineligible-selected {
+
+      color: #b42318;
+
+    }
+
+    .bslib-sidebar-layout {
+
+      --bslib-sidebar-resize-handle-width: 0px;
+
+    }
+
+    .bslib-sidebar-layout .bslib-sidebar-resize-handle {
+
+      display: none !important;
+
+      pointer-events: none !important;
+
+    }
+
+    .bslib-sidebar-layout > .sidebar {
+
+      overflow-y: auto;
+
+      resize: none;
+
+    }
+
+    .bslib-sidebar-layout > .sidebar > .sidebar-content {
+      overflow: visible;
+      padding-top: 0.35rem !important;
+      gap: 0.35rem !important;
+    }
+    .gm-conference-toggle {
+      margin: -0.1rem 0 -0.35rem 0;
+    }
+    .gm-conference-toggle .shiny-input-container,
+    #franchise_ui .shiny-input-container,
+    #player_ui .shiny-input-container {
+      margin-bottom: 0 !important;
+    }
+    #franchise_ui,
+    #player_ui {
+      margin: 0 !important;
+    }
+    .ext-week-slider {
+      margin-top: 0.15rem;
+    }
+
+    .eligibility-wrap {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 1rem;
+
+      flex-wrap: wrap;
+
+      margin: 0 0 1rem 0;
+
+    }
+
+    .eligibility-pill {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 0.65rem;
+
+      border: 0;
+
+      border-radius: 0.45rem;
+
+      padding: 0.75rem 0.95rem;
+
+      font-weight: 700;
+
+      line-height: 1.2;
+
+      font-size: 1.35rem;
+
+    }
+
+    .eligibility-pill.eligible {
+
+      color: #084c2e;
+
+      background: #d1fae5;
+
+      border: 1px solid #86efac;
+
+    }
+
+    .eligibility-pill.ineligible {
+
+      color: #7f1d1d;
+
+      background: #fee2e2;
+
+      border: 1px solid #fca5a5;
+
+    }
+
+    .eligibility-icon {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      width: 1.35rem;
+
+      height: 1.35rem;
+
+      border-radius: 999px;
+
+      font-size: 1.35rem;
+
+      line-height: 1;
+
+    }
+
+    .eligibility-subtext {
+
+      display: block;
+
+      margin-top: 0.35rem;
+
+      font-weight: 500;
+
+      font-size: 0.9rem;
+
+    }
+
+    .eligibility-subtext-line {
+
+      display: block;
+
+    }
+
+    .robust-season-report {
+
+      display: grid;
+
+      grid-template-rows: repeat(4, 1fr);
+
+      align-self: stretch;
+
+      min-height: 5.35rem;
+
+      padding: 0.12rem 0;
+
+      color: #1f2937;
+
+      font-size: 0.92rem;
+
+      line-height: 1.15;
+
+      min-width: 22rem;
+
+    }
+
+    #adl-rank-popover.eligibility-rank-popover {
+      width: 375px;
+    }
+
+    #adl-rank-popover .ext-salary-rank-table .rank-selected .epv-math-player {
+      display: inline-block;
+      box-shadow: 0 0 0 1px #187c68;
+      border-radius: 3px;
+    }
+
+    #adl-rank-popover table.ext-salary-rank-table {
+      width: max-content;
+    }
+    #adl-rank-popover .ext-salary-rank-table .rank-selected,
+    #adl-rank-popover .ext-salary-rank-table .epv-math-player {
+      font-weight: 400;
+    }
+    #adl-rank-popover .ext-salary-rank-table .selected-salary-pr,
+    #adl-rank-popover .ext-salary-rank-table .selected-salary-epv {
+      font-weight: 700;
+    }
+    #adl-rank-popover .ext-salary-rank-table .salary-pair-value {
+      transform: translateY(calc(0.5lh + 2px));
+    }
+    #adl-rank-popover .ext-salary-rank-table td {
+      padding: 2px 5px;
+      vertical-align: top;
+    }
+    #adl-rank-popover .ext-salary-rank-table td:nth-child(n+3) {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .robust-season-row {
+      display: flex;
+      align-items: center;
+      gap: 0.12rem;
+      white-space: nowrap;
+    }
+    .robust-season-row.not-used {
+      opacity: 0.38;
+    }
+    .robust-season-year {
+
+      font-weight: 700;
+
+      color: #374151;
+
+      min-width: 3.15rem;
+
+    }
+
+    .robust-season-status {
+
+      font-weight: 700;
+
+      display: inline-block;
+
+    }
+
+    .robust-season-state {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 0.12rem;
+
+      min-width: 5.85rem;
+
+    }
+
+    .robust-season-status.robust,
+
+    .robust-season-icon.robust,
+
+    .robust-season-ranks.robust {
+
+      color: #087443;
+
+    }
+
+    .robust-season-status.not-robust,
+
+    .robust-season-icon.not-robust,
+
+    .robust-season-ranks.not-robust {
+
+      color: #b42318;
+
+    }
+
+    .robust-season-icon {
+
+      font-weight: 800;
+
+      font-size: 1rem;
+
+      line-height: 1;
+
+    }
+
+    .robust-season-gp {
+
+      display: inline-block;
+
+      min-width: 7.5rem;
+
+    }
+
+    .robust-season-ranks {
+
+      display: inline-flex;
+
+      gap: 0.25rem;
+
+      font-weight: 700;
+
+      margin-left: 0.85rem;
+
+    }
+
+    .robust-season-rank {
+
+      display: inline-block;
+
+      min-width: 5.25rem;
+
+    }
+
+    .current-contract-line {
+
+      display: flex;
+
+      align-items: flex-end;
+
+      gap: 1.8rem;
+
+      flex-wrap: wrap;
+
+      margin-bottom: 0.42rem;
+
+      font-size: 1.95rem;
+
+      line-height: 1.15;
+
+      color: #1f2937;
+
+    }
+
+    .player-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+    .player-contract-stack,
+    .contract-details-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .contract-details-block {
+      margin-left: calc(5.75rem + 0.85rem);
+    }
+    .player-name-stack {
+
+      display: inline-flex;
+
+      flex-direction: column;
+
+      gap: 0.18rem;
+
+      min-width: 0;
+
+    }
+
+    .player-avatar-wrap {
+
+      position: relative;
+
+      width: 5.75rem;
+
+      height: 5.75rem;
+
+      flex: 0 0 auto;
+
+    }
+
+    .player-headshot,
+
+    .player-headshot-fallback {
+
+      width: 5.75rem;
+
+      height: 5.75rem;
+
+      border-radius: 0.4rem;
+
+      object-fit: cover;
+
+      background: transparent;
+
+      border: 0;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      color: #6b7280;
+
+      font-size: 1.18rem;
+
+      font-weight: 900;
+
+      overflow: hidden;
+
+    }
+
+    .player-headshot-fallback {
+
+      background: #f3f4f6;
+
+      border: 1px solid #e5e7eb;
+
+      border-radius: 0.4rem;
+
+    }
+
+    .team-logo-badge,
+
+    .team-logo-fallback {
+
+      width: 3rem;
+
+      height: 3rem;
+
+      border-radius: 999px;
+
+      background: transparent;
+
+      border: 0;
+
+      box-shadow: none;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      object-fit: contain;
+
+      padding: 0.12rem;
+
+    }
+
+    .team-logo-fallback {
+
+      color: #111827;
+
+      background: #f3f4f6;
+
+      border: 1px solid #e5e7eb;
+
+      font-size: 0.84rem;
+
+      font-weight: 900;
+
+      padding: 0;
+
+    }
+
+    .player-name-row {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 0.55rem;
+
+      min-width: 0;
+
+    }
+
+    .current-contract-line .player-name {
+
+      font-weight: 700;
+
+      margin-right: 0.4rem;
+
+      font-size: 2.28rem;
+
+      line-height: 1.05;
+
+    }
+
+    .player-team-pos {
+
+      font-weight: 800;
+
+      white-space: nowrap;
+
+    }
+
+    .player-bio-line {
+      color: #6b7280;
+      font-size: 0.98rem;
+      line-height: 1.15;
+
+      font-weight: 700;
+
+      white-space: nowrap;
+    }
+    .contract-details-row {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 1.45rem;
+      margin-top: 0.12rem;
+    }
+    .contract-details-heading {
+      color: #6b7280;
+      font-size: 0.72rem;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      font-weight: 800;
+      margin-top: 0.38rem;
+    }
+    .current-contract-line .contract-field {
+      display: inline-flex;
+      flex-direction: column;
+
+      gap: 0.12rem;
+
+      white-space: nowrap;
+
+    }
+
+    .current-contract-line .contract-label {
+
+      font-size: 0.72rem;
+
+      line-height: 1;
+
+      color: #6b7280;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 700;
+
+    }
+
+    .current-contract-line .contract-value {
+      font-size: 1.15rem;
+      line-height: 1.1;
+      color: #1f2937;
+      font-weight: 600;
+    }
+    .contract-eligibility-line {
+      color: #6b7280;
+      font-size: 0.76rem;
+      line-height: 1.15;
+      font-weight: 700;
+      white-space: normal;
+      margin: 0.12rem 0 0 0;
+    }
+    .fifth-year-stack {
+
+      display: inline-flex;
+
+      flex-direction: column;
+
+      align-items: flex-start;
+
+      align-self: center;
+
+      gap: 0.32rem;
+
+      white-space: nowrap;
+
+    }
+
+    .fifth-year-note {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      color: #174ea6;
+
+      background: #dbeafe;
+
+      border: 1px solid #93c5fd;
+
+      border-radius: 0.42rem;
+
+      padding: 0.42rem 0.58rem;
+
+      font-size: 0.95rem;
+
+      line-height: 1.1;
+
+      font-weight: 800;
+
+      white-space: nowrap;
+
+    }
+
+    .fifth-year-note.ineligible {
+
+      color: #991b1b;
+
+      background: #fee2e2;
+
+      border-color: #fca5a5;
+
+    }
+
+    .fifth-year-detail {
+
+      color: #174ea6;
+
+      font-size: 0.88rem;
+
+      line-height: 1.15;
+
+      font-weight: 700;
+
+      white-space: nowrap;
+
+    }
+
+    .fifth-year-detail.ineligible {
+
+      color: #b42318;
+
+    }
+
+    .fifth-year-sim {
+
+      margin: 0;
+
+      color: #174ea6;
+
+      font-size: 0.95rem;
+
+      font-weight: 700;
+
+      line-height: 1.15;
+
+    }
+
+    .fifth-year-sim .shiny-input-container {
+
+      margin-bottom: 0;
+
+    }
+
+    .fifth-year-sim .form-check {
+
+      margin-bottom: 0;
+
+      min-height: 0;
+
+    }
+
+    .fifth-year-sim .form-check-input {
+
+      border: 2px solid #174ea6;
+
+      box-shadow: none;
+
+    }
+
+    .fifth-year-sim-row {
+
+      margin: 0.65rem 0 -0.45rem 0;
+
+    }
+
+    .ext-rank-neighborhood {
+      display: flex;
+      flex-direction: column;
+    }
+    .ext-rank-neighborhood .eligibility-wrap { margin-bottom: 0; }
+    .ext-rank-neighborhood .pricing-bridge { margin-top: 0; }
+    .ext-rank-neighborhood .fifth-year-sim-row { margin: 0 0 0.65rem; }
+
+    .pr-summary-row {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 2rem;
+
+      margin: 2.2rem 0;
+
+      color: #1f2937;
+
+    }
+
+    .pr-summary-section {
+
+      min-width: 0;
+
+    }
+
+    .pr-summary-title {
+
+      display: flex;
+
+      align-items: baseline;
+
+      gap: 0.55rem;
+
+      margin-bottom: 0.35rem;
+
+    }
+
+    .pr-summary-label {
+
+      font-size: 0.78rem;
+
+      line-height: 1;
+
+      color: #6b7280;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 800;
+
+    }
+
+    .pr-summary-year {
+
+      font-size: 1.05rem;
+
+      line-height: 1;
+
+      color: #1f2937;
+
+      font-weight: 700;
+
+    }
+
+    .pr-summary-year-badge {
+
+      font-size: 0.78rem;
+
+      line-height: 1;
+
+      color: #6b7280;
+
+      text-transform: lowercase;
+
+      letter-spacing: 0;
+
+      font-weight: 800;
+
+    }
+
+    .pr-summary-ranks {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 0.35rem;
+
+      max-width: 20rem;
+
+    }
+
+    .pr-summary-rank-label {
+
+      display: block;
+
+      font-size: 0.72rem;
+
+      line-height: 1;
+
+      color: #6b7280;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 700;
+
+      margin-bottom: 0.18rem;
+
+    }
+
+    .pr-summary-rank-value {
+
+      display: block;
+
+      font-size: 1.15rem;
+
+      line-height: 1.05;
+
+      font-weight: 500;
+
+    }
+
+    .pr-summary-rank-value.used {
+
+      font-weight: 900;
+
+    }
+
+    .pr-summary-epv-value {
+
+      display: block;
+
+      font-size: 1.15rem;
+
+      line-height: 1.05;
+
+      font-weight: 500;
+
+    }
+
+    .pr-summary-epv-value.used {
+
+      font-weight: 900;
+
+    }
+
+    .pr-summary-note {
+
+      display: block;
+
+      color: #6b7280;
+
+      font-size: 0.72rem;
+
+      line-height: 1.05;
+
+      margin-top: 0.18rem;
+
+      white-space: nowrap;
+
+    }
+
+    .pr-summary-note.estimate {
+
+      color: #8a5a00;
+
+      font-weight: 700;
+
+    }
+
+    .pr-summary-helper {
+
+      color: #6b7280;
+
+      font-size: 0.78rem;
+
+      line-height: 1.15;
+
+      margin-top: 0.38rem;
+
+      font-weight: 600;
+
+    }
+
+    .epv-math-row {
+
+      display: block;
+
+      margin: -0.65rem 0 0 0;
+
+      color: #1f2937;
+
+    }
+
+    .epv-math-title {
+
+      color: #6b7280;
+
+      font-size: 0.78rem;
+
+      line-height: 1;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 800;
+
+      white-space: nowrap;
+
+    }
+
+    .epv-math-subtitle {
+      color: #6b7280;
+      font-size: 0.82rem;
+      line-height: 1.15;
+      margin: 0.25rem 0 0.12rem 0;
+    }
+    .epv-math-rank-note {
+      color: #6b7280;
+      font-size: 0.72rem;
+      line-height: 1.15;
+      margin: 0 0 0.35rem 0;
+    }
+    .epv-math-salary-source {
+      color: #6b7280;
+      font-size: 0.72rem;
+      line-height: 1.15;
+      margin: 0 0 0.12rem 0;
+    }
+    .epv-math-items {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 0;
+
+      align-items: flex-start;
+
+    }
+
+    .epv-math-item {
+
+      display: inline-flex;
+
+      gap: 0.35rem;
+
+      align-items: baseline;
+
+      white-space: nowrap;
+
+    }
+
+    .epv-math-player {
+
+      font-weight: 700;
+
+    }
+
+    .epv-math-salary {
+
+      color: #374151;
+
+      font-weight: 600;
+
+    }
+
+    .epv-math-adjustment {
+
+      color: #6b7280;
+
+      font-weight: 500;
+
+    }
+
+    .epv-math-op {
+
+      color: #6b7280;
+
+      font-weight: 800;
+
+      margin-top: 0.2rem;
+
+    }
+
+    .epv-math-average {
+
+      display: inline-flex;
+
+      gap: 0.35rem;
+
+      align-items: baseline;
+
+      margin-top: 0.2rem;
+
+    }
+
+    .epv-math-result {
+
+      color: #1f2937;
+
+      font-size: 1.1rem;
+
+      font-weight: 900;
+
+      white-space: nowrap;
+
+    }
+
+    .pricing-bridge {
+
+      display: grid;
+
+      grid-template-columns: minmax(7.5rem, max-content) auto minmax(6rem, max-content) auto minmax(7rem, max-content) auto minmax(7rem, max-content);
+
+      align-items: start;
+
+      gap: 0.55rem;
+
+      margin: 0.35rem 0 0.5rem 0;
+
+      color: #1f2937;
+
+      width: fit-content;
+
+      max-width: 100%;
+      box-sizing: border-box;
+
+    }
+
+    .pricing-step {
+
+      min-width: 0;
+
+    }
+
+    .pricing-label {
+
+      display: block;
+
+      font-size: 0.72rem;
+
+      line-height: 1;
+
+      color: #6b7280;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 800;
+
+      margin-bottom: 0.22rem;
+
+    }
+
+    @media (min-width: 851px) {
+      .pricing-step:not(.new-contract-highlight) > .pricing-label { min-height: 1.44rem; }
+      .pricing-bridge > .pricing-operator { padding-top: 1.66rem; }
+      .pricing-bridge > .new-contract-highlight { margin-top: calc(-0.16rem - 3px); }
+    }
+
+    .pricing-value {
+
+      display: block;
+
+      font-size: 1.45rem;
+
+      line-height: 1.05;
+
+      font-weight: 500;
+
+      white-space: nowrap;
+
+    }
+
+    .pricing-value.new-sal {
+
+      font-weight: 900;
+      color: #000000;
+      font-size: 1.45rem;
+
+    }
+
+    .new-contract-highlight {
+      margin-top: calc(-0.88rem - 3px);
+      border: 3px solid #187c68;
+      border-radius: 6px;
+      padding: 0.7rem 0.85rem;
+      background: transparent;
+    }
+    .new-contract-highlight > .pricing-label {
+      text-align: center;
+      color: #000000;
+      font-size: 0.9rem;
+    }
+    .new-contract-line {
+      display: flex;
+      align-items: baseline;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .pricing-value.discount-good {
+
+      color: #087443;
+
+    }
+
+    .pricing-value.discount-bad {
+
+      color: #b42318;
+
+    }
+
+    .pricing-subtext {
+
+      display: block;
+
+      color: #6b7280;
+
+      font-size: 0.72rem;
+
+      line-height: 1.15;
+
+      margin-top: 0.18rem;
+
+    }
+
+    .pricing-subtext.estimate {
+
+      color: #8a5a00;
+
+      font-weight: 700;
+
+    }
+
+    .pricing-operator {
+
+      color: #6b7280;
+
+      font-size: 1.35rem;
+
+      font-weight: 800;
+
+      line-height: 1;
+
+      padding-top: 0.94rem;
+
+    }
+
+    .smoothing-table-wrap {
+
+      margin: 0.2rem 0 1.35rem 0;
+
+    }
+
+    .smoothing-table-main {
+
+      min-width: 0;
+
+    }
+
+    .smoothing-table-title {
+
+      display: flex;
+
+      align-items: baseline;
+
+      gap: 0.6rem;
+
+      margin-bottom: 0.45rem;
+
+    }
+
+    .smoothing-table-title-main {
+
+      color: #1f2937;
+
+      font-size: 0.78rem;
+
+      line-height: 1;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 800;
+
+    }
+
+    .smoothing-table-title-sub {
+
+      color: #6b7280;
+
+      font-size: 0.86rem;
+
+      line-height: 1;
+
+    }
+
+    .smoothing-table {
+
+      width: auto;
+
+      border-collapse: collapse;
+
+      color: #1f2937;
+
+    }
+
+    .smoothing-table th {
+
+      color: #6b7280;
+
+      font-size: 0.72rem;
+
+      line-height: 1;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 800;
+
+      padding: 0.28rem 0;
+
+      text-align: left;
+
+      white-space: nowrap;
+
+    }
+
+    .smoothing-table td {
+
+      padding: 0.25rem 0;
+
+      font-size: 0.98rem;
+
+      line-height: 1.15;
+
+      white-space: nowrap;
+
+    }
+
+    .smoothing-table .number {
+
+      font-weight: 700;
+
+    }
+
+    .smoothing-table .smoothed-number {
+
+      color: #087443;
+
+      font-weight: 800;
+
+    }
+
+    .smoothing-table .smoothing-calc {
+
+      color: #6b7280;
+
+      font-size: 0.82rem;
+
+      font-weight: 700;
+
+      margin-left: 0.4rem;
+
+    }
+
+    .smoothing-table .sum-row td {
+
+      padding-top: 0.45rem;
+
+    }
+
+    .smoothing-table .sum-row .sum-emphasis {
+
+      font-weight: 900;
+
+    }
+
+    .smoothing-table tr.excluded-row td,
+
+    .smoothing-table tr.excluded-row .number,
+
+    .smoothing-table tr.excluded-row .smoothed-number,
+
+    .smoothing-table tr.excluded-row .year-type {
+
+      color: #9ca3af;
+
+    }
+
+    .smoothing-table .sum-label {
+      color: #1f2937;
+      text-transform: uppercase;
+      font-size: 0.98rem;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+    .smoothing-table .bridge-cell {
+
+      width: auto;
+
+      min-width: 0;
+
+      padding-right: 2.2rem;
+
+    }
+
+    .smoothing-table .spacer-cell {
+
+      width: 2.2rem;
+
+      min-width: 2.2rem;
+
+    }
+
+    .smoothing-table .type-spacer {
+
+      width: 1.25rem;
+
+      min-width: 1.25rem;
+
+    }
+
+    .smoothing-table .bridge-cell {
+
+      color: #6b7280;
+
+      font-size: 0.82rem;
+
+      font-weight: 700;
+
+      text-align: left;
+
+    }
+
+    .smoothing-table .bridge-cell sup {
+
+      margin-left: -0.08rem;
+
+    }
+
+    .smoothing-table .year-type {
+
+      color: #1f2937;
+
+    }
+
+    .starter-floor-reference {
+
+      color: #1f2937;
+
+      margin-top: 0.95rem;
+
+    }
+
+    .starter-floor-title {
+
+      color: #1f2937;
+
+      font-size: 0.78rem;
+
+      line-height: 1;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0;
+
+      font-weight: 800;
+
+      margin-bottom: 0.45rem;
+
+    }
+
+    .starter-floor-note {
+
+      color: #8a5a00;
+
+      font-size: 0.76rem;
+
+      line-height: 1.1;
+
+      font-weight: 700;
+
+      margin: -0.2rem 0 0.45rem 0;
+
+    }
+
+    .starter-floor-table {
+
+      width: auto;
+
+      border-collapse: collapse;
+
+    }
+
+    .starter-floor-table td {
+
+      padding: 0.15rem 0;
+
+      font-size: 0.92rem;
+
+      line-height: 1.12;
+
+      white-space: nowrap;
+
+    }
+
+    .starter-floor-position {
+
+      color: #6b7280;
+
+      font-weight: 800;
+
+      padding-right: 0.55rem;
+
+    }
+
+    .starter-floor-rank {
+
+      font-weight: 800;
+
+      text-align: right;
+
+    }
+
+    .starter-floor-min td {
+
+      padding-bottom: 0.42rem;
+
+    }
+
+    .irs-min,
+
+    .irs-max {
+
+      display: none;
+
+    }
+
+    .slider-grid {
+
+      position: relative;
+
+      display: block;
+
+      height: 2.05rem;
+
+      margin: -1.35rem 0.65rem 0.45rem 0.65rem;
+
+      padding: 0;
+
+      color: #111827;
+
+      font-size: 0.72rem;
+
+      line-height: 1;
+
+      overflow: visible;
+
+    }
+
+    .slider-grid.years-grid {
+
+      height: 1.25rem;
+
+    }
+
+    .slider-tick {
+
+      position: absolute;
+
+      top: 0;
+
+      transform: translateX(-50%);
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      gap: 0.18rem;
+
+      min-width: 0.75rem;
+
+    }
+
+    .slider-tick::before {
+
+      content: '';
+
+      width: 1px;
+
+      height: 0.38rem;
+
+      background: #9ca3af;
+
+      display: block;
+
+    }
+
+    .slider-tick.week-past,
+
+    .slider-tick.year-disabled {
+
+      color: #9ca3af;
+
+    }
+
+    .slider-tick.week-current {
+
+      color: #111827;
+
+      font-weight: 900;
+
+    }
+
+    .slider-marker {
+
+      font-weight: 900;
+
+      line-height: 0.75rem;
+
+    }
+
+    .slider-marker-line {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 0.18rem;
+
+      min-height: 0.75rem;
+
+      line-height: 0.75rem;
+
+      margin-top: 0.02rem;
+
+    }
+
+    .slider-marker.robust {
+
+      color: #235789;
+
+    }
+
+    .slider-marker.bye {
+
+      color: #111827;
+
+    }
+
+    .slider-helper,
+
+    .slider-legend,
+
+    .year-cap-note,
+
+    #roster_status {
+
+      color: #6b7280;
+
+      font-size: 0.875rem;
+
+      line-height: 1.35;
+
+      margin-top: 0.25rem;
+
+      margin-bottom: 0.75rem;
+
+    }
+
+    .current-week-helper {
+      color: #111827;
+      font-weight: 800;
+      margin-bottom: 0;
+    }
+    .completed-week-helper {
+      font-size: 0.833rem;
+      margin-top: 0;
+      margin-bottom: 0.35rem;
+    }
+    .rank-availability-helper {
+      font-size: 0.833rem;
+      margin-top: 0;
+      margin-bottom: 0.45rem;
+    }
+    .score-publication-helper {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.833rem;
+      color: #6b7280;
+      margin: 0.25rem 0 0.15rem;
+    }
+    .score-publication-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      flex: 0 0 0.5rem;
+    }
+    .score-publication-dot.official {
+      background: #42d77d;
+      box-shadow: 0 0 0 2px #42d77d33, 0 0 7px #42d77d80;
+    }
+    .score-publication-dot.unofficial {
+      background: #d39a22;
+      box-shadow: 0 0 0 2px #d39a2226;
+    }
+    @media (max-width: 850px) {
+
+      .pr-summary-row {
+
+        grid-template-columns: 1fr;
+        margin-bottom: 2.2rem;
+
+        gap: 0.85rem;
+
+      }
+
+      .epv-math-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 0.25rem;
+
+      }
+
+      .pricing-bridge {
+
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+
+        gap: 0.6rem 0.25rem;
+        width: 100%;
+
+      }
+
+      .pricing-operator {
+
+        font-size: 1rem;
+        padding-top: 1rem;
+
+      }
+
+      .pricing-bridge > .pricing-step > .pricing-value {
+        font-size: 1.05rem;
+      }
+
+      .pricing-contract-arrow {
+        grid-column: 1 / -1;
+        justify-self: center;
+        padding-top: 0;
+        transform: rotate(90deg);
+      }
+
+      .new-contract-highlight {
+        grid-column: 1 / -1;
+        margin-top: 0;
+      }
+
+      .new-contract-line {
+        justify-content: space-between;
+        gap: 0.6rem;
+      }
+
+      .new-contract-line .pricing-value.new-sal {
+        font-size: 1.05rem;
+      }
+
+      @supports (grid-template-rows: subgrid) {
+        .pricing-bridge > .pricing-step:not(.new-contract-highlight) {
+          display: grid;
+          grid-row: 1 / 4;
+          grid-template-rows: subgrid;
+          row-gap: 0.22rem;
+        }
+        .pricing-bridge > :nth-child(1) { grid-column: 1; }
+        .pricing-bridge > :nth-child(3) { grid-column: 3; }
+        .pricing-bridge > :nth-child(5) { grid-column: 5; }
+        .pricing-bridge > .pricing-operator:not(.pricing-contract-arrow) {
+          grid-row: 2;
+          padding-top: 0;
+          align-self: center;
+        }
+        .pricing-bridge > :nth-child(2) { grid-column: 2; }
+        .pricing-bridge > :nth-child(4) { grid-column: 4; }
+      }
+
+      .smoothing-table-wrap {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
