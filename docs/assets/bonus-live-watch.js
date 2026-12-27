@@ -460,6 +460,9 @@
   const verified=new Map();
   for(const t of fresh.teams){
    const prior=publication.teams.find(x=>x.id===t.id);
+   // Display only. Never feed historical estimates back into score or model fields.
+   if(prior)t.lastSimulation={at:publication.fetchedAt,projectedScore:prior.projectedScore,
+    liveMatchups:prior.liveMatchups,postseasonWin:prior.postseasonWin};
    if(!prior||prior.score!==t.score||!t.starters.length||prior.starters.length!==t.starters.length)continue;
    const players=new Map(prior.starters.map(p=>[p.id,p]));
    if(!t.starters.every(p=>{
