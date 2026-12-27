@@ -109,6 +109,29 @@
 #war-room #wr-order .wr-club{font-weight:400}
 #wr-order strong,#wr-players strong{font-weight:700}
 #war-room .wr-details{white-space:nowrap;font-weight:400}
+/* Position filters stay inline with the name on both player lists. */
+#war-room #wr-players .wr-pos{
+  --pos-bg:#e9eef3;--pos-fg:#42586d;
+  min-height:0;min-width:24px;position:relative;vertical-align:1px;
+  font-size:11px;line-height:15px;font-weight:650;text-align:center;white-space:nowrap;
+  padding:0 4px;border:0;border-radius:4px;background:var(--pos-bg);color:var(--pos-fg)
+}
+#war-room #wr-players [data-pos=QB]{--pos-bg:#fce5e9;--pos-fg:#9c2645}
+#war-room #wr-players [data-pos=RB]{--pos-bg:#dcf4e6;--pos-fg:#146340}
+#war-room #wr-players [data-pos=WR]{--pos-bg:#e0edff;--pos-fg:#1957a0}
+#war-room #wr-players [data-pos=TE]{--pos-bg:#ffead7;--pos-fg:#934110}
+#war-room #wr-players [data-pos=PK]{--pos-bg:#fcf0c9;--pos-fg:#775610}
+#war-room #wr-players [data-pos=PN]{--pos-bg:#e9edf2;--pos-fg:#495766}
+#war-room #wr-players [data-pos=DT]{--pos-bg:#f7e4f2;--pos-fg:#873465}
+#war-room #wr-players [data-pos=DE]{--pos-bg:#e6efd9;--pos-fg:#466326}
+#war-room #wr-players [data-pos=LB]{--pos-bg:#f0e6ff;--pos-fg:#6a37a0}
+#war-room #wr-players [data-pos=CB]{--pos-bg:#d9f3f3;--pos-fg:#12646a}
+#war-room #wr-players [data-pos=S]{--pos-bg:#e5e8ff;--pos-fg:#424d9d}
+#war-room #wr-players .wr-pos::before{content:"";position:absolute;inset:-5px 0}
+#war-room #wr-players .wr-pos:hover{box-shadow:inset 0 0 0 1px var(--pos-fg)}
+#war-room #wr-players .wr-pos[aria-pressed=true]{background:var(--pos-fg);color:white}
+#war-room #wr-players .wr-pos:focus-visible{outline-offset:1px;outline-width:2px}
+
 #war-room .wr-club img{object-fit:contain}
 #war-room .wr-taken{color:#67798a}
 #war-room .wr-taken td:nth-child(2){text-decoration:line-through}
@@ -524,4 +547,13 @@
 @container rookies (max-width:355px){
   .wr-meta{font-size:10px}
   .wr-portrait{width:24px;height:24px}
+}
+/* On phones, keep the name together and pair the position with the college. */
+@container rookies (max-width:400px){
+  #wr-players .wr-prospect strong{display:block}
+  #wr-players .wr-prospect .wr-pos{float:left;margin:0 4px 0 0}
+  #wr-players .wr-prospect .wr-meta{display:block}
+  #wr-players .wr-prospect small{min-height:15px}
+  #wr-players .wr-prospect .wr-bio{display:inline-block}
+  #wr-players .wr-age-note:not([open]){display:inline-block;margin-left:3px}
 }

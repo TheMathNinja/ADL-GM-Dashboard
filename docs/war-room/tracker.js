@@ -29,7 +29,15 @@
     if (event.target.matches('.wr-college')) event.target.hidden = true;
   }, true);
 
-  function playerLabel(p) {
+  function playerLabel(p, filterable = false) {
+    if (filterable && p.pos) {
+      const pos = escape(p.pos);
+      const active = el('position').value === p.pos;
+      const team = p.nfl ? ` <span class="wr-details">${escape(p.nfl)}</span>` : '';
+      return `<strong>${escape(p.name)}</strong>${team} <button type="button" class="wr-pos"
+        data-pos="${pos}" aria-pressed="${active}" aria-label="Filter by ${pos}" aria-controls="wr-players"
+        title="${active ? 'Show all positions' : 'Show only ' + pos}">${pos}</button>`;
+    }
     const details = [p.nfl, p.pos].filter(Boolean).join(' ');
     return `<strong>${escape(p.name)}</strong>` + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
   }
@@ -55,7 +63,7 @@
     const height = p.height ? `${Math.floor(p.height / 12)}′${p.height % 12}″` : '—';
     const weight = p.weight ? `${p.weight} lb` : '—';
     return `<div class="wr-prospect"><span class="wr-portrait" aria-hidden="true"><span>${escape(initials)}</span>${portrait}</span>
-      <div>${playerLabel(p)}<div class="wr-meta">${schoolLabel(p)}<div class="wr-bio">${height} · ${weight} · <span title="${escape(ageProviders[p.ageSource] || 'Age unavailable')}">Age ${ageText(p)}</span></div>${ageNote(p)}</div></div></div>`;
+      <div>${playerLabel(p, true)}<div class="wr-meta">${schoolLabel(p)}<div class="wr-bio">${height} · ${weight} · <span title="${escape(ageProviders[p.ageSource] || 'Age unavailable')}">Age ${ageText(p)}</span></div>${ageNote(p)}</div></div></div>`;
   }
   const pickDate = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
@@ -451,7 +459,7 @@
     el('players').innerHTML = pool.map((p, i) => {
       if ((pos && pos !== p.pos) || !p.name.toLowerCase().includes(query)) return '';
       const drafted = taken.has(p.id);
-      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p)}<div class="wr-meta">${schoolLabel(p)}</td>
+      return `<tr class="${drafted ? 'wr-taken' : ''}"><td>${i+1}</td><td>${playerLabel(p, true)}<div class="wr-meta">${schoolLabel(p)}</div></td>
         <td>${escape(nflPick(p))}</td>
         ${conferences.map(c => conferencePick(p.id, c)).join('')}</tr>`;
     }).join('') || empty(players.size ? 'No matching rookies.' : 'Waiting for MFL rookie data.', 5);
@@ -1217,6 +1225,17 @@
     }
     if (button === el('refresh')) return refresh(true);
     if (!data && el('draft').contains(button)) return;
+    if (d.pos && el('players').contains(button)) {
+      const filter = el('position');
+      filter.value = filter.value === d.pos ? '' : d.pos;
+      filter.dispatchEvent(new Event('input', {bubbles: true}));
+      // The old button was replaced when the results were redrawn.
+      if (e.detail === 0) {
+        const target = filter.value ? el('players').querySelector('.wr-pos') : filter;
+        target?.focus({preventScroll: true});
+      }
+      return;
+    }
     if (d.conf) {
       conf = d.conf;
       press('conf', conf);
