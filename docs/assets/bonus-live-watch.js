@@ -325,7 +325,7 @@
   if(!manual&&key===outageKey&&Date.now()<retryAt)
    throw Object.assign(Error('Forecast retry pending'),{forecastStatus:503});
   try{
-   const result=await fetchForecast(base,fetcher);
+   const result=await (manual?fetchForecast(base,fetcher):readWatchBackup(base,fetcher));
    outageKey='';retryAt=delayMs=0;
    return result;
   }catch(e){
@@ -335,6 +335,27 @@
    }
    throw e;
   }
+ }
+ // Automatic recovery uses the second public Watch file. Never invoke
+ // hosted compute on a timer, tab activation, or failed publication read.
+ async function readWatchBackup(base,fetcher){
+  const unavailable=()=>Object.assign(Error('Waiting for fresh Watch forecast'),{forecastStatus:503});
+  if(!['ADL','FAFL'].includes(base.league))throw unavailable();
+  let data;
+  try{
+   const url='https://raw.githubusercontent.com/TheMathNinja/'+base.league+
+    '-GM-Dashboard/live-bonus-watch/live.json?minute='+Math.floor(Date.now()/60000);
+   const res=await fetcher(url,{signal:AbortSignal.timeout(6000)});
+   if(!res.ok)throw unavailable();
+   data=await res.json();
+  }catch{throw unavailable()}
+  const model=base.liveProbabilityModel?.id??base.modelId;
+  if(data?.league!==base.league||data.season!==base.season||data.week!==base.week||
+     !completeGamedayForecast(data,base)||!recentScore(data)||
+     (model&&data.liveProbabilityModel.id!==model)||
+     Date.parse(data.fetchedAt)<Date.parse(base.fetchedAt)||
+     Date.now()-Date.parse(data.fetchedAt)>90000)throw unavailable();
+  return data;
  }
  async function fetchForecast(base,fetcher){
   const url='https://'+base.league.toLowerCase()+'-gameday-forecast.vercel.app/api/forecast?'+new URLSearchParams({league:base.league,week:String(base.week)});
@@ -1263,7 +1284,7 @@ function teamStatRows(team,week){
      catch(directError){if(!recentScore(data)||!completeGamedayForecast(data,matchup??window.WeeklyMatchups?.refreshContext?.()))throw directError;}
     }
     if(!completeGamedayForecast(data,matchup??window.WeeklyMatchups?.refreshContext?.()))throw Error('Complete forecast temporarily unavailable');
-   }if(data.league!==DATA.league||data.season!==DATA.season){note('Snapshot rejected',data,'Wrong league or season');throw Error('Wrong scoring season');}const races=bonusView(data);if(!races){note('Snapshot rejected',data,'Completed Bonus standings unavailable');throw Error('Completed Bonus standings unavailable');}standings(races);standings(races,true);standings(races,false,true);standings(races,true,true);const unchanged=snapshot&&JSON.stringify(snapshot.teams)===JSON.stringify(data.teams)&&JSON.stringify(snapshot.completed)===JSON.stringify(data.completed);if(snapshot?.forecastsPending&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot skipped',data,'Keeping newer manual refresh');refreshNotice='Lineups and scores are fresh · waiting for updated model forecasts';return;}if(full&&snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))data=snapshot;if(gameday&&snapshot?.publicationGeneratedAt&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))return;if(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot rejected',data,'Older than latest accepted snapshot');throw Error('Older live snapshot received');}if(full){data=await (gameday?readGamedayForecast(data):readMflRefresh(data));error='';}await acceptSnapshot(data);if(!full&&pregamePoll){
+   }if(data.league!==DATA.league||data.season!==DATA.season){note('Snapshot rejected',data,'Wrong league or season');throw Error('Wrong scoring season');}const races=bonusView(data);if(!races){note('Snapshot rejected',data,'Completed Bonus standings unavailable');throw Error('Completed Bonus standings unavailable');}standings(races);standings(races,true);standings(races,false,true);standings(races,true,true);const unchanged=snapshot&&JSON.stringify(snapshot.teams)===JSON.stringify(data.teams)&&JSON.stringify(snapshot.completed)===JSON.stringify(data.completed);if(snapshot?.forecastsPending&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot skipped',data,'Keeping newer manual refresh');refreshNotice='Lineups and scores are fresh · waiting for updated model forecasts';return;}if(full&&snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))data=snapshot;if(gameday&&snapshot?.publicationGeneratedAt&&data.week===snapshot.week&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt))return;if(snapshot&&Date.parse(data.fetchedAt)<Date.parse(snapshot.fetchedAt)){note('Snapshot rejected',data,'Older than latest accepted snapshot');throw Error('Older live snapshot received');}if(full){data=await (gameday?readGamedayForecast(data,fetch,true):readMflRefresh(data));error='';}await acceptSnapshot(data);if(!full&&pregamePoll){
     const stale=stalePregameMatchup(Date.now());
     if(stale){
      lastPregameCheck=Date.now();

@@ -354,7 +354,7 @@
 
  }
  async function getJSON(url){const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Matchup data could not be loaded');return r.json()}
- async function load(force=false){
+ async function load(force=false,manual=false){
   const seq=++request;busy=true;error='';draw();
   try{
    if(!manifest||force){const m=await getJSON(matchupUrl('index.json?v='+Date.now()));if(seq!==request)return;if(m.league!==DATA.league||m.season!==DATA.season)throw Error('Wrong matchup season');if(!week||!m.weeks.includes(week)||week===manifest?.currentWeek)week=m.currentWeek;manifest=m}
@@ -382,7 +382,7 @@
     await liveService().restoreLatest(data);
     if(seq!==request)return;
     applyLive();
-    await liveService().refresh(force||!liveService().getSnapshot(),force,!force,data);
+    await liveService().refresh(force||!liveService().getSnapshot(),manual,!manual,data);
     if(seq===request)applyLive();
    }
   }catch(e){if(seq===request)error=String(e.message||e)}finally{if(seq===request){busy=false;draw()}}
@@ -419,7 +419,7 @@
  panel.addEventListener('scroll',()=>shared().closeStats(),true);
  panel.addEventListener('click',e=>{const button=e.target.closest('[data-wm-jump]');if(!button)return;const key=button.dataset.wmJump,card=panel.querySelector(`[data-wm-match="${key}"]`);if(card){card.open=true;expanded.add(week+':'+key);card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});card.querySelector('summary')?.focus({preventScroll:true})}});
  toolbar.addEventListener('change',e=>{if(e.target.id==='matchup-week'){week=Number(e.target.value);data=null;load()}});
- toolbar.addEventListener('click',e=>{if(e.target.closest('[data-wm-refresh]'))load(true)});
+ toolbar.addEventListener('click',e=>{if(e.target.closest('[data-wm-refresh]'))load(true,true)});
  panel.addEventListener('toggle',e=>{const key=e.target.dataset?.wmMatch;if(key){const id=week+':'+key;if(e.target.open)expanded.add(id);else expanded.delete(id)}},true);
  function previewScore(candidate){
   if(!data||!isLiveWeek()||Date.parse(candidate.fetchedAt)<=Date.parse(data.fetchedAt))return;
