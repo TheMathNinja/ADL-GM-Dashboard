@@ -6,6 +6,10 @@ import re
 import shutil
 import subprocess
 from zoneinfo import ZoneInfo
+if __package__:
+    from . import war_room_profiles as profiles
+else:
+    import war_room_profiles as profiles
 
 YEAR = 2027
 DEST = Path(__file__).resolve().parents[1] / "docs/war-room/mock-draft.js"
@@ -102,6 +106,11 @@ def nutshell(html):
                          rank=r["rank"], mentions=r["mentions"]))
     if len(rows) < 200:
         raise ValueError("Review Nutshell eligibility")
+    # Preserve the rank for the canonical spelling if a source lists the same athlete twice.
+    listed = {(r["school"], r["name"]) for r in rows}
+    rows = [r for r in rows if (r["school"], profiles.SPELLINGS.get((r["school"], r["name"]))) not in listed]
+    for r in rows:
+        r["name"] = profiles.SPELLINGS.get((r["school"], r["name"]), r["name"])
     return dict(source=BOARD_SOURCE, date=as_of, boards=boards, mocks=mocks), rows
 
 
@@ -141,7 +150,16 @@ def refresh(page):
     merged = combine(pfn, ranks)
     if sum("rank" in p for p in merged[:len(pfn)]) < len(pfn) * .6:
         raise ValueError("Review player matches")
-    board = dict(year=YEAR, date=today, source=SOURCE, mocks=mocks, board=meta, players=merged)
+    statuses = profiles.declarations(profiles.get(profiles.TRACKER, 20), YEAR)
+    merged, excluded = profiles.eligible(merged, statuses)
+    if (len(merged) < 120 or len(statuses) < old.get("tracked", 0) * .75
+            or (old.get("excluded", 0) >= 10 and not excluded)):
+        raise ValueError("Review incomplete declaration coverage")
+    logos = DEST.with_name("college-logos.js").read_text().split(" = ", 1)[1]
+    profiles.enrich(merged, old["players"], json.loads(logos.strip().removesuffix(";")),
+                    datetime.fromisoformat(today).date(), YEAR)
+    board = dict(year=YEAR, date=today, source=SOURCE, mocks=mocks, board=meta,
+                 tracker=profiles.TRACKER, excluded=excluded, tracked=len(statuses), players=merged)
     # Dates alone do not warrant a commit or a Pages build.
     if "board" in old and dict(old, date=today, board=dict(old["board"], date=meta["date"])) == board:
         print("No source changes")
@@ -149,7 +167,7 @@ def refresh(page):
     tmp = DEST.with_suffix(".tmp")
     tmp.write_text(PREFIX + json.dumps(board, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
     tmp.replace(DEST)
-    print(f"Saved {len(merged)} prospects, {len(ranks)} big board ranks and {len(pfn)} PFN projections")
+    print(f"Saved {len(merged)} prospects after {excluded} declaration exclusions")
 
 
 if __name__ == "__main__":

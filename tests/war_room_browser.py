@@ -196,8 +196,13 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-board th')).to_have_text(['Board #', 'Player', 'Mock #', 'Avg. pick', 'Mocks'])
     expect(page.locator('#wr-only')).to_be_hidden()
     assert pfn == sorted(pfn, key=lambda p: (p['avg'], -p['mocks'], p['name']))
-    for rank, prospect in enumerate(pfn, 1):
-        assert rank == prospect['mockRank'] and 2 <= prospect['mocks'] <= mock['mocks']
+    # The original PFN and Nutshell ranks retain gaps after eligibility filtering.
+    assert [p['mockRank'] for p in pfn] == sorted({p['mockRank'] for p in pfn})
+    assert len({p['espn'] for p in prospects if 'espn' in p}) == sum('espn' in p for p in prospects)
+    expect(page.locator('#wr-excluded')).to_have_text(str(mock['excluded']))
+    assert mock['tracker'] == 'https://draftanomics.com/declarations'
+    for prospect in pfn:
+        assert 1 <= prospect['mockRank'] and 2 <= prospect['mocks'] <= mock['mocks']
         assert 1 <= prospect['low'] <= prospect['avg'] <= prospect['high'] <= 300
 
     def verify_order(primary, other):
@@ -216,6 +221,15 @@ with sync_playwright() as engine:
         'title', f"PFN pick range · {first_mock['low']}–{first_mock['high']} across {first_mock['mocks']} mocks")
     page.locator('[data-ranking=rank]').click()
     prospects.sort(key=lambda p: (p.get('rank',9999),p.get('mockRank',9999)))
+    bios = page.locator('#wr-players .wr-bio').all_text_contents()
+    assert len(bios) == len(prospects)
+    for bio, p in zip(bios, prospects):
+        assert bio.endswith(f"Age {p.get('age', '—')}")
+        if 'height' in p and 'weight' in p:
+            assert bio.startswith(f"{p['height']//12}′{p['height']%12}″ · {p['weight']} lb")
+    portraits = page.locator('#wr-players .wr-portrait img').evaluate_all(
+        "imgs=>imgs.map(i=>[i.getAttribute('loading'),i.getAttribute('src')])")
+    assert portraits == [['lazy', f"https://a.espncdn.com/combiner/i?img=/i/headshots/college-football/players/full/{p['espn']}.png&w=112&h=82"] for p in prospects if 'espn' in p]
     badges = page.locator('#wr-players small > img.wr-college:first-child')
     expect(page.locator('#wr-players small > img + span')).to_have_text([p['school'] for p in prospects])
     expect(page.locator('#wr-players strong + img')).to_have_count(0)

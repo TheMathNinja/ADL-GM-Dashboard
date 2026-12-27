@@ -50,3 +50,39 @@ class MockBoardTests(unittest.TestCase):
         self.assertIn("Corner", [p["name"] for p in consensus(4, self.rows)])
         with self.assertRaises(ValueError):
             nutshell("<title>2028 NFL Draft Consensus Big Board</title>")
+
+    def test_tracker_and_eligibility(self):
+        from scripts.war_room_profiles import declarations, eligible
+        def row(name, school, tag):
+            return (f'<tr data-tracker-row="1"><td><a>{name}</a></td><td>LB</td><td>{school}</td>'
+                    f'<td><span data-status="{tag}"></span></td></tr>')
+        header = '<title>2027 NFL Draft Declarations Tracker</title>'
+        sample = row("Ben Roberts", "Texas Tech", "transfer") + row("Ben Roberts", "Michigan State", "declared")
+        sample += row("A&#x27;B", "OSU", "returning") + row("Player", "Texas", "opt_out")
+        sample += ''.join(row('Test ' + chr(i), "School", "declared") for i in range(65, 91))
+        tracker = declarations(header + sample + sample, 2027)
+        rows = [dict(name=n, school=s) for n,s in [
+            ("Ben Roberts", "Texas Tech"), ("Ben Roberts", "Michigan State"),
+            ("A'B", "OSU"), ("Player", "Texas"), ("Unknown", "Iowa")]]
+        self.assertEqual(eligible(rows, tracker), ([rows[1], rows[3], rows[4]], 2))
+        for bad in (header, header.replace('2027', '2026') + sample):
+            with self.assertRaises(ValueError):
+                declarations(bad, 2027)
+
+    def test_age_and_espn_identity(self):
+        from datetime import date
+        from scripts.war_room_profiles import ages, add_roster
+        p = {"name": "Test Name", "school": "Texas"}
+        source = {"season": {"year": 2026}, "team": {"id": "2"}, "athletes": [{"items": [
+            {"fullName": "Test Name", "id": "76", "height": 74, "weight": 211}]}]}
+        add_roster([p], source, 2026, 2)
+        self.assertEqual((p["espn"], p["height"], p["weight"]), ("76", 74, 211))
+        text = "| espn = 76\n| birth_date = {{Birth date and age|2005|6|1}}"
+        entry = {"title": "Test Name", "revisions": [{"*": text}]}
+        ages({"75": p}, [entry], date(2026, 5, 31))
+        self.assertNotIn('age', p)
+        ages({"76": p}, [entry], date(2026, 5, 31))
+        self.assertEqual(p['age'], 20)
+        ages({"76": p}, [entry], date(2026, 6, 1))
+        self.assertEqual(p['age'], 21)
+        self.assertNotIn('birth_date', p)

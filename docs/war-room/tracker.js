@@ -33,6 +33,15 @@
     const details = [p.nfl, p.pos].filter(Boolean).join(' ');
     return `<strong>${escape(p.name)}</strong>` + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
   }
+  function prospectLabel(p) {
+    const initials = p.name.split(' ').slice(0, 2).map(w => w[0]).join('');
+    const portrait = p.espn ? `<img alt="" width="50" height="40" loading="lazy" decoding="async"
+      referrerpolicy="no-referrer" src="https://a.espncdn.com/combiner/i?img=/i/headshots/college-football/players/full/${escape(p.espn)}.png&amp;w=112&amp;h=82">` : '';
+    const height = p.height ? `${Math.floor(p.height / 12)}′${p.height % 12}″` : '—';
+    const weight = p.weight ? `${p.weight} lb` : '—';
+    return `<div class="wr-prospect"><span class="wr-portrait" aria-hidden="true"><span>${escape(initials)}</span>${portrait}</span>
+      <div>${playerLabel(p)}${schoolLabel(p)}<div class="wr-bio">${height} · ${weight} · Age ${p.age ?? '—'}</div></div></div>`;
+  }
   const pickDate = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
     hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true
@@ -68,6 +77,7 @@
     }
     el('source').href = mock.source;
     el('mock-count').textContent = mock.mocks;
+    el('excluded').textContent = mock.excluded;
     el('board-source').href = mock.board.source;
     el('board-count').textContent = mock.board.boards + ' boards + ' + mock.board.mocks + ' mocks';
   }
@@ -387,7 +397,7 @@
         if ((pos && p.pos !== pos) || ![p.name, p.boardName].some(n => n?.toLowerCase().includes(query))) continue;
         const details = p.mocks ? `PFN pick range · ${p.low}–${p.high} across ${p.mocks} mocks` : 'No qualifying PFN projection';
         const board = p.rank ? `Nutshell Sports · ${p.boardName || p.name} · ${p.mentions} mentions` : 'Outside the qualifying big board';
-        rows.push(`<tr><td title="${escape(board)}">${p.rank ?? '—'}</td><td>${playerLabel(p)}${schoolLabel(p)}</td>
+        rows.push(`<tr><td title="${escape(board)}">${p.rank ?? '—'}</td><td>${prospectLabel(p)}</td>
           <td title="${escape(details)}">${p.mockRank ?? '—'}</td>
           <td title="${escape(details)}">${p.avg?.toFixed(1) ?? '—'}</td><td title="${escape(details)}">${p.mocks ?? '—'}</td></tr>`);
       }
