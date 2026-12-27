@@ -128,8 +128,7 @@
 #war-room #wr-players [data-pos=CB]{--pos-bg:#d9f3f3;--pos-fg:#12646a}
 #war-room #wr-players [data-pos=S]{--pos-bg:#e5e8ff;--pos-fg:#424d9d}
 #war-room #wr-players .wr-pos::before{content:"";position:absolute;inset:-5px 0}
-#war-room #wr-players .wr-pos:hover{box-shadow:inset 0 0 0 1px var(--pos-fg)}
-#war-room #wr-players .wr-pos[aria-pressed=true]{background:var(--pos-fg);color:white}
+#war-room #wr-players .wr-pos:is(:hover,[aria-pressed=true]){box-shadow:inset 0 0 0 1px currentColor}
 #war-room #wr-players .wr-pos:focus-visible{outline-offset:1px;outline-width:2px}
 
 #war-room .wr-club img{object-fit:contain}
