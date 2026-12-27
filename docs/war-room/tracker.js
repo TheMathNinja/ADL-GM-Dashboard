@@ -187,7 +187,7 @@
     position.title = projected ? 'Positions are available once players are selected.' : '';
     if (position.disabled) position.value = '';
     options('team', 'All teams', [...teams.values()].filter(t => t.conf === conf).map(t => t.code).sort());
-    el('note').textContent = projected ?
+    el('note').textContent = settled(data) ? 'Saved board checks every 5 minutes. Refresh for live ownership and trades.' : projected ?
       '* Projected team.' :
       'MFL draft results · ' + (complete ? 'Checks every 5 minutes.' : 'Checks every 30 seconds.');
     const key = el('year').value;
@@ -1218,7 +1218,23 @@
   const endpoint = location.hostname === 'themathninja.github.io'
     ? 'https://themathninja-adl-ext-calculator.share.connect.posit.cloud/?tool=war-room-feed'
     : new URL('../?tool=war-room-feed', document.baseURI).href;
-  let timer, pending = false;
+  let timer, pending = false, booting = true;
+  // The annual saved board cannot establish completion for a new league year.
+  function settled(board) {
+    return location.hostname === 'themathninja.github.io' && board &&
+      Date.now() >= Date.UTC(Number(board.season), 0, 1) && Date.now() < Date.UTC(Number(board.season) + 1, 1, 1) &&
+      conferences.every(c => board.results?.[c]?.length === 96 &&
+        board.results[c].every(p => p.player && (p.player !== '0000' || p.time > 0)));
+  }
+  function scheduleRead() {
+    clearTimeout(timer);
+    if (pending || booting || document.hidden) return;
+    timer = setTimeout(() => refresh(), settled(data) ? 300000 : 30000);
+  }
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(timer);
+    if (!document.hidden && !booting && !pending) refresh();
+  });
   async function read(url) {
     const response = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(45000)});
     if (!response.ok) throw new Error('Draft feed unavailable');
@@ -1228,8 +1244,19 @@
   }
 
   async function refresh(manual = false) {
-    if (pending) return;
+    if (pending || (!manual && document.hidden)) return;
     clearTimeout(timer);
+    if (!manual && settled(data)) {
+      try {
+        const saved = await read('snapshot.json');
+        if (pending) return;
+        if (!settled(saved)) return refresh(true);
+        if (saved.season === data.season && ['results','future','trades','players','teams'].every(
+          k => Number(saved.updated?.[k]) >= Number(data.updated?.[k] || 0))) receive({...saved, loading:true});
+      } catch { /* Keep the dated board. A static outage must not wake the app. */ }
+      scheduleRead();
+      return;
+    }
     pending = true;
     el('refresh').disabled = true;
     el('status').textContent = 'Checking MFL…';
@@ -1250,12 +1277,10 @@
     } finally {
       el('refresh').disabled = false;
       pending = false;
-      const done = conferences.every(c => data?.clocks?.[c]?.over ||
-        (data?.results?.[c]?.length === 96 && data.results[c].every(p => p.player)));
-      timer = setTimeout(() => refresh(), done && !data.errors?.length ? 300000 : 30000);
+      scheduleRead();
     }
   }
-  read('snapshot.json').then(saved => {
+  const bootstrap = read('snapshot.json').then(saved => {
     savedSeason = saved.season;
     for (const p of saved.players || []) if (p.school) savedSchools.set(p.id, p.school);
     if (!data) receive({...saved, loading:true});
@@ -1273,5 +1298,16 @@
       drawPickTrades();
     }
   }).catch(() => {}); // The live response works independently of the saved copy.
-  refresh();
+  // Wait only for the inexpensive static bootstrap on Pages.
+  async function start() {
+    if (location.hostname === 'themathninja.github.io') {
+      await Promise.race([bootstrap, new Promise(resolve => setTimeout(resolve, 8000))]);
+    }
+    booting = false;
+    if (settled(data)) {
+      el('refresh').disabled = false;
+      scheduleRead();
+    } else refresh();
+  }
+  start();
 })();

@@ -66,6 +66,7 @@ def check_live_window(browser, base, route_request):
                  Math.abs(body.rows[first+5].getBoundingClientRect().bottom - bottom) < 2;
         }""", arg=first, timeout=3000)
 
+    page.clock.install(time='2027-05-04T13:00:00Z')
     advance('NFC', 45)
     advance('AFC', 17)
     page.goto(base + 'war-room/')
@@ -113,6 +114,24 @@ with sync_playwright() as engine:
         else:
             route.abort()
 
+    settled = browser.new_page()
+    settled.clock.install(time='2027-01-10T15:00:00Z')
+    reads = []
+    def measure(route):
+        if '?tool=war-room-feed' in route.request.url:
+            reads.append(route.request.url)
+        route_request(route)
+    settled.route('**/*', measure)
+    settled.goto(base + 'war-room/')
+    expect(settled.locator('#wr-refresh')).to_be_enabled()
+    expect(settled.locator('#wr-status')).to_contain_text('Saved')
+    with settled.expect_response('**/snapshot.json'):
+        settled.clock.fast_forward(301000)
+    assert not reads, reads
+    settled.locator('#wr-refresh').click()
+    expect(settled.locator('#wr-status')).to_contain_text('Last updated')
+    assert len(reads) == 1 and 'refresh=1' in reads[0]
+    settled.close()
     check_live_window(browser, base, route_request)
 
     # The league countdown stays on 2027 even for an earlier board and a non-Eastern GM.
@@ -141,6 +160,7 @@ with sync_playwright() as engine:
     preview.close()
     del feed['serverTime']
 
+    page.clock.install(time='2027-02-02T12:00:00Z')
     selected = first['player']
     first['player'] = ''
     page.route('**/*', route_request)
