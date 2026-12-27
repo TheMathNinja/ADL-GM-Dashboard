@@ -51,3 +51,21 @@ def allow_readback(error):
     print('CHI publication uncertain. Waiting for read-only verification.')
     time.sleep(int(delay))
     return True
+
+
+def verified_snapshot(request, endpoint, targets, generated, deadline, initial=None):
+    """Reconcile both shared views without repeating a possibly committed PUT."""
+    from chi_injury_report import verify_shared
+    for delay in (0, 10, 30):
+        if delay:
+            print(f'CHI shared views unverified. Reading both again in {delay}s.')
+            time.sleep(delay)
+        shared = initial if not delay and initial is not None else request(endpoint, '&view=shared').get('snapshot')
+        feed = request('play-probabilities', f"&week={targets['week']}&view=shared")
+        try:
+            verify_shared(targets, shared, feed, generated)
+            return shared
+        except RuntimeError as error:
+            if (str(error) != 'Shared publication is stale or inconsistent'
+                    or delay == 30 or time.monotonic() + (30 if delay else 10) + 50 > deadline):
+                raise

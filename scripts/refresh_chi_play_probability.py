@@ -1,4 +1,6 @@
-from chi_read_recovery import guarded, allow_readback
+from chi_read_recovery import guarded, allow_readback, verified_snapshot
+import time
+READ_DEADLINE = time.monotonic() + 255
 from http.client import IncompleteRead
 import collections
 import datetime as dt
@@ -68,7 +70,7 @@ for item in [*(older.get('players') or [] if same_week(older) else []),*(previou
     reviewed[str(item['id'])].update(status=player['injury'],percent=item['percent'],reviewedAt=prior,rationale=rationale,sources=item['sources'])
 source_url=f'https://www.nfl.com/injuries/league/{targets["season"]}/reg{week}'
 with urllib.request.urlopen(urllib.request.Request(source_url,headers={'User-Agent':'CHI-Tools-Runner/1.0'}),timeout=30) as response:
-    from chi_injury_report import practice_source, verify_shared
+    from chi_injury_report import practice_source
     report=practice_source(response.read().decode('utf-8'),response.geturl(),targets['season'],week)
     source=report or ''
 def name_key(value):
@@ -113,7 +115,7 @@ for id,p in by_id.items():
 
 batch=dict(version=1,season=targets['season'],week=week,generatedAt=now.isoformat(),players=list(reviewed.values()))
 if not reviewed and already.get('players'):
-    verify_shared(targets,already,request('play-probabilities','&week='+str(week)+'&view=shared'),already['generatedAt'])
+    verified_snapshot(request, ENDPOINT, targets, already['generatedAt'], READ_DEADLINE, already)
     print(f'Verified existing Week {week} coverage on both paths without replacing reviews.')
     raise SystemExit(0)
 try:
@@ -125,9 +127,7 @@ except urllib.error.HTTPError as error:
 except (urllib.error.URLError,TimeoutError,ConnectionError,IncompleteRead):
     # A lost response may follow a committed batch. Only read back.
     pass
-shared=get('&view=shared').get('snapshot')
-feed=request('play-probabilities','&week='+str(week)+'&view=shared')
-verify_shared(targets,shared,feed,batch['generatedAt'])
+shared=verified_snapshot(request, ENDPOINT, targets, batch['generatedAt'], READ_DEADLINE)
 players=shared['players']
 counts=collections.Counter(row['state'] for row in players.values())
 print(f'Verified Week {week} on both read paths. Coverage: {dict(counts)}')

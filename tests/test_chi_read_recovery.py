@@ -47,3 +47,20 @@ class Recovery(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 guarded(Mock(side_effect=error(code,{'Retry-After':delay})))('news','&targets=all')
         self.assertEqual(sleep.call_count,2)
+
+class SharedViews(unittest.TestCase):
+    @patch('chi_read_recovery.time.sleep')
+    def test_lag_and_persistent_failure(self, sleep):
+        from chi_read_recovery import verified_snapshot
+        date='2026-12-27T03:52:00Z'
+        data=dict(week=16,season=2026,generatedAt=date,sourceUpdatedAt=date,players={'1':{'team':'JAC'}})
+        targets=dict(data,players=[dict(id='1',team='JAC')])
+        good=[dict(snapshot=data),dict(shared=data)]
+        lag=[dict(snapshot=data),dict(shared={})]
+        read=Mock(side_effect=lag+good)
+        self.assertEqual(verified_snapshot(read,'status',targets,date,float('inf')),data)
+        self.assertEqual(read.call_args_list,[call('status','&view=shared'),call('play-probabilities','&week=16&view=shared')]*2)
+        read=Mock(side_effect=lag*3)
+        with self.assertRaisesRegex(RuntimeError,'stale or inconsistent'):
+            verified_snapshot(read,'status',targets,date,float('inf'))
+        self.assertEqual(read.call_count,6)
