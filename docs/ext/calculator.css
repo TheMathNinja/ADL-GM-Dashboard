@@ -1,0 +1,45 @@
+body[data-tool=ext] .shell{max-width:none;padding:0;grid-template-columns:330px minmax(0,1fr);gap:0}
+body[data-tool=ext] #filters{align-self:stretch;background:#fff;border-right:1px solid #dee2e6;margin:0;padding:24px;gap:20px}
+body[data-tool=ext] #output{padding:24px 32px;border:0;background:transparent}
+#filters .gm-conference-toggle{margin:0}
+#filters .radio-inline{display:block;min-width:0}
+#filters input[type=range]{padding:0;accent-color:#187c68}
+#filters button{font:inherit;padding:8px 12px;border:1px solid #ced4da;border-radius:6px;background:white;cursor:pointer}
+#filters button:hover{background:#f1f5f9}
+#filters #status{font-size:12px;line-height:1.5}
+#output .player-name-row{flex-wrap:wrap}
+#output .player-name{white-space:normal;overflow-wrap:anywhere}
+#output .contract-details-row{flex-wrap:wrap}
+#output .pricing-label{white-space:normal;max-width:9rem}
+#output .pricing-step{min-width:0}
+#output .smoothing-table-wrap{display:flex;flex-wrap:wrap;align-items:start;gap:2rem;margin-top:2rem}
+#output .smoothing-table-main{overflow:auto;max-width:100%}
+#output .smoothing-table th{white-space:pre;background:none}
+#output .smoothing-table tr,#adl-rank-popover tr{border:0}
+#output .starter-floor-table td{padding:3px 10px}
+#output details{margin-top:20px}
+#output summary{cursor:pointer;color:#235789;font-weight:600}
+footer{padding:18px 24px}
+@media(max-width:1110px){
+ body[data-tool=ext] .shell{display:block}
+ body[data-tool=ext] #filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+ #filters .gm-conference-toggle,#filters #status{grid-column:1/-1}
+ #filters label{min-width:0}
+ body[data-tool=ext] #output{padding:18px 16px}
+}
+@media(max-width:640px){
+ #output .player-avatar-wrap,#output .player-headshot,#output .player-headshot-fallback{width:60px;height:60px}
+ #output .contract-details-block{margin:10px 0 0}
+ #output .player-bio-line,#output .pricing-subtext,#output .robust-season-row{white-space:normal;flex-wrap:wrap}
+ #output .player-name-stack{flex:1}
+ #output .robust-season-report{max-width:100%}
+ #output .pricing-bridge{gap:5px}
+ #output .new-contract-line{flex-wrap:wrap}
+ #output .pricing-label{overflow-wrap:anywhere}
+ #filters label:has(select):nth-child(4){grid-column:1/-1}
+}
+body[data-tool=ext] #filters{align-content:start}
+#output .robust-season-report{min-width:0;grid-template-columns:minmax(0,1fr)}
+#output .robust-season-row{min-width:0}
+#filters input[value=All]:checked + span{background:#475569;color:white}
+body[data-tool=ext] #filters label{flex:none;align-content:start}

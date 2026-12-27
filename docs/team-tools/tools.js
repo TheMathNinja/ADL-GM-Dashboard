@@ -30,7 +30,7 @@ function stats(obj){
   const div=add(out,'div',null,'cap-metrics');
   for(const [k,v] of Object.entries(obj)){const tile=add(div,'div',null,'cap-metric');add(tile,'span',k);add(tile,'strong',v);}
 }
-function extension(d){
+function basicExtension(d){
   const team=control('Franchise',[['','All teams'],...d.teams.map(t=>[t.id,t.id]).sort()]);
   const search=control('Search player');
   const player=control('Player',[]);
@@ -133,11 +133,14 @@ function comp(d){
   choice.onchange=draw;draw();
 }
 async function start(){
-  const res=await fetch('https://raw.githubusercontent.com/TheMathNinja/ADL-GM-Dashboard/main/docs/team-tools/board.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+  const res=await fetch(tool==='ext'?'../team-tools/board.json':'https://raw.githubusercontent.com/TheMathNinja/ADL-GM-Dashboard/main/docs/team-tools/board.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)});
   if(!res.ok)throw Error();
   const d=await res.json();
   if(d.teams.length!==32||!d.quotes.length||d.comp.teams.length!==32)throw Error();
-  ({ext:extension,cap,comp})[tool](d);
+  if(tool==='ext' && d.extDisplay){
+    await loadExt(d);
+    extension(d);
+  }else ({ext:basicExtension,cap,comp})[tool](d);
   notice.textContent=tool==='comp'?'Published '+d.comp.built_at:'Official scores through Week '+d.week+' · Rosters '+d.rosterDate+' UTC';
   const timestamp=Date.parse((tool==='comp'?d.comp.built_at:d.rosterDate+' UTC').replace(' ','T').replace(' UTC','Z'));
   if(!Number.isFinite(timestamp)||Date.now()-timestamp>86400000){

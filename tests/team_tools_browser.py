@@ -25,10 +25,31 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         if tool=='ext':
             assert 'MIN' in page.locator('select').nth(1).locator('option:checked').inner_text()
+            for target, highlighted in [
+                ('[data-points-metric="total"]','.rank-selected'),
+                ('[data-points-metric="avg"]','.rank-selected'),
+                ('[data-salary-position]','.selected-salary-pr')
+            ]:
+                trigger=page.locator(target).first
+                trigger.hover(timeout=3000)
+                panel=page.locator('#adl-rank-popover')
+                panel.locator(highlighted).first.wait_for(timeout=3000)
+                assert panel.locator('tbody tr').count()>10
+                assert panel.locator('.rank-popover-title').inner_text()
+                page.keyboard.press('Escape')
+            for width in (390,1366):
+                page.mouse.move(1,1)
+                page.set_viewport_size(dict(width=width,height=840))
+                for button in page.locator('.rank-popover-trigger').all():
+                    button.focus()
+                    assert button.get_attribute('aria-expanded')=='true',button.evaluate('el=>el.outerHTML')
+                    assert page.locator('#adl-rank-popover tbody tr').count()>0
+                    assert page.locator('#adl-rank-popover').evaluate('p=>p.getBoundingClientRect().right<=innerWidth')
+                    page.keyboard.press('Escape')
             for i in range(0,len(data['quotes']),37):
                 q=data['quotes'][i]
                 page.locator('select').nth(1).select_option(str(i))
-                assert page.locator('tbody tr td:last-child').all_text_contents()==['$%.2fM'%v[1] for v in q['prices']]
+                assert page.locator('details .scroll tbody tr td:last-child').all_text_contents()==['$%.2fM'%v[1] for v in q['prices']]
         else:
             for x in (data['teams'] if tool=='cap' else data['comp']['teams']):
                 page.locator('select').first.select_option(x['id'] if tool=='cap' else x['franchise_id'])

@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 base='https://themathninja.github.io/ADL-GM-Dashboard/'
 sizes=[320,360,390,400,480,600,640,641,768,1024,1366,1600]
+assert (root/'www/pr-rank-popovers.css').read_bytes()==(root/'docs/ext/pr-rank-popovers.css').read_bytes()
 for f in ('cap-manager.css','comp-tracker.css'):
     assert [line.rstrip() for line in (root/'www'/f).read_text().rstrip().splitlines()]==(root/'docs/team-tools'/f).read_text().splitlines()
 app=(root/'app.R').read_text()
