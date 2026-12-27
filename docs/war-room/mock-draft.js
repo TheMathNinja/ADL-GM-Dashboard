@@ -27,8 +27,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079720",
       "height": 76,
       "weight": 222,
-      "age": 21,
-      "article": "Jeremiah Smith"
+      "article": "Jeremiah Smith",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Drew Mestemaker",
@@ -44,8 +49,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5219834",
       "height": 75,
       "weight": 215,
-      "age": 20,
-      "article": "Drew Mestemaker"
+      "article": "Drew Mestemaker",
+      "ageSources": {
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "dlf",
+      "age": 20
     },
     {
       "name": "Colin Simmons",
@@ -61,8 +71,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079689",
       "height": 75,
       "weight": 246,
-      "age": 20,
-      "article": "Colin Simmons"
+      "article": "Colin Simmons",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "CJ Carr",
@@ -78,8 +92,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079369",
       "height": 74,
       "weight": 215,
-      "age": 21,
-      "article": "CJ Carr"
+      "article": "CJ Carr",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Leonard Moore",
@@ -95,8 +114,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079629",
       "height": 74,
       "weight": 197,
-      "age": 21,
-      "article": "Leonard Moore (American football)"
+      "article": "Leonard Moore (American football)",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Dylan Stewart",
@@ -112,8 +135,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079709",
       "height": 77,
       "weight": 250,
-      "age": 21,
-      "article": "Dylan Stewart"
+      "article": "Dylan Stewart",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Austin Simmons",
@@ -129,8 +156,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5141684",
       "height": 76,
       "weight": 220,
-      "age": 21,
-      "article": "Austin Simmons"
+      "article": "Austin Simmons",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Charlie Becker",
@@ -145,7 +177,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 65,
       "espn": "5146735",
       "height": 76,
-      "weight": 208
+      "weight": 208,
+      "ageSources": {
+        "dlf": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Xavier Gilliam",
@@ -191,8 +228,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5127738",
       "height": 74,
       "weight": 205,
-      "age": 20,
-      "article": "Ashton Hampton"
+      "article": "Ashton Hampton",
+      "ageSources": {
+        "school": 20,
+        "wiki": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "Darian Mensah",
@@ -208,8 +250,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5121169",
       "height": 75,
       "weight": 205,
-      "age": 21,
-      "article": "Darian Mensah"
+      "article": "Darian Mensah",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Ellis Robinson IV",
@@ -240,8 +287,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5218778",
       "height": 75,
       "weight": 315,
-      "age": 20,
-      "article": "Will Echoles"
+      "article": "Will Echoles",
+      "ageSources": {
+        "school": 20,
+        "wiki": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "Boubacar Traore",
@@ -257,8 +309,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4871079",
       "height": 77,
       "weight": 253,
-      "age": 22,
-      "article": "Boubacar Traore (American football)"
+      "article": "Boubacar Traore (American football)",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Arch Manning",
@@ -274,8 +332,15 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870906",
       "height": 76,
       "weight": 222,
-      "age": 22,
-      "article": "Arch Manning"
+      "article": "Arch Manning",
+      "ageSources": {
+        "dlf": 22,
+        "buzz": 21,
+        "wiki": 22
+      },
+      "ageFlag": "age",
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "Nick Marsh",
@@ -291,8 +356,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079600",
       "height": 75,
       "weight": 210,
-      "age": 20,
-      "article": "Nick Marsh (American football)"
+      "article": "Nick Marsh (American football)",
+      "ageSources": {
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "dlf",
+      "age": 20
     },
     {
       "name": "Reed Harris",
@@ -338,8 +408,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5076950",
       "height": 76,
       "weight": 205,
-      "age": 22,
-      "article": "Kelley Jones (American football)"
+      "article": "Kelley Jones (American football)",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Jadan Baugh",
@@ -355,8 +429,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079322",
       "height": 73,
       "weight": 225,
-      "age": 21,
-      "article": "Jadan Baugh"
+      "article": "Jadan Baugh",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Kyngstonn Viliamu-Asa",
@@ -372,8 +451,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079748",
       "height": 75,
       "weight": 234,
-      "age": 20,
-      "article": "Kyngstonn Viliamu-Asa"
+      "article": "Kyngstonn Viliamu-Asa",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Trey'Dez Green",
@@ -389,8 +472,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079420",
       "height": 79,
       "weight": 237,
-      "age": 20,
-      "article": "Trey'Dez Green"
+      "article": "Trey'Dez Green",
+      "ageSources": {
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "dlf",
+      "age": 20
     },
     {
       "name": "KJ Bolden",
@@ -406,8 +494,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079334",
       "height": 72,
       "weight": 195,
-      "age": 20,
-      "article": "KJ Bolden"
+      "article": "KJ Bolden",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Trinidad Chambliss",
@@ -423,8 +515,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4911529",
       "height": 72,
       "weight": 205,
-      "age": 24,
-      "article": "Trinidad Chambliss"
+      "article": "Trinidad Chambliss",
+      "ageSources": {
+        "school": 24,
+        "dlf": 24,
+        "wiki": 24
+      },
+      "ageSource": "school",
+      "age": 24
     },
     {
       "name": "Yhonzae Pierre",
@@ -440,8 +538,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870970",
       "height": 75,
       "weight": 251,
-      "age": 22,
-      "article": "Yhonzae Pierre"
+      "article": "Yhonzae Pierre",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "AJ Holmes Jr.",
@@ -458,8 +562,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4702828",
       "height": 75,
       "weight": 300,
-      "age": 23,
-      "article": "A. J. Holmes Jr."
+      "article": "A. J. Holmes Jr.",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Devan Thompkins",
@@ -475,8 +584,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4905925",
       "height": 77,
       "weight": 300,
-      "age": 22,
-      "article": "Devan Thompkins"
+      "article": "Devan Thompkins",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Jelani McDonald",
@@ -522,8 +636,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5084771",
       "height": 78,
       "weight": 225,
-      "age": 21,
-      "article": "KJ Duff"
+      "article": "KJ Duff",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Will Heldt",
@@ -539,8 +658,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5077977",
       "height": 78,
       "weight": 260,
-      "age": 21,
-      "article": "Will Heldt"
+      "article": "Will Heldt",
+      "ageSources": {
+        "school": 21,
+        "wiki": 21
+      },
+      "ageSource": "school",
+      "age": 21
     },
     {
       "name": "Ty Benefield",
@@ -556,8 +680,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5117455",
       "height": 75,
       "weight": 208,
-      "age": 21,
-      "article": "Ty Benefield"
+      "article": "Ty Benefield",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Cam Coleman",
@@ -573,8 +701,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079376",
       "height": 75,
       "weight": 204,
-      "age": 20,
-      "article": "Cam Coleman"
+      "article": "Cam Coleman",
+      "ageSources": {
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "dlf",
+      "age": 20
     },
     {
       "name": "David Stone",
@@ -590,8 +723,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079711",
       "height": 75,
       "weight": 312,
-      "age": 21,
-      "article": "David Stone (American football)"
+      "article": "David Stone (American football)",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "A'Mauri Washington",
@@ -621,7 +758,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 34,
       "espn": "5141711",
       "height": 72,
-      "weight": 184
+      "weight": 184,
+      "ageSources": {
+        "dlf": 19
+      },
+      "ageSource": "dlf",
+      "age": 19
     },
     {
       "name": "Luke Reynolds",
@@ -683,8 +825,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4899483",
       "height": 74,
       "weight": 239,
-      "age": 22,
-      "article": "Sammy Omosigho"
+      "article": "Sammy Omosigho",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Kingston Lopa",
@@ -745,8 +893,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5152158",
       "height": 72,
       "weight": 180,
-      "age": 21,
-      "article": "Deuce Alexander"
+      "article": "Deuce Alexander",
+      "ageSources": {
+        "school": 21,
+        "wiki": 21
+      },
+      "ageSource": "school",
+      "age": 21
     },
     {
       "name": "Audavion Collins",
@@ -762,8 +915,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4837460",
       "height": 71,
       "weight": 183,
-      "age": 23,
-      "article": "Audavion Collins"
+      "article": "Audavion Collins",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Ify Obidegwu",
@@ -794,8 +953,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079518",
       "height": 72,
       "weight": 203,
-      "age": 20,
-      "article": "Jaylen McClain"
+      "article": "Jaylen McClain",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Princewill Umanmielen",
@@ -811,8 +974,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4917971",
       "height": 76,
       "weight": 244,
-      "age": 21,
-      "article": "Princewill Umanmielen"
+      "article": "Princewill Umanmielen",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Emmanuel Oyebadejo",
@@ -828,8 +996,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5226569",
       "height": 78,
       "weight": 299,
-      "age": 22,
-      "article": "Emmanuel Oyebadejo"
+      "article": "Emmanuel Oyebadejo",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Zabien Brown",
@@ -845,8 +1017,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079344",
       "height": 72,
       "weight": 194,
-      "age": 22,
-      "article": "Zabien Brown"
+      "article": "Zabien Brown",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Jordan Hall",
@@ -861,7 +1037,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 13,
       "espn": "4870779",
       "height": 76,
-      "weight": 320
+      "weight": 320,
+      "ageSources": {
+        "buzz": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Ahmad Moten Sr.",
@@ -877,8 +1058,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4916996",
       "height": 75,
       "weight": 300,
-      "age": 22,
-      "article": "Ahmad Moten Sr."
+      "article": "Ahmad Moten Sr.",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Matayo Uiagalelei",
@@ -894,8 +1079,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4871052",
       "height": 77,
       "weight": 265,
-      "age": 21,
-      "article": "Matayo Uiagalelei"
+      "article": "Matayo Uiagalelei",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 21
+      },
+      "ageFlag": "age",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Sebastian Cheeks",
@@ -911,8 +1102,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685314",
       "height": 75,
       "weight": 243,
-      "age": 22,
-      "article": "Sebastian Cheeks"
+      "article": "Sebastian Cheeks",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Kewan Lacy",
@@ -928,8 +1125,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5086388",
       "height": 71,
       "weight": 205,
-      "age": 20,
-      "article": "Kewan Lacy"
+      "article": "Kewan Lacy",
+      "ageSources": {
+        "school": 20,
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "Justin Scott",
@@ -945,8 +1148,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079678",
       "height": 76,
       "weight": 303,
-      "age": 20,
-      "article": "Justin Scott (American football)"
+      "article": "Justin Scott (American football)",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Vicari Swain",
@@ -962,8 +1169,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4921117",
       "height": 72,
       "weight": 193,
-      "age": 22,
-      "article": "Vicari Swain"
+      "article": "Vicari Swain",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Amare Thomas",
@@ -979,8 +1190,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5077060",
       "height": 72,
       "weight": 205,
-      "age": 21,
-      "article": "Amare Thomas"
+      "article": "Amare Thomas",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Junior Sherrill",
@@ -996,8 +1211,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5078165",
       "height": 71,
       "weight": 200,
-      "age": 21,
-      "article": "Junior Sherrill"
+      "article": "Junior Sherrill",
+      "ageSources": {
+        "school": 21,
+        "wiki": 21
+      },
+      "ageFlag": "date",
+      "ageSource": "school",
+      "age": 21
     },
     {
       "name": "Tony Rojas",
@@ -1013,8 +1234,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4918098",
       "height": 74,
       "weight": 236,
-      "age": 21,
-      "article": "Tony Rojas"
+      "article": "Tony Rojas",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Zeke Berry",
@@ -1030,8 +1257,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4794102",
       "height": 71,
       "weight": 188,
-      "age": 23,
-      "article": "Zeke Berry"
+      "article": "Zeke Berry",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Rasheem Biles",
@@ -1047,8 +1279,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4922981",
       "height": 73,
       "weight": 222,
-      "age": 21,
-      "article": "Rasheem Biles"
+      "article": "Rasheem Biles",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Ryan Wingo",
@@ -1064,8 +1302,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5218633",
       "height": 74,
       "weight": 214,
-      "age": 20,
-      "article": "Ryan Wingo"
+      "article": "Ryan Wingo",
+      "ageSources": {
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "dlf",
+      "age": 20
     },
     {
       "name": "Andrew Rappleyea",
@@ -1081,8 +1324,16 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4899484",
       "height": 76,
       "weight": 242,
-      "age": 22,
-      "article": "Andrew Rappleyea"
+      "article": "Andrew Rappleyea",
+      "ageSources": {
+        "dlf": 23,
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageFlag": "age",
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Jett Jefferson",
@@ -1112,7 +1363,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 16,
       "espn": "5081821",
       "height": 78,
-      "weight": 263
+      "weight": 263,
+      "ageSources": {
+        "buzz": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Sammy Brown",
@@ -1127,7 +1383,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 22,
       "espn": "5079342",
       "height": 74,
-      "weight": 235
+      "weight": 235,
+      "ageSources": {
+        "school": 21
+      },
+      "ageSource": "school",
+      "age": 21
     },
     {
       "name": "Tavion Gadson",
@@ -1158,8 +1419,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5197065",
       "height": 70,
       "weight": 210,
-      "age": 21,
-      "article": "Ahmad Hardy"
+      "article": "Ahmad Hardy",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Dejuan Lane",
@@ -1190,8 +1456,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4918449",
       "height": 74,
       "weight": 190,
-      "age": 21,
-      "article": "Jyaire Hill"
+      "article": "Jyaire Hill",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Fred Johnson",
@@ -1223,8 +1493,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5077638",
       "height": 74,
       "weight": 215,
-      "age": 21,
-      "article": "Bray Hubbard"
+      "article": "Bray Hubbard",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Dylan Riley",
@@ -1240,8 +1514,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5146712",
       "height": 70,
       "weight": 192,
-      "age": 20,
-      "article": "Dylan Riley (American football)"
+      "article": "Dylan Riley (American football)",
+      "ageSources": {
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "dlf",
+      "age": 20
     },
     {
       "name": "John Nestor",
@@ -1257,8 +1536,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4941011",
       "height": 73,
       "weight": 210,
-      "age": 21,
-      "article": "John Nestor (American football)"
+      "article": "John Nestor (American football)",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Wayshawn Parker",
@@ -1289,8 +1573,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685244",
       "height": 75,
       "weight": 316,
-      "age": 23,
-      "article": "Bear Alexander"
+      "article": "Bear Alexander",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageFlag": "date",
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Jide Abasiri",
@@ -1306,8 +1596,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5138455",
       "height": 77,
       "weight": 280,
-      "age": 20,
-      "article": "Jide Abasiri"
+      "article": "Jide Abasiri",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Jalen Mayo",
@@ -1353,8 +1647,15 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685454",
       "height": 76,
       "weight": 230,
-      "age": 23,
-      "article": "Jayden Maiava"
+      "article": "Jayden Maiava",
+      "ageSources": {
+        "dlf": 22,
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageFlag": "age",
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Owen Chambliss",
@@ -1385,8 +1686,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079345",
       "height": 69,
       "weight": 180,
-      "age": 20,
-      "article": "Mario Craver"
+      "article": "Mario Craver",
+      "ageSources": {
+        "school": 20,
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "OJ Frederique Jr.",
@@ -1432,8 +1739,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4899046",
       "height": 75,
       "weight": 235,
-      "age": 22,
-      "article": "Brendan Sorsby"
+      "article": "Brendan Sorsby",
+      "ageSources": {
+        "dlf": 22,
+        "wiki": 22
+      },
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "CJ Heard",
@@ -1449,8 +1761,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079471",
       "height": 71,
       "weight": 210,
-      "age": 20,
-      "article": "CJ Heard"
+      "article": "CJ Heard",
+      "ageSources": {
+        "school": 20,
+        "wiki": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "Braden Pegan",
@@ -1465,7 +1782,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 7,
       "espn": "4869422",
       "height": 75,
-      "weight": 210
+      "weight": 210,
+      "ageSources": {
+        "buzz": 23
+      },
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Terrance Carter Jr.",
@@ -1526,8 +1848,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5067875",
       "height": 73,
       "weight": 203,
-      "age": 22,
-      "article": "Zach Lutmer"
+      "article": "Zach Lutmer",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Sahir West",
@@ -1558,8 +1885,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4871074",
       "height": 73,
       "weight": 235,
-      "age": 21,
-      "article": "Raylen Wilson"
+      "article": "Raylen Wilson",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Jamari Sharpe",
@@ -1575,8 +1907,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4881031",
       "height": 73,
       "weight": 190,
-      "age": 23,
-      "article": "Jamari Sharpe"
+      "article": "Jamari Sharpe",
+      "ageSources": {
+        "wiki": 23
+      },
+      "ageSource": "wiki",
+      "age": 23
     },
     {
       "name": "Isaac Brown",
@@ -1592,8 +1928,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079349",
       "height": 69,
       "weight": 190,
-      "age": 21,
-      "article": "Isaac Brown (American football)"
+      "article": "Isaac Brown (American football)",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Earl Little Jr.",
@@ -1609,8 +1950,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685437",
       "height": 72,
       "weight": 203,
-      "age": 23,
-      "article": "Earl Little Jr."
+      "article": "Earl Little Jr.",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Teitum Tuioti",
@@ -1641,8 +1987,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5150424",
       "height": 71,
       "weight": 185,
-      "age": 22,
-      "article": "Jordan Faison"
+      "article": "Jordan Faison",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Peyton Bowen",
@@ -1658,8 +2008,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870625",
       "height": 72,
       "weight": 200,
-      "age": 22,
-      "article": "Peyton Bowen"
+      "article": "Peyton Bowen",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Brice Pollock",
@@ -1675,8 +2030,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5075540",
       "height": 72,
       "weight": 195,
-      "age": 21,
-      "article": "Brice Pollock"
+      "article": "Brice Pollock",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "DJ McKinney",
@@ -1692,8 +2051,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4707184",
       "height": 73,
       "weight": 190,
-      "age": 22,
-      "article": "DJ McKinney"
+      "article": "DJ McKinney",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Whit Weeks",
@@ -1709,8 +2074,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4871034",
       "height": 75,
       "weight": 223,
-      "age": 21,
-      "article": "Whit Weeks"
+      "article": "Whit Weeks",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Koron Hayward",
@@ -1741,8 +2112,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870850",
       "height": 74,
       "weight": 215,
-      "age": 22,
-      "article": "Omarion Miller"
+      "article": "Omarion Miller",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Mateen Ibirogba",
@@ -1758,8 +2135,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5086180",
       "height": 76,
       "weight": 300,
-      "age": 22,
-      "article": "Mateen Ibirogba"
+      "article": "Mateen Ibirogba",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Bryant Wesco Jr.",
@@ -1775,8 +2156,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5112674",
       "height": 74,
       "weight": 195,
-      "age": 21,
-      "article": "Bryant Wesco"
+      "article": "Bryant Wesco",
+      "ageSources": {
+        "school": 21,
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "school",
+      "age": 21
     },
     {
       "name": "Damon Wilson II",
@@ -1792,8 +2179,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4871089",
       "height": 76,
       "weight": 250,
-      "age": 21,
-      "article": "Damon Wilson II"
+      "article": "Damon Wilson II",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Mike Matthews",
@@ -1808,7 +2201,13 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 5,
       "espn": "5079580",
       "height": 73,
-      "weight": 198
+      "weight": 198,
+      "ageSources": {
+        "school": 21,
+        "dlf": 21
+      },
+      "ageSource": "school",
+      "age": 21
     },
     {
       "name": "Koi Perich",
@@ -1824,8 +2223,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5142588",
       "height": 73,
       "weight": 202,
-      "age": 21,
-      "article": "Koi Perich"
+      "article": "Koi Perich",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Nate Frazier",
@@ -1841,8 +2244,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5084047",
       "height": 70,
       "weight": 205,
-      "age": 21,
-      "article": "Nate Frazier"
+      "article": "Nate Frazier",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Kayin Lee",
@@ -1858,8 +2266,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870855",
       "height": 71,
       "weight": 190,
-      "age": 22,
-      "article": "Kayin Lee"
+      "article": "Kayin Lee",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Jackson Bennee",
@@ -1890,8 +2304,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5229444",
       "height": 74,
       "weight": 225,
-      "age": 23,
-      "article": "TJ Dottery"
+      "article": "TJ Dottery",
+      "ageSources": {
+        "wiki": 23
+      },
+      "ageSource": "wiki",
+      "age": 23
     },
     {
       "name": "Francis Brewu",
@@ -1907,8 +2325,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5136784",
       "height": 73,
       "weight": 285,
-      "age": 20,
-      "article": "Francis Brewu"
+      "article": "Francis Brewu",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Easton Messer",
@@ -1924,8 +2346,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4914830",
       "height": 69,
       "weight": 190,
-      "age": 22,
-      "article": "Easton Messer"
+      "article": "Easton Messer",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Tre Richardson",
@@ -1941,8 +2367,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5294063",
       "height": 70,
       "weight": 175,
-      "age": 22,
-      "article": "Tre Richardson"
+      "article": "Tre Richardson",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Jelani Thurman",
@@ -1973,8 +2403,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4833594",
       "height": 72,
       "weight": 210,
-      "age": 23,
-      "article": "Robert Fitzgerald (American football)"
+      "article": "Robert Fitzgerald (American football)",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Chris Marshall",
@@ -1990,8 +2426,15 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4717430",
       "height": 75,
       "weight": 213,
-      "age": 23,
-      "article": "Chris Marshall (American football)"
+      "article": "Chris Marshall (American football)",
+      "ageSources": {
+        "dlf": 23,
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageLinked": "dlf",
+      "ageSource": "dlf",
+      "age": 23
     },
     {
       "name": "Peter Clarke",
@@ -2022,8 +2465,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4833626",
       "height": 75,
       "weight": 245,
-      "age": 22,
-      "article": "Ben Roberts (linebacker)"
+      "article": "Ben Roberts (linebacker)",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Justin Bowick",
@@ -2079,8 +2526,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870660",
       "height": 74,
       "weight": 211,
-      "age": 22,
-      "article": "Jordan Castell"
+      "article": "Jordan Castell",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Matt Rose",
@@ -2090,7 +2543,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 1,
       "espn": "4819256",
       "height": 74,
-      "weight": 230
+      "weight": 230,
+      "ageSources": {
+        "buzz": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Rocky Beers",
@@ -2111,8 +2569,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5078910",
       "height": 73,
       "weight": 200,
-      "age": 21,
-      "article": "Chris Bracy"
+      "article": "Chris Bracy",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Bo Mascoe",
@@ -2133,8 +2595,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870711",
       "height": 74,
       "weight": 205,
-      "age": 21,
-      "article": "Amare Ferrell"
+      "article": "Amare Ferrell",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Collin Dixon",
@@ -2145,8 +2612,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4923226",
       "height": 73,
       "weight": 215,
-      "age": 22,
-      "article": "Collin Dixon"
+      "article": "Collin Dixon",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "DeSean Bishop",
@@ -2157,8 +2628,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4921108",
       "height": 70,
       "weight": 215,
-      "age": 22,
-      "article": "DeSean Bishop"
+      "article": "DeSean Bishop",
+      "ageSources": {
+        "dlf": 22,
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "Devin McCuin",
@@ -2169,8 +2646,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5076952",
       "height": 72,
       "weight": 195,
-      "age": 21,
-      "article": "Devin McCuin"
+      "article": "Devin McCuin",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Keyjuan Brown",
@@ -2181,8 +2662,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4923046",
       "height": 70,
       "weight": 215,
-      "age": 22,
-      "article": "Keyjuan Brown"
+      "article": "Keyjuan Brown",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Dezz Ricks",
@@ -2192,7 +2678,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 2,
       "espn": "5079656",
       "height": 73,
-      "weight": 193
+      "weight": 193,
+      "ageSources": {
+        "school": 22
+      },
+      "ageSource": "school",
+      "age": 22
     },
     {
       "name": "Dom Nichols",
@@ -2203,8 +2694,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079636",
       "height": 77,
       "weight": 245,
-      "age": 20,
-      "article": "Dominic Nichols"
+      "article": "Dominic Nichols",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Raleek Brown",
@@ -2215,8 +2710,15 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685268",
       "height": 69,
       "weight": 193,
-      "age": 23,
-      "article": "Raleek Brown"
+      "article": "Raleek Brown",
+      "ageSources": {
+        "dlf": 23,
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageFlag": "date",
+      "ageSource": "dlf",
+      "age": 23
     },
     {
       "name": "Duce Robinson",
@@ -2227,8 +2729,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870922",
       "height": 78,
       "weight": 230,
-      "age": 21,
-      "article": "Duce Robinson"
+      "article": "Duce Robinson",
+      "ageSources": {
+        "dlf": 21,
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Mark Fletcher Jr.",
@@ -2239,8 +2747,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870736",
       "height": 74,
       "weight": 225,
-      "age": 22,
-      "article": "Mark Fletcher Jr."
+      "article": "Mark Fletcher Jr.",
+      "ageSources": {
+        "dlf": 22,
+        "wiki": 22
+      },
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "Elija Lofton",
@@ -2261,8 +2774,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4857878",
       "height": 74,
       "weight": 250,
-      "age": 22,
-      "article": "Tobi Osunsanmi"
+      "article": "Tobi Osunsanmi",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Elliot Washington II",
@@ -2273,8 +2791,15 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4871026",
       "height": 71,
       "weight": 200,
-      "age": 23,
-      "article": "Elliot Washington II"
+      "article": "Elliot Washington II",
+      "ageSources": {
+        "school": 23,
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageLinked": "buzz",
+      "ageSource": "school",
+      "age": 23
     },
     {
       "name": "Kendrick Raphael",
@@ -2285,8 +2810,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4899368",
       "height": 71,
       "weight": 201,
-      "age": 23,
-      "article": "Kendrick Raphael"
+      "article": "Kendrick Raphael",
+      "ageSources": {
+        "wiki": 23
+      },
+      "ageSource": "wiki",
+      "age": 23
     },
     {
       "name": "Ja'Bril Rawls",
@@ -2307,8 +2836,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870704",
       "height": 77,
       "weight": 328,
-      "age": 21,
-      "article": "Enow Etta"
+      "article": "Enow Etta",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Christian Alliegro",
@@ -2329,8 +2863,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4804878",
       "height": 73,
       "weight": 195,
-      "age": 23,
-      "article": "Cooper Barkate"
+      "article": "Cooper Barkate",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Drake Lindsey",
@@ -2341,8 +2881,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5144959",
       "height": 77,
       "weight": 230,
-      "age": 21,
-      "article": "Drake Lindsey"
+      "article": "Drake Lindsey",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Tyler Thompson",
@@ -2373,8 +2917,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5219993",
       "height": 73,
       "weight": 205,
-      "age": 22,
-      "article": "Rabbit Evans"
+      "article": "Rabbit Evans",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Sam Leavitt",
@@ -2385,8 +2933,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5078810",
       "height": 74,
       "weight": 216,
-      "age": 22,
-      "article": "Sam Leavitt (American football)"
+      "article": "Sam Leavitt (American football)",
+      "ageSources": {
+        "dlf": 22,
+        "wiki": 22
+      },
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "Isaiah Sategna III",
@@ -2397,8 +2950,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5080703",
       "height": 70,
       "weight": 185,
-      "age": 23,
-      "article": "Isaiah Sategna III"
+      "article": "Isaiah Sategna III",
+      "ageSources": {
+        "dlf": 23,
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageSource": "dlf",
+      "age": 23
     },
     {
       "name": "Carlos Hernandez",
@@ -2409,8 +2968,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5153074",
       "height": 72,
       "weight": 190,
-      "age": 21,
-      "article": "Carlos Hernandez (American football)"
+      "article": "Carlos Hernandez (American football)",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Austin Brawley",
@@ -2420,7 +2983,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 1,
       "espn": "5083308",
       "height": 70,
-      "weight": 180
+      "weight": 180,
+      "ageSources": {
+        "school": 22
+      },
+      "ageSource": "school",
+      "age": 22
     },
     {
       "name": "Kameryn Crawford",
@@ -2461,8 +3029,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5081886",
       "height": 73,
       "weight": 238,
-      "age": 22,
-      "article": "Arion Carter"
+      "article": "Arion Carter",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "T.J. Moore",
@@ -2472,7 +3044,13 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 6,
       "espn": "5218753",
       "height": 75,
-      "weight": 200
+      "weight": 200,
+      "ageSources": {
+        "school": 20,
+        "dlf": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "Alex Honig",
@@ -2492,7 +3070,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 9,
       "espn": "4832823",
       "height": 78,
-      "weight": 280
+      "weight": 280,
+      "ageSources": {
+        "buzz": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Tayon Holloway",
@@ -2523,8 +3106,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870944",
       "height": 73,
       "weight": 200,
-      "age": 21,
-      "article": "Chris Peal"
+      "article": "Chris Peal",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Faletau Satuala",
@@ -2565,8 +3154,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5120299",
       "height": 77,
       "weight": 240,
-      "age": 21,
-      "article": "Patrick Overmyer"
+      "article": "Patrick Overmyer",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Lawson Luckie",
@@ -2577,8 +3170,15 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870874",
       "height": 76,
       "weight": 240,
-      "age": 22,
-      "article": "Lawson Luckie"
+      "article": "Lawson Luckie",
+      "ageSources": {
+        "dlf": 22,
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "J'Koby Williams",
@@ -2619,8 +3219,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4875126",
       "height": 78,
       "weight": 355,
-      "age": 22,
-      "article": "Horace Lockett"
+      "article": "Horace Lockett",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Nyck Harbor",
@@ -2631,8 +3237,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870745",
       "height": 77,
       "weight": 239,
-      "age": 21,
-      "article": "Nyck Harbor"
+      "article": "Nyck Harbor",
+      "ageSources": {
+        "dlf": 21,
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Devon Jackson",
@@ -2643,8 +3255,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685399",
       "height": 74,
       "weight": 242,
-      "age": 22,
-      "article": "Devon Jackson"
+      "article": "Devon Jackson",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Justin Okoronkwo",
@@ -2664,7 +3281,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 1,
       "espn": "4917053",
       "height": 73,
-      "weight": 285
+      "weight": 285,
+      "ageSources": {
+        "school": 23
+      },
+      "ageSource": "school",
+      "age": 23
     },
     {
       "name": "Conner Weigman",
@@ -2675,8 +3297,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685574",
       "height": 75,
       "weight": 210,
-      "age": 23,
-      "article": "Conner Weigman"
+      "article": "Conner Weigman",
+      "ageSources": {
+        "dlf": 23,
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageSource": "dlf",
+      "age": 23
     },
     {
       "name": "Justice Haynes",
@@ -2687,8 +3315,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870760",
       "height": 71,
       "weight": 210,
-      "age": 22,
-      "article": "Justice Haynes"
+      "article": "Justice Haynes",
+      "ageSources": {
+        "dlf": 22,
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "Chase Sowell",
@@ -2699,8 +3333,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4912067",
       "height": 75,
       "weight": 203,
-      "age": 22,
-      "article": "Chase Sowell"
+      "article": "Chase Sowell",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Gunner Stockton",
@@ -2711,8 +3349,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685578",
       "height": 73,
       "weight": 215,
-      "age": 22,
-      "article": "Gunner Stockton"
+      "article": "Gunner Stockton",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Keon Sabb",
@@ -2723,8 +3365,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4685507",
       "height": 73,
       "weight": 205,
-      "age": 24,
-      "article": "Keon Sabb"
+      "article": "Keon Sabb",
+      "ageSources": {
+        "buzz": 24,
+        "wiki": 24
+      },
+      "ageSource": "buzz",
+      "age": 24
     },
     {
       "name": "Dwight Phillips Jr.",
@@ -2735,8 +3382,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079561",
       "height": 70,
       "weight": 185,
-      "age": 20,
-      "article": "Dwight Phillips Jr."
+      "article": "Dwight Phillips Jr.",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Jayden Montgomery",
@@ -2747,8 +3398,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4868407",
       "height": 71,
       "weight": 227,
-      "age": 22,
-      "article": "Jayden Montgomery"
+      "article": "Jayden Montgomery",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Hollywood Smothers",
@@ -2759,8 +3415,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4871053",
       "height": 71,
       "weight": 193,
-      "age": 21,
-      "article": "Hollywood Smothers"
+      "article": "Hollywood Smothers",
+      "ageSources": {
+        "dlf": 21,
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Tamarcus Cooley",
@@ -2781,8 +3443,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4832028",
       "height": 73,
       "weight": 190,
-      "age": 23,
-      "article": "Jayden Bellamy"
+      "article": "Jayden Bellamy",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Khalil Barnes",
@@ -2793,8 +3461,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5078250",
       "height": 72,
       "weight": 200,
-      "age": 21,
-      "article": "Khalil Barnes"
+      "article": "Khalil Barnes",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Adon Shuler",
@@ -2805,8 +3477,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4880937",
       "height": 72,
       "weight": 205,
-      "age": 21,
-      "article": "Adon Shuler"
+      "article": "Adon Shuler",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Mi'Quise Humphrey-Grace",
@@ -2837,8 +3514,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079426",
       "height": 75,
       "weight": 265,
-      "age": 20,
-      "article": "Wendell Gregory"
+      "article": "Wendell Gregory",
+      "ageSources": {
+        "school": 20,
+        "wiki": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "Ansel Din-Mbuh",
@@ -2858,7 +3540,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 2,
       "espn": "4831986",
       "height": 70,
-      "weight": 189
+      "weight": 189,
+      "ageSources": {
+        "school": 22
+      },
+      "ageSource": "school",
+      "age": 22
     },
     {
       "name": "Tawfiq Thomas",
@@ -2889,8 +3576,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4954453",
       "height": 73,
       "weight": 230,
-      "age": 21,
-      "article": "Cade Uluave"
+      "article": "Cade Uluave",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "Cole Tabb",
@@ -2921,8 +3612,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4691315",
       "height": 75,
       "weight": 185,
-      "age": 24,
-      "article": "Umari Hatcher"
+      "article": "Umari Hatcher",
+      "ageSources": {
+        "wiki": 24
+      },
+      "ageSource": "wiki",
+      "age": 24
     },
     {
       "name": "Eric Singleton Jr.",
@@ -2933,8 +3628,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5095360",
       "height": 70,
       "weight": 184,
-      "age": 21,
-      "article": "Eric Singleton Jr."
+      "article": "Eric Singleton Jr.",
+      "ageSources": {
+        "dlf": 21,
+        "wiki": 21
+      },
+      "ageSource": "dlf",
+      "age": 21
     },
     {
       "name": "Mario Landino",
@@ -2945,8 +3645,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5149301",
       "height": 76,
       "weight": 290,
-      "age": 20,
-      "article": "Mario Landino"
+      "article": "Mario Landino",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Marques White",
@@ -2987,8 +3691,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079480",
       "height": 73,
       "weight": 228,
-      "age": 20,
-      "article": "Myles Graham"
+      "article": "Myles Graham",
+      "ageSources": {
+        "wiki": 20
+      },
+      "ageSource": "wiki",
+      "age": 20
     },
     {
       "name": "Tyrique Tucker",
@@ -3029,8 +3737,15 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4858848",
       "height": 76,
       "weight": 255,
-      "age": 22,
-      "article": "Anto Saka"
+      "article": "Anto Saka",
+      "ageSources": {
+        "school": 22,
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "school",
+      "age": 22
     },
     {
       "name": "Deuce Blades II",
@@ -3061,8 +3776,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4918445",
       "height": 70,
       "weight": 188,
-      "age": 21,
-      "article": "Smith Snowden"
+      "article": "Smith Snowden",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Langston Hardy",
@@ -3073,8 +3794,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4683727",
       "height": 76,
       "weight": 245,
-      "age": 23,
-      "article": "Langston Hardy"
+      "article": "Langston Hardy",
+      "ageSources": {
+        "wiki": 23
+      },
+      "ageSource": "wiki",
+      "age": 23
     },
     {
       "name": "Eli Bowen",
@@ -3105,8 +3830,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5080697",
       "height": 77,
       "weight": 240,
-      "age": 24,
-      "article": "Isaiah Glasker"
+      "article": "Isaiah Glasker",
+      "ageSources": {
+        "wiki": 24
+      },
+      "ageSource": "wiki",
+      "age": 24
     },
     {
       "name": "Cody Sigler",
@@ -3127,8 +3856,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5132629",
       "height": 72,
       "weight": 190,
-      "age": 20,
-      "article": "Braylon Staley"
+      "article": "Braylon Staley",
+      "ageSources": {
+        "school": 20,
+        "dlf": 20,
+        "wiki": 20
+      },
+      "ageSource": "school",
+      "age": 20
     },
     {
       "name": "Christian Gray",
@@ -3139,8 +3874,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870708",
       "height": 72,
       "weight": 196,
-      "age": 21,
-      "article": "Christian Gray (American football)"
+      "article": "Christian Gray (American football)",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Jaray Bledsoe",
@@ -3180,7 +3921,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 4,
       "espn": "4921116",
       "height": 72,
-      "weight": 216
+      "weight": 216,
+      "ageSources": {
+        "school": 22
+      },
+      "ageSource": "school",
+      "age": 22
     },
     {
       "name": "Kemari Copeland",
@@ -3201,8 +3947,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4711065",
       "height": 73,
       "weight": 226,
-      "age": 22,
-      "article": "Kip Lewis"
+      "article": "Kip Lewis",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "MJ Cannon",
@@ -3233,8 +3984,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870858",
       "height": 71,
       "weight": 180,
-      "age": 22,
-      "article": "Cayden Lee"
+      "article": "Cayden Lee",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Marcus Neal Jr.",
@@ -3255,8 +4011,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4807124",
       "height": 78,
       "weight": 252,
-      "age": 24,
-      "article": "Darren Agu"
+      "article": "Darren Agu",
+      "ageSources": {
+        "wiki": 24
+      },
+      "ageSource": "wiki",
+      "age": 24
     },
     {
       "name": "Xavier Atkins",
@@ -3267,8 +4027,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5079309",
       "height": 72,
       "weight": 210,
-      "age": 21,
-      "article": "Xavier Atkins"
+      "article": "Xavier Atkins",
+      "ageSources": {
+        "wiki": 21
+      },
+      "ageSource": "wiki",
+      "age": 21
     },
     {
       "name": "JeRico Washington",
@@ -3288,7 +4052,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 1,
       "espn": "5081211",
       "height": 72,
-      "weight": 208
+      "weight": 208,
+      "ageSources": {
+        "school": 22
+      },
+      "ageSource": "school",
+      "age": 22
     },
     {
       "name": "Jacob Harris",
@@ -3319,8 +4088,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5081928",
       "height": 73,
       "weight": 226,
-      "age": 23,
-      "article": "Owen Heinecke"
+      "article": "Owen Heinecke",
+      "ageSources": {
+        "wiki": 23
+      },
+      "ageSource": "wiki",
+      "age": 23
     },
     {
       "name": "Jalen Thompson",
@@ -3330,7 +4103,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 2,
       "espn": "4870992",
       "height": 75,
-      "weight": 265
+      "weight": 265,
+      "ageSources": {
+        "buzz": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Jaden Craig",
@@ -3360,7 +4138,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 3,
       "espn": "4685575",
       "height": 75,
-      "weight": 256
+      "weight": 256,
+      "ageSources": {
+        "buzz": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Marlin Dean",
@@ -3371,8 +4154,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5220652",
       "height": 77,
       "weight": 240,
-      "age": 24,
-      "article": "Marlin Dean"
+      "article": "Marlin Dean",
+      "ageSources": {
+        "wiki": 24
+      },
+      "ageSource": "wiki",
+      "age": 24
     },
     {
       "name": "Vernon Glover Jr.",
@@ -3393,8 +4180,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4870622",
       "height": 74,
       "weight": 234,
-      "age": 22,
-      "article": "Drayk Bowen"
+      "article": "Drayk Bowen",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Rod Moore",
@@ -3405,8 +4197,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4603101",
       "height": 71,
       "weight": 190,
-      "age": 23,
-      "article": "Rod Moore"
+      "article": "Rod Moore",
+      "ageSources": {
+        "buzz": 23,
+        "wiki": 23
+      },
+      "ageSource": "buzz",
+      "age": 23
     },
     {
       "name": "Jermaine Mathews Jr.",
@@ -3417,8 +4214,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5150710",
       "height": 71,
       "weight": 195,
-      "age": 21,
-      "article": "Jermaine Mathews Jr."
+      "article": "Jermaine Mathews Jr.",
+      "ageSources": {
+        "buzz": 21,
+        "wiki": 21
+      },
+      "ageSource": "buzz",
+      "age": 21
     },
     {
       "name": "Kam Davis",
@@ -3489,8 +4291,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4869820",
       "height": 72,
       "weight": 200,
-      "age": 22,
-      "article": "Terry Moore (American football)"
+      "article": "Terry Moore (American football)",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Hunter Tipton",
@@ -3500,7 +4307,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 4,
       "espn": "5220352",
       "height": 77,
-      "weight": 241
+      "weight": 241,
+      "ageSources": {
+        "school": 23
+      },
+      "ageSource": "school",
+      "age": 23
     },
     {
       "name": "Josiah Freeman",
@@ -3520,7 +4332,12 @@ window.ADL_MOCK_DRAFT = {
       "mentions": 2,
       "espn": "5083312",
       "height": 75,
-      "weight": 227
+      "weight": 227,
+      "ageSources": {
+        "school": 23
+      },
+      "ageSource": "school",
+      "age": 23
     },
     {
       "name": "Eli Finley",
@@ -3531,8 +4348,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5121453",
       "height": 78,
       "weight": 246,
-      "age": 22,
-      "article": "Eli Finley"
+      "article": "Eli Finley",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Tomiwa Durojaiye",
@@ -3543,8 +4364,14 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4878232",
       "height": 76,
       "weight": 291,
-      "age": 22,
-      "article": "Tomiwa Durojaiye"
+      "article": "Tomiwa Durojaiye",
+      "ageSources": {
+        "buzz": 22,
+        "wiki": 22
+      },
+      "ageLinked": "buzz",
+      "ageSource": "buzz",
+      "age": 22
     },
     {
       "name": "Peyton Williams",
@@ -3575,8 +4402,13 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4915980",
       "height": 73,
       "weight": 224,
-      "age": 22,
-      "article": "John Mateer"
+      "article": "John Mateer",
+      "ageSources": {
+        "dlf": 22,
+        "wiki": 22
+      },
+      "ageSource": "dlf",
+      "age": 22
     },
     {
       "name": "Eli Gillman",
@@ -3587,8 +4419,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5087687",
       "height": 72,
       "weight": 215,
-      "age": 23,
-      "article": "Eli Gillman"
+      "article": "Eli Gillman",
+      "ageSources": {
+        "wiki": 23
+      },
+      "ageSource": "wiki",
+      "age": 23
     },
     {
       "name": "Jay'Vion Cole",
@@ -3609,8 +4445,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "5150837",
       "height": 75,
       "weight": 217,
-      "age": 23,
-      "article": "Ashlynd Barker"
+      "article": "Ashlynd Barker",
+      "ageSources": {
+        "wiki": 23
+      },
+      "ageSource": "wiki",
+      "age": 23
     },
     {
       "name": "Santana Hopper",
@@ -3621,8 +4461,12 @@ window.ADL_MOCK_DRAFT = {
       "espn": "4698710",
       "height": 74,
       "weight": 265,
-      "age": 22,
-      "article": "Santana Hopper"
+      "article": "Santana Hopper",
+      "ageSources": {
+        "wiki": 22
+      },
+      "ageSource": "wiki",
+      "age": 22
     },
     {
       "name": "Jeremiah Hasley",

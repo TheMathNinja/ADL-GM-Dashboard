@@ -30,6 +30,8 @@ jobs:
           sparse-checkout: |
             scripts/refresh_war_room_mocks.py
             scripts/war_room_profiles.py
+            scripts/war_room_ages.py
+            scripts/war_room_age_sources.json
             docs/war-room/college-logos.js
             tests/test_war_room_mocks.py
             docs/war-room/mock-draft.js

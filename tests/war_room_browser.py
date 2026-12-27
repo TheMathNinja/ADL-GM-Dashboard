@@ -227,6 +227,20 @@ with sync_playwright() as engine:
         assert bio.endswith(f"Age {p.get('age', '—')}")
         if 'height' in p and 'weight' in p:
             assert bio.startswith(f"{p['height']//12}′{p['height']%12}″ · {p['weight']} lb")
+    flagged = [p for p in prospects if p.get('ageFlag')]
+    notes = page.locator('#wr-players .wr-age-note')
+    assert notes.locator('summary').all_text_contents() == [
+        'Age disputed' if p['ageFlag'] == 'age' else 'Dates differ' for p in flagged]
+    for p in prospects:
+        if 'age' in p:
+            assert p['ageSources'][p['ageSource']] == p['age']
+    if flagged:
+        notes.first.locator('summary').press('Enter')
+        expect(notes.first.locator('div')).to_be_visible()
+        for value in flagged[0]['ageSources'].values():
+            expect(notes.first.locator('div')).to_contain_text(str(value))
+        notes.first.locator('summary').press('Enter')
+        expect(notes.first.locator('div')).to_be_hidden()
     portraits = page.locator('#wr-players .wr-portrait img').evaluate_all(
         "imgs=>imgs.map(i=>[i.getAttribute('loading'),i.getAttribute('src')])")
     assert portraits == [['lazy', f"https://a.espncdn.com/combiner/i?img=/i/headshots/college-football/players/full/{p['espn']}.png&w=112&h=82"] for p in prospects if 'espn' in p]

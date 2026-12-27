@@ -8,6 +8,11 @@ import time
 import unicodedata
 from urllib.parse import urlencode
 
+if __package__:
+    from . import war_room_ages
+else:
+    import war_room_ages
+
 TRACKER = "https://draftanomics.com/declarations"
 ROSTER = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams"
 WIKI = "https://en.wikipedia.org/w/api.php"
@@ -83,7 +88,7 @@ def add_roster(rows, data, season, club):
             p["weight"] = round(a["weight"])
 
 
-def ages(athletes, pages, today):
+def ages(athletes, pages, today, dates=None):
     # An exact ESPN identifier avoids namesakes. No birth dates go into the published snapshot.
     for page in pages:
         if not page.get("revisions"):
@@ -99,7 +104,18 @@ def ages(athletes, pages, today):
         born = date(*map(int, birth.groups()))
         age = today.year - born.year - ((today.month, today.day) < (born.month, born.day))
         if 18 <= age <= 32:
-            athletes[pid].update(age=age, article=page["title"])
+            person = athletes[pid]
+            person["article"] = page["title"]
+            if dates is None:
+                person["age"] = age
+            else:
+                dates.setdefault(pid, {})["wiki"] = born
+                for domain, label in (("nfldraftbuzz.com", "buzz"), ("dynastyleaguefootball.com", "dlf")):
+                    if domain in text.lower():
+                        person["ageLinked"] = label
+                        break
+                else:
+                    person.pop("ageLinked", None)
 
 
 def enrich(players, previous, clubs, today, year):
@@ -107,7 +123,7 @@ def enrich(players, previous, clubs, today, year):
     missing = {}
     for p in players:
         last = old.get(key(p["name"], p["school"]), {})
-        for field in ("espn", "height", "weight", "age", "article"):
+        for field in ("espn", "height", "weight", "article", "ageSources", "ageLinked", "ageFlag"):
             if field in last:
                 p[field] = last[field]
         if "espn" not in p:
@@ -127,6 +143,7 @@ def enrich(players, previous, clubs, today, year):
     athletes = {p["espn"]: p for p in players if p.get("espn")}
     if len(athletes) != sum("espn" in p for p in players):
         raise ValueError("Duplicate ESPN athlete")
+    dates = {}
     titles = list(dict.fromkeys(p.get("article", p["name"]) for p in athletes.values()))
     for start in range(0, len(titles), 40):
         if time.monotonic() > deadline:
@@ -136,7 +153,8 @@ def enrich(players, previous, clubs, today, year):
         try:
             time.sleep(1)
             result = json.loads(get(WIKI + "?" + urlencode(params)))
-            ages(athletes, result["query"]["pages"].values(), today)
+            ages(athletes, result["query"]["pages"].values(), today, dates)
         except (subprocess.SubprocessError, ValueError, KeyError, TypeError, IndexError):
             print("Biography batch unavailable, retaining verified ages")
             break
+    war_room_ages.refresh(athletes, today, year, get, dates)

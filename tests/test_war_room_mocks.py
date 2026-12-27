@@ -86,3 +86,45 @@ class MockBoardTests(unittest.TestCase):
         ages({"76": p}, [entry], date(2026, 6, 1))
         self.assertEqual(p['age'], 21)
         self.assertNotIn('birth_date', p)
+
+    def test_age_votes_and_conflicts(self):
+        from datetime import date
+        from scripts.war_room_ages import resolve
+        today = date(2026, 5, 10)
+        a, b, c = date(2004, 4, 1), date(2004, 5, 11), date(2004, 4, 2)
+        p = {"espn": "7"}
+        resolve(p, {"dlf": a, "wiki": b, "buzz": b}, today)
+        self.assertEqual((p["age"], p["ageSource"], p["ageFlag"]), (21, "buzz", "age"))
+        p["ageLinked"] = "buzz"
+        resolve(p, {}, today)
+        self.assertEqual((p["age"], p["ageSource"]), (22, "dlf"))
+        resolve(p, {"school": b, "buzz": a, "wiki": a, "dlf": a}, today)
+        self.assertEqual((p["age"], p["ageSource"], p["ageFlag"]), (21, "school", "age"))
+        resolve(p, {"school": b, "buzz": a, "wiki": a, "dlf": a}, date(2026, 5, 11))
+        self.assertEqual((p["age"], p["ageFlag"]), (22, "date"))
+        resolve(p, {"school": a, "buzz": a, "wiki": a, "dlf": c}, today)
+        self.assertEqual(p["ageFlag"], "date")
+        resolve(p, dict.fromkeys(p["ageSources"], a), today)
+        self.assertNotIn("ageFlag", p)
+        resolve(p, {"school": today}, today)
+        self.assertEqual(p["age"], 22)
+        reviewed = {"espn": "4899484", "ageLinked": "buzz"}
+        resolve(reviewed, {"dlf": a, "buzz": b, "wiki": b}, today)
+        self.assertEqual(reviewed["ageSource"], "buzz")
+
+    def test_age_source_parsing(self):
+        from datetime import date
+        from scripts.war_room_ages import dlf_table, profile_date
+        record = {"name": "Test Player", "college": "Texas"}
+        school = "<title>Test Player</title>Birthday is June 1, 2004"
+        buzz = ('<script type="application/ld+json">{"@type":"Person","name":"Test Player",'
+                '"affiliation":{"name":"Texas"},"birthDate":"2004-06-01"}</script>')
+        for kind, html in [("school", school), ("buzz", buzz)]:
+            self.assertEqual(profile_date(kind, html, record), date(2004, 6, 1))
+            with self.assertRaises(ValueError):
+                profile_date(kind, html.replace("Test Player", "Someone Else"), record)
+        row = '<tr class="devy-table-body">' + ''.join(
+            f"<td>{v}</td>" for v in ("", "2027", "Player, Test", "Texas", "2004-06-01", "WR")) + "</tr>"
+        self.assertEqual(dlf_table(row, 2027), {("texas", "testplayer"): date(2004, 6, 1)})
+        with self.assertRaises(ValueError):
+            dlf_table(row, 2028)

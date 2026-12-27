@@ -497,3 +497,9 @@
   .wr-portrait{height:29px;width:29px}
   .wr-bio{font-size:10px}
 }
+
+.wr-age-note{margin-top:3px;max-width:190px;color:#485e73;font-size:11px;line-height:1.45;white-space:normal}
+.wr-age-note summary{width:fit-content;max-width:100%;cursor:pointer;background:#fff1d6;color:#764000;
+  font-weight:700;padding:3px 6px;border-radius:4px}
+.wr-age-note summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wr-age-note div{margin-top:5px}

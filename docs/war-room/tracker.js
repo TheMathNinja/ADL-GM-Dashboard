@@ -33,6 +33,17 @@
     const details = [p.nfl, p.pos].filter(Boolean).join(' ');
     return `<strong>${escape(p.name)}</strong>` + (details ? ` <span class="wr-details">${escape(details)}</span>` : '');
   }
+  const ageProviders = {school: 'College bio', dlf: 'DLF', buzz: 'NFL Draft Buzz', wiki: 'Wikipedia'};
+  function ageNote(p) {
+    if (!p.ageFlag) return '';
+    const reports = Object.entries(p.ageSources).map(([key, value]) =>
+      ageProviders[key] + ' ' + value + (key === p.ageSource ? ' (used)' : '')).join(' · ');
+    const shared = p.ageLinked ? ' Wikipedia cites ' + ageProviders[p.ageLinked] + '.' : '';
+    const label = p.ageFlag === 'age' ? 'Age disputed' : 'Dates differ';
+    const reason = p.ageFlag === 'date' ? 'Birth dates differ, but ages agree. ' : '';
+    return `<details class="wr-age-note"><summary>${label}</summary>
+      <div>${escape(reason + reports + '.' + shared)}</div></details>`;
+  }
   function prospectLabel(p) {
     const initials = p.name.split(' ').slice(0, 2).map(w => w[0]).join('');
     const portrait = p.espn ? `<img alt="" width="50" height="40" loading="lazy" decoding="async"
@@ -40,7 +51,7 @@
     const height = p.height ? `${Math.floor(p.height / 12)}′${p.height % 12}″` : '—';
     const weight = p.weight ? `${p.weight} lb` : '—';
     return `<div class="wr-prospect"><span class="wr-portrait" aria-hidden="true"><span>${escape(initials)}</span>${portrait}</span>
-      <div>${playerLabel(p)}${schoolLabel(p)}<div class="wr-bio">${height} · ${weight} · Age ${p.age ?? '—'}</div></div></div>`;
+      <div>${playerLabel(p)}${schoolLabel(p)}<div class="wr-bio">${height} · ${weight} · <span title="${escape(ageProviders[p.ageSource] || 'Age unavailable')}">Age ${p.age ?? '—'}</span></div>${ageNote(p)}</div></div>`;
   }
   const pickDate = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
