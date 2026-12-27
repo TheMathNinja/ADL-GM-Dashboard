@@ -19,3 +19,11 @@ Before a production push, run every validation command in the private Guardian
 checkouts, plus focused tests. Repeat after edits or rebases. Publish compatible
 consumers before checkers that require their files. Record audited revisions
 and distinguish local tests from actual production recovery.
+
+For a failed scheduled CHI probability refresh, inspect later verified coverage first.
+If unresolved, no refresh is queued or running and no verification was attempted
+for that incident, the Repair Bot may use the public main workflow
+refresh_chi_play_probability.yml with verify_only=true and rollover_only=false.
+Use the read-only receipt for the expected season and week. It checks one shared
+ADL/FAFL publication. It cannot prove a particular PUT succeeded. Never replay
+a writer or disclose credentials or player data. Record stale or absent evidence.

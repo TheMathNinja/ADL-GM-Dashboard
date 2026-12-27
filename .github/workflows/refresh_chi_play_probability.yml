@@ -7,6 +7,10 @@ on:
       timezone: America/New_York
   workflow_dispatch:
     inputs:
+      verify_only:
+        type: boolean
+        description: Read both shared CHI views and official targets without publishing
+        default: false
       rollover_only:
         type: boolean
         description: Only initialize a missing shared week
@@ -27,6 +31,7 @@ jobs:
       - name: Refresh the private snapshot
         env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          CHI_VERIFY_ONLY: ${{ inputs.verify_only }}
           CHI_ROLLOVER_ONLY: ${{ github.event.schedule == '10 0 * * 2' || inputs.rollover_only }}
           CHI_SITE_SERVICE_TOKEN: ${{ secrets.CHI_SITE_SERVICE_TOKEN }}
         run: python3 scripts/refresh_chi_play_probability.py

@@ -34,6 +34,16 @@ def request(endpoint, query='', value=None):
 def get(query):
     return request(ENDPOINT, query)
 
+if os.environ.get('CHI_VERIFY_ONLY') == 'true':
+    from chi_snapshot_check import check
+    try:
+        check(request)
+    except urllib.error.HTTPError as error:
+        raise SystemExit(f'CHI verification HTTP {error.code}') from None
+    except Exception as error:
+        raise SystemExit('CHI verification unavailable: ' + type(error).__name__) from None
+    raise SystemExit(0)
+
 if os.environ.get('CHI_ROLLOVER_ONLY') == 'true':
     from chi_rollover import ensure_week
     ensure_week(request)
