@@ -1,9 +1,10 @@
-"""Refresh the dated PFN Last Month snapshot for the War Room."""
+"""Refresh both War Room consensus rankings in a single validated snapshot."""
 from datetime import datetime
 import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 from zoneinfo import ZoneInfo
 
 YEAR = 2027
@@ -40,6 +41,10 @@ def consensus(mocks, rows):
     for cells in rows[1:]:
         row = dict(zip(columns, cells, strict=True))
         name, pos, school = row["Player"], row["Position"], row["School"]
+        # PFN can show a two-letter avatar when a photo is unavailable.
+        name = re.sub(r"^[A-Z]{1,3}\n", "", name)
+        if "\n" in name or any(s in name + school for s in "<>"):
+            raise ValueError("Unexpected player label")
         count = int(row["# of Mocks"])
         if not name or name in seen or not 1 <= count <= mocks:
             raise ValueError(f"Review PFN player and mock count for {name}")
@@ -64,19 +69,96 @@ def consensus(mocks, rows):
     return sorted(players, key=lambda p: (p["avg"], -p["mocks"], p["name"]))
 
 
+BOARD_SOURCE = "https://nutshellsportz.com/nutshell-weighted-big-board.html"
+PREFIX = "window.ADL_MOCK_DRAFT = "
+# Reviewed alternate names. School is part of every identity, including both Ben Robertses.
+ALIASES = {("Notre Dame", "taejohnson"): "brauntaejohnson",
+           ("South Carolina", "fredjayrjohnson"): "fredjohnson"}
+
+
+def identity(name, school):
+    key = re.sub(r"(?:jr|sr|iii|ii|iv)$", "", re.sub("[^a-z]", "", name.lower()))
+    return school, ALIASES.get((school, key), key)
+
+
+def nutshell(html):
+    if not re.search(fr"<title>\s*{YEAR} NFL Draft Consensus Big Board", html, re.I):
+        raise ValueError("Wrong Nutshell class")
+    raw = json.loads(html.split('id="board-data" type="application/json">', 1)[1].split('</script>', 1)[0])
+    boards, mocks = raw["currentBigBoardSourceCount"], raw["currentMockSourceCount"]
+    as_of = raw["rankingAsOf"]
+    if not (boards > 0 and mocks > 0 and datetime.fromisoformat(as_of).year in (YEAR-1, YEAR)):
+        raise ValueError("Incomplete Nutshell coverage")
+    top = [r for r in raw["players"] if r["rank"] <= 350]
+    if sorted(r["rank"] for r in top) != list(range(1, 351)):
+        raise ValueError("Incomplete Nutshell top 350")
+    rows = []
+    for r in top:
+        if r["position"] in OFFENSIVE_LINE or not r["mentions"]:
+            continue
+        if not r["player"].strip() or not r["school"].strip() or not 1 <= r["mentions"] <= boards + mocks:
+            raise ValueError("Invalid Nutshell player")
+        rows.append(dict(name=r["player"], school=r["school"], pos=POSITIONS[r["position"]],
+                         rank=r["rank"], mentions=r["mentions"]))
+    if len(rows) < 200:
+        raise ValueError("Review Nutshell eligibility")
+    return dict(source=BOARD_SOURCE, date=as_of, boards=boards, mocks=mocks), rows
+
+
+def combine(pfn, rankings):
+    # Preserve PFN order, average picks, assigned positions and ranges. Store each player once.
+    players = [dict(row, mockRank=i) for i, row in enumerate(pfn, 1)]
+    matches = {identity(p["name"], p["school"]): p for p in players}
+    if len(matches) != len(players):
+        raise ValueError("Ambiguous PFN player")
+    seen = set()
+    for r in sorted(rankings, key=lambda row: row["rank"]):
+        key = identity(r["name"], r["school"])
+        if key in seen:
+            raise ValueError("Ambiguous big board player")
+        seen.add(key)
+        p = matches.get(key)
+        if p is None:
+            players.append(dict(r))
+        else:
+            p.update(rank=r["rank"], mentions=r["mentions"])
+            if p["name"] != r["name"]:
+                p["boardName"] = r["name"]
+    return players
+
+
 def refresh(page):
+    today = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    old = json.loads(DEST.read_text().removeprefix(PREFIX).strip().removesuffix(";"))
+    if old["year"] != YEAR or old["date"] > today:
+        raise ValueError("Check draft class and date")
+    html = subprocess.check_output(["curl", "-fsSL", "--max-time", "25", BOARD_SOURCE], text=True)
+    meta, ranks = nutshell(html)
+    if meta["date"] > today or meta["date"] < old.get("board", {}).get("date", ""):
+        raise ValueError("Check Nutshell snapshot date")
     mocks, rows = projections(page)
-    board = dict(year=YEAR, date=datetime.now(ZoneInfo("America/New_York")).date().isoformat(),
-                 source=SOURCE, mocks=mocks, players=consensus(mocks, rows))
-    DEST.write_text("window.ADL_MOCK_DRAFT = " + json.dumps(board, ensure_ascii=False, indent=2) + ";\n",
-                    encoding="utf-8")
-    print(f"Saved {len(board['players'])} prospects from {mocks} monthly PFN mocks for {YEAR}")
+    pfn = consensus(mocks, rows)
+    merged = combine(pfn, ranks)
+    if sum("rank" in p for p in merged[:len(pfn)]) < len(pfn) * .6:
+        raise ValueError("Review player matches")
+    board = dict(year=YEAR, date=today, source=SOURCE, mocks=mocks, board=meta, players=merged)
+    # Dates alone do not warrant a commit or a Pages build.
+    if "board" in old and dict(old, date=today, board=dict(old["board"], date=meta["date"])) == board:
+        print("No source changes")
+        return
+    tmp = DEST.with_suffix(".tmp")
+    tmp.write_text(PREFIX + json.dumps(board, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    tmp.replace(DEST)
+    print(f"Saved {len(merged)} prospects, {len(ranks)} big board ranks and {len(pfn)} PFN projections")
 
 
 if __name__ == "__main__":
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as engine:
-        browser = engine.chromium.launch(executable_path=shutil.which("chromium"))
-        refresh(browser.new_page(viewport={"width": 1380, "height": 1050}))
+        browser = engine.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
+        page = browser.new_page(viewport={"width": 1380, "height": 1050})
+        page.route("**/*", lambda route: route.abort() if route.request.resource_type in
+                   ("image", "media", "font") else route.continue_())
+        refresh(page)
         browser.close()

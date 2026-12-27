@@ -29,3 +29,24 @@ class MockBoardTests(unittest.TestCase):
                      self.rows + [["Other", "QB", "TCU", "2", "2.0", "3.0", "4–5"]]):
             with self.assertRaises(ValueError):
                 consensus(4, rows)
+
+    def test_school_and_aliases_preserve_ranks_and_missing_values(self):
+        from scripts.refresh_war_room_mocks import combine
+        pfn = [dict(name="Ben Roberts", school="Texas Tech", pos="LB"),
+               dict(name="Tae Johnson", school="Notre Dame", pos="S"),
+               dict(name="Mock only", school="Ohio State", pos="WR")]
+        board = [dict(name="Ben Roberts", school="Michigan State", pos="DT", rank=264, mentions=2),
+                 dict(name="Ben Roberts", school="Texas Tech", pos="LB", rank=152, mentions=3),
+                 dict(name="Brauntae Johnson", school="Notre Dame", pos="S", rank=45, mentions=5)]
+        merged = combine(pfn, board)
+        self.assertEqual([(p.get("rank"), p.get("mockRank")) for p in merged],
+                         [(152, 1), (45, 2), (None, 3), (264, None)])
+        with self.assertRaises(ValueError):
+            combine(pfn, board + board)
+
+    def test_avatar_and_wrong_class(self):
+        from scripts.refresh_war_room_mocks import nutshell
+        self.rows[1][0] = "C\nCorner"
+        self.assertIn("Corner", [p["name"] for p in consensus(4, self.rows)])
+        with self.assertRaises(ValueError):
+            nutshell("<title>2028 NFL Draft Consensus Big Board</title>")

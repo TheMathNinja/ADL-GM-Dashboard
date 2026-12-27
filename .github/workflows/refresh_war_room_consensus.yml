@@ -1,0 +1,79 @@
+name: Refresh War Room consensus
+on:
+  schedule:
+    - cron: '0 5 * 12,1,2 2'
+      timezone: America/New_York
+    - cron: '0 5 * 3-11 *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Fetch and check both sources without publishing
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: adl-war-room-consensus
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public' && github.repository == 'TheMathNinja/ADL-GM-Dashboard'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/refresh_war_room_mocks.py
+            tests/test_war_room_mocks.py
+            docs/war-room/mock-draft.js
+            docs/war-room/snapshot.json
+      - name: Stop when the live rookie pool replaces the board
+        id: season
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, zoneinfo
+          from scripts.refresh_war_room_mocks import YEAR, DEST
+          feed = json.loads(DEST.with_name('snapshot.json').read_text())
+          current = int(feed['season'])
+          now = datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
+          active = now.year <= YEAR and (current < YEAR or (current == YEAR and not feed.get('players')))
+          if active:
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  print('active=true', file=out)
+          PY
+      - name: Check and refresh both rankings together
+        if: steps.season.outputs.active == 'true'
+        id: board
+        run: |
+          python3 -m unittest discover -s tests -p test_war_room_mocks.py
+          python3 -m venv "$RUNNER_TEMP/board"
+          "$RUNNER_TEMP/board/bin/pip" install --no-cache-dir --retries 1 --disable-pip-version-check playwright==1.56.0
+          "$RUNNER_TEMP/board/bin/python" scripts/refresh_war_room_mocks.py
+          node --check docs/war-room/mock-draft.js
+          if ! git diff --quiet -- docs/war-room/mock-draft.js; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish only the updated consensus snapshot
+        if: steps.board.outputs.changed == 'true' && !inputs.verify_only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=docs/war-room/mock-draft.js
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/commits/main" --jq '.sha')" = "$GITHUB_SHA"
+          gh api --method PUT "$repo/contents/$file" -f branch=main -f sha="$(git rev-parse "HEAD:$file")" \
+            -f message='Update both War Room consensus rankings' -F content=@<(base64 -w0 "$file") --silent
+          gh api --method POST "$repo/pages/builds" --silent
+          for i in {1..10}; do
+            sleep 10
+            if curl --max-time 6 -fsSL "https://themathninja.github.io/ADL-GM-Dashboard/war-room/mock-draft.js?v=$GITHUB_RUN_ID" | cmp -s "$file" -; then
+              exit 0
+            fi
+          done
+          echo "::error::Could not confirm the published rankings"
+          exit 1

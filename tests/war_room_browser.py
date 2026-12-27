@@ -181,32 +181,41 @@ with sync_playwright() as engine:
     expect(position.locator('option')).to_have_text(positions)
     mock = page.evaluate('window.ADL_MOCK_DRAFT')
     prospects = mock['players']
-    assert len(prospects) >= 96 and mock['year'] == 2027
-    assert len({p['name'] for p in prospects}) == len(prospects)
+    pfn = [p for p in prospects if 'mockRank' in p]
+    board = [p for p in prospects if 'rank' in p]
+    assert len(pfn) >= 96 and mock['year'] == 2027 and len(board) >= 200
+    assert len({(p['name'], p['school']) for p in prospects}) == len(prospects)
+    assert len({p['rank'] for p in board}) == len(board)
+    assert all(1 <= p['rank'] <= 350 and p['mentions'] > 0 for p in board)
+    assert all(p['pos'] in positions[1:] for p in prospects)
     assert mock['source'] == 'https://www.profootballnetwork.com/nfl-draft-hq/mock-draft-index?tab=players&year=2027'
-    link = page.locator('#wr-consensus a')
-    expect(link).to_have_text('Pro Football Network')
-    expect(link).to_have_attribute('href', mock['source'])
-    expect(page.locator('#wr-consensus')).to_contain_text(f"Last Month · {mock['mocks']} mocks")
-    expect(page.locator('#wr-board th')).to_have_text(['Rank', 'Player', 'Avg. pick', 'Mocks'])
+    assert mock['board']['source'] == 'https://nutshellsportz.com/nutshell-weighted-big-board.html'
+    expect(page.locator('#wr-source')).to_have_attribute('href', mock['source'])
+    expect(page.locator('#wr-board-source')).to_have_attribute('href', mock['board']['source'])
+    expect(page.locator('#wr-consensus')).to_contain_text(f"{mock['mocks']} mocks in the last month")
+    expect(page.locator('#wr-board th')).to_have_text(['Board #', 'Player', 'Mock #', 'Avg. pick', 'Mocks'])
     expect(page.locator('#wr-only')).to_be_hidden()
-    expected = []
-    order_keys = []
-    for rank, prospect in enumerate(prospects, 1):
-        count, avg = prospect['mocks'], prospect['avg']
-        assert 2 <= count <= mock['mocks']
-        assert 1 <= prospect['low'] <= avg <= prospect['high'] <= 300
-        assert prospect['pos'] in positions[1:]
-        order_keys.append((avg, -count, prospect['name']))
-        expected.append([str(rank), prospect['name'], prospect['school'], f'{avg:.1f}', str(count)])
-    assert order_keys == sorted(order_keys)
-    first_mock = prospects[0]
-    expect(page.locator('#wr-players tr').first.locator('td').nth(2)).to_have_attribute(
+    assert pfn == sorted(pfn, key=lambda p: (p['avg'], -p['mocks'], p['name']))
+    for rank, prospect in enumerate(pfn, 1):
+        assert rank == prospect['mockRank'] and 2 <= prospect['mocks'] <= mock['mocks']
+        assert 1 <= prospect['low'] <= prospect['avg'] <= prospect['high'] <= 300
+
+    def verify_order(primary, other):
+        ordered = sorted(prospects, key=lambda p: (p.get(primary, 9999), p.get(other, 9999)))
+        expect(page.locator('#wr-player-columns [aria-sort=ascending]')).to_have_attribute('data-col', primary)
+        rendered = page.locator('#wr-players tr').evaluate_all("""rows => rows.map(r =>
+            [r.cells[0].textContent, r.querySelector('strong').textContent, r.querySelector('small').textContent,
+             r.cells[2].textContent, r.cells[3].textContent, r.cells[4].textContent])""")
+        assert rendered == [[str(p.get('rank','—')), p['name'], p['school'], str(p.get('mockRank','—')),
+                             f"{p['avg']:.1f}" if 'avg' in p else '—', str(p.get('mocks','—'))] for p in ordered]
+    verify_order('rank', 'mockRank')
+    page.locator('[data-ranking=mockRank]').press('Space')
+    verify_order('mockRank', 'rank')
+    first_mock = pfn[0]
+    expect(page.locator('#wr-players tr').first.locator('td').nth(3)).to_have_attribute(
         'title', f"PFN pick range · {first_mock['low']}–{first_mock['high']} across {first_mock['mocks']} mocks")
-    rendered = page.locator('#wr-players tr').evaluate_all('''rows => rows.map(r =>
-        [r.cells[0].textContent, r.querySelector('strong').textContent, r.querySelector('small').textContent,
-         r.cells[2].textContent, r.cells[3].textContent])''')
-    assert rendered == expected
+    page.locator('[data-ranking=rank]').click()
+    prospects.sort(key=lambda p: (p.get('rank',9999),p.get('mockRank',9999)))
     badges = page.locator('#wr-players small > img.wr-college:first-child')
     expect(page.locator('#wr-players small > img + span')).to_have_text([p['school'] for p in prospects])
     expect(page.locator('#wr-players strong + img')).to_have_count(0)
@@ -220,8 +229,12 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-position option')).to_have_text(
         [positions[0]] + [p for p in positions if p in projected_positions])
     page.select_option('#wr-position', 'WR')
-    wideouts = [str(i+1) for i, p in enumerate(prospects) if p['pos'] == 'WR']
+    wideouts = [str(p.get('rank', '—')) for p in prospects if p['pos'] == 'WR']
     expect(page.locator('#wr-players td:first-child')).to_have_text(wideouts)
+    page.locator('[data-ranking=mockRank]').click()
+    expect(page.locator('#wr-position')).to_have_value('WR')
+    expect(page.locator('#wr-players tr')).to_have_count(len(wideouts))
+    page.locator('[data-ranking=rank]').click()
     page.fill('#wr-search', 'no such prospect')
     expect(page.locator('#wr-players')).to_have_text('No matching prospects.')
     page.fill('#wr-search', '')

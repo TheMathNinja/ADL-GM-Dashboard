@@ -13,10 +13,10 @@
 <script src="values.js?v=6" defer></script>
 <script src="future-values.js?v=4" defer></script>
 <script src="room.js?v=13" defer></script>
-<link rel="stylesheet" href="tracker.css?v=34">
-<script src="college-logos.js?v=2" defer></script>
-<script src="mock-draft.js?v=2" defer></script>
-<script src="tracker.js?v=44" defer></script>
+<link rel="stylesheet" href="tracker.css?v=35">
+<script src="college-logos.js?v=3" defer></script>
+<script src="mock-draft.js?v=3" defer></script>
+<script src="tracker.js?v=45" defer></script>
 <style>
   #war-room #wr-waits:has(.wr-embedded-waits),
   #war-room #wr-wait-body.wr-embedded-waits {
@@ -114,9 +114,19 @@
       <section class="wr-panel" id="wr-board">
         <h2>Draftable Players <span id="wr-available"></span></h2>
         <div id="wr-consensus" hidden>
-          <strong id="wr-mock-title"></strong> · <time id="wr-mock-date"></time>
-          <div><a id="wr-source" target="_blank" rel="noopener noreferrer">Pro Football Network</a> · Last Month · <span id="wr-mock-count"></span> mocks</div>
-          <div>Ranked by average NFL pick across at least two mocks</div>
+          <div class="wr-rank-line">
+            <strong id="wr-mock-title"></strong>
+            <div class="wr-toggle" role="group" aria-label="Sort prospects by">
+              <button data-ranking="rank" aria-pressed="true">Big board</button>
+              <button data-ranking="mockRank" aria-pressed="false">Mock draft</button>
+            </div>
+          </div>
+          <div><a id="wr-board-source" target="_blank" rel="noopener noreferrer">Nutshell Sports</a> · <span id="wr-board-count"></span> · <time id="wr-board-date"></time></div>
+          <div><a id="wr-source" target="_blank" rel="noopener noreferrer">Pro Football Network</a> · <span id="wr-mock-count"></span> mocks in the last month · <time id="wr-mock-date"></time></div>
+          <details><summary>How to read the rankings</summary>
+            <div>Board # keeps the overall NFL rank from Nutshell’s top 350, including positions outside ADL. Mock # ranks ADL prospects by average NFL pick across at least two PFN mocks. Ties favor more appearances, then alphabetical order.</div>
+            <div>A dash means the source has no qualifying rank. Those players sort last. These are projections before final declarations. Positions are provisional.</div>
+          </details>
         </div>
         <div class="wr-actions wr-filters">
           <input type="search" id="wr-search" placeholder="Search players" aria-label="Search players">

@@ -58,15 +58,25 @@
   let conf = 'NFC';
   const sides = ['I give', 'I get'];
   const mock = window.ADL_MOCK_DRAFT;
-  let useMocks = false;
+  let useMocks = false, ranking = 'rank';
   if (mock) {
-    el('mock-title').textContent = mock.year + ' consensus mock draft';
-    el('mock-date').dateTime = mock.date;
-    el('mock-date').textContent = new Date(mock.date + 'T12:00:00').toLocaleDateString('en-US',
-      {month: 'short', day: 'numeric', year: 'numeric'});
+    el('mock-title').textContent = mock.year + ' consensus';
+    for (const [id, source] of [['mock', mock], ['board', mock.board]]) {
+      el(id + '-date').dateTime = source.date;
+      el(id + '-date').textContent = new Date(source.date + 'T12:00:00').toLocaleDateString('en-US',
+        {month: 'short', day: 'numeric', year: 'numeric'});
+    }
     el('source').href = mock.source;
     el('mock-count').textContent = mock.mocks;
+    el('board-source').href = mock.board.source;
+    el('board-count').textContent = mock.board.boards + ' boards + ' + mock.board.mocks + ' mocks';
   }
+  for (const button of all('[data-ranking]')) button.onclick = () => {
+    ranking = button.dataset.ranking;
+    press('ranking', ranking);
+    drawBoard();
+    el('player-list').scrollTop = 0;
+  };
   const future = () => el('year').value === 'future';
   const { ADL } = window.ADL_PICK_CHARTS;
 
@@ -172,11 +182,11 @@
     useMocks = showMocks;
     el('consensus').hidden = !useMocks;
     el('availability').hidden = projected || useMocks;
-    const columns = useMocks ? '<th>Avg. pick</th><th>Mocks</th>' :
+    const columns = useMocks ? '<th data-col="mockRank">Mock #</th><th>Avg. pick</th><th>Mocks</th>' :
       '<th>NFL pick</th>' + conferences.map(c =>
         `<th class="wr-conf-pick" data-conference="${c}" aria-current="${c === conf}">${c} pick</th>`).join('');
-    el('player-columns').innerHTML = '<th>Rank</th><th>Player</th>' + columns;
-    el('player-list').setAttribute('aria-label', useMocks ? 'Consensus mock draft rankings' : 'Rookies by NFL draft capital');
+    el('player-columns').innerHTML = (useMocks ? '<th data-col="rank">Board #</th>' : '<th>Rank</th>') + '<th>Player</th>' + columns;
+    el('player-list').setAttribute('aria-label', useMocks ? 'Consensus big board and mock draft rankings' : 'Rookies by NFL draft capital');
     const pool = useMocks ? mock.players : projected ? [] : [...players.values()];
     setPositions('position', pool);
     capital = teamCapital(complete, Number(el('year').selectedOptions[0].text), picks);
@@ -366,14 +376,23 @@
     const query = el('search').value.trim().toLowerCase(), pos = el('position').value;
     if (useMocks) {
       const rows = [];
-      mock.players.forEach((p, i) => {
-        if ((pos && p.pos !== pos) || !p.name.toLowerCase().includes(query)) return;
-        const details = `PFN pick range · ${p.low}–${p.high} across ${p.mocks} mocks`;
-        rows.push(`<tr><td>${i+1}</td><td>${playerLabel(p)}${schoolLabel(p)}</td>
-          <td title="${escape(details)}">${p.avg.toFixed(1)}</td><td title="${escape(details)}">${p.mocks}</td></tr>`);
-      });
+      const secondary = ranking === 'rank' ? 'mockRank' : 'rank';
+      for (const th of all('#wr-player-columns [data-col]')) {
+        if (th.dataset.col === ranking) th.setAttribute('aria-sort', 'ascending');
+        else th.removeAttribute('aria-sort');
+      }
+      const sorted = [...mock.players].sort((a, b) =>
+        (a[ranking] ?? Infinity) - (b[ranking] ?? Infinity) || a[secondary] - b[secondary]);
+      for (const p of sorted) {
+        if ((pos && p.pos !== pos) || ![p.name, p.boardName].some(n => n?.toLowerCase().includes(query))) continue;
+        const details = p.mocks ? `PFN pick range · ${p.low}–${p.high} across ${p.mocks} mocks` : 'No qualifying PFN projection';
+        const board = p.rank ? `Nutshell Sports · ${p.boardName || p.name} · ${p.mentions} mentions` : 'Outside the qualifying big board';
+        rows.push(`<tr><td title="${escape(board)}">${p.rank ?? '—'}</td><td>${playerLabel(p)}${schoolLabel(p)}</td>
+          <td title="${escape(details)}">${p.mockRank ?? '—'}</td>
+          <td title="${escape(details)}">${p.avg?.toFixed(1) ?? '—'}</td><td title="${escape(details)}">${p.mocks ?? '—'}</td></tr>`);
+      }
       el('available').textContent = rows.length + (rows.length === 1 ? ' prospect' : ' prospects');
-      el('players').innerHTML = rows.join('') || empty('No matching prospects.');
+      el('players').innerHTML = rows.join('') || empty('No matching prospects.', 5);
       return;
     }
     if (future()) {
