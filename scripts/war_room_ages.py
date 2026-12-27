@@ -99,6 +99,28 @@ def resolve(player, dates, today):
         player["ageFlag"] = "date"
 
 
+def apply_checkpoints(player, fresh, today, groups):
+    """Use reviewed age changes on Tuesdays when a provider is unavailable.
+
+    Each group originally agreed on the full date. An available member can
+    confirm the change earlier during daily runs. Never replace live evidence.
+    """
+    for group in groups:
+        year, week = map(int, group["week"].split("-W"))
+        check = date.fromisocalendar(year, week, 2)
+        turns = group["turns"]
+        sources = group["sources"]
+        confirmed = any(k in fresh and age_on(fresh[k], today) == turns
+                        for k in sources)
+        for k in sources:
+            if k in fresh and 18 <= age_on(fresh[k], today) <= 32:
+                continue
+            previous = player.get("ageSources", {}).get(k)
+            if previous is None or previous == turns - 1:
+                player.setdefault("ageSources", {})[k] = (
+                    turns if today >= check or confirmed else turns - 1)
+
+
 def refresh(athletes, today, year, get, dates):
     registry = json.loads(REGISTRY.read_text()) if year == 2027 else {}
     try:
@@ -110,6 +132,7 @@ def refresh(athletes, today, year, get, dates):
     # and whenever their evidence is missing or disputed. Rotate the rest.
     months = {today.month, (today - timedelta(days=7)).month}
     pending = []
+    reviewed = {}
     for pid, player in athletes.items():
         known = player.get("ageSources", {})
         source = table.get(identity(player["name"], player["school"]))
@@ -119,6 +142,7 @@ def refresh(athletes, today, year, get, dates):
         record = registry.get(pid)
         if not record or identity(record["name"], record["college"]) != identity(player["name"], player["school"]):
             continue
+        reviewed[pid] = record["ageWeeks"]
         changed = any(age_on(d, today) != known.get(k) for k, d in fresh.items())
         for kind in ("school", "buzz"):
             if kind not in record:
@@ -141,6 +165,7 @@ def refresh(athletes, today, year, get, dates):
         except FETCH_ERRORS:
             print("Retaining previous profile evidence", kind, pid)
     for pid, player in athletes.items():
+        apply_checkpoints(player, dates[pid], today, reviewed.get(pid, []))
         resolve(player, dates[pid], today)
     print("Age coverage", sum("age" in p for p in athletes.values()), "profiles with flags",
           sum("ageFlag" in p for p in athletes.values()))

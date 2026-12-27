@@ -128,3 +128,26 @@ class MockBoardTests(unittest.TestCase):
         self.assertEqual(dlf_table(row, 2027), {("texas", "testplayer"): date(2004, 6, 1)})
         with self.assertRaises(ValueError):
             dlf_table(row, 2028)
+
+    def test_weekly_age_checkpoint_during_outage(self):
+        from datetime import date
+        from scripts.war_room_ages import apply_checkpoints, resolve
+        groups = [{"sources": ["wiki", "buzz"], "week": "2027-W12", "turns": 22}]
+        monday, tuesday = date(2027, 3, 22), date(2027, 3, 23)
+        p = {"espn": "5"}
+        apply_checkpoints(p, {}, monday, groups)
+        resolve(p, {}, monday)
+        self.assertEqual(p["age"], 21)
+        apply_checkpoints(p, {}, tuesday, groups)
+        resolve(p, {}, tuesday)
+        self.assertEqual(p["age"], 22)
+        q = {"espn": "6"}
+        fresh = {"wiki": date(2005, 3, 22)}
+        apply_checkpoints(q, fresh, monday, groups)
+        resolve(q, fresh, monday)
+        self.assertEqual(q["ageSources"], {"wiki": 22, "buzz": 22})
+        direct = {"buzz": date(2006, 3, 22)}
+        apply_checkpoints(q, direct, tuesday, groups)
+        resolve(q, direct, tuesday)
+        self.assertEqual(q["ageFlag"], "age")
+        self.assertEqual(q["ageSources"]["buzz"], 21)

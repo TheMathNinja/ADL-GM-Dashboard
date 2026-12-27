@@ -1,5 +1,15 @@
 {
   "4603101": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W27"
+      }
+    ],
     "buzz": {
       "month": 7,
       "url": "https://www.nfldraftbuzz.com/Player/Rod-Moore-DB-Michigan"
@@ -7,7 +17,36 @@
     "college": "Michigan",
     "name": "Rod Moore"
   },
+  "4683727": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W16"
+      }
+    ],
+    "college": "Wake Forest",
+    "name": "Langston Hardy"
+  },
   "4685244": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W41"
+      },
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 24,
+        "week": "2027-W44"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/Bear-Alexander-DL-Georgia"
@@ -16,6 +55,23 @@
     "name": "Bear Alexander"
   },
   "4685268": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 24,
+        "week": "2027-W31"
+      },
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W31"
+      }
+    ],
     "buzz": {
       "month": 8,
       "url": "https://www.nfldraftbuzz.com/Player/Raleek-Brown-RB-USC"
@@ -24,6 +80,16 @@
     "name": "Raleek Brown"
   },
   "4685314": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W06"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Sebastian-Cheeks-LB-NorthCarolina"
@@ -32,6 +98,16 @@
     "name": "Sebastian Cheeks"
   },
   "4685399": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W21"
+      }
+    ],
     "buzz": {
       "month": 5,
       "url": "https://www.nfldraftbuzz.com/Player/Devon-Jackson-LB-Oregon"
@@ -40,6 +116,16 @@
     "name": "Devon Jackson"
   },
   "4685437": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W11"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Earl-LittleII-DB-Alabama"
@@ -48,6 +134,23 @@
     "name": "Earl Little Jr."
   },
   "4685454": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W14"
+      },
+      {
+        "sources": [
+          "dlf"
+        ],
+        "turns": 23,
+        "week": "2027-W14"
+      }
+    ],
     "buzz": {
       "month": 4,
       "url": "https://www.nfldraftbuzz.com/Player/Jayden-Maiava-QB-UNLV"
@@ -56,6 +159,16 @@
     "name": "Jayden Maiava"
   },
   "4685507": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 25,
+        "week": "2027-W38"
+      }
+    ],
     "buzz": {
       "month": 9,
       "url": "https://www.nfldraftbuzz.com/Player/Keon-Sabb-S-Alabama"
@@ -64,6 +177,17 @@
     "name": "Keon Sabb"
   },
   "4685574": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W32"
+      }
+    ],
     "buzz": {
       "month": 8,
       "url": "https://www.nfldraftbuzz.com/Player/Conner-Weigman-QB-TexasAANDM"
@@ -72,6 +196,15 @@
     "name": "Conner Weigman"
   },
   "4685575": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 23,
+        "week": "2027-W11"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/JMond-Tapp-DE-Texas"
@@ -79,7 +212,56 @@
     "college": "Memphis",
     "name": "J'Mond Tapp"
   },
+  "4685578": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W14"
+      }
+    ],
+    "college": "Georgia",
+    "name": "Gunner Stockton"
+  },
+  "4691315": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 25,
+        "week": "2027-W40"
+      }
+    ],
+    "college": "Syracuse",
+    "name": "Umari Hatcher"
+  },
+  "4698710": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W25"
+      }
+    ],
+    "college": "Colorado",
+    "name": "Santana Hopper"
+  },
   "4702828": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W45"
+      }
+    ],
     "buzz": {
       "month": 11,
       "url": "https://www.nfldraftbuzz.com/Player/Anthony-HolmesJr-DL-Houston"
@@ -88,6 +270,16 @@
     "name": "AJ Holmes Jr."
   },
   "4707184": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W06"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Dylahn-McKinney-CB-OklahomaState"
@@ -96,6 +288,16 @@
     "name": "DJ McKinney"
   },
   "4711065": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W08"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Kip-Lewis-LB-Oklahoma"
@@ -104,6 +306,17 @@
     "name": "Kip Lewis"
   },
   "4717430": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W45"
+      }
+    ],
     "buzz": {
       "month": 11,
       "url": "https://www.nfldraftbuzz.com/Player/Chris-Marshall-WR-TexasAANDM"
@@ -112,6 +325,16 @@
     "name": "Chris Marshall"
   },
   "4794102": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W48"
+      }
+    ],
     "buzz": {
       "month": 11,
       "url": "https://www.nfldraftbuzz.com/Player/Zeke-Berry-DB-Michigan"
@@ -120,6 +343,16 @@
     "name": "Zeke Berry"
   },
   "4804878": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W02"
+      }
+    ],
     "buzz": {
       "month": 1,
       "url": "https://www.nfldraftbuzz.com/Player/Cooper-Barkate-WR-Harvard"
@@ -127,7 +360,29 @@
     "college": "Miami (FL)",
     "name": "Cooper Barkate"
   },
+  "4807124": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 25,
+        "week": "2027-W44"
+      }
+    ],
+    "college": "New Mexico",
+    "name": "Darren Agu"
+  },
   "4819256": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 23,
+        "week": "2027-W26"
+      }
+    ],
     "buzz": {
       "month": 6,
       "url": "https://www.nfldraftbuzz.com/Player/Matt-Rose-LB-Stanford"
@@ -136,6 +391,15 @@
     "name": "Matt Rose"
   },
   "4831986": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 23,
+        "week": "2027-W13"
+      }
+    ],
     "college": "Iowa",
     "name": "Deshaun Lee",
     "school": {
@@ -144,6 +408,16 @@
     }
   },
   "4832028": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W11"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Jayden-Bellamy-CB-NotreDame"
@@ -152,6 +426,15 @@
     "name": "Jayden Bellamy"
   },
   "4832823": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 23,
+        "week": "2027-W22"
+      }
+    ],
     "buzz": {
       "month": 5,
       "url": "https://www.nfldraftbuzz.com/Player/Anthony-Smith-DL-Minnesota"
@@ -160,6 +443,16 @@
     "name": "Anthony Smith"
   },
   "4833594": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W35"
+      }
+    ],
     "buzz": {
       "month": 8,
       "url": "https://www.nfldraftbuzz.com/Player/Robert-Fitzgerald-DB-Northwestern"
@@ -167,7 +460,30 @@
     "college": "Northwestern",
     "name": "Robert Fitzgerald"
   },
+  "4833626": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W09"
+      }
+    ],
+    "college": "Texas Tech",
+    "name": "Ben Roberts"
+  },
   "4837460": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W20"
+      }
+    ],
     "buzz": {
       "month": 5,
       "url": "https://www.nfldraftbuzz.com/Player/Audavion-Collins-CB-MississippiState"
@@ -176,6 +492,16 @@
     "name": "Audavion Collins"
   },
   "4857878": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W12"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Tobi-Osunsanmi-LB-KansasState"
@@ -184,6 +510,17 @@
     "name": "Tobi Osunsanmi"
   },
   "4858848": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "school",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W15"
+      }
+    ],
     "buzz": {
       "month": 4,
       "url": "https://www.nfldraftbuzz.com/Player/Anto-Saka-DL-Northwestern"
@@ -196,6 +533,16 @@
     }
   },
   "4868407": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W09"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Jayden-Montgomery-LB-Iowa"
@@ -204,6 +551,15 @@
     "name": "Jayden Montgomery"
   },
   "4869422": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 24,
+        "week": "2027-W35"
+      }
+    ],
     "buzz": {
       "month": 8,
       "url": "https://www.nfldraftbuzz.com/Player/Braden-Pegan-WR-UCLA"
@@ -212,6 +568,16 @@
     "name": "Braden Pegan"
   },
   "4869820": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W04"
+      }
+    ],
     "buzz": {
       "month": 1,
       "url": "https://www.nfldraftbuzz.com/Player/Terry-Moore-RB-Duke"
@@ -220,6 +586,16 @@
     "name": "Terry Moore"
   },
   "4870622": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W18"
+      }
+    ],
     "buzz": {
       "month": 4,
       "url": "https://www.nfldraftbuzz.com/Player/Drayk-Bowen-LB-NotreDame"
@@ -228,6 +604,16 @@
     "name": "Drayk Bowen"
   },
   "4870625": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W09"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Peyton-Bowen-DB-Oklahoma"
@@ -236,6 +622,16 @@
     "name": "Peyton Bowen"
   },
   "4870660": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W10"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Jordan-Castell-S-Florida"
@@ -244,6 +640,16 @@
     "name": "Jordan Castell"
   },
   "4870704": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W12"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Enow-Etta-DE-Michigan"
@@ -252,6 +658,16 @@
     "name": "Enow Etta"
   },
   "4870708": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W22"
+      }
+    ],
     "buzz": {
       "month": 5,
       "url": "https://www.nfldraftbuzz.com/Player/Christian-Gray-CB-NotreDame"
@@ -260,6 +676,16 @@
     "name": "Christian Gray"
   },
   "4870711": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W24"
+      }
+    ],
     "buzz": {
       "month": 6,
       "url": "https://www.nfldraftbuzz.com/Player/Amare-Ferrell-DB-Indiana"
@@ -267,7 +693,32 @@
     "college": "Indiana",
     "name": "Amare Ferrell"
   },
+  "4870736": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W42"
+      }
+    ],
+    "college": "Miami (FL)",
+    "name": "Mark Fletcher Jr."
+  },
   "4870745": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W27"
+      }
+    ],
     "buzz": {
       "month": 7,
       "url": "https://www.nfldraftbuzz.com/Player/Nyck-Harbor-WR-SouthCarolina"
@@ -276,6 +727,17 @@
     "name": "Nyck Harbor"
   },
   "4870760": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W43"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/Justice-Haynes-RB-Alabama"
@@ -284,6 +746,15 @@
     "name": "Justice Haynes"
   },
   "4870779": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 22,
+        "week": "2027-W08"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Jordan-Hall-DL-Georgia"
@@ -292,6 +763,16 @@
     "name": "Jordan Hall"
   },
   "4870850": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W51"
+      }
+    ],
     "buzz": {
       "month": 12,
       "url": "https://www.nfldraftbuzz.com/Player/Omarion-Miller-WR-Colorado"
@@ -300,6 +781,16 @@
     "name": "Omarion Miller"
   },
   "4870855": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W40"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/Kayin-Lee-CB-Auburn"
@@ -308,6 +799,16 @@
     "name": "Kayin Lee"
   },
   "4870858": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W47"
+      }
+    ],
     "buzz": {
       "month": 11,
       "url": "https://www.nfldraftbuzz.com/Player/Cayden-Lee-WR-Mississippi"
@@ -316,6 +817,17 @@
     "name": "Cayden Lee"
   },
   "4870874": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W43"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/Lawson-Luckie-TE-Georgia"
@@ -324,6 +836,23 @@
     "name": "Lawson Luckie"
   },
   "4870906": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W17"
+      },
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 22,
+        "week": "2027-W17"
+      }
+    ],
     "buzz": {
       "month": 4,
       "url": "https://www.nfldraftbuzz.com/Player/Arch-Manning-QB-Texas"
@@ -332,6 +861,17 @@
     "name": "Arch Manning"
   },
   "4870922": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W03"
+      }
+    ],
     "buzz": {
       "month": 1,
       "url": "https://www.nfldraftbuzz.com/Player/Duce-Robinson-WR-USC"
@@ -340,6 +880,16 @@
     "name": "Duce Robinson"
   },
   "4870944": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W13"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Chris-Peal-DB-Georgia"
@@ -348,6 +898,16 @@
     "name": "Chris Peal"
   },
   "4870970": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W42"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/Yhonzae-Pierre-LB-Alabama"
@@ -356,6 +916,15 @@
     "name": "Yhonzae Pierre"
   },
   "4870992": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 22,
+        "week": "2027-W22"
+      }
+    ],
     "buzz": {
       "month": 5,
       "url": "https://www.nfldraftbuzz.com/Player/Jalen-Thompson-DL-MichiganState"
@@ -364,6 +933,17 @@
     "name": "Jalen Thompson"
   },
   "4871026": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "school",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W51"
+      }
+    ],
     "buzz": {
       "month": 12,
       "url": "https://www.nfldraftbuzz.com/Player/Elliot-WashingtonII-CB-PennState"
@@ -376,6 +956,16 @@
     }
   },
   "4871034": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W02"
+      }
+    ],
     "buzz": {
       "month": 1,
       "url": "https://www.nfldraftbuzz.com/Player/Whit-Weeks-LB-LSU"
@@ -384,6 +974,22 @@
     "name": "Whit Weeks"
   },
   "4871052": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 23,
+        "week": "2027-W27"
+      },
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W27"
+      }
+    ],
     "buzz": {
       "month": 7,
       "url": "https://www.nfldraftbuzz.com/Player/Matayo-Uiagalelei-DE-Oregon"
@@ -392,6 +998,17 @@
     "name": "Matayo Uiagalelei"
   },
   "4871053": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W06"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Hollywood-Smothers-RB-NCState"
@@ -400,6 +1017,16 @@
     "name": "Hollywood Smothers"
   },
   "4871074": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W28"
+      }
+    ],
     "buzz": {
       "month": 7,
       "url": "https://www.nfldraftbuzz.com/Player/Raylen-Wilson-LB-Georgia"
@@ -408,6 +1035,16 @@
     "name": "Raylen Wilson"
   },
   "4871079": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W43"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/Boubacar-Traore-DL-NotreDame"
@@ -416,6 +1053,16 @@
     "name": "Boubacar Traore"
   },
   "4871089": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W04"
+      }
+    ],
     "buzz": {
       "month": 1,
       "url": "https://www.nfldraftbuzz.com/Player/Damon-WilsonII-LB-Georgia"
@@ -424,6 +1071,16 @@
     "name": "Damon Wilson II"
   },
   "4875126": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W30"
+      }
+    ],
     "buzz": {
       "month": 7,
       "url": "https://www.nfldraftbuzz.com/Player/Horace-Lockett-DL-GeorgiaTech"
@@ -432,6 +1089,16 @@
     "name": "Horace Lockett"
   },
   "4878232": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W17"
+      }
+    ],
     "buzz": {
       "month": 4,
       "url": "https://www.nfldraftbuzz.com/Player/Tomiwa-Durojaiye-DL-Kentucky"
@@ -440,6 +1107,16 @@
     "name": "Tomiwa Durojaiye"
   },
   "4880937": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W40"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/Adon-Shuler-S-NotreDame"
@@ -447,7 +1124,57 @@
     "college": "Notre Dame",
     "name": "Adon Shuler"
   },
+  "4881031": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W39"
+      }
+    ],
+    "college": "Indiana",
+    "name": "Jamari Sharpe"
+  },
+  "4899046": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W04"
+      }
+    ],
+    "college": "Texas Tech",
+    "name": "Brendan Sorsby"
+  },
+  "4899368": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W46"
+      }
+    ],
+    "college": "SMU",
+    "name": "Kendrick Raphael"
+  },
   "4899483": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W38"
+      }
+    ],
     "buzz": {
       "month": 9,
       "url": "https://www.nfldraftbuzz.com/Player/Samuel-Omosigho-LB-Oklahoma"
@@ -456,6 +1183,23 @@
     "name": "Sammy Omosigho"
   },
   "4899484": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf"
+        ],
+        "turns": 24,
+        "week": "2027-W01"
+      },
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W08"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Andrew-Rappleyea-TE-PennState"
@@ -464,6 +1208,16 @@
     "name": "Andrew Rappleyea"
   },
   "4905925": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W07"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Devan-Thompkins-DE-USC"
@@ -472,6 +1226,17 @@
     "name": "Devan Thompkins"
   },
   "4911529": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "school",
+          "wiki"
+        ],
+        "turns": 25,
+        "week": "2027-W34"
+      }
+    ],
     "college": "Ole Miss",
     "name": "Trinidad Chambliss",
     "school": {
@@ -479,7 +1244,69 @@
       "url": "https://olemisssports.com/sports/football/roster/trinidad-chambliss/6554"
     }
   },
+  "4912067": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W26"
+      }
+    ],
+    "college": "Penn State",
+    "name": "Chase Sowell"
+  },
+  "4914830": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W02"
+      }
+    ],
+    "college": "Florida Atlantic",
+    "name": "Easton Messer"
+  },
+  "4915980": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W18"
+      }
+    ],
+    "college": "Oklahoma",
+    "name": "John Mateer"
+  },
+  "4916996": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W17"
+      }
+    ],
+    "college": "Miami (FL)",
+    "name": "Ahmad Moten Sr."
+  },
   "4917053": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 24,
+        "week": "2027-W37"
+      }
+    ],
     "college": "Missouri",
     "name": "Sterling Webb",
     "school": {
@@ -488,6 +1315,16 @@
     }
   },
   "4917971": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W07"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Princewill-Umanmielen-LB-Nebraska"
@@ -496,6 +1333,16 @@
     "name": "Princewill Umanmielen"
   },
   "4918098": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W15"
+      }
+    ],
     "buzz": {
       "month": 4,
       "url": "https://www.nfldraftbuzz.com/Player/Tony-Rojas-LB-PennState"
@@ -504,6 +1351,16 @@
     "name": "Tony Rojas"
   },
   "4918445": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W05"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Smith-Snowden-CB-Utah"
@@ -511,7 +1368,31 @@
     "college": "Michigan",
     "name": "Smith Snowden"
   },
+  "4918449": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W35"
+      }
+    ],
+    "college": "Michigan",
+    "name": "Jyaire Hill"
+  },
   "4921108": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W42"
+      }
+    ],
     "buzz": {
       "month": 10,
       "url": "https://www.nfldraftbuzz.com/Player/DeSean-Bishop-RB-Tennessee"
@@ -520,6 +1401,15 @@
     "name": "DeSean Bishop"
   },
   "4921116": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 23,
+        "week": "2027-W43"
+      }
+    ],
     "college": "Missouri",
     "name": "Jamal Roberts",
     "school": {
@@ -527,7 +1417,30 @@
       "url": "https://mutigers.com/sports/football/roster/player/jamal-roberts"
     }
   },
+  "4921117": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W37"
+      }
+    ],
+    "college": "South Carolina",
+    "name": "Vicari Swain"
+  },
   "4922981": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W47"
+      }
+    ],
     "buzz": {
       "month": 11,
       "url": "https://www.nfldraftbuzz.com/Player/Rasheem-Biles-LB-Pittsburgh"
@@ -536,6 +1449,16 @@
     "name": "Rasheem Biles"
   },
   "4923046": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W38"
+      }
+    ],
     "buzz": {
       "month": 9,
       "url": "https://www.nfldraftbuzz.com/Player/Keyjuan-Brown-RB-Louisville"
@@ -543,7 +1466,30 @@
     "college": "Louisville",
     "name": "Keyjuan Brown"
   },
+  "4923226": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W47"
+      }
+    ],
+    "college": "Illinois",
+    "name": "Collin Dixon"
+  },
   "4941011": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W20"
+      }
+    ],
     "buzz": {
       "month": 5,
       "url": "https://www.nfldraftbuzz.com/Player/John-Nestor-DB-Iowa"
@@ -551,7 +1497,30 @@
     "college": "Minnesota",
     "name": "John Nestor"
   },
+  "4954453": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W18"
+      }
+    ],
+    "college": "BYU",
+    "name": "Cade Uluave"
+  },
   "5067875": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W45"
+      }
+    ],
     "buzz": {
       "month": 11,
       "url": "https://www.nfldraftbuzz.com/Player/Zach-Lutmer-CB-Iowa"
@@ -559,7 +1528,82 @@
     "college": "Iowa",
     "name": "Zach Lutmer"
   },
+  "5075540": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W13"
+      }
+    ],
+    "college": "Texas Tech",
+    "name": "Brice Pollock"
+  },
+  "5076950": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W11"
+      }
+    ],
+    "college": "Mississippi State",
+    "name": "Kelley Jones"
+  },
+  "5076952": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W21"
+      }
+    ],
+    "college": "Ohio State",
+    "name": "Devin McCuin"
+  },
+  "5077060": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W47"
+      }
+    ],
+    "college": "Houston",
+    "name": "Amare Thomas"
+  },
+  "5077638": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W07"
+      }
+    ],
+    "college": "Alabama",
+    "name": "Bray Hubbard"
+  },
   "5077977": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W07"
+      }
+    ],
     "college": "Clemson",
     "name": "Will Heldt",
     "school": {
@@ -568,6 +1612,22 @@
     }
   },
   "5078165": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 22,
+        "week": "2027-W24"
+      },
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W26"
+      }
+    ],
     "college": "Vanderbilt",
     "name": "Junior Sherrill",
     "school": {
@@ -575,7 +1635,96 @@
       "url": "https://vucommodores.com/sports/football/roster/player/junior-sherrill"
     }
   },
+  "5078250": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W09"
+      }
+    ],
+    "college": "Georgia",
+    "name": "Khalil Barnes"
+  },
+  "5078810": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W51"
+      }
+    ],
+    "college": "LSU",
+    "name": "Sam Leavitt"
+  },
+  "5078910": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W43"
+      }
+    ],
+    "college": "Michigan",
+    "name": "Chris Bracy"
+  },
+  "5079309": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W37"
+      }
+    ],
+    "college": "Auburn",
+    "name": "Xavier Atkins"
+  },
+  "5079322": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W42"
+      }
+    ],
+    "college": "Florida",
+    "name": "Jadan Baugh"
+  },
+  "5079334": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W08"
+      }
+    ],
+    "college": "Georgia",
+    "name": "KJ Bolden"
+  },
   "5079342": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 22,
+        "week": "2027-W40"
+      }
+    ],
     "college": "Clemson",
     "name": "Sammy Brown",
     "school": {
@@ -583,7 +1732,31 @@
       "url": "https://clemsontigers.com/sports/football/roster/player/sammy-brown"
     }
   },
+  "5079344": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W45"
+      }
+    ],
+    "college": "Alabama",
+    "name": "Zabien Brown"
+  },
   "5079345": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "school",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W02"
+      }
+    ],
     "college": "Texas A&M",
     "name": "Mario Craver",
     "school": {
@@ -591,7 +1764,73 @@
       "url": "https://12thman.com/sports/football/roster/player/mario-craver"
     }
   },
+  "5079349": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W09"
+      }
+    ],
+    "college": "Louisville",
+    "name": "Isaac Brown"
+  },
+  "5079369": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W22"
+      }
+    ],
+    "college": "Notre Dame",
+    "name": "CJ Carr"
+  },
+  "5079376": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W33"
+      }
+    ],
+    "college": "Texas",
+    "name": "Cam Coleman"
+  },
+  "5079420": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W08"
+      }
+    ],
+    "college": "LSU",
+    "name": "Trey'Dez Green"
+  },
   "5079426": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W05"
+      }
+    ],
     "college": "Kansas State",
     "name": "Wendell Gregory",
     "school": {
@@ -600,6 +1839,16 @@
     }
   },
   "5079471": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W27"
+      }
+    ],
     "college": "Vanderbilt",
     "name": "CJ Heard",
     "school": {
@@ -607,7 +1856,56 @@
       "url": "https://vucommodores.com/sports/football/roster/player/cj-heard"
     }
   },
+  "5079480": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W08"
+      }
+    ],
+    "college": "Florida",
+    "name": "Myles Graham"
+  },
+  "5079518": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W26"
+      }
+    ],
+    "college": "Ohio State",
+    "name": "Jaylen McClain"
+  },
+  "5079561": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2026-W53"
+      }
+    ],
+    "college": "Georgia",
+    "name": "Dwight Phillips Jr."
+  },
   "5079580": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "school"
+        ],
+        "turns": 22,
+        "week": "2027-W43"
+      }
+    ],
     "college": "Tennessee",
     "name": "Mike Matthews",
     "school": {
@@ -615,7 +1913,56 @@
       "url": "https://utsports.com/sports/football/roster/mike-matthews/23024"
     }
   },
+  "5079600": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W40"
+      }
+    ],
+    "college": "Indiana",
+    "name": "Nick Marsh"
+  },
+  "5079629": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W44"
+      }
+    ],
+    "college": "Notre Dame",
+    "name": "Leonard Moore"
+  },
+  "5079636": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W06"
+      }
+    ],
+    "college": "Michigan",
+    "name": "Dom Nichols"
+  },
   "5079656": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 23,
+        "week": "2027-W41"
+      }
+    ],
     "college": "Texas A&M",
     "name": "Dezz Ricks",
     "school": {
@@ -623,7 +1970,110 @@
       "url": "https://12thman.com/sports/football/roster/player/dezz-ricks"
     }
   },
+  "5079678": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W05"
+      }
+    ],
+    "college": "Miami (FL)",
+    "name": "Justin Scott"
+  },
+  "5079689": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W02"
+      }
+    ],
+    "college": "Texas",
+    "name": "Colin Simmons"
+  },
+  "5079709": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W37"
+      }
+    ],
+    "college": "South Carolina",
+    "name": "Dylan Stewart"
+  },
+  "5079711": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W47"
+      }
+    ],
+    "college": "Oklahoma",
+    "name": "David Stone"
+  },
+  "5079720": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W48"
+      }
+    ],
+    "college": "Ohio State",
+    "name": "Jeremiah Smith"
+  },
+  "5079748": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W11"
+      }
+    ],
+    "college": "Notre Dame",
+    "name": "Kyngstonn Viliamu-Asa"
+  },
+  "5080697": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 25,
+        "week": "2027-W41"
+      }
+    ],
+    "college": "BYU",
+    "name": "Isaiah Glasker"
+  },
   "5080703": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "dlf",
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W28"
+      }
+    ],
     "buzz": {
       "month": 7,
       "url": "https://www.nfldraftbuzz.com/Player/Isaiah-Sategna-WR-Arkansas"
@@ -632,6 +2082,15 @@
     "name": "Isaiah Sategna III"
   },
   "5081211": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 23,
+        "week": "2027-W09"
+      }
+    ],
     "college": "Virginia Tech",
     "name": "DQ Smith",
     "school": {
@@ -640,6 +2099,15 @@
     }
   },
   "5081821": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz"
+        ],
+        "turns": 23,
+        "week": "2027-W07"
+      }
+    ],
     "buzz": {
       "month": 2,
       "url": "https://www.nfldraftbuzz.com/Player/Kenyatta-Jackson-DE-OhioState"
@@ -647,7 +2115,42 @@
     "college": "Ohio State",
     "name": "Kenyatta Jackson Jr."
   },
+  "5081886": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W42"
+      }
+    ],
+    "college": "Tennessee",
+    "name": "Arion Carter"
+  },
+  "5081928": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W12"
+      }
+    ],
+    "college": "Oklahoma",
+    "name": "Owen Heinecke"
+  },
   "5083308": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 23,
+        "week": "2027-W10"
+      }
+    ],
     "college": "New Mexico",
     "name": "Austin Brawley",
     "school": {
@@ -656,6 +2159,15 @@
     }
   },
   "5083312": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 24,
+        "week": "2027-W21"
+      }
+    ],
     "college": "Ohio",
     "name": "Michael Molnar",
     "school": {
@@ -663,7 +2175,59 @@
       "url": "https://ohiobobcats.com/sports/football/roster/michael-molnar/6584"
     }
   },
+  "5084047": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W39"
+      }
+    ],
+    "college": "Georgia",
+    "name": "Nate Frazier"
+  },
+  "5084771": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W49"
+      }
+    ],
+    "college": "Rutgers",
+    "name": "KJ Duff"
+  },
+  "5086180": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W12"
+      }
+    ],
+    "college": "Texas Tech",
+    "name": "Mateen Ibirogba"
+  },
   "5086388": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "school",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W27"
+      }
+    ],
     "college": "Ole Miss",
     "name": "Kewan Lacy",
     "school": {
@@ -671,7 +2235,45 @@
       "url": "https://olemisssports.com/sports/football/roster/kewan-lacy/6486"
     }
   },
+  "5087687": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W47"
+      }
+    ],
+    "college": "Montana",
+    "name": "Eli Gillman"
+  },
+  "5095360": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W35"
+      }
+    ],
+    "college": "Florida",
+    "name": "Eric Singleton Jr."
+  },
   "5112674": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "school",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W39"
+      }
+    ],
     "college": "Clemson",
     "name": "Bryant Wesco Jr.",
     "school": {
@@ -679,7 +2281,70 @@
       "url": "https://clemsontigers.com/sports/football/roster/player/bryant-wesco-jr"
     }
   },
+  "5117455": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W36"
+      }
+    ],
+    "college": "LSU",
+    "name": "Ty Benefield"
+  },
+  "5120299": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W18"
+      }
+    ],
+    "college": "Houston",
+    "name": "Patrick Overmyer"
+  },
+  "5121169": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W04"
+      }
+    ],
+    "college": "Miami (FL)",
+    "name": "Darian Mensah"
+  },
+  "5121453": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W45"
+      }
+    ],
+    "college": "Louisiana Tech",
+    "name": "Eli Finley"
+  },
   "5127738": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W02"
+      }
+    ],
     "college": "Clemson",
     "name": "Ashton Hampton",
     "school": {
@@ -688,6 +2353,17 @@
     }
   },
   "5132629": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "school",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W17"
+      }
+    ],
     "college": "Tennessee",
     "name": "Braylon Staley",
     "school": {
@@ -695,7 +2371,149 @@
       "url": "https://utsports.com/sports/football/roster/braylon-staley/23047"
     }
   },
+  "5136784": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W03"
+      }
+    ],
+    "college": "Notre Dame",
+    "name": "Francis Brewu"
+  },
+  "5138455": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W11"
+      }
+    ],
+    "college": "USC",
+    "name": "Jide Abasiri"
+  },
+  "5141684": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W45"
+      }
+    ],
+    "college": "Missouri",
+    "name": "Austin Simmons"
+  },
+  "5141711": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf"
+        ],
+        "turns": 20,
+        "week": "2027-W06"
+      }
+    ],
+    "college": "Alabama",
+    "name": "Ryan Coleman-Williams"
+  },
+  "5142588": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W39"
+      }
+    ],
+    "college": "Oregon",
+    "name": "Koi Perich"
+  },
+  "5144959": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W34"
+      }
+    ],
+    "college": "Minnesota",
+    "name": "Drake Lindsey"
+  },
+  "5146712": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W25"
+      }
+    ],
+    "college": "Boise State",
+    "name": "Dylan Riley"
+  },
+  "5146735": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf"
+        ],
+        "turns": 22,
+        "week": "2027-W24"
+      }
+    ],
+    "college": "Indiana",
+    "name": "Charlie Becker"
+  },
+  "5149301": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W02"
+      }
+    ],
+    "college": "Indiana",
+    "name": "Mario Landino"
+  },
+  "5150424": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W15"
+      }
+    ],
+    "college": "Notre Dame",
+    "name": "Jordan Faison"
+  },
   "5150710": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "buzz",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W13"
+      }
+    ],
     "buzz": {
       "month": 3,
       "url": "https://www.nfldraftbuzz.com/Player/Jermaine-MathewsJr-CB-OhioState"
@@ -703,7 +2521,30 @@
     "college": "Ohio State",
     "name": "Jermaine Mathews Jr."
   },
+  "5150837": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W38"
+      }
+    ],
+    "college": "Florida State",
+    "name": "Ashlynd Barker"
+  },
   "5152158": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W30"
+      }
+    ],
     "college": "Ole Miss",
     "name": "Deuce Alexander",
     "school": {
@@ -711,7 +2552,58 @@
       "url": "https://olemisssports.com/sports/football/roster/deuce-alexander/6437"
     }
   },
+  "5153074": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W19"
+      }
+    ],
+    "college": "Wake Forest",
+    "name": "Carlos Hernandez"
+  },
+  "5197065": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 22,
+        "week": "2027-W51"
+      }
+    ],
+    "college": "Missouri",
+    "name": "Ahmad Hardy"
+  },
+  "5218633": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W07"
+      }
+    ],
+    "college": "Texas",
+    "name": "Ryan Wingo"
+  },
   "5218753": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "school"
+        ],
+        "turns": 21,
+        "week": "2027-W16"
+      }
+    ],
     "college": "Clemson",
     "name": "T.J. Moore",
     "school": {
@@ -720,6 +2612,16 @@
     }
   },
   "5218778": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W32"
+      }
+    ],
     "college": "Ole Miss",
     "name": "Will Echoles",
     "school": {
@@ -727,12 +2629,100 @@
       "url": "https://olemisssports.com/sports/football/roster/will-echoles/6465"
     }
   },
+  "5219834": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "dlf",
+          "wiki"
+        ],
+        "turns": 21,
+        "week": "2027-W03"
+      }
+    ],
+    "college": "Oklahoma State",
+    "name": "Drew Mestemaker"
+  },
+  "5219993": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W19"
+      }
+    ],
+    "college": "Utah",
+    "name": "Rabbit Evans"
+  },
   "5220352": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "school"
+        ],
+        "turns": 24,
+        "week": "2027-W52"
+      }
+    ],
     "college": "Memphis",
     "name": "Hunter Tipton",
     "school": {
       "month": 12,
       "url": "https://gotigersgo.com/sports/football/roster/hunter-tipton/12675"
     }
+  },
+  "5220652": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 25,
+        "week": "2027-W51"
+      }
+    ],
+    "college": "UAB",
+    "name": "Marlin Dean"
+  },
+  "5226569": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W14"
+      }
+    ],
+    "college": "Florida",
+    "name": "Emmanuel Oyebadejo"
+  },
+  "5229444": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 24,
+        "week": "2027-W52"
+      }
+    ],
+    "college": "LSU",
+    "name": "TJ Dottery"
+  },
+  "5294063": {
+    "ageWeeks": [
+      {
+        "sources": [
+          "wiki"
+        ],
+        "turns": 23,
+        "week": "2027-W44"
+      }
+    ],
+    "college": "Louisville",
+    "name": "Tre Richardson"
   }
 }
