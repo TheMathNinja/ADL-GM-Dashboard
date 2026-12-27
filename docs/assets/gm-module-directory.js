@@ -2,9 +2,9 @@
 (() => {
   const groups = [
     { title: 'Team Management', modules: [
-      { label: 'Compensatory Picks Tracker', tab: 'comp', leagues: ['ADL'], art: 'picks.svg' },
-      { label: 'EXT Calculator', tab: 'ext', leagues: ['ADL'], art: 'ext.svg' },
-      { label: 'Salary Cap Manager', tab: 'cap', leagues: ['ADL'], art: 'cap.svg' },
+      { label: 'Compensatory Picks Tracker', tab: 'comp', slug: 'comp', leagues: ['ADL'], art: 'picks.svg' },
+      { label: 'EXT Calculator', tab: 'ext', slug: 'ext', leagues: ['ADL'], art: 'ext.svg' },
+      { label: 'Salary Cap Manager', tab: 'cap', slug: 'cap', leagues: ['ADL'], art: 'cap.svg' },
       { label: 'War Room', slug: 'war-room', leagues: ['ADL'], art: 'war-room.svg', description: 'Track both rookie drafts, explore projected picks and compare trades using all three ADL value charts.' },
       { label: 'League Office', slug: 'league-office', leagues: ['ADL'], href: 'https://adl-league-office.fili-mikey.workers.dev', art: 'league-office.svg' },
       { label: 'Conditional Starts', slug: 'conditional-starts', leagues: ['FAFL'], href: 'https://adl-league-office.fili-mikey.workers.dev/fafl', art: 'https://themathninja.github.io/ADL-GM-Dashboard/assets/tools/league-office.svg', description: 'Rank substitutes or pair them with starters who may be inactive.' }
@@ -29,7 +29,7 @@
 
   function moduleLink(item) {
     const link = document.createElement('a');
-    link.href = item.href ?? (item.tab ? `https://analyticsff.shinyapps.io/adl-ext-calculator/?tool=${item.tab}` : new URL(item.slug + '/', dashboard).href);
+    link.href = item.href ?? new URL(item.slug + '/', dashboard).href;
     link.textContent = item.label;
     if (item.preview) link.title = 'Commissioner preview';
     return link;

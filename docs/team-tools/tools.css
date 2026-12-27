@@ -1,0 +1,12 @@
+body{margin:0;background:#f2f5f9;color:#142a43;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:24px auto}section,article,footer{margin:18px 0}
+#filters,.stats{display:flex;flex-wrap:wrap;gap:12px}
+label{display:grid;gap:4px;flex:1;min-width:min(170px,100%);font-size:14px;font-weight:650}
+input,select,button{padding:11px;font:inherit;border:1px solid #aabace;border-radius:7px;background:white;color:inherit;min-width:0;width:100%;box-sizing:border-box}
+.stats>div,.scroll{background:white;border:1px solid #dce3eb;border-radius:10px}
+.stats>div{padding:16px;flex:1;min-width:120px;border-top:4px solid #027c78}
+strong{display:block;font-size:23px}h2{font-size:20px;margin:26px 0 10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}
+td,th{white-space:nowrap;padding:9px 14px;text-align:left}th{background:#142a43;color:white}
+tr:nth-child(even){background:#f4f8fc}a{color:#075c93}footer,#status{font-size:14px}footer{padding-bottom:40px}
+[data-state=review]{background:#fff2cd;padding:10px;color:#6e3700}

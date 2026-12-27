@@ -1,0 +1,50 @@
+# Pure local export. Keep the same scoring context and rounding as the hosted tools.
+suppressPackageStartupMessages(library(dplyr))
+source("R/ext_engine.R")
+source("R/ext_player_context.R")
+source("R/cap_manager_engine.R")
+read <- function(name) readr::read_csv(paste0("data/",name,".csv"),show_col_types=FALSE,num_threads=1)
+meta <- read("score_metadata")
+season <- meta$season[1]
+week <- as.integer(meta$official_week[1])
+options(adl.pr_starter_floor_season=season)
+players <- read("ext_candidates")
+curves <- read("salary_curves")
+sn <- read("pr_weekly_snapshots")
+hi <- read("pr_history")
+byId <- split(sn,sn$player_id)
+hist <- split(hi,hi$player_id)
+cap <- jsonlite::fromJSON("data/cap_manager.json")
+comp <- readRDS("data/comp_picks.rds")
+stopifnot(week %in% 1:16,season==cap$season,comp$season==season,nrow(comp$teams)==32,
+          length(unique(cap$teams$franchise))==32,nrow(cap$finals)==32,ncol(cap$finals)==17,
+          nrow(players)>0,all(cap$teams$franchise %in% players$franchise))
+tools <- lapply(seq_len(nrow(cap$teams)),function(i){
+  team <- cap$teams[i,]
+  roster <- subset(cap$roster,franchise==team$franchise)
+  stopifnot(nrow(roster)>0)
+  roster$paid <- cap_paid(roster)
+  totals <- cap_spending(roster,team$adjustment,cap_vet_min(season))
+  proj <- cap_projection(cap$finals[i,],team$franchise_cap,cap$league_cap,totals$spending)
+  list(id=team$franchise,limit=team$franchise_cap,adjustment=team$adjustment,
+       roster=roster[,c("player_id","player","prev_salary","prev_years","paid","roster_status")],
+       finals=cap$finals[i,],spend=totals,projection=proj)
+})
+quotes <- lapply(seq_len(nrow(players)),function(i){
+  x <- players[i,]
+  id <- as.character(x$player_id)
+  row <- ext_player_context(x,if(is.null(byId[[id]])) sn[0,] else byId[[id]],data.frame(),if(is.null(hist[[id]])) hi[0,] else hist[[id]],week,season,historical=FALSE)
+  opt <- if(isTRUE(row$has_exercised_5yo)) row$fifth_year_option_salary else NA_real_
+  prices <- function(option) lapply(seq_len(max(0,6-as.integer(row$prev_years))),function(y){
+    q <- extension_breakdown(row,y,week,curves,fifth_year_option=option)
+    stopifnot(is.finite(q$new_salary))
+    c(y,q$new_salary,q$extended_years_salary,q$base_epv)
+  })
+  list(id=id,team=x$franchise,name=x$player,conference=x$conference,salary=x$prev_salary,
+       years=x$prev_years,note=x$eligibility_note,prices=prices(opt),
+       option=if(isTRUE(row$fifth_year_option_available)&&is.finite(row$fifth_year_option_salary))prices(row$fifth_year_option_salary) else NULL)
+})
+result <- list(season=season,week=week,scoreDate=meta$refreshed_at[1],rosterDate=cap$refreshed_at,
+               minimum=cap_vet_min(season),leagueCap=cap$league_cap,teams=tools,quotes=quotes,
+               comp=comp[c("award_year","built_at","teams","events","below_threshold_events","cancel","conferences")])
+jsonlite::write_json(result,"docs/team-tools/board.json",auto_unbox=TRUE,digits=NA,na="null",null="null")

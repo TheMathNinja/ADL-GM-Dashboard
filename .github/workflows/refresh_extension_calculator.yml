@@ -538,13 +538,17 @@ jobs:
         timeout-minutes: 6
         run: python scripts/check_playoff_picture_browser.py
 
+      - name: Export the GM dashboard team tools
+        if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.ext.outcome == 'success'
+        run: Rscript scripts/export_team_tools.R
+
       - name: Commit generated data
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true
         timeout-minutes: 5
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs/bonus-games docs/playoff-picture docs/trophy-room docs/payouts docs/weekly-refresh-status.json
+          git add docs/team-tools/board.json data docs/bonus-games docs/playoff-picture docs/trophy-room docs/payouts docs/weekly-refresh-status.json
           git diff --cached --quiet && exit 0
           git commit -m "Automated unified ADL weekly refresh"
 

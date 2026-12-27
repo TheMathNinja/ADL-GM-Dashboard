@@ -138,11 +138,14 @@ jobs:
           R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
         run: Rscript scripts/prepare_comp_data.R
 
+      - name: Export the GM dashboard team tools
+        run: Rscript scripts/export_team_tools.R
+
       - name: Commit generated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add docs/team-tools/board.json data
           git diff --cached --quiet && exit 0
           git commit -m "Automated roster refresh"
 
