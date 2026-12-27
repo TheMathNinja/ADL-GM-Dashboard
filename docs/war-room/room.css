@@ -65,7 +65,12 @@ main{padding:0 18px 24px;font-variant-numeric:tabular-nums}
 
 #wr-chart .preview{position:absolute;top:8px;pointer-events:none;padding:7px 11px;
   border:1px solid #c8d5e3;border-radius:7px;background:#fffffff5;box-shadow:0 2px 8px #162f4920;
-  font-size:12px;font-weight:650;min-width:108px}
+  font-size:13px;line-height:19px;color:#16324a;width:min(190px,100%);box-sizing:border-box;border-left:4px solid #2547a0}
+#wr-chart .preview strong{color:#2547a0}
+#wr-chart .preview span{float:right}
+#wr-chart .preview div{font-weight:650}
+#wr-chart svg.tracing polyline{stroke:#2547a0;stroke-width:4.5px}
+#wr-chart svg.tracing circle{fill:#2547a0;r:6px;stroke-width:2px}
 @media(max-width:480px){
   #wr-charts h2{font-size:16px}
 }

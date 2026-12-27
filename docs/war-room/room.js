@@ -41,11 +41,14 @@
   const labels = [0, 15, 31, 47, 63, 79, 95];
   const xAt = (index, width) => left + index * (width - left - right) / last;
 
+  const yAt = (value, h) => 14 + (1 - value / ticks.at(-1)) * (h - 46);
+
   function draw(i) {
     const w = svg.clientWidth, h = svg.clientHeight;
     const x = index => xAt(index, w);
-    const y = value => 14 + (1 - value / ticks.at(-1)) * (h - 46);
+    const y = value => yAt(value, h);
     preview.hidden = true;
+    svg.classList.remove('tracing');
     svg.setAttribute('aria-label', `Points for picks 1 to ${ADL.length}, linear scale. Selected pick ${i + 1}.`);
     const parts = ['<g class="y-axis" fill="#52667c" font-size="11">'];
     for (const t of ticks) {
@@ -87,16 +90,32 @@
     const fraction = (e.clientX - rect.left - left)/(rect.width - left - right);
     return Math.round(last * Math.max(0, Math.min(1, fraction)));
   }
-  svg.addEventListener('click', e => select(indexAt(e)));
-  svg.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
+  function trace(e) {
     const i = indexAt(e);
-    preview.innerHTML = `Pick ${i+1}<div><b>${number(ADL[i])}</b> points</div>`;
+    const w = svg.clientWidth, h = svg.clientHeight;
+    const x = xAt(i, w);
+    const marker = svg.querySelector('.marker');
+    const circle = marker.querySelector('circle');
+    const y = yAt(ADL[i], h);
+    svg.classList.add('tracing');
+    marker.querySelector('path').setAttribute('d', `M${x} 5V${h-30}`);
+    circle.setAttribute('cx', x);
+    circle.setAttribute('cy', y);
+    preview.innerHTML = `<strong>Trade Chart Val</strong><span>Pick ${i+1}</span><div>${number(ADL[i])} points</div>`;
     preview.hidden = false;
-    const x = xAt(i, svg.clientWidth);
-    preview.style.left = (x + 14 + preview.offsetWidth <= svg.clientWidth ? x + 14 : x - 14 - preview.offsetWidth) + 'px';
+    const width = preview.offsetWidth;
+    const offset = x + width + 14 <= w ? x + 14 : x - width - 14;
+    preview.style.left = Math.max(0, offset) + 'px';
+    preview.style.top = Math.max(0, Math.min(h-preview.offsetHeight, y-preview.offsetHeight/2)) + 'px';
+  }
+  svg.addEventListener('click', e => {
+    select(indexAt(e));
+    if (e.pointerType !== 'touch') trace(e);
   });
-  svg.addEventListener('pointerleave', () => { preview.hidden = true; });
+  svg.addEventListener('pointermove', trace);
+  svg.addEventListener('pointerdown', trace);
+  svg.addEventListener('pointerleave', render);
+  svg.addEventListener('pointercancel', render);
   pick.addEventListener('input', render);
   byId('find').addEventListener('click', () => {
     byId('wr-all-values').scrollIntoView({block:'center'});
