@@ -505,6 +505,32 @@ class Collector:
         except Exception as error:
             print('NFL period metadata unavailable; retaining MFL game clocks:',type(error).__name__,flush=True)
             return self.restore_finals(week, games)
+    def verified_history(self,week):
+        """Use only a complete cache for this exact publication and correction."""
+        key=('history',self.season,week)
+        if key in self.cache:return self.cache[key][1]
+        root=Path(__file__).resolve().parents[1]
+        try:
+            with gzip.open(root/'data/forecast-seed.json.gz','rt') as file:
+                seed=json.load(file)
+            if (seed['league'],seed['season'],seed['week'])!=(self.league,self.season,week):return None
+            if seed['historyVersion']!=getattr(self,'version',(None,None,seed['historyVersion']))[2]:return None
+            manifest=json.loads((root/'docs/bonus-games/matchups/index.json').read_text())
+            if seed['historyVersion']!=manifest['generatedAt'] or manifest['currentWeek']!=week:return None
+            receipt=root/'data/refresh_receipts/corrections.json'
+            if receipt.exists() and json.loads(receipt.read_text()).get('completed_at')!=seed['officialCorrectionAt']:return None
+            previous=seed['completed']
+            if [w['week'] for w in previous]!=list(range(1,week)):return None
+            if any({t['id'] for t in w['teams']}!=IDS or len(w['teams'])!=32 for w in previous):return None
+            history=seed['priorYtd']
+            if not history or not all(math.isfinite(v) for v in history.values()):return None
+            directory={p['id']:dict(id=p['id'],name=p['name'],team=p['nflTeam'],position=p['position'])
+                       for t in seed['teams'] for p in t['starters']+t['bench']}
+            self.cache[key]=(time.time(),(previous,history,directory))
+            return previous,history,directory
+        except (OSError,EOFError,ValueError,TypeError,KeyError):
+            return None
+
     def prior_ytd_ppg(self,week):
         # Never include a partially played forecast week in the fallback.
         total={};count={}
@@ -527,8 +553,9 @@ class Collector:
         if not 1<=week<=17:raise ValueError('No supported live week')
         if sourceweek>17:live=self.get('liveScoring','&DETAILS=1&W=17')
         clock_diagnostics=dict(clockPolicy='ESPN-first-v1',mflCheckedAt=dt.datetime.now(dt.timezone.utc).isoformat(),games={})
-        previous=[]
-        for w in range(1,week):
+        cached=self.verified_history(week) if getattr(self,'use_history',False) else None
+        previous=cached[0] if cached else []
+        for w in range(len(previous)+1,week):
             feed=self.get('weeklyResults','&W='+str(w),ttl=1200)
             if int(feed.get('week',-1))!=w:raise ValueError('Completed score feed returned the wrong week')
             if self.league == 'ADL' and self.season >= 2026:
@@ -537,7 +564,17 @@ class Collector:
                 apply_week(franchises(feed).values(), {p['id']: p for p in many(prior_players['player'])})
             result=franchises(feed);previous.append(dict(week=w,teams=[dict(id=fid,score=number(f['score']),potential=number(f['opt_pts']) if f.get('opt_pts') not in [None,''] else None) for fid,f in sorted(result.items())]))
         details={}
-        result=franchises(live);opponents=weekly_opponents(live);rules=self.get('league',ttl=3600)['starters'];players=self.get('players','&DETAILS=1',ttl=21600);metadata={p['id']:p for p in many(players.get('player'))};positions={pid:p['position'] for pid,p in metadata.items()}
+        result=franchises(live);opponents=weekly_opponents(live);rules=self.get('league',ttl=3600)['starters']
+        try:
+            players=self.get('players','&DETAILS=1',ttl=21600)
+            metadata={p['id']:p for p in many(players.get('player'))}
+        except (OSError,MFLReadExhausted):
+            if not cached:raise
+            metadata=cached[2]
+            if any(row['id'] not in metadata for team in result.values()
+                   for row in many(team.get('players',{}).get('player'))):raise
+            print('Using verified same-week player directory',flush=True)
+        positions={pid:p['position'] for pid,p in metadata.items()}
         teams=[]
         games=self.game_states(week)
         base=getattr(self,'kickoff_snapshot',None)
@@ -557,7 +594,7 @@ class Collector:
         if int(fs.get('week',week))!=week:raise ValueError('Wrong projection week')
         projections={p['id']:p.get('score') for p in many(fs.get('playerScore'))}
         fs_feed_available=sum(value not in [None,''] for value in projections.values())>=100
-        ytd_ppg={} if closed else self.prior_ytd_ppg(week)
+        ytd_ppg={} if closed else cached[1] if cached else self.prior_ytd_ppg(week)
         metadata=weekly_metadata(self,metadata,week)
         injuries_checked_at=dt.datetime.now(dt.timezone.utc).isoformat()
         injuries={pid: dict(status=p['injuryStatus'], details=p['injuryDetails'])
@@ -573,13 +610,21 @@ class Collector:
             calibration=with_start_counts(calibration,self,week,live)
         for fid,f in sorted(result.items()):
             candidates=[];projected_candidates=[];starters=[];bench=[];unknown=False;potential_complete=True
-            for p in many(f.get('players',{}).get('player')):
+            rows=many(f.get('players',{}).get('player'))
+            submitted_ids={r['id'] for r in rows if str(r.get('status','')).lower()=='starter'}
+            # Respect verified MFL corrections after the NFL final, preserving
+            # the original kickoff projection and locked eligibility.
+            reconciled=(f.get('score') not in ('',None) and all(r.get('score') not in ('',None) for r in rows)
+                        and abs(sum(float(r['score']) for r in rows if r['id'] in submitted_ids)-float(f['score']))<.051)
+            for p in rows:
                 current,score_source,score_updated=current_player_score(p,details.get(p['id']))
                 projected=player_projection({**p,'score':current},metadata,projections,games,ytd_ppg,calibration,fs_feed_available)
                 projected.update(scoreSource=score_source,scoreUpdatedAt=score_updated,mflReportedScore=number(p.get('score',0)))
                 key=(fid,p['id'])
                 state,starter=lock_player(projected,status.get(key),str(p.get('status','')).lower()=='starter',
                                           prior.get(key),games,calibration.get('conditionalLiveModel'))
+                if reconciled and projected['gameStatus']=='Final' and state in ('ROSTER','ACTIVE','STARTER','NONSTARTER'):
+                    starter=p['id'] in submitted_ids
                 if closed and not projected.get('nflGame') and key in prior:
                     old=prior[key][1]
                     for field in LOCK_FIELDS:
@@ -721,6 +766,7 @@ def publish(repo,token,snapshot):
 
 def scheduled_forecast(collector, root):
     """Use the running Watch collector and its cached inputs, without a Vercel invocation."""
+    collector.use_history=True
     data = collector.collect()
     collector.kickoff_snapshot = data
     return data

@@ -1,5 +1,6 @@
 """Build fresh cloud bundles using the same file list as prepare.ps1."""
 import argparse
+import gzip
 import json
 from pathlib import Path
 import re
@@ -26,6 +27,13 @@ def prepare(source, league, output):
         shutil.copyfile(source / path, target)
     if json.loads((root / 'docs/bonus-games/matchups/index.json').read_text())['league'] != league:
         raise ValueError('Wrong dashboard checkout')
+    seed=source / 'data/forecast-seed.json.gz'
+    if seed.exists():
+        with gzip.open(seed,'rt') as handle:
+            data=json.load(handle)
+        if data['league']!=league or len(data['teams'])!=32:
+            raise ValueError("Invalid forecast seed")
+        shutil.copyfile(seed,root/'data'/seed.name)
     (root / 'api').mkdir()
     shutil.copyfile(HERE / 'forecast.py', root / 'api/forecast.py')
     project = template.split('@(')[-1].split(') | Set-Content')[0]

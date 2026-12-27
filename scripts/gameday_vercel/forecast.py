@@ -65,7 +65,8 @@ def prepare_inputs(active, week):
         ("players", "&DETAILS=1", 21600),
 
     ]
-    for prior in range(1, week):
+    active.use_history=True
+    for prior in range(week if active.verified_history(week) else 1, week):
         feeds.extend((
             ("weeklyResults", f"&W={prior}", 1200),
             ("playerScores", f"&W={prior}&COUNT=10000", 1200),
@@ -185,14 +186,21 @@ def cached_inputs(version, locks_only=False, current=False):
         base = json.loads(last_success[2])
     else:
         url = f"https://raw.githubusercontent.com/TheMathNinja/{LEAGUE}-GM-Dashboard/live-bonus-watch/gameday.json"
-        with urlopen(Request(url, headers={"Cache-Control":"no-cache"}), timeout=4) as response:
-            base = json.load(response)
+        try:
+            with urlopen(Request(url, headers={"Cache-Control":"no-cache"}), timeout=4) as response:
+                base = json.load(response)
+        except (OSError,ValueError):
+            # A versioned, read-only deployment seed survives worker eviction.
+            # No seed score or clock can be served without current verification.
+            with gzip.open(ROOT / "data/forecast-seed.json.gz","rt") as handle:
+                base=json.load(handle)
     validate(base, season, week)
     origin = base.get("inputsAsOf", base["fetchedAt"])
     if (not 0 <= age(origin) <= (8*86400 if locks_only else 86400 if current else 1800) or origin < generated or
             base.get("publicationGeneratedAt", generated) != generated or
             base["liveProbabilityModel"]["parameters"] != load_model(LEAGUE)):
         raise ValueError("Cached forecast is expired or incompatible")
+    base.pop("priorYtd",None)
     base["inputsAsOf"] = origin
     return base
 
@@ -382,8 +390,8 @@ def apply_reports(p, reports):
 def refresh_lineups(base, feed, peer, checked, reports):
     from pooled_start_counts import start_counts
     from fs_pregame_calibration import calibrated_projection, load_calibration
-    calibration = load_calibration(LEAGUE)
     week = base["week"]
+    calibration = dict(load_calibration(LEAGUE),_startCountsContext=dict(season=base["season"],week=week))
     local = start_counts(feed, week)
     other = "FAFL" if LEAGUE=="ADL" else "ADL"
     remote = start_counts(peer, week) if peer else None
@@ -406,7 +414,9 @@ def refresh_lineups(base, feed, peer, checked, reports):
             pid = r["id"]
             p = known[pid]
             if p.get("kickoffLocked") or p["gameStatus"]!="Pregame" or not p.get("kickoff") or p["kickoff"]<=datetime.now().timestamp():
-                if pid in was ^ ids:
+                corrected=(p["gameStatus"]=="Final" and int(r["gameSecondsRemaining"])==0 and
+                           p.get("rosterStatus") in ("ROSTER","ACTIVE","STARTER","NONSTARTER"))
+                if pid in (was ^ ids) and not corrected:
                     raise ValueError("Locked lineup changed")
                 continue
             counts = dict(p.get("pooledStarts") or {})

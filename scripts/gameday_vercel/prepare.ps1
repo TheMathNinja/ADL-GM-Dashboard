@@ -19,6 +19,7 @@ foreach ($league in 'ADL', 'FAFL') {
         'docs/playoff-picture/bracket-data.json'
     )
     if ($league -eq 'ADL') { $files += 'scripts/adl_optimal.py' }
+    if (Test-Path (Join-Path $source "data/forecast-seed.json.gz")) { $files += "data/forecast-seed.json.gz" }
     foreach ($record in Get-ChildItem -Path (Join-Path $source 'docs/nfl-confirmed-finals/*.json')) {
         $files += 'docs/nfl-confirmed-finals/' + $record.Name
     }
