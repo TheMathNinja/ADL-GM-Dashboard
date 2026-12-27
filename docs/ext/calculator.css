@@ -1,9 +1,9 @@
 body[data-tool=ext] .shell{max-width:none;padding:0;grid-template-columns:330px minmax(0,1fr);gap:0}
-body[data-tool=ext] #filters{align-self:stretch;background:#fff;border-right:1px solid #dee2e6;margin:0;padding:24px;gap:20px}
+body[data-tool=ext] #filters{align-self:stretch;background:#fff;border-right:1px solid #dee2e6;margin:0;padding:0.35rem 24px 24px;gap:0.35rem}
 body[data-tool=ext] #output{padding:24px 32px;border:0;background:transparent}
-#filters .gm-conference-toggle{margin:0}
+#filters .gm-conference-toggle{margin:-0.1rem 0 -0.35rem}
 #filters .radio-inline{display:block;min-width:0}
-#filters input[type=range]{padding:0;accent-color:#187c68}
+#filters input[type=range]{padding:0;accent-color:#235789}
 #filters button{font:inherit;padding:8px 12px;border:1px solid #ced4da;border-radius:6px;background:white;cursor:pointer}
 #filters button:hover{background:#f1f5f9}
 #filters #status{font-size:12px;line-height:1.5}
@@ -22,7 +22,7 @@ body[data-tool=ext] #output{padding:24px 32px;border:0;background:transparent}
 footer{padding:18px 24px}
 @media(max-width:1110px){
  body[data-tool=ext] .shell{display:block}
- body[data-tool=ext] #filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+ body[data-tool=ext] #filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:16px}
  #filters .gm-conference-toggle,#filters #status{grid-column:1/-1}
  #filters label{min-width:0}
  body[data-tool=ext] #output{padding:18px 16px}
@@ -41,14 +41,43 @@ footer{padding:18px 24px}
 body[data-tool=ext] #filters{align-content:start}
 #output .robust-season-report{min-width:0;grid-template-columns:minmax(0,1fr)}
 #output .robust-season-row{min-width:0}
-#filters input[value=All]:checked + span{background:#475569;color:white}
-body[data-tool=ext] #filters label{flex:none;align-content:start}
-#filters .selectize-control{position:relative;grid-column:1/-1;min-width:0}
-#filters .selectize-control input,.selectize-dropdown{font:400 15px/1.5 Inter,system-ui,sans-serif}
+/* Match the original 330px Shiny sidebar and Bootstrap form controls. */
+@media(min-width:1111px){
+ body[data-tool=ext] .shell{margin:16px 24px 0}
+}
+body[data-tool=ext] #filters label{flex:none;align-content:start;min-width:0}
+#filters label:not(.radio-inline),#filters .ext-week-slider>b{
+ font:400 16px/24px Inter,system-ui,sans-serif;color:#212529;gap:8px
+}
+#filters label:not(.radio-inline)>select,#filters .selectize-control input{
+ height:38px;padding:6px 36px 6px 12px;color:#212529;
+ font:400 16px/24px Inter,system-ui,sans-serif;border:1px solid #dee2e6;border-radius:6px;
+ appearance:none;background:#fff;text-overflow:ellipsis
+}
+#filters .selectize-control,#filters label:has(>select){position:relative}
+#filters .selectize-control{grid-column:1/-1}
+#filters .selectize-control::after,#filters label:has(>select)::after{
+ content:"";position:absolute;right:16px;bottom:16px;
+ border:5px solid transparent;border-top-color:#212529;border-bottom:0;pointer-events:none
+}
+#filters .selectize-control:has([aria-expanded=true])::after{transform:rotate(180deg)}
+#filters label:not(.radio-inline)>select:focus,#filters .selectize-control input:focus{
+ outline:0;border-color:#91abc4;box-shadow:0 0 0 4px rgb(35 87 137 / 25%)
+}
 #filters .selectize-control input.ext-ineligible-selected{color:#b42318}
-#filters .selectize-control::after{content:"";position:absolute;right:14px;bottom:19px;border:5px solid transparent;border-top-color:#444;border-bottom:0;pointer-events:none}
-#filters .selectize-control input{padding-right:30px;text-overflow:ellipsis}
-.selectize-dropdown{position:absolute;top:100%;left:0;right:0;z-index:20;background:white;border:1px solid #ced4da;border-radius:4px;box-shadow:0 6px 12px #0002;max-height:min(240px,40vh);overflow:auto;cursor:pointer}
-.selectize-dropdown>div{padding:5px 10px}
-.selectize-dropdown .active,.selectize-dropdown>div:hover{background:#e9ecef}
-.selectize-dropdown small{display:block;color:#536171}
+#filters .selectize-control input::selection{color:inherit;background:transparent}
+.selectize-dropdown{
+ position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:20;
+ font:400 16px/24px Inter,system-ui,sans-serif;color:#303030;
+ background:white;border:1px solid #dee2e6;border-radius:6px;
+ box-shadow:0 8px 16px rgb(0 0 0 / 15%);max-height:min(202px,40vh);
+ overflow:auto;overscroll-behavior:contain;cursor:pointer
+}
+.selectize-dropdown>div{padding:3px 12px;overflow-wrap:anywhere}
+.selectize-dropdown .active{background:#235789;color:white}
+.selectize-dropdown .ext-ineligible-option{color:#b42318}
+.selectize-dropdown small{display:block;font-size:12px;line-height:16px}
+@media(forced-colors:active){
+ .selectize-dropdown .active{outline:2px solid Highlight;outline-offset:-2px}
+ #filters .selectize-control input:focus{outline:2px solid Highlight}
+}

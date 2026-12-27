@@ -55,6 +55,13 @@ with sync_playwright() as p:
                 picker.click()
                 menu=page.locator('#ext-choices')
                 assert menu.is_visible() and menu.evaluate('e=>e.getBoundingClientRect().right<=innerWidth')
+                assert picker.bounding_box()['height']==38
+                assert menu.bounding_box()['height']==202
+                assert picker.evaluate("e=>getComputedStyle(e).fontSize")=='16px'
+                assert picker.evaluate("e=>getComputedStyle(e.parentElement,'::after').transform")!='none'
+                assert menu.locator('.active').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(35, 87, 137)'
+                if width==1366:
+                    assert picker.bounding_box()['width']==281 and picker.bounding_box()['x']==48
                 rows=menu.locator('[role=option]')
                 for row in rows.all():
                     q=data['quotes'][int(row.get_attribute('data-value'))]
@@ -73,7 +80,8 @@ with sync_playwright() as p:
                 picker.fill('not a player')
                 picker.press('Escape')
                 assert picker.input_value()=='Greenlaw, Dre SFO LB'
-            page.locator('input[value=All]').check(force=True)
+            assert page.locator('.gm-conference-toggle span').all_text_contents()==['NFC','AFC']
+            page.locator('select').first.select_option('both')
             for i in range(0,len(data['quotes']),37):
                 q=data['quotes'][i]
                 page.locator('select').nth(1).select_option(str(i),force=True)

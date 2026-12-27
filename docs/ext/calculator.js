@@ -62,13 +62,14 @@ function extension(d){
   team.replaceChildren();add(team,'option','All teams').value='';
   for(const id of [...new Set(d.quotes.filter(q=>!conf||q.conference===conf).map(q=>q.team))].sort())add(team,'option',id).value=id;
   if(conf&&team.options.length>1)team.selectedIndex=1;
+  add(team,'option','Both conferences').value='both';
   search.value='';filter(conf);
  }
  let conference='';
- for(const c of ['NFC','AFC','All']){
+ for(const c of ['NFC','AFC']){
   const label=add(group,'label',null,'radio-inline'),radio=add(label,'input');
-  radio.type='radio';radio.value=c;radio.name='conference';radio.checked=c==='All';
-  add(label,'span',c);radio.onchange=()=>{conference=c==='All'?'':c;teams(conference)};
+  radio.type='radio';radio.value=c;radio.name='conference';radio.checked=false;
+  add(label,'span',c);radio.onchange=()=>{conference=c;teams(conference)};
  }
  // Keep the board index as the identity. The same NFL player can appear in both conferences.
  const positions=['QB','RB','WR','TE','PK','PN','DT','DE','LB','CB','S'];
@@ -97,7 +98,10 @@ function extension(d){
   active?.classList.remove('active');active=item;
   if(!item)return search.removeAttribute('aria-activedescendant');
   item.classList.add('active');search.setAttribute('aria-activedescendant',item.id);
-  item.scrollIntoView({block:'nearest'});
+  // Scroll inside the list without moving the entire dashboard.
+  const top=item.offsetTop,bottom=top+item.offsetHeight;
+  if(top<menu.scrollTop)menu.scrollTop=top;
+  else if(bottom>menu.scrollTop+menu.clientHeight)menu.scrollTop=bottom-menu.clientHeight;
  }
  function open(query=''){
   const term=query.trim().toLowerCase();
@@ -109,7 +113,7 @@ function extension(d){
    item.id='choice-'+option.value;item.role='option';item.dataset.value=option.value;
    item.setAttribute('aria-selected',String(option.selected));
    if(option.selected)selected=item;
-   if(!team.value){
+   if(!team.value||team.value==='both'){
     const q=d.quotes[option.value];
     add(item,'small',q.conference+' · '+q.team);
    }
@@ -122,6 +126,10 @@ function extension(d){
   if(!item)return;
   player.value=item.dataset.value;reset();search.select();
  }
+ menu.onpointermove=e=>{
+  const row=e.target.closest('[role=option]');
+  if(row&&row!==active&&e.pointerType==='mouse')highlight(row);
+ };
  menu.onmousedown=e=>e.preventDefault();
  menu.onclick=e=>{e.preventDefault();choose(e.target.closest('[role=option]'))};
  search.onclick=()=>{if(menu.hidden){open();search.select()}};
@@ -139,7 +147,7 @@ function extension(d){
  function filter(conf=conference){
   const options=document.createDocumentFragment();
   for(const {q,i} of ordered){
-   if((conf&&conf!==q.conference)||(team.value&&team.value!==q.team))continue;
+   if(team.value!=='both'&&((conf&&conf!==q.conference)||(team.value&&team.value!==q.team)))continue;
    add(options,'option',q.name,/^Ineligible/.test(q.note)?'ext-ineligible-option':'').value=i;
   }
   player.replaceChildren(options);reset();
@@ -192,7 +200,10 @@ function extension(d){
   table('Extension estimates · Week '+d.week,['Years added','Total years','Extension rate','New salary'],prices.map(([n,s,e])=>[n,n+q.years,money(e),money(s)]));
   compare.append(out.querySelector('.section-heading'),out.querySelector('.scroll'));
  }
- team.onchange=()=>filter();player.onchange=reset;option.onchange=years.oninput=draw;
+ team.onchange=()=>{
+  for(const radio of group.querySelectorAll('input'))radio.checked=team.value!=='both'&&radio.value===conference;
+  filter();
+ };player.onchange=reset;option.onchange=years.oninput=draw;
  {
   conference=start?.conference||(['NFC','AFC'].includes(params.get('conference'))?params.get('conference'):'NFC');
   group.querySelector('input[value="'+conference+'"]').checked=true;
