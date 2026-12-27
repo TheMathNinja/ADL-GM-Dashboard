@@ -882,7 +882,22 @@ with sync_playwright() as engine:
     expect(page.locator('#wr-base-year')).to_have_text('2027')
     expect(page.locator('#wr-rates')).to_be_visible()
     expect(page.locator('#wr-rates')).to_have_css('color', 'rgb(64, 89, 115)')
-    expect(page.locator('#wr-rates span')).to_have_text(['1-year discount 29.34%', '2-year discount 50.07%'])
+    expect(page.locator('#wr-rates span')).to_have_text(['1-year discount 29%', '2-year discount 50%'])
+    methodology = page.locator('#wr-method')
+    toggle = methodology.locator('summary')
+    body = methodology.locator('div')
+    expect(toggle).to_have_text('How we built the ADL Trade Chart')
+    expect(body).to_be_hidden()
+    toggle.press('Enter')
+    expect(body).to_be_visible()
+    for phrase in ['65 ADL trades', '2021–2026', 'Mean absolute error (MAE)',
+                   'Leave-one-season-out (LOSO)', 'five drafts', '71 trades', 'discount twice']:
+        expect(body).to_contain_text(phrase)
+    for width in [320, 1280]:
+        page.set_viewport_size({'width': width, 'height': 850})
+        assert methodology.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    toggle.click()
+    expect(body).to_be_hidden()
     for rate in page.locator('#wr-rates strong').all():
         expect(rate).to_have_css('color', 'rgb(24, 47, 73)')
     give.first.fill('1')

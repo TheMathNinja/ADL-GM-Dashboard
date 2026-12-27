@@ -13,7 +13,7 @@
 <script src="values.js?v=6" defer></script>
 <script src="future-values.js?v=4" defer></script>
 <script src="room.js?v=13" defer></script>
-<link rel="stylesheet" href="tracker.css?v=33">
+<link rel="stylesheet" href="tracker.css?v=34">
 <script src="college-logos.js?v=2" defer></script>
 <script src="mock-draft.js?v=2" defer></script>
 <script src="tracker.js?v=44" defer></script>
@@ -162,9 +162,18 @@
       <p id="wr-team-instructions">Choose two teams in Draft Capital, then select their picks. For future picks, specify expected draft slot or use the round's average value.</p>
       <p id="wr-instructions" hidden>Enter <span id="wr-base-year"></span> picks by overall number (1–96). For future picks, choose a year and round, then enter the expected pick in that round (1–16).</p>
       <p id="wr-rates">
-        <span>1-year discount <strong>29.34%</strong></span>
-        <span>2-year discount <strong>50.07%</strong></span>
+        <span>1-year discount <strong>29%</strong></span>
+        <span>2-year discount <strong>50%</strong></span>
       </p>
+      <details id="wr-method">
+        <summary>How we built the ADL Trade Chart</summary>
+        <div>
+          <p><strong>Current picks.</strong> We used 65 ADL trades from the 2021–2026 drafts that involved only current picks. We set pick #1 at 1,000 points and fit a smooth curve across all 96 picks.</p>
+          <p><strong>Mean absolute error (MAE).</strong> For each trade, we totaled the points on each side and measured the gap, regardless of which side received more. We scaled each gap by the average value of all 96 picks and minimized the average gap. Each trade counted equally.</p>
+          <p><strong>Leave-one-season-out (LOSO) testing.</strong> We trained each candidate curve on five drafts and tested it on the sixth. We repeated this until every draft had been held out once. The curve with the lowest MAE on those held-out trades won. We then fit it to all six drafts.</p>
+          <p><strong>Future picks.</strong> We fixed the 96 current values and used 71 trades involving future picks to find the annual discount that minimized MAE after accounting for expected draft position. For a pick two years away, we apply the discount twice, each time to the remaining value. Only the displayed percentages are rounded.</p>
+        </div>
+      </details>
       <div id="wr-ledgers" class="wr-panes">
         <aside id="wr-assets" class="wr-panel" aria-label="Draft Capital">
           <h3><b>Draft Capital</b>

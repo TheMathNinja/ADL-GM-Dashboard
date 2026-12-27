@@ -229,6 +229,16 @@
   #wr-rates span:last-child{padding-left:8px}
 }
 #war-room #wr-rates strong{color:var(--ink)}
+#wr-method{margin:0 0 12px;border:1px solid var(--rule);border-radius:9px;background:#fff}
+#wr-method summary{cursor:pointer;font-weight:650;color:var(--blue);padding:10px 14px;
+  border-radius:8px;background:var(--soft)}
+#wr-method summary:hover{text-decoration:underline;text-underline-offset:3px}
+#wr-method summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#wr-method[open] summary{border-radius:8px 8px 0 0}
+#wr-method>div{max-width:88ch;padding:12px 14px}
+#war-room #wr-method p{margin:0;font:inherit;line-height:1.55;color:#405973}
+#war-room #wr-method p+p{margin-top:10px}
+#wr-method strong{color:var(--ink)}
 #wr-ledgers:has(.wr-future-pick) .wr-ledger th:first-child{width:158px}
 #war-room #wr-ledgers .wr-future-pick td:first-child{white-space:nowrap}
 #war-room #wr-ledgers .wr-future-pick select{
