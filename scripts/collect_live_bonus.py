@@ -320,28 +320,24 @@ def verified_starters(rows, club):
     return ids
 
 
-def lock_player(projected, status, starter, prior, games, model):
+def preserve_projection(projected, status, starter, prior, games, model):
     game = games.get(projected.get('nflTeam'),{})
     started = game.get('state') == 'in' or (game.get('state') == 'post' and game.get('completed'))
     if not started and not game.get('state'):
         started = projected['gameStatus'] not in ('Pregame','Bye') and bool(game.get('kickoff')) and game['kickoff'] <= time.time()
     projected['rosterStatus'] = status
     if not started:
-        return status, starter
+        return
     projected['kickoffLocked'] = True
     if not prior:
-        return status, starter
+        return
     was_starter, old = prior
     if old.get('nflGame') != projected.get('nflGame') or old.get('kickoff') != projected.get('kickoff'):
-        return status, starter
-    if old.get('kickoffLocked'):
-        status, starter = old.get('rosterStatus',status), was_starter
-        projected['rosterStatus'] = status
-    elif was_starter != starter or old.get('gameStatus') != 'Pregame':
-        # A last-minute substitution must use the lineup first confirmed at kickoff.
-        return status, starter
+        return
+    if not old.get('kickoffLocked') and (was_starter != starter or old.get('gameStatus') != 'Pregame'):
+        return
     if not old.get('kickoffLocked') and old.get('projectionSource') == 'Unavailable' and projected.get('pregameProjection') is not None:
-        return status, starter
+        return
     for field in LOCK_FIELDS:
         if field in old:
             projected[field] = old[field]
@@ -353,7 +349,7 @@ def lock_player(projected, status, starter, prior, games, model):
     else:
         projected['liveProjection'] = round(projected['score']+projected['projectionSeconds']/3600*
                                              (projected.get('calibratedPregameProjection') or 0),6)
-    return status, starter
+    return
 
 
 class Collector:
@@ -627,12 +623,10 @@ class Collector:
                 projected=player_projection({**p,'score':current},metadata,projections,games,ytd_ppg,calibration,fs_feed_available)
                 projected.update(scoreSource=score_source,scoreUpdatedAt=score_updated,mflReportedScore=number(p.get('score',0)))
                 key=(fid,p['id'])
-                state,starter=lock_player(projected,status.get(key),str(p.get('status','')).lower()=='starter',
-                                          prior.get(key),games,calibration.get('conditionalLiveModel'))
-                if starter != (p['id'] in submitted_ids):
-                    if p['id'] in submitted_ids and state not in ('ROSTER','ACTIVE','STARTER','NONSTARTER'):
-                        raise ValueError('Ineligible starter')
-                    starter=p['id'] in submitted_ids
+                # Membership comes exclusively from the current MFL franchise.
+                starter=p['id'] in submitted_ids
+                state=status.get(key)
+                preserve_projection(projected,state,starter,prior.get(key),games,calibration.get('conditionalLiveModel'))
                 if closed and not projected.get('nflGame') and key in prior:
                     old=prior[key][1]
                     for field in LOCK_FIELDS:
@@ -656,10 +650,6 @@ class Collector:
             teams.append(dict(id=fid,lineupSubmittedAt=submitted.get(fid),lineupDefaulted=fid in submitted and submitted[fid] is None,score=score,mflReportedScore=number(f['score']),potential=potential,potentialComplete=potential_complete and not unknown,projectedScore=projected_score,projectedPotential=projected_potential,starters=starters,bench=bench,opponentIds=opponents[fid],**starter_progress(starters),**unit_summary(starters)))
         for t in teams:
             for p in t.get('starters',[])+t.get('bench',[]):p['scoringDetails']=details.get(p['id'])
-        present={(fid,p['id']) for fid,f in result.items() for p in many(f.get('players',{}).get('player'))}
-        if any(locked and old.get('kickoffLocked') and (fid,pid) not in present
-               for (fid,pid),(locked,old) in prior.items()):
-            raise ValueError('Locked starter missing from live scoring')
         snapshot=dict(kickoffPolicy='kickoff-v1',metadataPaused=closed,league=self.league,season=self.season,week=week,sourceWeek=sourceweek,complete=sourceweek>17,bonusComplete=sourceweek>12,clockDiagnostics=clock_diagnostics,fetchedAt=dt.datetime.now(dt.timezone.utc).isoformat(),source='MFL fresh live raw stats with liveScoring fallback',teams=teams,injuries=injuries,injuriesCheckedAt=injuries_checked_at,completed=previous,provisional=True,unitOnFieldDefinition=UNIT_ON_FIELD_DEFINITION)
         try:
             from live_win_probability import add_probabilities,load_model

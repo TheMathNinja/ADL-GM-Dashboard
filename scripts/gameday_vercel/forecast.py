@@ -412,8 +412,6 @@ def refresh_lineups(base, feed, peer, checked, reports):
             pid = r["id"]
             p = known[pid]
             if p.get("kickoffLocked") or p["gameStatus"]!="Pregame" or not p.get("kickoff") or p["kickoff"]<=datetime.now().timestamp():
-                if pid in (ids - was) and p.get("rosterStatus") not in ("ROSTER","ACTIVE","STARTER","NONSTARTER"):
-                    raise ValueError("Ineligible starter")
                 continue
             counts = dict(p.get("pooledStarts") or {})
             counts[LEAGUE] = local.get(pid,0)
