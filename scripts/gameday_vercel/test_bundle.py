@@ -10,6 +10,22 @@ if __name__ == '__main__':
 
 @unittest.skipUnless(__name__ == "__main__", "requires prepared league directory")
 class Bundle(unittest.TestCase):
+    def test_locked_substitution_replaces_whole_lineup(self):
+        locked = dict(kickoffLocked=True, rosterStatus='ROSTER')
+        team = dict(id='0005', starters=[dict(locked,id='17074',gameStatus='1Q'),
+                                         dict(locked,id='15332',gameStatus='Final')], bench=[])
+        rows = [dict(id='17074',status='nonstarter',score='0'),
+                dict(id='15332',status='starter',score='-3.7')]
+        club = dict(players=dict(player=rows),score='-3.7')
+        with patch.object(f,'franchises',return_value={'0005':club}), patch('pooled_start_counts.start_counts',return_value={}):
+            f.refresh_lineups(dict(teams=[team],week=16,season=2026),{},None,None,{})
+        self.assertEqual([p['id'] for p in team['starters']], ['15332'])
+        self.assertEqual([p['id'] for p in team['bench']], ['17074'])
+        with self.assertRaises(ValueError):
+            f.verified_starters(rows+[rows[0]],club)
+        with self.assertRaises(ValueError):
+            f.verified_starters(rows,dict(score='0'))
+
     def setUp(self):
         self.version = (2026, 16, 'release')
         self.data = {'clockDiagnostics': {'mflCheckedAt': 'stamp'}}

@@ -310,6 +310,16 @@ def locked_week(games, prior, result):
     return True
 
 
+def verified_starters(rows, club):
+    # A substitution applies to the whole franchise, even across kickoff locks.
+    ids = {r['id'] for r in rows if str(r.get('status','')).lower() == 'starter'}
+    if (not ids or len({r['id'] for r in rows}) != len(rows) or
+            any(str(r.get('status','')).lower() not in ('starter','nonstarter') for r in rows) or
+            not abs(sum(float(r['score']) for r in rows if r['id'] in ids)-float(club['score'])) < .051):
+        raise ValueError('Incomplete or inconsistent MFL lineup')
+    return ids
+
+
 def lock_player(projected, status, starter, prior, games, model):
     game = games.get(projected.get('nflTeam'),{})
     started = game.get('state') == 'in' or (game.get('state') == 'post' and game.get('completed'))
@@ -611,11 +621,7 @@ class Collector:
         for fid,f in sorted(result.items()):
             candidates=[];projected_candidates=[];starters=[];bench=[];unknown=False;potential_complete=True
             rows=many(f.get('players',{}).get('player'))
-            submitted_ids={r['id'] for r in rows if str(r.get('status','')).lower()=='starter'}
-            # Respect verified MFL corrections after the NFL final, preserving
-            # the original kickoff projection and locked eligibility.
-            reconciled=(f.get('score') not in ('',None) and all(r.get('score') not in ('',None) for r in rows)
-                        and abs(sum(float(r['score']) for r in rows if r['id'] in submitted_ids)-float(f['score']))<.051)
+            submitted_ids=verified_starters(rows,f)
             for p in rows:
                 current,score_source,score_updated=current_player_score(p,details.get(p['id']))
                 projected=player_projection({**p,'score':current},metadata,projections,games,ytd_ppg,calibration,fs_feed_available)
@@ -623,7 +629,9 @@ class Collector:
                 key=(fid,p['id'])
                 state,starter=lock_player(projected,status.get(key),str(p.get('status','')).lower()=='starter',
                                           prior.get(key),games,calibration.get('conditionalLiveModel'))
-                if reconciled and projected['gameStatus']=='Final' and state in ('ROSTER','ACTIVE','STARTER','NONSTARTER'):
+                if starter != (p['id'] in submitted_ids):
+                    if p['id'] in submitted_ids and state not in ('ROSTER','ACTIVE','STARTER','NONSTARTER'):
+                        raise ValueError('Ineligible starter')
                     starter=p['id'] in submitted_ids
                 if closed and not projected.get('nflGame') and key in prior:
                     old=prior[key][1]

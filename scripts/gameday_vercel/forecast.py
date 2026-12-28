@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_live_bonus import Collector
+from collect_live_bonus import Collector, verified_starters
 from datetime import datetime, timezone
 from copy import deepcopy
 from collect_live_bonus import (franchises, many, current_player_score, game_clock,
@@ -407,17 +407,13 @@ def refresh_lineups(base, feed, peer, checked, reports):
         if len(rows)!=len(known) or {p["id"] for p in rows}!=set(known):
             raise ValueError("Roster changed")
         was = {p["id"] for p in t["starters"]}
-        ids = {r["id"] for r in rows if r["status"].lower()=="starter"}
-        if not ids or abs(sum(float(r["score"]) for r in rows if r["id"] in ids)-float(club["score"]))>.051:
-            raise ValueError("Starter points do not reconcile")
+        ids = verified_starters(rows, club)
         for r in rows:
             pid = r["id"]
             p = known[pid]
             if p.get("kickoffLocked") or p["gameStatus"]!="Pregame" or not p.get("kickoff") or p["kickoff"]<=datetime.now().timestamp():
-                corrected=(p["gameStatus"]=="Final" and int(r["gameSecondsRemaining"])==0 and
-                           p.get("rosterStatus") in ("ROSTER","ACTIVE","STARTER","NONSTARTER"))
-                if pid in (was ^ ids) and not corrected:
-                    raise ValueError("Locked lineup changed")
+                if pid in (ids - was) and p.get("rosterStatus") not in ("ROSTER","ACTIVE","STARTER","NONSTARTER"):
+                    raise ValueError("Ineligible starter")
                 continue
             counts = dict(p.get("pooledStarts") or {})
             counts[LEAGUE] = local.get(pid,0)
