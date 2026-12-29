@@ -339,3 +339,46 @@ class RolloverTests(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
+
+class StarterCacheTests(unittest.TestCase):
+    def setUp(self):
+        self.watch = c.Collector('ADL', 2026)
+        self.watch.use_history = True
+        self.rules = dict(count='21', idp_starters='12', iop_starters='7',
+                          position=[dict(name=p, limit=n) for p,n in zip(
+                              'QB RB WR TE PK PN DT DE LB CB S'.split(),
+                              '1 1-2 2-4 1-2 1 1 2-3 2-3 1-3 2-4 2-3'.split())])
+        self.watch.cache['league',''] = (c.time.time()-4000, dict(starters=self.rules, private='omit'))
+        self.marker = dict(league='ADL', season=2026, week=16, starterCache=self.watch.starter_cache())
+        self.watch.cache.clear()
+
+    def test_transient_only_and_no_timestamp_renewal(self):
+        from mfl_budget import CoordinationError
+        self.assertNotIn('omit', json.dumps(self.marker))
+        for error in (CoordinationError('MFL permit deadline exceeded; request withheld'),
+                      c.MFLReadExhausted('league')):
+            error.__cause__ = TimeoutError()
+            with patch.object(self.watch,'get',side_effect=error), patch.object(c.urllib.request,'urlopen',return_value=io.BytesIO(json.dumps(self.marker).encode())):
+                self.assertEqual(self.watch.starter_rules(16), self.rules)
+                self.assertEqual(self.watch.starter_cache(), self.marker['starterCache'])
+
+    def test_reject_bad_evidence(self):
+        for change in [dict(league='FAFL'),dict(season=2025),dict(week=15),dict(starterCache=None),
+                       dict(starterCache=dict(self.marker['starterCache'], at=c.time.time()-21601)),
+                       dict(starterCache=dict(self.marker['starterCache'], at=c.time.time()+600)),
+                       dict(starterCache=dict(self.marker['starterCache'], starters=dict(self.rules,position=[])))]:
+            with patch.object(self.watch,'get',side_effect=c.MFLReadExhausted()), patch.object(c.urllib.request,'urlopen',return_value=io.BytesIO(json.dumps(dict(self.marker,**change)).encode())) as fetch:
+                error = self.watch.get.side_effect
+                error.__cause__ = TimeoutError()
+                with self.assertRaises(c.MFLReadExhausted): self.watch.starter_rules(16)
+                fetch.assert_called_once()
+
+    def test_no_extra_read_on_success_or_rate_limit(self):
+        with patch.object(c.urllib.request,'urlopen') as fetch:
+            with patch.object(self.watch,'get',return_value=dict(starters=self.rules)):
+                self.assertEqual(self.watch.starter_rules(16),self.rules)
+            error=c.MFLReadExhausted()
+            error.__cause__=c.urllib.error.HTTPError('url',429,'limit',{},None)
+            with patch.object(self.watch,'get',side_effect=error), self.assertRaises(c.MFLReadExhausted):
+                self.watch.starter_rules(16)
+            fetch.assert_not_called()

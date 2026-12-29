@@ -511,6 +511,60 @@ class Collector:
         except Exception as error:
             print('NFL period metadata unavailable; retaining MFL game clocks:',type(error).__name__,flush=True)
             return self.restore_finals(week, games)
+    @staticmethod
+    def public_starters(rules):
+        import re
+        positions = [{'name':p['name'], 'limit':p['limit']} for p in rules['position']]
+        if (len(positions) != 11 or {p['name'] for p in positions} != set('QB RB WR TE PK PN DT DE LB CB S'.split())
+                or any(not re.fullmatch(r'[0-9](?:-[0-9])?', p['limit']) for p in positions)):
+            raise ValueError('Invalid starter positions')
+        totals = {key:rules[key] for key in ('count','idp_starters','iop_starters') if key in rules}
+        if tuple(map(int,(totals['count'], totals['idp_starters'], totals.get('iop_starters',7)))) != (21,12,7):
+            raise ValueError('Unsupported starter totals')
+        result = dict(totals, position=positions)
+        legal_potential([], result)
+        return result
+
+    def starter_cache(self):
+        # Publish only the public limits, never the league export. A fallback
+        # cannot renew the original MFL timestamp or seed a later week.
+        if getattr(self,'_fallback_limits',None):
+            return self._fallback_limits
+        try:
+            at, league = self.cache['league','']
+            return dict(at=at, starters=self.public_starters(league['starters']))
+        except (ValueError, KeyError, TypeError, OverflowError):
+            return None
+
+    def starter_rules(self, week):
+        from mfl_budget import CoordinationError
+        self._fallback_limits = None
+        try:
+            return self.get('league',ttl=3600)['starters']
+        except (CoordinationError, MFLReadExhausted) as error:
+            if not getattr(self,'use_history',False) or getattr(self,'_mfl_resume_at',None) is not None:
+                raise
+            if isinstance(error, CoordinationError):
+                if str(error) not in ('MFL coordinator unavailable; request withheld',
+                                      'MFL permit deadline exceeded; request withheld'):
+                    raise
+            elif not transient_public_read(error.__cause__) or getattr(error.__cause__,'code',None) == 429:
+                raise
+            try:
+                url = f'https://raw.githubusercontent.com/TheMathNinja/{self.league}-GM-Dashboard/{BRANCH}/watch-state.json'
+                with urllib.request.urlopen(url, timeout=5) as response:
+                    marker = json.loads(response.read(16384))
+                entry = marker['starterCache']
+                if ((marker['league'],marker['season'],marker['week']) == (self.league,self.season,week)
+                        and 0 <= time.time()-entry['at'] < 6*3600):
+                    rules = self.public_starters(entry['starters'])
+                    self._fallback_limits = dict(at=entry['at'], starters=rules)
+                    print('Reusing same-week starter limits after league read outage.',flush=True)
+                    return rules
+            except (OSError, IncompleteRead, ValueError, KeyError, TypeError, OverflowError):
+                pass
+            raise
+
     def verified_history(self,week):
         """Use only a complete cache for this exact publication and correction."""
         key=('history',self.season,week)
@@ -570,7 +624,7 @@ class Collector:
                 apply_week(franchises(feed).values(), {p['id']: p for p in many(prior_players['player'])})
             result=franchises(feed);previous.append(dict(week=w,teams=[dict(id=fid,score=number(f['score']),potential=number(f['opt_pts']) if f.get('opt_pts') not in [None,''] else None) for fid,f in sorted(result.items())]))
         details={}
-        result=franchises(live);opponents=weekly_opponents(live);rules=self.get('league',ttl=3600)['starters']
+        result=franchises(live);opponents=weekly_opponents(live);rules=self.starter_rules(week)
         try:
             players=self.get('players','&DETAILS=1',ttl=21600)
             metadata={p['id']:p for p in many(players.get('player'))}
@@ -712,7 +766,7 @@ def ensure_live_seed_watch(snapshot, model=None):
         raise ValueError('Seed Watch requires a complete conference seed field')
 
 
-def publish(repo,token,snapshot):
+def publish(repo,token,snapshot,starter_cache=None):
     if snapshot.get('bonusSnapshot', {}).get('week') == 12 and usable_forecast(snapshot):
         try:
             ensure_live_seed_watch(snapshot)
@@ -745,6 +799,8 @@ def publish(repo,token,snapshot):
         parent=github(repo+'/git/commits/'+head,token)
         marker={key:snapshot[key] for key in ('league','season','week','fetchedAt')};marker['complete']=snapshot.get('complete',False)
         marker.update(officialCorrectionWeek=snapshot.get('officialCorrectionWeek',0),officialCorrectionAt=snapshot.get('officialCorrectionAt',''))
+        if starter_cache:
+            marker['starterCache'] = starter_cache
         entries=[dict(path='live.json',mode='100644',type='blob',content=json.dumps(snapshot,separators=(',',':'),allow_nan=False)),dict(path=path,mode='100644',type='blob',sha=blob['sha']),dict(path='watch-state.json',mode='100644',type='blob',content=json.dumps(marker))]
         if usable_forecast(snapshot):
             entries.append({**entries[0], 'path': 'gameday.json'})
@@ -837,7 +893,7 @@ def main():
                     data.update(officialCorrectionWeek=receipt.get('week',0),officialCorrectionAt=receipt.get('completed_at',''))
                 if a.dry_run:
                     print(json.dumps(dict(dry_run=True,league=a.league,week=data['week'],sourceWeek=data['sourceWeek'],teams=len(data['teams']),completedWeeks=[w['week'] for w in data['completed']],minimumWeek=minimum,liveProbabilityUnavailable=data.get('liveProbabilityUnavailable',False),liveBonusProbabilityUnavailable=data.get('liveBonusProbabilityUnavailable',False))));return
-                published = publish(os.environ['GITHUB_REPOSITORY'], os.environ['GH_TOKEN'], data)
+                published = publish(os.environ['GITHUB_REPOSITORY'], os.environ['GH_TOKEN'], data, collector.starter_cache())
                 if published is False:
                     print('Yielding outdated worker; the next worker will check out current official data.', flush=True)
                     return
