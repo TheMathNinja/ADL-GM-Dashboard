@@ -37,6 +37,19 @@ class PublicPacing(unittest.TestCase):
         r.msg='ok'
         return r
 
+    def test_ext_comparison_only_uses_paced_public_reads(self):
+        with patch.dict(os.environ, GITHUB_EVENT_NAME='schedule', GITHUB_WORKFLOW='Check EXT rosters'):
+            for host, kind in [('api','league'), ('www46','rosters')]:
+                self.b.open(http.urlopen, f'https://{host}.myfantasyleague.com/2026/export?TYPE={kind}&L=60206&JSON=1', timeout=15).close()
+            self.assertEqual(len(self.starts), 2)
+            self.assertGreaterEqual(self.starts[1]-self.starts[0], 1)
+            with patch.object(m,'_grant',side_effect=m.CoordinationError('held')):
+                for url in [self.url, 'https://api.myfantasyleague.com/2026/export?TYPE=league&L=22686&JSON=1',
+                            'https://api.myfantasyleague.com/2026/export?TYPE=league&L=60206&JSON=1&DETAILS=1']:
+                    with self.assertRaises(m.CoordinationError):
+                        self.b.open(http.urlopen,url)
+            self.assertEqual(len(self.starts), 2)
+
     def test_two_leagues_fresh_reads_and_local_spacing(self):
         for league in ('60206','22686')*4:
             self.b.open(http.urlopen,self.url.replace('60206',league)).close()
