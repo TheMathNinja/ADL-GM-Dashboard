@@ -189,7 +189,7 @@ def make_games(field,completed,scoreweeks,elo,scale):
                 st['ladder']=[[a,c if promote else b],[b if promote else c,e],[d,g],[f]+bottom]
                 old=gs[0];st['series']={'startWeek':old['series']['startWeek'],'priorWins':old['series']['winsAfter'],'priorPoints':{t['name']:score_sum(old['series']['priorPoints'][t['name']],t['points']) for t in old['teams']}}
         if w==17:
-            for i in range(7):add(w,'ADL','championship' if i==0 else 'placement','Super Bowl' if i==0 else f'{i+1}{"nd" if i==1 else "rd" if i==2 else "th"} Place', [states[c]['finish'][i] for c in ['NFC','AFC']])
+            for i in range(7):add(w,'ADL','championship' if i==0 else 'placement','Super Bowl' if i==0 else f'Bragging Rights Game {i+1}', [states[c]['finish'][i] for c in ['NFC','AFC']])
         if w<=completed:
             vals=scoreweeks[w]
             for n in teams:

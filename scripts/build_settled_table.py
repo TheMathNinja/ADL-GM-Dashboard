@@ -12,3 +12,11 @@ result = dict(shapes=m['continuousShapes'], tables={
     for pos,spec in m['continuousShapes'].items()})
 (Path(__file__).resolve().parents[1]/'docs/assets/settled-nig.json').write_text(
     json.dumps(result,separators=(',',':'))+'\n')
+
+# Browser-only fallback. Interpolate the production shape along log time.
+fractions = np.geomspace(1/3600,1,16)
+live = dict(fractions=fractions.tolist(), shapes=m['continuousShapes'], tables={
+    pos: [np.round(nig_quantiles(ndtr(z),f,spec),7).tolist() for f in fractions]
+    for pos,spec in m['continuousShapes'].items()})
+(Path(__file__).resolve().parents[1]/'docs/assets/live-nig.json').write_text(
+    json.dumps(live,separators=(',',':'))+'\n')
