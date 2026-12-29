@@ -47,4 +47,27 @@ def ensure_week(request, now=None):
     if (not current or not current.get("sourceUpdatedAt") or not current.get("generatedAt")
             or not ids.issubset(current["players"])):
         raise RuntimeError("Shared rollover did not verify full player coverage")
-    print(f"Verified shared ADL and FAFL Week {week} on both paths ({len(ids)} targets).")
+    print(f"Verified shared injury probabilities for ADL and FAFL Week {week} on both paths ({len(ids)} targets).")
+    # Injury-only initialization cannot certify weekly forecast publication.
+    if __package__:
+        from .lineup_publication_check import missing, period
+    else:
+        from lineup_publication_check import missing, period
+    active = period(now)
+    if not active:
+        return
+    expected = active[0]
+    try:
+        absent = missing(request('weekly-projections', '&snapshot=1'), expected, now)
+    except (OSError, KeyError, TypeError, ValueError, AttributeError, RuntimeError):
+        absent = ['ADL', 'FAFL']
+    if absent:
+        message = (f'Lineup Pro — Week {expected} forecasts unverified for {", ".join(absent)}. '
+                   'Injury rollover alone does not verify forecasts. The shared reporter will recheck.')
+        print('::warning::' + message)
+    else:
+        message = f'Lineup Pro — Week {expected} forecasts verified for ADL and FAFL.'
+    import os
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+            print(message, file=summary)

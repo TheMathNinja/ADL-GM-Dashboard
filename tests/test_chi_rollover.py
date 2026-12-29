@@ -54,3 +54,18 @@ class Rollover(unittest.TestCase):
             return result
         ensure_week(lost, self.now)
         self.assertEqual(len(self.writes), 1)
+
+    def test_injury_success_does_not_certify_lineup(self):
+        import io
+        from contextlib import redirect_stdout
+        self.snapshot = self.ready
+        output = io.StringIO()
+        def read(endpoint, query="", value=None):
+            if endpoint == 'weekly-projections':
+                self.assertEqual(query,'&snapshot=1')
+                return dict(snapshot=dict(week=16,season=2026))
+            return self.request(endpoint,query,value)
+        with redirect_stdout(output):
+            ensure_week(read,self.now)
+        self.assertIn('::warning::Lineup Pro — Week 17 forecasts unverified for ADL, FAFL',output.getvalue())
+        self.assertFalse(self.writes)
