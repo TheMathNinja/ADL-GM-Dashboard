@@ -50,12 +50,19 @@ jobs:
           mkdir -p data
 
       - name: Restore raw league data cache
-        uses: actions/cache@v5
+        id: raw_restore
+        uses: actions/cache/restore@v5
         with:
           path: ${{ env.ADL_RAW_LEAGUE_DATA_DIR }}
           key: ${{ runner.os }}-gm-raw-league-data-${{ env.CURRENT_SEASON }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             ${{ runner.os }}-gm-raw-league-data-${{ env.CURRENT_SEASON }}-
+
+      - name: Fingerprint restored league data
+        id: raw_before
+        if: steps.raw_restore.outcome == 'success'
+        continue-on-error: true
+        run: echo "digest=${{ hashFiles('cache/raw_league_data/**') }}" >> "$GITHUB_OUTPUT"
 
       - name: Restore R package library cache
         uses: actions/cache@v5
@@ -134,3 +141,13 @@ jobs:
           Rscript scripts/prepare_ext_data.R
           Rscript scripts/deploy_shinyapps.R
 
+      - name: Cache only new or changed league data
+        if: >-
+          success() && steps.raw_before.outcome == 'success' &&
+          hashFiles('cache/raw_league_data/**') != '' &&
+          hashFiles('cache/raw_league_data/**') != steps.raw_before.outputs.digest
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ env.ADL_RAW_LEAGUE_DATA_DIR }}
+          key: ${{ steps.raw_restore.outputs.cache-primary-key }}
