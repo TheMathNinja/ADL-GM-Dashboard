@@ -1,23 +1,23 @@
 {
   "season": 2026,
-  "week": 15,
+  "week": 16,
   "league_id": "60206",
   "status": "success",
-  "run_id": "50976874280",
-  "completed_at": "2026-12-22T05:14:04.912140+00:00",
+  "run_id": "52461245235",
+  "completed_at": "2026-12-29T06:23:35.490559+00:00",
   "bonus_mfl_verified": false,
   "payouts_verified": true,
   "process": "preliminary",
-  "triggered_at": "2026-12-22T04:59:46.959012+00:00",
-  "trigger_run_id": "50976838486",
-  "player_score_digest": "7847825def9c5a4edaed2c85ae90136328e33494178e3b5119a57824ed5be25e",
-  "player_scores_captured_at": "2026-12-22T05:03:00.773557+00:00",
-  "player_scores_verified_at": "2026-12-22T05:14:04.853630+00:00",
+  "triggered_at": "2026-12-29T06:03:41.450685+00:00",
+  "trigger_run_id": "52455518324",
+  "player_score_digest": "ad415b04781690a4e08fd2d2ae555bf9641e9568f58e1d6733db105ebe103053",
+  "player_scores_captured_at": "2026-12-29T06:06:43.205193+00:00",
+  "player_scores_verified_at": "2026-12-29T06:23:35.437347+00:00",
   "scoring_audit": {
     "version": 1,
-    "checked": 1022,
-    "available": 1211,
+    "checked": 1027,
+    "available": 1214,
     "differences": [],
-    "digest": "7847825def9c5a4edaed2c85ae90136328e33494178e3b5119a57824ed5be25e"
+    "digest": "ad415b04781690a4e08fd2d2ae555bf9641e9568f58e1d6733db105ebe103053"
   }
 }
