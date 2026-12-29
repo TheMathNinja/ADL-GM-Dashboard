@@ -35,8 +35,9 @@ class KickoffTests(unittest.TestCase):
             data['projectedScores']['playerScore'][0]['score']='99'
             collector.kickoff_snapshot=collector.collect()
             self.assertEqual(collector.kickoff_snapshot['teams'][0]['starters'][0]['pregameProjection'],10)
-            rows[0].update(score='7',status='nonstarter')
-            rows[1].update(score='15',status='starter')
+            rows[0].update(score='7')
+            for club in clubs:
+                club['score'] = '7'
             game.update(period=3,clock=0)
             collector.prior_ytd_ppg=lambda week: self.fail('Locked projections must bypass YTD calibration')
             calls.clear()
@@ -46,6 +47,19 @@ class KickoffTests(unittest.TestCase):
             self.assertEqual(submissions.call_count,2)
             team=result['teams'][0]
             self.assertEqual((team['starters'][0]['id'],team['score'],team['seconds'],team['projectedScore']),('s',7,900,9.5))
+            rows[0].update(score='7',status='nonstarter')
+            rows[1].update(score='15',status='starter')
+            # Reject stale totals before accepting the corrected MFL substitution.
+            with self.assertRaisesRegex(ValueError, 'Incomplete or inconsistent MFL lineup'):
+                c.verified_starters(rows, clubs[0])
+            for club in clubs:
+                club['score'] = '15'
+            # MFL controls membership, while kickoff projections remain frozen.
+            team = collector.collect()['teams'][0]
+            self.assertEqual([p['id'] for p in team['starters']], ['b'])
+            self.assertEqual((team['score'], team['seconds'], team['projectedScore']), (15, 900, 20))
+            self.assertEqual(team['starters'][0]['pregameProjection'], 20)
+            self.assertEqual(submissions.call_count, 2)
             collector.prior_ytd_ppg=lambda week:{}
             game.update(state='pre',kickoff=200)
             result=collector.collect()
