@@ -1,8 +1,8 @@
 """Archive the email's combined playoff swing, plus confirmed published GoTW."""
 if __package__:
-    from .mfl_budget import guarded_open, CoordinationError
+    from .mfl_budget import guarded_open, CoordinationError, _PermitUnavailable
 else:
-    from mfl_budget import guarded_open, CoordinationError
+    from mfl_budget import guarded_open, CoordinationError, _PermitUnavailable
 import time
 import csv,json,re,urllib.request,math
 from html.parser import HTMLParser
@@ -70,7 +70,7 @@ def editorial_page(req, path, data, league, season):
             with guarded_open(urllib.request.urlopen, req, timeout=15) as response:
                 return response.read().decode('utf8', errors='replace')
         except CoordinationError as error:
-            if str(error) not in ('MFL coordinator unavailable; request withheld',
+            if not isinstance(error, _PermitUnavailable) and str(error) not in ('MFL coordinator unavailable; request withheld',
                                   'MFL permit deadline exceeded; request withheld'):
                 raise
             if current_selection(path, data, league, season):

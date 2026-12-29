@@ -44,3 +44,18 @@ class Editorial(unittest.TestCase):
                 self.run_build(self.denied, self.denied)
             self.assertEqual(json.loads(self.path.read_text()), self.data)
         self.assertEqual(sleep.call_count, 3)
+
+    @patch('time.sleep')
+    def test_permit_503_keeps_verified_selection_or_retries_missing_week(self, sleep):
+        from mfl_budget import _PermitUnavailable
+        outage = _PermitUnavailable('Permit service temporarily unavailable')
+        self.assertEqual(self.run_build(outage), self.data)
+        sleep.assert_not_called()
+        self.data['gamesOfTheWeek'] = []
+        page = b'<img alt="ADL Game of the Week, Week 16: DAL at PHI - New">'
+        self.assertEqual(self.run_build(outage, io.BytesIO(page))['gamesOfTheWeek'][0]['team_a'], 'DAL')
+        sleep.assert_called_once_with(65)
+        with self.assertRaises(_PermitUnavailable):
+            self.run_build(outage, outage)
+        with self.assertRaises(CoordinationError):
+            self.run_build(CoordinationError(str(outage)))
