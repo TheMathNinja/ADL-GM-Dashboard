@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.gameDayEarlyRead=fetch('https://raw.githubusercontent.com/TheMathNinja/ADL-GM-Dashboard/live-bonus-watch/gameday.json?refresh='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)}).catch(()=>null)</script>
+<script>window.gameDayEarlyRead=fetch('https://raw.githubusercontent.com/TheMathNinja/ADL-GM-Dashboard/live-bonus-watch/gameday.json?refresh='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(6000)})
+  // Consume the body while the six-second download deadline is active.
+  .then(async response => response.ok ? new Response(await response.arrayBuffer()) : response)
+  .catch(()=>null)</script>
 <title>ADL Gameday</title>
 <link rel="stylesheet" href="https://themathninja.github.io/ADL-GM-Dashboard/gm-shell.css?v=1"><link rel="stylesheet" href="../assets/gm-live-update.css?v=3"><link rel="stylesheet" href="../assets/league-scoreboard.css?v=matched-live-update-4">
 <link rel="stylesheet" href="../assets/weekly-matchups.css?v=stat-grids">

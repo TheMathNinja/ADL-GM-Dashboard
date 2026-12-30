@@ -21,3 +21,31 @@ assert.equal(standingsForWeek(standings,11)[0].id,'a');
 assert.equal(standingsForWeek(standings,12)[0].id,'b');
 assert.equal(standingsForWeek(standings,17)[0].id,'c');
 assert.equal(standingsForWeek({weeks:{10:standings.weeks[10]}},12),undefined);
+
+// A slow script graph must not leave an already delivered body on the fetch signal.
+async function checkEarlyRead() {
+  const script = gameday.match(/<script>(window\.gameDayEarlyRead=[\s\S]*?)<\/script>/)[1];
+  let expired = false;
+  const window = {};
+  const response = {
+    ok: true,
+    status: 200,
+    arrayBuffer: async () => {
+      assert(!expired);
+      return new TextEncoder().encode('{"week":17}').buffer;
+    },
+    json: async () => { if (expired) throw Error('body expired'); return {week:17}; }
+  };
+  const context = {window, Response, AbortSignal, fetch: async () => response};
+  vm.runInNewContext(script, context);
+  const ready = await window.gameDayEarlyRead;
+  expired = true;
+  assert.deepStrictEqual(await ready.json(), {week:17});
+  context.fetch = async () => new Response(null, {status:503});
+  vm.runInNewContext(script, context);
+  assert.equal((await window.gameDayEarlyRead).ok, false);
+  context.fetch = async () => {throw Error('timeout')};
+  vm.runInNewContext(script, context);
+  assert.equal(await window.gameDayEarlyRead, null);
+}
+checkEarlyRead().catch(error => {console.error(error); process.exitCode = 1});
