@@ -68,7 +68,8 @@ def check(page, conf, order):
     table = page.locator('.comp-conference-summary table')
     assert table.locator('thead th').all_text_contents() == [
         'Team', 'Lost', 'Gained', 'Net CFAs', 'Bonus Pick', 'Net Picks', 'Net Salary']
-    bonuses = Counter(p['franchise_id'] for p in awards['picks'] if p['pick_source'] == 'BONUS')
+    bonuses = Counter(p['franchise_name'] for p in awards['picks'] if p['pick_source'] == 'BONUS')
+    bonuses.update(order[slot] for slot in range(1, count + 1) if slot in order)
     rows = table.locator('tbody tr').evaluate_all('rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))')
     assert len(rows) == 16
     assert [int(r[5]) for r in rows] == sorted((int(r[5]) for r in rows), reverse=True)
@@ -80,7 +81,7 @@ def check(page, conf, order):
         gained = [e['win_bid'] for e in events if e['cfa_event'] == 'GAINED']
         salary = round(sum(lost) - sum(gained), 2)
         assert actual[code] == [str(len(lost)), str(len(gained)), str(len(lost)-len(gained)),
-                                str(bonuses[team['franchise_id']]), str(expected.count(team['franchise_name'])),
+                                str(bonuses[team['franchise_name']]), str(expected.count(team['franchise_name'])),
                                 ('−' if salary < 0 else '') + f'${abs(salary):.2f}m'], code
     assert table.locator('tr[aria-current=true] abbr').get_attribute('title') == selected
 
@@ -131,6 +132,13 @@ with sync_playwright() as playwright:
         print(conf, 'CFA player labels passed')
 
     # Change the forecast alone. Slot one is provisional and must not shift slot two.
+    # Give slot two to a salary bonus recipient to exercise both awards on one row.
+    nfc = draft['NFC']
+    bonus_id = next((p['franchise_id'] for p in comp['conferences']['NFC']['picks']
+                     if p['pick_source'] == 'BONUS'), None)
+    if bonus_id:
+        i = next(i for i, row in enumerate(nfc) if row['franchise_id'] == bonus_id)
+        nfc[i], nfc[-2] = nfc[-2], nfc[i]
     for conf, rows in draft.items():
         for slot, row in enumerate(reversed(rows), 1):
             row['postseason'] = dict(franchise_id=row['franchise_id'], currentPick=slot, final=slot == 2)
