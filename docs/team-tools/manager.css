@@ -43,3 +43,34 @@ button{cursor:pointer;font-size:14px}
 .cap-move-queue .cap-move-remove{padding:0}
 .cap-move-queue,.cap-move-editor{overflow-wrap:anywhere}
 .cap-tab-content summary{cursor:pointer}
+
+/* Match the archived Shiny page gutters, input spacing and bslib tabs. */
+main>.cap-page,main>.comp-tracker{margin:13px min(24px,6.15vw) 24px}
+main>.comp-tracker{margin-inline:auto;width:calc(100% - min(48px,12.3vw))}
+.cap-team-controls .form-group{font-weight:400}
+.cap-team-controls select{display:block;margin-top:8px;font-size:16px;height:38px;padding:6px 12px}
+.cap-team-controls .btn-primary{border-radius:4px;background:#007bc2;border-color:#007bc2;font-size:15px;font-weight:500;line-height:1.5;padding:.75em 2em}
+.cap-team-controls .btn-primary:hover{background:#0069a6}
+.nav-tabs{gap:6px}
+.nav-tabs button{font-size:16px;font-weight:700;padding:8px 16px;line-height:24px;margin-bottom:-1px;color:#007bc2}
+.nav-tabs button[aria-selected=true]{color:#000}
+.cap-tab-content .card{margin-bottom:24px}
+.cap-manager .card-body{padding:16px}
+.comp-tracker .gm-conference-toggle{margin:-2px 0 0}
+.comp-toolbar{min-height:54px}
+.comp-toolbar .form-group{margin-bottom:12px}
+.comp-toolbar select{height:38px;padding:6px 12px}
+@media(max-width:760px){
+  main>.cap-page,main>.comp-tracker{margin-top:23px}
+  .comp-toolbar{gap:14px}
+  .cap-team-controls .form-group{min-width:0}
+  .cap-team-controls .btn-primary{padding-inline:min(2em,6vw)}
+}
+header[data-gm-module-header] .gm-overline{line-height:1.45}
+@media(max-width:640px){header[data-gm-module-header] .gm-overline{font-size:10px;letter-spacing:1.6px}}
+.cap-current-summary{padding-bottom:24px}
+.comp-toolbar{margin-top:3px}
+.comp-toolbar .form-group{margin-bottom:11px}
+.cap-manager .card{color:#1d1f21}
+.cap-source strong{font-size:13px}
+@media(max-width:600px){.comp-toolbar{min-height:110px}}

@@ -183,8 +183,8 @@ async function start(){
   select.setAttribute('aria-label',comp?'Team':'ADL Franchise');
   if(comp)download=button(bar,'↓  Download team events',()=>{});
   else{
-    button(bar,'Refresh ADL Rosters',()=>location.reload(),'btn-primary').title='Reload the latest published ADL rosters';
-    el(el(bar,'p',null,'cap-source'),'strong','Last Updated: '+new Date(d.rosterDate.replace(' ','T')+'Z').toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' ET');
+    window.rosterRefresh(button(bar,'Refresh ADL Rosters',null,'btn-primary'),d,()=>({team:select.value}));
+    el(el(bar,'p',null,'cap-source'),'strong','Last Updated: '+new Date(d.rosterDate.replace(' ','T')+'Z').toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})+' ET');
   }
   function options(){
     select.replaceChildren();

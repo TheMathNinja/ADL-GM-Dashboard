@@ -119,7 +119,7 @@ function extension(d){
   if(cal)add(week,'div','B = bye week\nR = earliest possible Robust season','slider-legend');
  }
  const option=control('Fifth-year option',[[0,'Existing terms'],[1,'Include available option']]);
- const refresh=add(filters,'button','Refresh published rosters');refresh.onclick=()=>location.reload();
+ window.rosterRefresh(add(filters,'button','Refresh ADL Rosters'),d,()=>({player_id:d.quotes[player.value]?.id,conference:d.quotes[player.value]?.conference}));
  filters.append(notice);
  function teams(conf){
   team.replaceChildren();add(team,'option','All teams').value='';
