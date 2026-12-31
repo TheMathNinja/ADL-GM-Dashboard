@@ -2,6 +2,7 @@
   "league": "ADL",
   "season": 2026,
   "throughWeek": 16,
+  "scoreStatus": "unofficial",
   "awards": [
     {
       "period": "Week 1",

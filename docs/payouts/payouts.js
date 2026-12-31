@@ -243,6 +243,15 @@ fetch('payouts-data.json', { cache: 'no-cache' })
     renderMoney(snapshot, teams);
     el('mast-season').textContent = snapshot.season;
     el('coverage').textContent = `${snapshot.season} season · Through Week ${snapshot.throughWeek}`;
+    const badge = document.createElement('span');
+    const dot = document.createElement('span');
+    badge.className = 'gm-status';
+    const status = ['official', 'unofficial'].includes(snapshot.scoreStatus) ? snapshot.scoreStatus : 'unknown';
+    dot.className = 'gm-dot ' + status;
+    dot.setAttribute('aria-hidden', 'true');
+    badge.append(dot, status === 'official' ? 'Official scores' :
+      status === 'unofficial' ? 'Unofficial scores' : 'Score status unavailable');
+    el('coverage').append(badge);
     setTab(location.hash === '#money' ? el('money-tab') : el('awards-tab'));
     el('views').hidden = false;
   })

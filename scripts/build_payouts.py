@@ -117,6 +117,24 @@ def clinched_ladder_winners(bracket, teams):
     return result
 
 
+def score_status(root, league, season, week):
+    """Read the same weekly score status used by Bonus Games."""
+    try:
+        if league == 'ADL':
+            with (root / 'data/score_metadata.csv').open(encoding='utf-8-sig') as source:
+                row = next(csv.DictReader(source))
+        else:
+            # FAFL's context belongs to the season validated by load_scores.
+            row = json.loads((root / 'data/weekly_source_context.json').read_text(encoding='utf-8'))
+        if str(row.get('season', season)) == str(season) and str(row.get('week')) == str(week):
+            status = row.get('status', row.get('score_status'))
+            if status in ('official', 'unofficial'):
+                return status
+    except (OSError, ValueError, StopIteration, csv.Error, AttributeError):
+        pass
+    return 'unknown'
+
+
 def build_snapshot(root, league, season, ready_week=None):
     config = json.loads((root / 'config/payouts.json').read_text(encoding='utf-8'))
     if (config['league'], config['season']) != (league, season):
@@ -203,7 +221,7 @@ def build_snapshot(root, league, season, ready_week=None):
                              adjustmentNote=adjustment_notes.get(code)))
     end_weeks = {label: max(weeks) for label, weeks in PERIODS}
     snapshot = dict(
-        league=league, season=season, throughWeek=week,
+        league=league, season=season, throughWeek=week, scoreStatus=score_status(root, league, season, week),
         awards=[dict(period=label, settled=end_weeks[label] <= week,
                      winners=[winners(value) for value in awards[label]]) for label in DISPLAY_PERIODS],
         prizes=prizes, teams=balances,
