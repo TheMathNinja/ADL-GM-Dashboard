@@ -216,7 +216,6 @@ NFC,CHI,Chicago Bears,17629,"Boettcher, Bryce IND LB","Boettcher, Bryce",IND,LB,
 NFC,CHI,Chicago Bears,17182,"Sorrell, Barryn GBP DE","Sorrell, Barryn",GBP,DE,Active,1.1,1,2026 UFA,,sorrell
 NFC,CHI,Chicago Bears,15510,"Washington, Ar'Darius NYG S","Washington, Ar'Darius",NYG,S,Active,1.1,1,2026 UFA,,washington
 NFC,CHI,Chicago Bears,15394,"Adebo, Paulson NYG CB","Adebo, Paulson",NYG,CB,Active,1.1,1,2026 UFA,,adebo
-NFC,CHI,Chicago Bears,13832,"Sanders, Jason NYJ PK","Sanders, Jason",NYJ,PK,Active,1.1,1,2026 UFA,,sanders
 NFC,CHI,Chicago Bears,13710,"Davis, Carlton NEP CB","Davis, Carlton",NEP,CB,Active,1.4,1,2026 UFA,,davis
 NFC,CHI,Chicago Bears,15332,"Tremble, Tommy CAR TE","Tremble, Tommy",CAR,TE,Active,2.1,1,2026 UFA,,tremble
 NFC,CHI,Chicago Bears,13223,"Humphrey, Marlon BAL CB","Humphrey, Marlon",BAL,CB,Active,2,1,2026 UFA,,humphrey
@@ -267,13 +266,13 @@ NFC,DET,Detroit Lions,14322,"Edwards, T.J. CHI LB","Edwards, T.J.",CHI,LB,Active
 NFC,DET,Detroit Lions,12437,"Myers, Jason SEA PK","Myers, Jason",SEA,PK,Active,1.1,1,2026 UFA,,myers
 NFC,DET,Detroit Lions,14783,"Hurts, Jalen PHI QB","Hurts, Jalen",PHI,QB,Active,25.87,4,2024 iEXT,,hurts
 NFC,DET,Detroit Lions,15805,"Hutchinson, Aidan DET DE","Hutchinson, Aidan",DET,DE,Active,10.78,4,2025 iEXT,,hutchinson
-NFC,DET,Detroit Lions,14893,"Baun, Zack PHI LB","Baun, Zack",PHI,LB,Active,6,1,2026 UFA,,baun
 NFC,DET,Detroit Lions,17107,"Ferguson, Terrance LAR TE","Ferguson, Terrance",LAR,TE,Active,1.76,3,2025 2.11,,ferguson
 NFC,DET,Detroit Lions,16654,"Elliss, Jonah DEN DE","Elliss, Jonah",DEN,DE,INJURED_RESERVE,1.1,2,2024 4.23,,elliss
 NFC,DET,Detroit Lions,17672,"Gill-Howard, Skyler DET DT","Gill-Howard, Skyler",DET,DT,INJURED_RESERVE,1.1,1,2026 UFA,,gill-howard
 NFC,DET,Detroit Lions,16714,"Jones, Jarrian JAC CB","Jones, Jarrian",JAC,CB,INJURED_RESERVE,1.1,1,2026 UFA,,jones
 NFC,DET,Detroit Lions,17529,"Thompson, Brenen LAC WR","Thompson, Brenen",LAC,WR,INJURED_RESERVE,1.07,4,2026 4.10,,thompson
 NFC,DET,Detroit Lions,17597,"Height, Romello SFO DE","Height, Romello",SFO,DE,INJURED_RESERVE,1.1,1,2026 UFA,,height
+NFC,DET,Detroit Lions,14893,"Baun, Zack PHI LB","Baun, Zack",PHI,LB,INJURED_RESERVE,6,1,2026 UFA,,baun
 NFC,GBP,Green Bay Packers,15284,"Waddle, Jaylen DEN WR","Waddle, Jaylen",DEN,WR,Active,16.36,4,2025 oEXT,,waddle
 NFC,GBP,Green Bay Packers,15711,"Walker III, Kenneth KCC RB","Walker III, Kenneth",KCC,RB,Active,10.8,3,2026 oEXT,,walker iii
 NFC,GBP,Green Bay Packers,15329,"Pitts, Kyle ATL TE","Pitts, Kyle",ATL,TE,Active,9.39,4,2024 iEXT,,pitts
@@ -1510,7 +1509,6 @@ AFC,LAC,Los Angeles Chargers,15350,"Parsons, Micah GBP DE","Parsons, Micah",GBP,
 AFC,LAC,Los Angeles Chargers,14907,"Delpit, Grant CLE S","Delpit, Grant",CLE,S,Active,1.1,1,2026 UFA,,delpit
 AFC,LAC,Los Angeles Chargers,14256,"Bailey, Jake ATL PN","Bailey, Jake",ATL,PN,Active,1.1,1,2026 UFA,,bailey
 AFC,LAC,Los Angeles Chargers,16726,"Tampa, T.J. BAL CB","Tampa, T.J.",BAL,CB,Active,1.1,1,2026 UFA,,tampa
-AFC,LAC,Los Angeles Chargers,17834,"Hurleman, Max PIT WR","Hurleman, Max",PIT,WR,Active,1.1,1,2026 UFA,,hurleman
 AFC,LAC,Los Angeles Chargers,16731,"Hart, Cam LAC CB","Hart, Cam",LAC,CB,Active,2,1,2026 UFA,,hart
 AFC,LAC,Los Angeles Chargers,17538,"Wallace, Harrison ARI WR","Wallace, Harrison",ARI,WR,Active,2.9,1,2026 UFA,,wallace
 AFC,LAC,Los Angeles Chargers,17768,"Burke, Ethan BAL DE","Burke, Ethan",BAL,DE,Active,1.1,1,2026 UFA,,burke
