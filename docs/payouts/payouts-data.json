@@ -872,7 +872,9 @@
       "group": "Postseason",
       "recipients": {
         "NFC": [],
-        "AFC": []
+        "AFC": [
+          "IND"
+        ]
       },
       "settled": false
     },
@@ -1324,9 +1326,9 @@
       "name": "Indianapolis Colts",
       "conference": "AFC",
       "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
-      "earned": 20.0,
+      "earned": 85.0,
       "adjustment": 0.0,
-      "payout": 20.0,
+      "payout": 85.0,
       "adjustmentNote": null
     },
     {
@@ -1514,9 +1516,9 @@
     "payIn": 4000.0,
     "pool": 3810.0,
     "hostingFee": 190.0,
-    "earned": 2990.0,
+    "earned": 3055.0,
     "adjustments": 190.0,
-    "payout": 3180.0,
-    "remaining": 820.0
+    "payout": 3245.0,
+    "remaining": 755.0
   }
 }

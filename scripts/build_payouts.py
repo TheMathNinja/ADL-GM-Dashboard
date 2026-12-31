@@ -88,6 +88,35 @@ def participant_rows(teams, scores, week, qualified):
     return rows
 
 
+def clinched_ladder_winners(bracket, teams):
+    """Only the confirmed final pairing can carry prior wins into Week 17."""
+    result = ['', '']
+    if bracket['completedWeek'] != 16:
+        return result
+    lookup = {name: (code, conf) for name, code, conf in teams}
+    seen = set()
+    for game in bracket['games']:
+        if game['week'] != 17 or game['title'] != 'Consolation Game 1':
+            continue
+        conf = game['conference']
+        names = [team['name'] for team in game['teams']]
+        if conf in seen or len(names) != 2 or len(set(names)) != 2 or any(
+                lookup[name][1] != conf for name in names):
+            raise ValueError('Invalid consolation final pairing')
+        seen.add(conf)
+        series = game.get('series') or {}
+        wins = series.get('priorWins') or {}
+        # With one game left, a one-win lead can still go to the points tiebreak.
+        if (set(wins) != set(names) or series.get('startWeek') not in range(13, 17)
+                or any(type(n) is not int or n < 0 for n in wins.values())
+                or sum(wins.values()) != 17 - series['startWeek']):
+            continue
+        leader, other = sorted(names, key=wins.get, reverse=True)
+        if wins[leader] > wins[other] + 1:
+            result[CONFERENCES.index(conf)] = lookup[leader][0]
+    return result
+
+
 def build_snapshot(root, league, season, ready_week=None):
     config = json.loads((root / 'config/payouts.json').read_text(encoding='utf-8'))
     if (config['league'], config['season']) != (league, season):
@@ -106,6 +135,8 @@ def build_snapshot(root, league, season, ready_week=None):
         if bracket['league'] != league:
             raise ValueError('Wrong league bracket')
     postseason = postseason_prizes(bracket, teams, week, season)
+    if week == 16:
+        postseason[14] = clinched_ladder_winners(bracket, teams)
     proof_hash = None
     if week < 12:
         qualified, proof_hash = certified_qualifiers(root, league, season, week, teams, scores)
@@ -131,7 +162,8 @@ def build_snapshot(root, league, season, ready_week=None):
         by_conference = {conf: winners(value) for conf, value in zip(CONFERENCES, row)}
         count = sum(bool(codes) for codes in by_conference.values())
         early_participant = 7 <= index <= 13 and week < 12
-        if not early_participant and count != (1 if league_wide else 2) * (week >= due):
+        early_ladder = index == 14 and week == 16
+        if not (early_participant or early_ladder) and count != (1 if league_wide else 2) * (week >= due):
             raise ValueError(f'Unexpected number of completed prize slots: {label}')
         for conf, codes in by_conference.items():
             if len(set(codes)) != len(codes) or any(by_code.get(code) != conf for code in codes):

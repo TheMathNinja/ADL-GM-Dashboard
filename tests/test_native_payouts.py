@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build_payouts import build_snapshot, participant_rows
+from build_payouts import build_snapshot, participant_rows, clinched_ladder_winners
 from nfl_teams import CONTRACT, MFL_TEAMS, mfl_team, provider_team
 
 
@@ -69,6 +69,26 @@ class NativePayoutTests(unittest.TestCase):
         self.assertFalse(third['settled'])
         prize = self.rules['prizes'][7][1]
         self.assertEqual(next(t['earned'] for t in snapshot['teams'] if t['code'] == nfc[1]), prize)
+
+    def test_ladder_clinch_is_independent_and_requires_a_locked_lead(self):
+        def final(conf, wins):
+            pair = [row for row in self.rules['teams'] if row[2] == conf][:2]
+            names = [row[0] for row in pair]
+            return dict(week=17, title='Consolation Game 1', conference=conf,
+                        teams=[dict(name=name) for name in names],
+                        series=dict(startWeek=17-sum(wins), priorWins=dict(zip(names, wins))))
+        teams = self.rules['teams']
+        nfc, afc = [[row[1] for row in teams if row[2] == c] for c in ('NFC', 'AFC')]
+        for record in [(0, 0), (1, 0), (1, 1), (2, 1)]:
+            bracket = dict(completedWeek=16, games=[final('AFC', (0, 2)), final('NFC', record)])
+            self.assertEqual(clinched_ladder_winners(bracket, teams), ['', afc[1]])
+        bracket['games'][1] = final('NFC', (2, 0))
+        self.assertEqual(clinched_ladder_winners(bracket, teams), [nfc[0], afc[1]])
+        bracket['games'][0]['series']['startWeek'] = 17
+        bracket['games'][1]['series']['priorWins'] = {'other': 2}
+        self.assertEqual(clinched_ladder_winners(bracket, teams), ['', ''])
+        bracket = dict(completedWeek=15, games=[final('AFC', (2, 0))])
+        self.assertEqual(clinched_ladder_winners(bracket, teams), ['', ''])
 
     def test_all_team_codes_and_provider_round_trips(self):
         for code in MFL_TEAMS:
