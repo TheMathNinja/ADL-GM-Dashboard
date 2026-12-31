@@ -274,9 +274,29 @@
     t.starters.every(p=>Number.isFinite(p.liveProjection))&&
     (t.opponentIds||[]).every(id=>Number.isFinite(t.liveMatchups?.[id]?.win)));
  }
+ function sameOpponents(a,b){
+  return JSON.stringify([...(a?.opponentIds||[])].sort())===JSON.stringify([...(b?.opponentIds||[])].sort());
+ }
+ function recoverySchedule(base,fresh,context=fresh){
+  const teams=new Map(fresh.teams.map(t=>[t.id,t]));
+  const schedule=new Map(context.teams.map(t=>[t.id,t]));
+  const bank=t=>JSON.stringify(Object.entries(t?.postseasonWin?.banked||{}).sort());
+  if(base.teams.every(t=>sameOpponents(t,teams.get(t.id))&&bank(t)===bank(schedule.get(t.id))))return base;
+  // The corrected matchup page owns the schedule during a scores-only read.
+  // Never carry probabilities or banked points over to a different opponent.
+  return {...base,rerunSchedule:true,teams:base.teams.map(t=>{
+   const current=teams.get(t.id);
+   if(!current||!Array.isArray(current.opponentIds)||current.opponentIds.some(id=>
+      id===t.id||!teams.get(id)?.opponentIds?.includes(t.id)))throw Error('Incomplete corrected schedule');
+   return {...t,opponentIds:current.opponentIds,liveMatchups:{},
+     postseasonWin:schedule.get(t.id)?.postseasonWin};
+  })};
+ }
  function overlayIssue(data,live){
   if(!data||!live)return 'No matchup or live snapshot yet';
   if(data.final)return 'Matchup archive is final';
+  if(live.publicationGeneratedAt&&Date.parse(live.publicationGeneratedAt)<Date.parse(data.generatedAt))
+   return 'Forecast predates the corrected publication';
   if(live.week!==data.week||live.league!==data.league||live.season!==data.season)return 'Week, league or season differs';
   if(live.liveProbabilityModel?.id!==data.modelId)return 'Forecast model differs';
   if(!sameCalibration(data,live))return 'Pregame calibration differs';
@@ -391,7 +411,8 @@
   if(!rows.length)return false;
   for(const [id,row] of rows){
    const team=fresh.teams.find(t=>t.id===id);
-   if(!team||team.score!==row.score||!Number.isFinite(row.total)||row.players.length!==team.starters.length||
+   if(!team||Object.keys(row.liveMatchups||{}).some(id=>!team.opponentIds?.includes(id))||
+      team.opponentIds?.some(id=>!Number.isFinite(row.liveMatchups?.[id]?.win))||team.score!==row.score||!Number.isFinite(row.total)||row.players.length!==team.starters.length||
       !team.starters.every(p=>row.players.some(([pid,score,value,seconds])=>pid===p.id&&p.score===score&&Number.isFinite(value)&&
         (local?seconds===p.seconds:(p.seconds===0||p.seconds===3600&&p.kickoff*1000>Date.now())))))return false;
   }
@@ -411,12 +432,13 @@
   if(!base||!feed||base.unverifiedFinalScores||!fresh.teams.some(t=>t.projectedScore==null||
       t.opponentIds?.some(id=>!t.liveMatchups?.[id])))return;
   try{
+   if(base.rerunSchedule)throw Error('Recompute corrected matchups locally');
    const url='https://raw.githubusercontent.com/TheMathNinja/'+base.league+'-GM-Dashboard/live-bonus-watch/recovery.json?minute='+Math.floor(Date.now()/60000);
    const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(1200)});
    if(res.ok&&applyRecovery(base,fresh,await res.json()))return;
   }catch{}
   try{
-   const worker=new Worker(new URL('../assets/gameday-recovery.js?v=2',location.href));
+   const worker=new Worker(new URL('../assets/gameday-recovery.js?v=3',location.href));
    const result=await new Promise(resolve=>{
     const stop=value=>{clearTimeout(timer);worker.terminate();resolve(value)};
     const timer=setTimeout(()=>stop(null),12000);
@@ -577,7 +599,7 @@
    return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
   })};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={alternateDue,pregameRecoveryDue,applyRecovery,hoverBreakdown,retainSettledOdds,eligibleBench,reserveLabel,cachedPregameInputs,historyPopupLeft,matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,emergencyScores,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={recoverySchedule,alternateDue,pregameRecoveryDue,applyRecovery,hoverBreakdown,retainSettledOdds,eligibleBench,reserveLabel,cachedPregameInputs,historyPopupLeft,matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,emergencyScores,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v3:'+DATA.league+':'+DATA.season;
@@ -1402,8 +1424,9 @@ function teamStatRows(team,week){
      const fresh=await reconcileNflFinals(raw).catch(()=>raw);
      const prior=[snapshot,lastForecast,lastPublication,context].filter(x=>x&&canOverlay(forecastContext(context),x)&&completeGamedayForecast(x,context))
       .sort((a,b)=>Date.parse(b.fetchedAt)-Date.parse(a.fetchedAt))[0];
-     retainSettledOdds(context,fresh,prior);
-     await recoverChanges(prior,fresh,sample);
+     const aligned=prior&&recoverySchedule(prior,fresh,context);
+     if(!aligned?.rerunSchedule)retainSettledOdds(context,fresh,aligned);
+     await recoverChanges(aligned,fresh,sample);
      for(const team of fresh.teams)team.seconds=team.starters.reduce((sum,p)=>sum+p.seconds,0);
      if(prior)lastForecast=prior;
      if(canOverlay(context,fresh)&&!(snapshot?.week===fresh.week&&Date.parse(snapshot.fetchedAt)>Date.parse(fresh.fetchedAt))){

@@ -26,6 +26,19 @@ class Bundle(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.verified_starters(rows,dict(score='0'))
 
+    def test_correction_changes_opponents_without_changing_starters(self):
+        ids=['0001','0002','0003','0004']
+        teams=[dict(id=i,opponentIds=[ids[n^1]],starters=[dict(id=i,kickoffLocked=True)],
+                    bench=[],liveMatchups={ids[n^1]:{}},postseasonWin={}) for n,i in enumerate(ids)]
+        clubs={i:dict(id=i,score=0,players=dict(player=[dict(id=i,status='starter',score=0)])) for i in ids}
+        feed=dict(matchup=[dict(franchise=[clubs[a],clubs[b]]) for a,b in [('0001','0003'),('0002','0004')]])
+        with patch.object(f,'franchises',return_value=clubs), patch('pooled_start_counts.start_counts',return_value={}):
+            f.refresh_lineups(dict(teams=teams,week=17,season=2026),feed,None,None,{})
+        for n,t in enumerate(teams):
+            self.assertEqual(t['opponentIds'],[ids[n^2]])
+            self.assertEqual(t['liveMatchups'],{})
+            self.assertNotIn('postseasonWin',t)
+
     def setUp(self):
         self.version = (2026, 16, 'release')
         self.data = {'clockDiagnostics': {'mflCheckedAt': 'stamp'}}

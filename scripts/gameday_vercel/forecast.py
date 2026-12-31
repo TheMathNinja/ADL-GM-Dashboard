@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_live_bonus import Collector, verified_starters
+from collect_live_bonus import Collector, verified_starters, weekly_opponents
 from datetime import datetime, timezone
 from copy import deepcopy
 from collect_live_bonus import (franchises, many, current_player_score, game_clock,
@@ -345,7 +345,7 @@ def current_scores(league, season, week):
         rows.append(dict(id=t["id"],score=t["score"],players=dict(player=t["players"])))
     if len(rows)!=32:
         raise ValueError("Incomplete relay sample")
-    return dict(week=week,franchise=rows), min(times), "MFL relay"
+    return dict(week=week,franchise=rows,rosterStates={t["id"]:{p["id"]:p["status"] for p in t["players"]} for t in data["rosters"]}), min(times), "MFL relay"
 
 
 def pregame_reports(base):
@@ -399,13 +399,39 @@ def refresh_lineups(base, feed, peer, checked, reports):
         base["injuries"]=reports["injuries"]
         base["injuriesCheckedAt"]=datetime.now(timezone.utc).isoformat()
     clubs = franchises(feed)
+    # Direct liveScoring includes the current schedule. A scores-only relay
+    # has no opponents, so retain the version-checked publication in that case.
+    opponents = weekly_opponents(feed) if feed.get("matchup") else None
+    directory = {p["id"]:p for t in base["teams"] for p in t["starters"]+t["bench"]
+                 if p.get("gameStatus")=="Pregame" and (p.get("kickoff") or 0)>datetime.now().timestamp()
+                 and p.get("rosterStatus")=="ROSTER" and p.get("pregameProjection") is not None}
+    states = feed.get("rosterStates")
     for t in base["teams"]:
+        if opponents is not None:
+            t["opponentIds"] = opponents[t["id"]]
+            t["liveMatchups"] = {}
+            t.pop("postseasonWin",None)
         club = clubs[t["id"]]
         rows = many(club["players"]["player"])
         players = t["starters"] + t["bench"]
         known = {p["id"]:p for p in players}
-        if len(rows)!=len(known) or {p["id"] for p in rows}!=set(known):
-            raise ValueError("Roster changed")
+        incoming = {r["id"] for r in rows}
+        roster_changed = incoming != set(known)
+        if roster_changed:
+            if states is None:
+                reader = Collector(LEAGUE,base["season"])
+                reader.read_timeouts = (3,)
+                states = {c["id"]:{p["id"]:p["status"] for p in many(c.get("player"))}
+                          for c in many(reader.get("rosters").get("franchise"))}
+            roster = states[t["id"]]
+            players = []
+            for row in rows:
+                pid = row["id"]
+                template = known.get(pid) or directory.get(pid)
+                if not template or (row["status"].lower()=="starter" and roster.get(pid)!="ROSTER"):
+                    raise ValueError("Roster change needs fresh projection inputs")
+                players.append(dict(template,rosterStatus=roster[pid]))
+            known = {p["id"]:p for p in players}
         was = {p["id"] for p in t["starters"]}
         ids = verified_starters(rows, club)
         for r in rows:
@@ -436,7 +462,7 @@ def refresh_lineups(base, feed, peer, checked, reports):
             p["pooledStarts"]=counts
             if remote is not None:
                 p["pooledStartsContext"]=dict(season=base["season"],week=week,fetchedAt=checked,source="liveScoring")
-        if ids!=was:
+        if ids!=was or roster_changed:
             t.update(starters=[p for p in players if p["id"] in ids],
                      bench=[p for p in players if p["id"] not in ids],
                      lineupSubmittedAt=None,lineupDefaulted=False)
@@ -563,7 +589,7 @@ def forecast(requested_week):
                 active = Collector(LEAGUE, season, minimum_week=week)
                 active.version=version
                 postseason_context = None
-                if week in (14, 15, 16):
+                if 13 <= week <= 17:
                     with ThreadPoolExecutor(max_workers=2) as pool:
                         bracket, standings = pool.map(published_json, (
                             "playoff-picture/bracket-data.json", "bonus-games/snapshots.json",
