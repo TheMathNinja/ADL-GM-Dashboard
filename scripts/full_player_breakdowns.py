@@ -146,6 +146,12 @@ def enrich_payload(payload,cache,league,root):
     root=Path(root);cache=Path(cache);year=int(payload['meta']['scoringYear']);banks={}
     for path in (root/'data/trophy_room/player_game_breakdowns').glob('*.json'):banks[int(path.stem)]=json.loads(path.read_bytes())
     labels=json.loads((root/'data/trophy_room/mfl-stat-labels.json').read_bytes());order=json.loads((root/'data/trophy_room/mfl-scoring-order.json').read_bytes())['order']
+    from mfl_changes import load_news, corrected_events
+    lid = 60206 if league == 'ADL' else 22686
+    news = load_news(year, lid)
+    metadata = cache/f'{year}-players-{lid}.json'
+    players = {p['id']:p for p in array(json.loads(metadata.read_bytes())['players']['player'])} if metadata.exists() else {}
+    event_weeks = {}
     frames=None;names=None
     for key,d in payload['details'].items():
         if d['kind']!='player':continue
@@ -157,10 +163,21 @@ def enrich_payload(payload,cache,league,root):
             if not rp.exists():
                 with guarded_open(urllib.request.urlopen, f'https://api.myfantasyleague.com/{year}/export?TYPE=rosters&L={lid}&W={w}&JSON=1',timeout=35) as response:rp.write_bytes(response.read())
             fallback=[f['id'] for f in array(json.loads(rp.read_bytes())['rosters']['franchise']) if any(p['id']==pid for p in array(f.get('player'))) ]
-            vals=event_values((cache/f'mfl-events-{year}-{w:02}.txt').read_text(),pid)
+            if w not in event_weeks:
+                rules = json.loads((cache/f'{league}-{year}-rules.json').read_bytes())['rules']
+                raw = (cache/f'mfl-events-{year}-{w:02}.txt').read_bytes().decode()
+                week_scores = {k.rsplit(':',1)[1]:v['score'] for k,v in payload['details'].items()
+                               if v['kind']=='player' and v['year']==year and v['week']==w}
+                events, applied = corrected_events(raw, news.get(w,{}), week_scores, players,
+                                                    rules, labels, year, lid, w)
+                event_weeks[w] = events, applied, rules
+            events, applied, rules = event_weeks[w]
+            vals = event_values(events,pid)
             if vals is None:raise ValueError(f'No complete current MFL stat line: {key}')
-            rules=json.loads((cache/f'{league}-{year}-rules.json').read_bytes())['rules']
-            scoring=complete_scoring(vals,rules,pid,d['position'],labels,order);scoring.update(source='MFL recorded scoring events',reconstructed=False,recordedTotal=d['score'])
+            scoring = complete_scoring(vals,rules,pid,d['position'],labels,order)
+            scoring.update(source='MFL recorded scoring events',reconstructed=False,recordedTotal=d['score'])
+            if pid in applied:
+                scoring.update(source='MFL raw stats + Site News + league rules',siteNews=applied[pid])
             game=dict(id=pid,year=y,week=w,position=d['position'],owners=owners_for_game(frames.get(w,{}).get(pid,{}),fallback,names),native=scoring,current=scoring)
             banks.setdefault(year,dict(meta=dict(league=league,year=year,scoringYear=year,method='Recorded MFL scoring events and weekly roster ownership'),games={}))['games'][f'{w}:{pid}']=game
         if game and d['mode'] in game:d['scoring']=copy.deepcopy(game[d['mode']]);d['ownership']=game['owners']

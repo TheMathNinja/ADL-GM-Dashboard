@@ -33,7 +33,12 @@ def audit(scores, players, events, rules, labels):
         if pos not in positions or not lines.get(pid):
             continue
         try:
-            result = scoring_details(lines[pid], rules, pid, pos, labels, [])
+            try:
+                result = scoring_details(lines[pid], rules, pid, pos, labels, [])
+            except ValueError as error:
+                if str(error) != 'No scoring events supplied' or '|Team ' not in lines[pid]:
+                    raise
+                result = {'total': 0}
             delta = compare(score, result['total'])
         except (ValueError, KeyError, ArithmeticError, TypeError):
             continue
@@ -44,7 +49,7 @@ def audit(scores, players, events, rules, labels):
                 differences=sorted(differences, key=lambda x:(-abs(x['difference']),x['id'])))
 
 
-def collect(root, league, season, week, evidence):
+def collect(root, league, season, week, evidence, *, refresh=False):
     cache = root/'artifacts/top-performance-cache'
     name = {'60206':'ADL','22686':'FAFL'}[str(league)]
     if not evidence.get('digest') or any(str(evidence[k]) != str(v) for k,v in
@@ -55,13 +60,27 @@ def collect(root, league, season, week, evidence):
     rules = json.loads((cache/f'{name}-{season}-rules.json').read_bytes())['rules']
     labels = json.loads((root/'data/trophy_room/mfl-stat-labels.json').read_bytes())
     source = cache/f'mfl-events-{season}-{int(week):02}.txt'
-    if source.exists():
+    if source.exists() and not refresh:
         events = source.read_bytes().decode()
     else:
         import urllib.request
         url = f'https://api.myfantasyleague.com/fflnetdynamic{season}/live_stats_idp_{int(week):02}.txt'
         with guarded_open(urllib.request.urlopen, url, timeout=6) as response:
             events = response.read(4000000).decode()
+    if refresh and not any(line.partition('|')[0] in evidence['scores'] for line in events.splitlines()):
+        raise ValueError('MFL event feed missing score records')
+    applied = {}
+    if refresh:
+        from mfl_changes import load_news, corrected_events
+        news = load_news(season, league)
+        events, applied = corrected_events(events, news.get(int(week), {}), evidence['scores'],
+                                          players, rules, labels, season, league, int(week))
     report = audit(evidence['scores'], players, events, rules, labels)
+    if refresh:
+        report['siteNewsAvailable'] = int(week) in news
+        report['siteNewsApplied'] = applied
+    report['eventSource'] = 'fresh MFL request' if refresh or not source.exists() else 'cached'
+    report['eventTimestamp'] = next((line.split('|')[1] for line in events.splitlines()
+                                     if line.startswith('DATE|')), None)
     report['digest'] = evidence['digest']
     return report

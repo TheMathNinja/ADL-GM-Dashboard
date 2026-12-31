@@ -223,3 +223,15 @@ the same cap snapshot and never substitutes live rosters for historical weeks.
 
 See [MODEL_HISTORY.md](MODEL_HISTORY.md) for the live ADL model and the permanent pre-recalibration 35/0/55/10 benchmark. Future model comparisons should retain that named benchmark.
 
+
+### Post-correction scoring details
+
+The correction refresh re-reads MFL's weekly IDP files for completed weeks and
+compares them with league playerScores. The live files can stop updating before
+Elias publishes corrections. The dashboard reads the season's MFL Site News
+and applies a change only when the player's identity is unique, the original
+stat counts match and the recalculated total agrees with the official score.
+Special teams tackles and assists roll into the combined scoring categories.
+The breakdown retains the original subtotal and the published changes in
+`siteNews`. Unconfirmed changes never alter official scores, lineups or payouts.
+The correction receipt includes a separate fresh event audit for the target week.

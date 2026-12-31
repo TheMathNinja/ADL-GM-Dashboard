@@ -155,7 +155,7 @@ def main():
                             out.write("Comparison unavailable. Missing verified preliminary scores.\n")
             try:
                 from weekly_scoring_audit import collect
-                receipt['scoring_audit'] = collect(ROOT, league, season, week, evidence)
+                receipt['scoring_audit'] = collect(ROOT, league, season, week, evidence, refresh=receipt['process'] == 'corrections')
             except Exception as exc:
                 print('Advisory scoring audit unavailable:', type(exc).__name__)
         directory = ROOT/'data/refresh_receipts'

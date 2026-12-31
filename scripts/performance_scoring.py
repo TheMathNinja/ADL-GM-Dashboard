@@ -126,4 +126,8 @@ def add_scoring_details(payload,cache,league,root):
     payload['meta']['scoringBreakdowns']=dict(**counts,method='Same event rules, per-event rounding and display order as CHI Team Tools; captured MFL events are distinct from the NFL-stat reconstructed ranking estimates.',sourceFailures=failures)
     print(league,'scoring breakdowns',counts,flush=True)
     from full_player_breakdowns import enrich_payload
-    return enrich_payload(payload,cache,league,root)
+    enriched = enrich_payload(payload,cache,league,root)
+    enriched['meta']['scoringBreakdowns']['differentTotals'] = sum(
+        abs(d['scoring']['total']-d['score']) > .05 for d in details.values()
+        if not d['scoring'].get('referenceOnly'))
+    return enriched
