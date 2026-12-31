@@ -50,6 +50,9 @@ def verify_shared(targets, shared, feed, generated):
             or stamp(shared['sourceUpdatedAt']) < stamp(targets['sourceUpdatedAt'])):
         raise RuntimeError('Shared publication is stale or inconsistent')
     players = shared['players']
+    ids = {str(p['id']) for p in targets['players']}
+    if not ids or len(ids)!=len(targets['players']) or set(players)!=ids:
+        raise RuntimeError('Shared publication target set mismatch')
     for p in targets['players']:
         row = players.get(str(p['id']))
         if not row or any(row.get(k) != p.get(k) for k in ('team','position','kickoff','injury')):

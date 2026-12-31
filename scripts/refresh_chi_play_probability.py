@@ -49,6 +49,11 @@ if os.environ.get('CHI_ROLLOVER_ONLY') == 'true':
     ensure_week(request)
     raise SystemExit(0)
 
+if os.environ.get('CHI_RECONCILE_ONLY') == 'true':
+    from chi_reconcile_shared import reconcile
+    reconcile(request)
+    raise SystemExit(0)
+
 targets=get('&targets=all')
 older=get('').get('snapshot') or {}
 already=get('&view=shared').get('snapshot') or {}
@@ -137,7 +142,7 @@ except urllib.error.HTTPError as error:
 except (urllib.error.URLError,TimeoutError,ConnectionError,IncompleteRead):
     # A lost response may follow a committed batch. Only read back.
     pass
-shared=verified_snapshot(request, ENDPOINT, targets, batch['generatedAt'], READ_DEADLINE)
+shared=verified_snapshot(request, ENDPOINT, get('&targets=all'), batch['generatedAt'], READ_DEADLINE)
 players=shared['players']
 counts=collections.Counter(row['state'] for row in players.values())
 print(f'Verified Week {week} on both read paths. Coverage: {dict(counts)}')

@@ -19,3 +19,13 @@ class Check(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     check(read,now)
             self.assertTrue(all(len(c.args)==2 and not c.kwargs for c in read.call_args_list))
+
+class ExtraPlayers(unittest.TestCase):
+    def test_removed_target_must_disappear(self):
+        from chi_injury_report import verify_shared
+        t='2026-12-31T03:00:00Z'
+        d=dict(week=17,season=2026,generatedAt=t,sourceUpdatedAt=t)
+        targets=dict(d,players=[dict(id='1',team='JAC')])
+        shared=dict(d,players={'1':{'team':'JAC'},'2':{'team':'DAL'}})
+        with self.assertRaisesRegex(RuntimeError,'target set mismatch'):
+            verify_shared(targets,shared,dict(shared=shared),t)

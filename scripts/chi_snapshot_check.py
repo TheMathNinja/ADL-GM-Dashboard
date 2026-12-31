@@ -28,8 +28,8 @@ def check(read, now=None):
     generated = stamp(shared['generatedAt'])
     print(f'ADL/FAFL 2026 Week {week} targets={len(ids)} shared={len(shared["players"])} '
           f'official={source.isoformat()} snapshotSource={published.isoformat()} generated={generated.isoformat()}')
-    if published < source:
-        raise SystemExit('Shared snapshot behind official source')
+    if published != source:
+        raise SystemExit('Shared snapshot differs from official source')
     if set(ids) != set(shared['players']):
         raise SystemExit('Target set mismatch')
     try:
@@ -39,3 +39,4 @@ def check(read, now=None):
     if source < now - timedelta(hours=24):
         raise SystemExit('Official source older than one day')
     print('Verified shared ADL/FAFL coverage on both paths (read only)')
+    return shared
