@@ -140,7 +140,8 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
     if (r$acquired == "trade") {
       trade_text <- paste("traded to", team_abbr(r$franchise_id), short_date(r$date))
     }
-    div(class = "comp-ledger-player", person(r$player_id, r$player_name, NULL),
+    div(class = "comp-ledger-player", `data-player-id` = as.character(r$player_id),
+      person(r$player_id, r$player_name, NULL),
       div(class = "comp-ledger-value", strong(cash(r$win_bid)),
         if (!is.na(r$comp_round)) span(class = paste0("comp-level comp-level-", r$comp_round), paste("Round", r$comp_round))
         else span(class = "comp-level comp-level-inactive", "Below CFA cutoff"),

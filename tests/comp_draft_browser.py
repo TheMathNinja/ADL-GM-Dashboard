@@ -1,6 +1,8 @@
 """Exercise the Pages tracker against the actual Draft Forecast and partial finality."""
+import csv
 import json
 import shutil
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -13,6 +15,10 @@ comp = board['comp']
 report = (root / 'playoff-picture/index.html').read_text()
 draft, _ = json.JSONDecoder().raw_decode(report.split('const draft=', 1)[1])
 teams = {t['franchise_id']: t['franchise_name'] for t in comp['teams']}
+with (root.parent / 'data/ext_candidates.csv').open(newline='') as source:
+    positions = {r['player_id']: (r['player_team'], r['player_pos']) for r in csv.DictReader(source)}
+for agent in json.loads((root / 'team-tools/views/scenarios.json').read_text())['agents'] or []:
+    positions.setdefault(agent['player_id'], agent['player'].split()[-2:])
 
 
 def serve(route):
@@ -39,6 +45,15 @@ def check(page, conf, order):
     selected = page.locator('.comp-team-identity h2').inner_text()
     assert page.locator('.comp-board-team span').all_text_contents() == expected
     assert page.locator('.comp-board-pick').all_text_contents() == [r['Pick'] for r in awards['display']]
+    reasons = page.locator('.comp-board-table tbody td:nth-child(3)').all_text_contents()
+    players = sorted((p for p in awards['picks'] if p['pick_source'] == 'NET'),
+                     key=lambda p: (p['comp_round'], -p['win_bid'], p['franchise_name'], p['player_name']))
+    for i, pick in enumerate(players):
+        name = awards['display'][i]['Player']
+        assert reasons[i] == ' '.join((name, *positions.get(pick['player_id'], ()))), reasons[i]
+    for i in range(len(players), len(reasons) - count):
+        assert reasons[i] == awards['display'][i]['Player']
+    assert reasons[len(reasons)-count:] == [f'{conf} draft order #{i+1}' for i in range(count)]
     assert page.locator('.comp-board-team img').count() == 16 - expected.count('Pending')
     assert page.locator('tr.is-selected-team .comp-board-team span').all_text_contents() == [selected]*expected.count(selected)
     assert page.locator('.comp-total strong, .comp-summary-picks strong').all_text_contents() == [str(expected.count(selected))]*2
@@ -63,6 +78,19 @@ with sync_playwright() as playwright:
             page.locator('.comp-team-identity h2', has_text=order[1]).wait_for()
             check(page, conf, order)
         print(conf, 'draft order and totals passed')
+        for team in (t for t in comp['teams'] if t['conference'] == conf):
+            page.get_by_role('combobox', name='Team').select_option(team['franchise_id'])
+            page.locator('.comp-team-identity h2', has_text=team['franchise_name']).wait_for()
+            for side, event in [('lost', 'LOST'), ('won', 'GAINED')]:
+                entries = [r for r in comp['events'] + comp['below_threshold_events']
+                           if r['franchise_id'] == team['franchise_id'] and r['cfa_event'] == event]
+                names = page.locator(f'.comp-{side}-cell .comp-person-copy strong').all_text_contents()
+                expected = [' '.join(positions[r['player_id']]) for r in entries]
+                assert Counter(' '.join(n.split()[-2:]) for n in names) == Counter(expected), (team, side, names, expected)
+                if any(r['player_id'] == '13604' for r in entries):
+                    assert 'Saquon Barkley ' + ' '.join(positions['13604']) in names
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        print(conf, 'CFA player labels passed')
 
     # Change the forecast alone. Slot one is provisional and must not shift slot two.
     for conf, rows in draft.items():
