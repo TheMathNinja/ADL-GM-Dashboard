@@ -217,17 +217,14 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
         tags$thead(tags$tr(lapply(c("Pick", "Team", "Earned By", "Bid/Sal"), tags$th))),
         tags$tbody(lapply(seq_len(nrow(board$display)), function(i) {
           r <- board$display[i, ]
-          # The snapshot stores the team net loss in the same field as individual bids.
-          bonus <- isTRUE(startsWith(r$Player, "BONUS PICK"))
-          reason <- if (bonus) paste0("Bonus pick (", r$Salary, " net salary lost)") else if (is.na(r$Player)) "Draft order" else r$Player
           logo <- branding()$team_logo_espn[match(r$Team, branding()$franchise_name)]
           tags$tr(class = if (r$Team == team$franchise_name) "is-selected-team" else NULL,
             tags$td(span(class = paste("comp-board-pick", paste0("comp-level-", substr(r$Pick, 1, 1))), r$Pick)),
             tags$td(div(class = "comp-board-team",
               if (!is.na(logo) && nzchar(logo)) tags$img(src = logo, alt = "", loading = "lazy"),
               span(r$Team))),
-            tags$td(reason),
-            tags$td(class = "comp-board-salary", if (bonus || is.na(r$Salary)) "\u2014" else r$Salary))
+            tags$td(if (is.na(r$Player)) "Draft order" else r$Player),
+            tags$td(class = "comp-board-salary", if (is.na(r$Salary)) "\u2014" else r$Salary))
         })))),
       p(class = "comp-board-note", paste0(
         "Projected picks may change until ADL finalizes its end-of-season salary rankings.",

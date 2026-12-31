@@ -62,8 +62,9 @@ def check(page, conf, order):
         name = awards['display'][i]['Player']
         assert reasons[i] == ' '.join((name, *positions.get(pick['player_id'], ()))), reasons[i]
     for i in range(len(players), len(reasons) - count):
-        assert reasons[i] == f"Bonus pick ({awards['display'][i]['Salary']} net salary lost)"
-    assert bids[len(players):] == ['—'] * (len(bids) - len(players))
+        assert reasons[i] == awards['display'][i]['Player']
+        assert bids[i] == awards['display'][i]['Salary']
+    assert bids[len(bids)-count:] == ['—'] * count
     assert reasons[len(reasons)-count:] == [f'{conf} draft order #{i+1}' for i in range(count)]
     assert page.locator('.comp-board-team img').count() == 16 - expected.count('Pending')
     assert page.locator('tr.is-selected-team .comp-board-team span').all_text_contents() == [selected]*expected.count(selected)
