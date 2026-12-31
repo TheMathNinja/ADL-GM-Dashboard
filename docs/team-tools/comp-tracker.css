@@ -200,6 +200,9 @@
 }
 #comp-pick-tip .comp-tip-label{color:#526f90;font-size:10px;font-weight:750;letter-spacing:1px;text-transform:uppercase}
 #comp-pick-tip .comp-tip-heading{display:block;font-size:15px;line-height:1.25;margin:4px 0 10px}
+#comp-pick-tip .comp-tip-team{display:grid;grid-template-columns:1fr auto;column-gap:10px;margin-bottom:10px}
+#comp-pick-tip .comp-tip-team .comp-tip-heading{grid-column:1;margin-bottom:0}
+#comp-pick-tip .comp-tip-team img{grid-area:1/2/3/3;align-self:start;width:40px;height:40px;object-fit:contain}
 #comp-pick-tip dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);margin:0}
 #comp-pick-tip :is(dt,dd){border-top:1px solid #e6ecf3;padding:5px 0;margin:0}
 #comp-pick-tip dt{color:#536b83}

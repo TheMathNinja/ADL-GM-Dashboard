@@ -23,11 +23,13 @@ function createCompPickDetails(d,teams,read){
     if(!active)return;
     const {button,content}=active;
     if(!button.isConnected)return hide();
-    const {label,title,rows,note,compact}=content();
+    const {label,title,rows,note,compact,team}=content();
     tip.classList.toggle('comp-tip-ledger',!!compact);
     tip.replaceChildren();
-    el(tip,'div',label,'comp-tip-label');
-    el(tip,'strong',title,'comp-tip-heading');
+    const header=team?el(tip,'div',null,'comp-tip-team'):tip;
+    el(header,'div',label,'comp-tip-label');
+    el(header,'strong',title,'comp-tip-heading');
+    if(team)compLogo(header,d.comp,team);
     const list=el(tip,'dl');
     for(const [key,value,kind] of rows){
       el(list,'dt',key,kind);
@@ -112,7 +114,7 @@ function createCompPickDetails(d,teams,read){
         slots.length?slots.length+'  ·  '+slots.join(', '):'0';
       rows.push([String(year),value]);
     }
-    return {label:'Compensatory picks won',title:team.franchise_name,rows,
+    return {label:'Compensatory picks won',title:team.franchise_name,team,rows,
       note:'Original awards by draft year. ADL began in 2016 and introduced compensatory picks in 2021.'};
   }
   function contractCard(id,conf,title){

@@ -22,6 +22,8 @@ assert '4.18' in history['2023']['0004']
 
 
 def serve(route):
+    if route.request.url.startswith('https://a.espncdn.com/i/teamlogos/nfl/'):
+        return route.fulfill(content_type='image/svg+xml', body='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"/>')
     if route.request.url.startswith(base):
         path = root / urlsplit(route.request.url[len(base):]).path
         if path.is_dir():
@@ -37,6 +39,10 @@ def card(button):
     button.hover()
     tip.wait_for()
     assert button.get_attribute('aria-describedby') == 'comp-pick-tip'
+    if button.locator('img').count():
+        assert tip.locator('.comp-tip-team img').get_attribute('src') == button.locator('img').get_attribute('src')
+    else:
+        assert not tip.locator('img').count()
     values = dict(zip(tip.locator('dt').all_inner_texts(), tip.locator('dd').all_inner_texts()))
     page.keyboard.press('Escape')
     assert not tip.is_visible()
@@ -54,6 +60,10 @@ def check_summary(page, conf, comp):
         const cards=[...row.querySelectorAll('button')].map(button=>{
             button.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
             if(tip.hidden||!button.hasAttribute('aria-describedby'))throw Error('Missing details');
+            const logo=tip.querySelector('.comp-tip-team img');
+            if(button.closest('th')){
+                if(!logo || logo.src!==row.querySelector('th img').src)throw Error('Wrong team logo');
+            }else if(logo)throw Error('Stale team logo');
             const lines=[...tip.querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling.textContent]);
             document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
             return lines;
@@ -122,6 +132,14 @@ with sync_playwright() as pw:
                 button = first.locator(f'td:nth-child({column}) button')
                 button.tap()
                 tip.wait_for()
+                if column == 2:
+                    logo = tip.locator('.comp-tip-team img')
+                    logo.wait_for()
+                    logo.evaluate('img=>img.decode()')
+                    bounds = logo.bounding_box()
+                    heading = tip.locator('.comp-tip-heading').bounding_box()
+                    assert bounds['x'] >= heading['x'] + heading['width']
+                    assert bounds['y'] < heading['y']
                 box = tip.bounding_box()
                 assert box['x'] >= 0 and box['x']+box['width'] <= 320 and box['y'] >= 0
                 assert box['y']+box['height'] <= 850
