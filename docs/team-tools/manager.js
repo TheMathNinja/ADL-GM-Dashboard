@@ -162,7 +162,8 @@ function cap(v,t,d){
     const row=el(body,'tr');
     for(const value of [r.player,r.roster_status,'$'+r.prev_salary.toFixed(2)+'m',r.prev_years,r.paid?'Yes':'No'])el(row,'td',value);
   }
-  panels[0][0].click();
+  // A synthetic click would dismiss a dashboard menu opened while data loaded.
+  panels[0][0].onclick();
 }
 // Read the same published JSON as war_order() in R/war_room.R. Never execute the report.
 async function draftForecast(){
