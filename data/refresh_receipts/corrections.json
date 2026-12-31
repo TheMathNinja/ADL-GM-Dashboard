@@ -1,75 +1,132 @@
 {
   "season": 2026,
-  "week": 15,
+  "week": 16,
   "league_id": "60206",
   "status": "success",
-  "run_id": "51555909689",
-  "completed_at": "2026-12-24T09:46:06.100114+00:00",
+  "run_id": "52939284796",
+  "completed_at": "2026-12-31T09:44:10.183841+00:00",
   "bonus_mfl_verified": true,
   "payouts_verified": true,
   "process": "corrections",
-  "triggered_at": "2026-12-24T09:29:49.095381+00:00",
-  "trigger_run_id": "51555862360",
-  "player_score_digest": "41dbab5ab292cb3acda5cd3f041dc12cdf9f589bc3a2d9e4393b64085b5233c0",
-  "player_scores_captured_at": "2026-12-24T09:32:44.151879+00:00",
-  "player_scores_verified_at": "2026-12-24T09:46:06.032679+00:00",
+  "triggered_at": "2026-12-31T09:25:03.441887+00:00",
+  "trigger_run_id": "52939212407",
+  "player_score_digest": "d1406a8eab0f01bb420c547cf56ed14bb2e19d6ea077fac5cb71bc5c3ae17e89",
+  "player_scores_captured_at": "2026-12-31T09:28:22.333884+00:00",
+  "player_scores_verified_at": "2026-12-31T09:44:10.120574+00:00",
   "correction_report": {
-    "added": [
-      "17851",
-      "17852",
-      "17853"
-    ],
+    "added": [],
     "changed_players": [
-      "12988",
-      "16284",
-      "16664",
-      "17689",
-      "17851",
-      "17852",
-      "17853"
+      "11769",
+      "13707",
+      "14933",
+      "14957",
+      "15839",
+      "15846",
+      "15916",
+      "16233",
+      "16450",
+      "17140",
+      "17187",
+      "17390"
     ],
     "comparison_basis": "preliminary_to_verified",
-    "preliminary_digest": "7847825def9c5a4edaed2c85ae90136328e33494178e3b5119a57824ed5be25e",
+    "preliminary_digest": "ad415b04781690a4e08fd2d2ae555bf9641e9568f58e1d6733db105ebe103053",
     "removed": [],
-    "revised": 4,
+    "revised": 12,
     "status": "verified",
-    "total": 7,
-    "verified_digest": "41dbab5ab292cb3acda5cd3f041dc12cdf9f589bc3a2d9e4393b64085b5233c0"
+    "total": 12,
+    "verified_digest": "d1406a8eab0f01bb420c547cf56ed14bb2e19d6ea077fac5cb71bc5c3ae17e89"
   },
   "scoring_audit": {
     "version": 1,
-    "checked": 1025,
+    "checked": 1027,
     "available": 1214,
     "differences": [
       {
-        "id": "17689",
-        "name": "Doman, Tommy",
-        "official": 10.7,
-        "calculated": 4.7,
-        "difference": -6.0
+        "id": "13707",
+        "name": "Ward, Denzel",
+        "official": 26.4,
+        "calculated": 22.4,
+        "difference": -4.0
       },
       {
-        "id": "16284",
-        "name": "Williams, Dorian",
-        "official": 6.5,
-        "calculated": 5.0,
+        "id": "11769",
+        "name": "Lawrence, Demarcus",
+        "official": 7.5,
+        "calculated": 5.5,
+        "difference": -2.0
+      },
+      {
+        "id": "15846",
+        "name": "Walker, Quay",
+        "official": 6.0,
+        "calculated": 7.5,
+        "difference": 1.5
+      },
+      {
+        "id": "16233",
+        "name": "Carter, Jalen",
+        "official": 11.0,
+        "calculated": 9.5,
         "difference": -1.5
       },
       {
-        "id": "12988",
-        "name": "Jones, Jonathan",
-        "official": 6.0,
-        "calculated": 5.0,
+        "id": "14957",
+        "name": "Robertson, Amik",
+        "official": 19.2,
+        "calculated": 20.4,
+        "difference": 1.2
+      },
+      {
+        "id": "15839",
+        "name": "Cross, Nick",
+        "official": 14.0,
+        "calculated": 13.0,
         "difference": -1.0
       },
       {
-        "id": "16664",
-        "name": "Trotter Jr., Jeremiah",
-        "official": 13.0,
-        "calculated": 13.5,
+        "id": "16450",
+        "name": "Thomas, Drake",
+        "official": 7.0,
+        "calculated": 8.0,
+        "difference": 1.0
+      },
+      {
+        "id": "17187",
+        "name": "Riley, Quincy",
+        "official": 3.4,
+        "calculated": 2.4,
+        "difference": -1.0
+      },
+      {
+        "id": "14933",
+        "name": "Blackmon, Julian",
+        "official": 33.3,
+        "calculated": 33.8,
         "difference": 0.5
+      },
+      {
+        "id": "15916",
+        "name": "Ogletree, Drew",
+        "official": 0.5,
+        "calculated": 0.0,
+        "difference": -0.5
+      },
+      {
+        "id": "17140",
+        "name": "Mondon, Smael",
+        "official": 8.5,
+        "calculated": 9.0,
+        "difference": 0.5
+      },
+      {
+        "id": "17390",
+        "name": "Edwards, Johnathan",
+        "official": 1.0,
+        "calculated": 1.2,
+        "difference": 0.2
       }
     ],
-    "digest": "41dbab5ab292cb3acda5cd3f041dc12cdf9f589bc3a2d9e4393b64085b5233c0"
+    "digest": "d1406a8eab0f01bb420c547cf56ed14bb2e19d6ea077fac5cb71bc5c3ae17e89"
   }
 }
