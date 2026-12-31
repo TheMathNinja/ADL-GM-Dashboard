@@ -1,7 +1,7 @@
 if __package__:
-    from .mfl_budget import guarded_open
+    from .mfl_budget import guarded_open, CoordinationError
 else:
-    from mfl_budget import guarded_open
+    from mfl_budget import guarded_open, CoordinationError
 from football_season import current_season
 import math
 from player_availability import status_code, unavailable_status, remaining_exposure, weekly_metadata, historical_metadata
@@ -565,6 +565,22 @@ class Collector:
                 pass
             raise
 
+    def player_directory(self, result, cached):
+        # Only verified_history for this exact publication can supply metadata.
+        # Live scores, injuries and lineups must still come from their own feeds.
+        try:
+            players=self.get('players','&DETAILS=1',ttl=21600)
+            return {p['id']:p for p in many(players.get('player'))}
+        except (OSError,MFLReadExhausted,CoordinationError) as error:
+            if isinstance(error, CoordinationError) and str(error) != 'Public reference deferred':
+                raise
+            if not cached:raise
+            metadata=cached[2]
+            if any(row['id'] not in metadata for team in result.values()
+                   for row in many(team.get('players',{}).get('player'))):raise
+            print('Using verified same-week player directory',flush=True)
+            return metadata
+
     def verified_history(self,week):
         """Use only a complete cache for this exact publication and correction."""
         key=('history',self.season,week)
@@ -625,15 +641,7 @@ class Collector:
             result=franchises(feed);previous.append(dict(week=w,teams=[dict(id=fid,score=number(f['score']),potential=number(f['opt_pts']) if f.get('opt_pts') not in [None,''] else None) for fid,f in sorted(result.items())]))
         details={}
         result=franchises(live);opponents=weekly_opponents(live);rules=self.starter_rules(week)
-        try:
-            players=self.get('players','&DETAILS=1',ttl=21600)
-            metadata={p['id']:p for p in many(players.get('player'))}
-        except (OSError,MFLReadExhausted):
-            if not cached:raise
-            metadata=cached[2]
-            if any(row['id'] not in metadata for team in result.values()
-                   for row in many(team.get('players',{}).get('player'))):raise
-            print('Using verified same-week player directory',flush=True)
+        metadata=self.player_directory(result,cached)
         positions={pid:p['position'] for pid,p in metadata.items()}
         teams=[]
         games=self.game_states(week)
@@ -836,14 +844,18 @@ def fresh_forecast(snapshot, league, season, minimum, now):
             and usable_forecast(snapshot))
 
 
+def watch_read_deferred(error):
+    return str(error) in ('MFL coordinator unavailable; request withheld',
+                          'MFL permit deadline exceeded; request withheld',
+                          'Public reference deferred')
+
+
 def single_refresh(collector, root):
     """One delayed re-collection on a transient read failure, never retry publish."""
-    from mfl_budget import CoordinationError
     try:
         return scheduled_forecast(collector, root)
     except CoordinationError as error:
-        if str(error) not in ('MFL coordinator unavailable; request withheld',
-                              'MFL permit deadline exceeded; request withheld') or getattr(collector, '_mfl_resume_at', None) is not None:
+        if not watch_read_deferred(error) or getattr(collector, '_mfl_resume_at', None) is not None:
             raise
         print('MFL permit unavailable. Rechecking forecast in 60 seconds.', flush=True)
         time.sleep(60)
@@ -883,8 +895,9 @@ def main():
                     try:
                         data = single_refresh(collector, root)
                     except CoordinationError as error:
-                        if str(error) in ('MFL coordinator unavailable; request withheld',
-                                          'MFL permit deadline exceeded; request withheld'):
+                        if watch_read_deferred(error):
+                            if str(error) == 'Public reference deferred':
+                                print('Shared public directory still deferred after recheck.', flush=True)
                             print('Error: live watch snapshot read withheld by coordinator', flush=True)
                         raise
                 else:

@@ -28,6 +28,44 @@ class ScheduledBudget(unittest.TestCase):
 
 
 class RolloverTests(unittest.TestCase):
+    def test_directory_contention_rechecks_without_publishing(self):
+        import mfl_budget as budget
+        collector = c.Collector('ADL', 2026)
+        def deferred():
+            return budget._public_read({'kind':'players'}, 8)
+        with patch.object(budget,'_control',return_value=1000) as read, patch.object(c.time,'sleep'), patch.object(budget,'_workload',return_value='essential'), patch.object(c.time,'monotonic',side_effect=[0]+[i for i in range(8) for _ in range(2)]):
+            with self.assertRaisesRegex(budget.CoordinationError,'Public reference deferred') as failure:
+                deferred()
+            self.assertEqual(read.call_count,8)
+        with patch.object(c,'scheduled_forecast',side_effect=[failure.exception,{'week':17}]) as forecast, patch.object(c.time,'sleep') as wait, patch.object(c,'publish') as publish:
+            self.assertEqual(c.single_refresh(collector,Path('.')),{'week':17})
+            wait.assert_called_once_with(60)
+            self.assertEqual(forecast.call_count,2)
+            publish.assert_not_called()
+
+    def test_directory_deferral_is_bounded_and_invalid_data_fails_closed(self):
+        from mfl_budget import CoordinationError
+        for reason, calls in [('Public reference deferred',2),('Invalid public reference',1)]:
+            with patch.object(c,'scheduled_forecast',side_effect=CoordinationError(reason)) as forecast, patch.object(c.time,'sleep') as wait:
+                with self.assertRaises(CoordinationError):
+                    c.single_refresh(c.Collector('FAFL',2026),Path('.'))
+                self.assertEqual(forecast.call_count,calls)
+                self.assertEqual(wait.call_count,calls-1)
+
+    def test_reference_fallback_requires_complete_verified_directory(self):
+        from mfl_budget import CoordinationError
+        collector=c.Collector('ADL',2026)
+        result={'0001':{'players':{'player':[{'id':'42'}]}}}
+        directory={'42':{'id':'42','position':'WR'}}
+        with patch.object(collector,'get',side_effect=CoordinationError('Public reference deferred')):
+            self.assertEqual(collector.player_directory(result,([],{},directory)), directory)
+            for cache in (None,([],{},{})):
+                with self.assertRaises(CoordinationError):
+                    collector.player_directory(result,cache)
+        with patch.object(collector,'get',side_effect=CoordinationError('Invalid public reference')):
+            with self.assertRaises(CoordinationError):
+                collector.player_directory(result,([],{},directory))
+
     def test_withheld_permit_rechecks_once(self):
         from mfl_budget import CoordinationError
         collector = c.Collector('ADL', 2026)
