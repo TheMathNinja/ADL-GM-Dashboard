@@ -1,4 +1,5 @@
 """Exercise the Pages tracker against the actual Draft Forecast and partial finality."""
+import csv
 import json
 import shutil
 from pathlib import Path
@@ -13,6 +14,8 @@ comp = board['comp']
 report = (root / 'playoff-picture/index.html').read_text()
 draft, _ = json.JSONDecoder().raw_decode(report.split('const draft=', 1)[1])
 teams = {t['franchise_id']: t['franchise_name'] for t in comp['teams']}
+with (root.parent / 'data/ext_candidates.csv').open(newline='') as source:
+    positions = {r['player_id']: (r['player_team'], r['player_pos']) for r in csv.DictReader(source)}
 
 
 def serve(route):
@@ -39,6 +42,15 @@ def check(page, conf, order):
     selected = page.locator('.comp-team-identity h2').inner_text()
     assert page.locator('.comp-board-team span').all_text_contents() == expected
     assert page.locator('.comp-board-pick').all_text_contents() == [r['Pick'] for r in awards['display']]
+    reasons = page.locator('.comp-board-table tbody td:nth-child(3)').all_text_contents()
+    players = sorted((p for p in awards['picks'] if p['pick_source'] == 'NET'),
+                     key=lambda p: (p['comp_round'], -p['win_bid'], p['franchise_name'], p['player_name']))
+    for i, pick in enumerate(players):
+        name = awards['display'][i]['Player']
+        assert reasons[i] == ' '.join((name, *positions.get(pick['player_id'], ()))), reasons[i]
+    for i in range(len(players), len(reasons) - count):
+        assert reasons[i] == awards['display'][i]['Player']
+    assert reasons[len(reasons)-count:] == [f'{conf} draft order #{i+1}' for i in range(count)]
     assert page.locator('.comp-board-team img').count() == 16 - expected.count('Pending')
     assert page.locator('tr.is-selected-team .comp-board-team span').all_text_contents() == [selected]*expected.count(selected)
     assert page.locator('.comp-total strong, .comp-summary-picks strong').all_text_contents() == [str(expected.count(selected))]*2

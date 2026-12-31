@@ -190,6 +190,22 @@ function finalDraftOrder(forecast,d,conference){
   }
   return order;
 }
+function applyCompPlayerLabels(d,conf){
+  const board=d.comp.conferences[conf];
+  // Salary ties can change the order across franchises. Within a franchise
+  // the raw and displayed player picks share the same round and salary order.
+  const remaining=board.picks.filter(p=>p.pick_source==='NET');
+  const names=new Map(d.quotes.map(q=>[q.id,q.name]));
+  out.querySelectorAll('.comp-board-table tbody tr').forEach((row,i)=>{
+    const award=board.display[i];
+    const index=remaining.findIndex(p=>p.franchise_name===award.Team&&award.Pick.startsWith(p.comp_round+'.'));
+    if(index<0)return;
+    const [pick]=remaining.splice(index,1);
+    // EXT labels end in the player's MFL team and position, e.g. "Barkley, Saquon PHI RB".
+    const suffix=names.get(pick.player_id)?.match(/ ([A-Z]{2,3} [A-Z]{1,3})$/);
+    if(suffix)row.cells[2].textContent=award.Player+' '+suffix[1];
+  });
+}
 function applyDraftOrder(d,selected,forecast){
   const conf=selected.conference,board=d.comp.conferences[conf];
   const fillers=board.picks.filter(p=>p.pick_source==='FILLER').length;
@@ -260,6 +276,7 @@ async function start(){
       if(v.code!==t.code||(comp?v.built!==d.comp.built_at:v.rosterDate!==d.rosterDate))throw Error();
       if(comp){
         fragment(out,v.comp);
+        applyCompPlayerLabels(d,t.conference);
         applyDraftOrder(d,t,order);
         download.onclick=()=>{
           const a=document.createElement('a');
