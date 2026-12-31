@@ -1,0 +1,82 @@
+"""Exercise the Pages tracker against the actual Draft Forecast and partial finality."""
+import json
+import shutil
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1] / 'docs'
+base = 'https://themathninja.github.io/ADL-GM-Dashboard/'
+board = json.loads((root / 'team-tools/board.json').read_text())
+comp = board['comp']
+report = (root / 'playoff-picture/index.html').read_text()
+draft, _ = json.JSONDecoder().raw_decode(report.split('const draft=', 1)[1])
+teams = {t['franchise_id']: t['franchise_name'] for t in comp['teams']}
+
+
+def serve(route):
+    url = route.request.url
+    if url == base + 'playoff-picture/index.html':
+        if report is None:
+            return route.abort()
+        return route.fulfill(body=report, content_type='text/html')
+    if url.startswith(base):
+        path = root / urlsplit(url[len(base):]).path
+        if path.is_dir():
+            path = path / 'index.html'
+        if path.is_file() and path.resolve().is_relative_to(root):
+            return route.fulfill(path=path)
+    route.abort()
+
+
+def check(page, conf, order):
+    awards = comp['conferences'][conf]
+    expected = [r['Team'] for r in awards['display']]
+    count = sum(p['pick_source'] == 'FILLER' for p in awards['picks'])
+    for i in range(count):
+        expected[len(expected)-count+i] = order.get(i+1, 'Pending')
+    selected = page.locator('.comp-team-identity h2').inner_text()
+    assert page.locator('.comp-board-team span').all_text_contents() == expected
+    assert page.locator('.comp-board-pick').all_text_contents() == [r['Pick'] for r in awards['display']]
+    assert page.locator('.comp-board-team img').count() == 16 - expected.count('Pending')
+    assert page.locator('tr.is-selected-team .comp-board-team span').all_text_contents() == [selected]*expected.count(selected)
+    assert page.locator('.comp-total strong, .comp-summary-picks strong').all_text_contents() == [str(expected.count(selected))]*2
+    assert page.locator('.comp-ledger-footer').is_visible()
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=shutil.which('chromium'))
+    page = browser.new_page(viewport={'width': 390, 'height': 840})
+    page.set_default_timeout(5000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.route('**/*', serve)
+    for conf in ('NFC', 'AFC'):
+        order = {r['postseason']['currentPick']: teams[r['franchise_id']]
+                 for r in draft[conf] if r.get('postseason', {}).get('final') is True}
+        page.goto(base + 'comp/?conference=' + conf)
+        page.wait_for_selector('.comp-board-team')
+        check(page, conf, order)
+        if 1 in order:
+            page.get_by_role('combobox', name='Team').select_option(label=order[1])
+            page.locator('.comp-team-identity h2', has_text=order[1]).wait_for()
+            check(page, conf, order)
+        print(conf, 'draft order and totals passed')
+
+    # Change the forecast alone. Slot one is provisional and must not shift slot two.
+    for conf, rows in draft.items():
+        for slot, row in enumerate(reversed(rows), 1):
+            row['postseason'] = dict(franchise_id=row['franchise_id'], currentPick=slot, final=slot == 2)
+    report = f"<title>ADL {board['season']} Playoff Picture</title>const draft={json.dumps(draft)};const other=0;"
+    page.goto(base + 'comp/?conference=NFC')
+    page.wait_for_selector('.comp-board-team')
+    check(page, 'NFC', {2: teams[draft['NFC'][-2]['franchise_id']]})
+    duplicate = report.replace('"currentPick": 1,', '"currentPick": 2,')
+    for report in (duplicate, report.replace(str(board['season']), '1999', 1), 'invalid', None):
+        page.reload()
+        page.wait_for_selector('.comp-board-team')
+        check(page, 'NFC', {})
+    assert not errors, errors
+    browser.close()
+    print('Compensatory draft order passed')
