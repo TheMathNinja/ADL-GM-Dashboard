@@ -129,6 +129,7 @@ with sync_playwright() as playwright:
         for team in (t for t in comp['teams'] if t['conference'] == conf):
             page.get_by_role('combobox', name='Team').select_option(team['franchise_id'])
             page.locator('.comp-team-identity h2', has_text=team['franchise_name']).wait_for()
+            assert not page.locator('.comp-note').count()
             for side, event in [('lost', 'LOST'), ('won', 'GAINED')]:
                 entries = [r for r in comp['events'] + comp['below_threshold_events']
                            if r['franchise_id'] == team['franchise_id'] and r['cfa_event'] == event]
