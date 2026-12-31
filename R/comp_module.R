@@ -214,7 +214,7 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
     div(class = paste("comp-ledger comp-pick-board", paste0("comp-board-", tolower(team$conference))),
       div(class = "comp-section-head", h3(paste("Projected", s$award_year, team$conference, "Compensatory Draft Picks"))),
       div(class = "comp-board-table", tags$table(
-        tags$thead(tags$tr(lapply(c("Pick", "Team", "Earned By", "Winning Bid"), tags$th))),
+        tags$thead(tags$tr(lapply(c("Pick", "Team", "Earned By", "Bid/Sal"), tags$th))),
         tags$tbody(lapply(seq_len(nrow(board$display)), function(i) {
           r <- board$display[i, ]
           # The snapshot stores the team net loss in the same field as individual bids.

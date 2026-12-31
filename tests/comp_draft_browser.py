@@ -52,7 +52,7 @@ def check(page, conf, order):
     assert note.locator('a').count() == 0
     assert 'salary ties' not in page.locator('#output').text_content().lower()
     assert page.locator('.comp-board-table thead th').all_text_contents() == [
-        'Pick', 'Team', 'Earned By', 'Winning Bid']
+        'Pick', 'Team', 'Earned By', 'Bid/Sal']
     bids = page.locator('.comp-board-table tbody td:last-child').all_text_contents()
     reasons = page.locator('.comp-board-table tbody td:nth-child(3)').all_text_contents()
     players = sorted((p for p in awards['picks'] if p['pick_source'] == 'NET'),
