@@ -102,3 +102,26 @@
 .is-below-threshold .comp-avatar{filter:grayscale(1);opacity:.55}
 .comp-level-inactive{background:#e9ecef;color:#7a8490;font-size:9px}
 .is-below-threshold .comp-ledger-result{color:#a4adb5;background:transparent}
+
+/* Reduce vertical space without shrinking type, logos or controls. */
+.comp-team-banner .comp-team-identity{padding-block:18px}
+.comp-team-banner .comp-total{margin-block:16px}
+.comp-team-footer{padding-block:9px}
+.comp-threshold-strip,.comp-ledger,.comp-tracker details{margin-top:16px}
+.comp-threshold{padding-block:12px}
+.comp-freshness{margin-block:8px 16px}
+.comp-ledger-row,.comp-resigned-cell{min-height:88px}
+.comp-ledger-player{padding-block:4px}
+.comp-ledger-head,.comp-ledger-footer,.comp-watch-heading{padding-block:8px}
+.comp-note{margin-block:14px;padding-block:10px}
+.comp-section-head,.comp-tracker details{padding-block:12px}
+.comp-board-table th,.comp-board-note{padding-block:9px}
+.comp-board-table td{padding-block:10px}
+@media(max-width:600px){
+  .comp-team-banner .comp-team-identity{padding-block:14px}
+  .comp-team-banner .comp-total{margin-block:14px}
+  .comp-threshold{padding-block:9px}
+  .comp-ledger-player{padding-block:6px}
+  .comp-ledger-head,.comp-ledger-footer{padding-block:7px}
+  .comp-board-table th,.comp-board-table td{padding-block:6px}
+}
