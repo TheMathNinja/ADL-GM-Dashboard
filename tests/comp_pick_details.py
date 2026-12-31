@@ -43,6 +43,59 @@ def card(button):
     return values
 
 
+def check_summary(page, conf, comp):
+    table = page.locator('.comp-conference-summary')
+    assert not table.locator('.comp-board-note').count()
+    assert table.locator('thead th').last.inner_text() == 'Net $'
+    # Exercise the same pointer entry on all 112 cells, including zeros.
+    summaries = table.locator('tbody tr').evaluate_all("""rows=>rows.map(row=>{
+        row.scrollIntoView({block:'center',behavior:'instant'});
+        const tip=document.getElementById('comp-pick-tip');
+        const cards=[...row.querySelectorAll('button')].map(button=>{
+            button.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
+            if(tip.hidden||!button.hasAttribute('aria-describedby'))throw Error('Missing details');
+            const lines=[...tip.querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling.textContent]);
+            document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+            return lines;
+        });
+        return [row.dataset.franchiseId,Array.from(row.cells,c=>c.textContent),cards];
+    })""")
+    assert len(summaries) == 16
+    picks = page.locator('.comp-board-table tbody tr').evaluate_all("""rows=>rows.map(r=>[
+        r.querySelector('.comp-board-team span').textContent,r.cells[0].textContent.trim(),
+        r.cells[2].textContent,!!r.dataset.playerId])""")
+    for fid, values, cards in summaries:
+        name = next(t['franchise_name'] for t in comp['teams'] if t['franchise_id'] == fid)
+        won, lost, gained, net, bonus, total, ledger = cards
+        for year, slots in won:
+            assert int(slots.split()[0]) == len(history[year].get(fid, []))
+        events = [e for e in comp['events'] if e['franchise_id'] == fid]
+        for lines, side in [(lost, 'LOST'), (gained, 'GAINED')]:
+            group = [e for e in events if e['cfa_event'] == side]
+            assert len(lines) == len(group)+1
+            assert lines[-1][1] == "${:.2f}m".format(sum(e['win_bid'] for e in group))
+            for e in group:
+                player = ' '.join(reversed(e['player_name'].split(', ')))
+                assert any(label.startswith(player+' ') and amount == f"${e['win_bid']:.2f}m"
+                           for label, amount in lines), (name, player, lines)
+        assert net[0][1] == values[3] and len(net)-1 == abs(int(values[3]))
+        offsets = [x for x in comp['cancel']['cancels'] if x['franchise_id'] == fid]
+        for label, amount in net[1:]:
+            assert [label, amount] in (lost if int(values[3]) > 0 else gained)
+            assert not any(label.startswith(' '.join(reversed(x[key].split(', ')))+' ')
+                           for x in offsets for key in ('lost_player_name', 'gained_player_name'))
+        assert ledger == [[lost[-1][1]+' − '+gained[-1][1], values[6]],
+                          ['Lost',lost[-1][1]], *lost[:-1], ['Gained',gained[-1][1]], *gained[:-1]]
+        expected = [(slot, reason, player) for owner, slot, reason, player in picks if owner == name]
+        assert total[0][1] == values[5] and len(total)-1 == len(expected)
+        assert len(bonus) == int(values[4])
+        for slot, reason, player in expected:
+            assert dict(total[1:])[slot] == ('Net salary bonus' if 'BONUS PICK' in reason else reason)
+            if not player:
+                assert dict(bonus)[slot].startswith('Net salary loss' if 'BONUS PICK' in reason else reason)
+    print(conf, 'all 112 summary cards passed')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
     errors = []
@@ -74,6 +127,15 @@ with sync_playwright() as pw:
                 assert box['y']+box['height'] <= 850
                 button.tap()
                 assert not tip.is_visible()
+            page.get_by_role('button', name='Team summary').tap()
+            summary = page.locator('.comp-conference-summary')
+            assert summary.locator('.comp-summary-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            ledger = summary.locator('tbody tr', has_text='PIT').locator('td:last-child button')
+            ledger.tap()
+            tip.locator('.comp-tip-label', has_text='Net $').wait_for()
+            assert tip.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            ledger.tap()
+            assert not tip.is_visible()
             print('Mobile tap and dismissal passed')
             break
         page.keyboard.press('Tab')
@@ -87,6 +149,7 @@ with sync_playwright() as pw:
             if conf == 'NFC':
                 page.locator('.radio-inline span', has_text=conf).click()
                 page.locator('.comp-pick-board h3', has_text='NFC').wait_for()
+            check_summary(page, conf, comp)
             checked = 0
             for row in table.locator('tbody tr').all():
                 team = row.locator('.comp-board-team')

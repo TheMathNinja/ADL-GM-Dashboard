@@ -73,7 +73,7 @@ def check(page, conf, order):
     # Compare all 16 franchises against the qualifying events and the resolved board.
     table = page.locator('.comp-conference-summary table')
     assert table.locator('thead th').all_text_contents() == [
-        'Team', 'Lost', 'Gained', 'Net CFAs', 'Bonus Pick', 'Net Picks', 'Net Salary']
+        'Team', 'Lost', 'Gained', 'Net CFAs', 'Bonus Pick', 'Net Picks', 'Net $']
     bonuses = Counter(p['franchise_name'] for p in awards['picks'] if p['pick_source'] == 'BONUS')
     bonuses.update(order[slot] for slot in range(1, count + 1) if slot in order)
     rows = table.locator('tbody tr').evaluate_all('rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))')
@@ -89,7 +89,7 @@ def check(page, conf, order):
         assert actual[code] == [str(len(lost)), str(len(gained)), str(len(lost)-len(gained)),
                                 str(bonuses[team['franchise_name']]), str(expected.count(team['franchise_name'])),
                                 ('−' if salary < 0 else '') + f'${abs(salary):.2f}m'], code
-    assert table.locator('tr[aria-current=true] abbr').get_attribute('title') == selected
+    assert table.locator('tr[aria-current=true] abbr').get_attribute('aria-label') == selected
 
 
 with sync_playwright() as playwright:
