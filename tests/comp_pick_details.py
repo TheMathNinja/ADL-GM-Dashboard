@@ -40,6 +40,7 @@ def card(button):
     tip.wait_for()
     assert button.get_attribute('aria-describedby') == 'comp-pick-tip'
     if button.locator('img').count():
+        assert tip.locator('.comp-tip-label').text_content() == 'Compensatory Picks History'
         assert tip.locator('.comp-tip-team img').get_attribute('src') == button.locator('img').get_attribute('src')
     else:
         assert not tip.locator('img').count()
@@ -62,6 +63,7 @@ def check_summary(page, conf, comp):
             if(tip.hidden||!button.hasAttribute('aria-describedby'))throw Error('Missing details');
             const logo=tip.querySelector('.comp-tip-team img');
             if(button.closest('th')){
+                if(tip.querySelector('.comp-tip-label').textContent!=='Compensatory Picks History')throw Error('Wrong history heading');
                 if(!logo || logo.src!==row.querySelector('th img').src)throw Error('Wrong team logo');
             }else if(logo)throw Error('Stale team logo');
             const lines=[...tip.querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling.textContent]);

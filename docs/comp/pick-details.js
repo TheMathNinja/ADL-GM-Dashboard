@@ -114,7 +114,7 @@ function createCompPickDetails(d,teams,read){
         slots.length?slots.length+'  ·  '+slots.join(', '):'0';
       rows.push([String(year),value]);
     }
-    return {label:'Compensatory picks won',title:team.franchise_name,team,rows,
+    return {label:'Compensatory Picks History',title:team.franchise_name,team,rows,
       note:'Original awards by draft year. ADL began in 2016 and introduced compensatory picks in 2021.'};
   }
   function contractCard(id,conf,title){
