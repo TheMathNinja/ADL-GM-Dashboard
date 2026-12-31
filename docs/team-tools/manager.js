@@ -190,20 +190,52 @@ function finalDraftOrder(forecast,d,conference){
   }
   return order;
 }
-function applyCompPlayerLabels(d,conf){
-  const board=d.comp.conferences[conf];
+function compPlayers(d){
+  // Both roster and free-agent labels end with the NFL team and position.
+  const suffix=name=>name?.match(/ [A-Z]{2,3} [A-Z]{1,3}$/)?.[0];
+  const labels=new Map(d.quotes.map(q=>[q.id,suffix(q.name)]));
+  const events=[...d.comp.events,...d.comp.below_threshold_events].filter(e=>e.cfa_event!=='RE-SIGNED');
+  return async team=>{
+    const ledger=events.filter(e=>e.franchise_id===team.franchise_id);
+    const board=d.comp.conferences[team.conference];
+    if([...ledger,...board.picks].some(r=>r.player_id&&!labels.get(r.player_id))){
+      scenarioData??=json('views/scenarios.json').catch(()=>null);
+      const pool=await scenarioData;
+      if(pool?.season===d.season&&pool.rosterDate===d.rosterDate){
+        for(const p of pool.agents??[]){
+          if(!labels.get(p.player_id))labels.set(p.player_id,suffix(p.player));
+        }
+      }
+    }
+    return {board,ledger,labels};
+  };
+}
+function applyCompPlayerLabels({board,ledger,labels}){
+  // Older exports lack player IDs. Only use an unambiguous name on the same
+  // team's side of the ledger for those snapshots.
+  const key=name=>name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  for(const [side,event] of [['lost','LOST'],['won','GAINED']]){
+    const ids=new Map();
+    for(const e of ledger.filter(e=>e.cfa_event===event)){
+      const name=key(e.player_name.split(', ').reverse().join(' ').replace(/ (jr|sr|ii|iii|iv)\.?$/i,''));
+      ids.set(name,ids.has(name)&&ids.get(name)!==e.player_id?null:e.player_id);
+    }
+    for(const node of out.querySelectorAll('.comp-'+side+'-cell .comp-person-copy strong')){
+      const id=node.closest('.comp-ledger-player').dataset.playerId??ids.get(key(node.textContent));
+      const suffix=labels.get(id);
+      if(suffix)node.append(suffix);
+    }
+  }
   // Salary ties can change the order across franchises. Within a franchise
   // the raw and displayed player picks share the same round and salary order.
   const remaining=board.picks.filter(p=>p.pick_source==='NET');
-  const names=new Map(d.quotes.map(q=>[q.id,q.name]));
   out.querySelectorAll('.comp-board-table tbody tr').forEach((row,i)=>{
     const award=board.display[i];
     const index=remaining.findIndex(p=>p.franchise_name===award.Team&&award.Pick.startsWith(p.comp_round+'.'));
     if(index<0)return;
     const [pick]=remaining.splice(index,1);
-    // EXT labels end in the player's MFL team and position, e.g. "Barkley, Saquon PHI RB".
-    const suffix=names.get(pick.player_id)?.match(/ ([A-Z]{2,3} [A-Z]{1,3})$/);
-    if(suffix)row.cells[2].textContent=award.Player+' '+suffix[1];
+    const suffix=labels.get(pick.player_id);
+    if(suffix)row.cells[2].textContent=award.Player+suffix;
   });
 }
 function applyDraftOrder(d,selected,forecast){
@@ -240,6 +272,7 @@ async function start(){
   const comp=tool==='comp';
   const forecast=comp?draftForecast().catch(()=>null):null;
   const d=await json('board.json');
+  const players=comp?compPlayers(d):null;
   const teams=d.comp.teams.map(t=>({...t,code:d.comp.brands.find(b=>b.franchise_name===t.franchise_name).franchise})).sort((a,b)=>a.code.localeCompare(b.code));
   if(new Set(teams.map(t=>t.code)).size!==32)throw Error();
   const initial=teams.find(t=>[t.code,t.franchise_id].includes(params.get('team')));
@@ -271,12 +304,12 @@ async function start(){
     try{
       const t=teams.find(t=>(comp?t.franchise_id:t.code)===select.value);
       if(!/^[A-Z]{2,3}$/.test(t.code))throw Error();
-      const [v,order]=await Promise.all([json('views/'+t.code+'.json'),forecast]);
+      const [v,order,labels]=await Promise.all([json('views/'+t.code+'.json'),forecast,players?.(t)]);
       if(ticket!==version)return;
       if(v.code!==t.code||(comp?v.built!==d.comp.built_at:v.rosterDate!==d.rosterDate))throw Error();
       if(comp){
         fragment(out,v.comp);
-        applyCompPlayerLabels(d,t.conference);
+        applyCompPlayerLabels(labels);
         applyDraftOrder(d,t,order);
         download.onclick=()=>{
           const a=document.createElement('a');

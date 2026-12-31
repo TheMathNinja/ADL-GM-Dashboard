@@ -2,6 +2,7 @@
 import csv
 import json
 import shutil
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -16,6 +17,8 @@ draft, _ = json.JSONDecoder().raw_decode(report.split('const draft=', 1)[1])
 teams = {t['franchise_id']: t['franchise_name'] for t in comp['teams']}
 with (root.parent / 'data/ext_candidates.csv').open(newline='') as source:
     positions = {r['player_id']: (r['player_team'], r['player_pos']) for r in csv.DictReader(source)}
+for agent in json.loads((root / 'team-tools/views/scenarios.json').read_text())['agents'] or []:
+    positions.setdefault(agent['player_id'], agent['player'].split()[-2:])
 
 
 def serve(route):
@@ -75,6 +78,19 @@ with sync_playwright() as playwright:
             page.locator('.comp-team-identity h2', has_text=order[1]).wait_for()
             check(page, conf, order)
         print(conf, 'draft order and totals passed')
+        for team in (t for t in comp['teams'] if t['conference'] == conf):
+            page.get_by_role('combobox', name='Team').select_option(team['franchise_id'])
+            page.locator('.comp-team-identity h2', has_text=team['franchise_name']).wait_for()
+            for side, event in [('lost', 'LOST'), ('won', 'GAINED')]:
+                entries = [r for r in comp['events'] + comp['below_threshold_events']
+                           if r['franchise_id'] == team['franchise_id'] and r['cfa_event'] == event]
+                names = page.locator(f'.comp-{side}-cell .comp-person-copy strong').all_text_contents()
+                expected = [' '.join(positions[r['player_id']]) for r in entries]
+                assert Counter(' '.join(n.split()[-2:]) for n in names) == Counter(expected), (team, side, names, expected)
+                if any(r['player_id'] == '13604' for r in entries):
+                    assert 'Saquon Barkley ' + ' '.join(positions['13604']) in names
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        print(conf, 'CFA player labels passed')
 
     # Change the forecast alone. Slot one is provisional and must not shift slot two.
     for conf, rows in draft.items():
