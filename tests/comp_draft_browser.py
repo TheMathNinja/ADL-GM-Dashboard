@@ -51,7 +51,8 @@ def check(page, conf, order):
                                  + (' (t) marks a tie within the same round and pick type.' if tied else ''))
     assert note.locator('a').count() == 0
     assert 'salary ties' not in page.locator('#output').text_content().lower()
-    assert page.locator('.comp-board-table th:last-child').inner_text() == 'Winning Bid'
+    assert page.locator('.comp-board-table thead th').all_text_contents() == [
+        'Pick', 'Team', 'Earned By', 'Winning Bid']
     bids = page.locator('.comp-board-table tbody td:last-child').all_text_contents()
     reasons = page.locator('.comp-board-table tbody td:nth-child(3)').all_text_contents()
     players = sorted((p for p in awards['picks'] if p['pick_source'] == 'NET'),
