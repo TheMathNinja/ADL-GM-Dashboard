@@ -14,6 +14,8 @@ On each visit, [the tracker](https://themathninja.github.io/ADL-GM-Dashboard/com
 
 On the projected board, hover, focus or tap a team, player or winning bid for details. Contracts come from the current conference roster. The roster export builds `views/comp-auctions.json` from the matching MFL transactions cache. For a proxy increase, the competing bidder is the team MFL names as forcing the increase. For a direct win, it is the prior high bidder. Only franchise and player IDs and the snapshot time are exported.
 
+The CFA Summary by Team uses the same history. Lost and Gained show qualifying bids. Net CFAs shows players left after offsets, before pick limits. Bonus Pick and Net Picks use the resolved conference board. Net $ subtracts all qualifying gains from all qualifying losses, including players whose picks offset.
+
 The [2020 ADL bylaws](https://docs.google.com/document/d/1OLn9TNhd7XebOQkYdBVyHeGEWUf9Bgiabil1GEQrWjM/edit) introduced compensatory picks in the 2021 draft. After each completed draft, update `docs/team-tools/comp-history.json` with `python scripts/comp_history.py YEAR draft.json trades.json`. Use that year's ADL MFL JSON exports for `draftResults` and `transactions` filtered to `TRANS_TYPE=TRADE`. The importer follows each conference's traded slots back to the original award and checks all 32 picks. Keep the raw exports outside the published site.
 
 Run `python tests/comp_draft_browser.py` and `python tests/comp_pick_details.py` with Playwright and Chromium to verify both boards, the fallback behavior and the hover, keyboard and tap interactions.

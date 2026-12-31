@@ -199,7 +199,7 @@ function compPlayers(d){
   return async team=>{
     const ledger=events.filter(e=>e.franchise_id===team.franchise_id);
     const board=d.comp.conferences[team.conference];
-    if([...ledger,...board.picks].some(r=>r.player_id&&!labels.get(r.player_id))){
+    if(events.some(r=>r.conference===team.conference&&!labels.get(r.player_id))){
       scenarioData??=json('views/scenarios.json').catch(()=>null);
       const pool=await scenarioData;
       if(pool?.season===d.season&&pool.rosterDate===d.rosterDate){
@@ -269,6 +269,7 @@ function applyDraftOrder(d,selected,forecast){
     cell.replaceChildren();
     if(team)compLogo(cell,d.comp,team);
     el(cell,'span',team?.franchise_name??'Pending');
+    row.dataset.draftSlot=slot;
     row.cells[2].textContent=conf+' draft order #'+slot;
     row.classList.toggle('is-selected-team',team?.franchise_id===selected.franchise_id);
     if(team)award(team.franchise_id,'FILLER');
@@ -300,7 +301,7 @@ function conferenceSummary(comp,teams,selected,counts){
   const table=el(el(summary,'div',null,'comp-summary-scroll'),'table');
   table.setAttribute('aria-label',title);
   const header=el(el(table,'thead'),'tr');
-  for(const name of ['Team','Lost','Gained','Net CFAs','Bonus Pick','Net Picks','Net Salary'])el(header,'th',name).scope='col';
+  for(const name of ['Team','Lost','Gained','Net CFAs','Bonus Pick','Net Picks','Net $'])el(header,'th',name).scope='col';
   const body=el(table,'tbody');
   // Start with all franchises. Teams without qualifying events have no team_net row.
   const totals=new Map(comp.cancel.team_net.map(r=>[r.franchise_id,r]));
@@ -319,12 +320,12 @@ function conferenceSummary(comp,teams,selected,counts){
     cell.scope='row';
     const identity=el(cell,'div',null,'comp-summary-team');
     compLogo(identity,comp,team);
-    el(identity,'abbr',team.code).title=team.franchise_name;
+    row.dataset.franchiseId=team.franchise_id;
+    el(identity,'abbr',team.code).setAttribute('aria-label',team.franchise_name);
     for(const n of [lost,gained,net,bonus])el(row,'td',n);
     el(el(row,'td'),'span',picks,picks?'comp-pick-count':'');
     el(row,'td',(salary<0?'−':'')+'$'+(Math.abs(salary)/100).toFixed(2)+'m');
   }
-  el(summary,'p','Net CFAs and salary are losses minus gains. Bonus picks include net salary awards and finalized draft-order picks. Net picks include all awards.','comp-board-note');
 }
 async function start(){
   const comp=tool==='comp';
@@ -364,18 +365,18 @@ async function start(){
     try{
       const t=teams.find(t=>(comp?t.franchise_id:t.code)===select.value);
       if(!/^[A-Z]{2,3}$/.test(t.code))throw Error();
-      const [v,order,labels]=await Promise.all([json('views/'+t.code+'.json'),forecast,players?.(t)]);
+      const [v,order,playersForTeam]=await Promise.all([json('views/'+t.code+'.json'),forecast,players?.(t)]);
       if(ticket!==version)return;
       if(v.code!==t.code||(comp?v.built!==d.comp.built_at:v.rosterDate!==d.rosterDate))throw Error();
       if(comp){
         fragment(out,v.comp);
-        applyCompPlayerLabels(labels);
+        applyCompPlayerLabels(playersForTeam);
         const counts=applyDraftOrder(d,t,order);
         for(const total of out.querySelectorAll('.comp-total strong, .comp-summary-picks strong')){
           total.textContent=counts.get(t.franchise_id)?.picks??0;
         }
         conferenceSummary(d.comp,teams,t,counts);
-        details?.attach(t.conference);
+        details?.attach(t.conference,playersForTeam.labels);
         download.onclick=()=>{
           const a=document.createElement('a');
           a.href=URL.createObjectURL(new Blob([v.events],{type:'text/csv'}));a.download='comp-picks-'+t.franchise_id+'.csv';a.click();
