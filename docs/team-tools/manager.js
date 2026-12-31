@@ -235,6 +235,7 @@ function applyCompPlayerLabels({board,ledger,labels}){
     const index=remaining.findIndex(p=>p.franchise_name===award.Team&&award.Pick.startsWith(p.comp_round+'.'));
     if(index<0)return;
     const [pick]=remaining.splice(index,1);
+    row.dataset.playerId=pick.player_id;
     const suffix=labels.get(pick.player_id);
     if(suffix)row.cells[2].textContent=award.Player+suffix;
   });
@@ -332,6 +333,7 @@ async function start(){
   const players=comp?compPlayers(d):null;
   const teams=d.comp.teams.map(t=>({...t,code:d.comp.brands.find(b=>b.franchise_name===t.franchise_name).franchise})).sort((a,b)=>a.code.localeCompare(b.code));
   if(new Set(teams.map(t=>t.code)).size!==32)throw Error();
+  const details=comp?window.createCompPickDetails?.(d,teams,json):null;
   const initial=teams.find(t=>[t.code,t.franchise_id].includes(params.get('team')));
   let conf=initial?.conference||(params.get('conference')==='AFC'?'AFC':'NFC'),version=0,download;
   if(comp){
@@ -356,6 +358,7 @@ async function start(){
   }
   async function draw(){
     const ticket=++version;
+    details?.hide();
     out.replaceChildren();statusBox.textContent='Loading published data…';
     if(download)download.disabled=true;
     try{
@@ -372,6 +375,7 @@ async function start(){
           total.textContent=counts.get(t.franchise_id)?.picks??0;
         }
         conferenceSummary(d.comp,teams,t,counts);
+        details?.attach(t.conference);
         download.onclick=()=>{
           const a=document.createElement('a');
           a.href=URL.createObjectURL(new Blob([v.events],{type:'text/csv'}));a.download='comp-picks-'+t.franchise_id+'.csv';a.click();
