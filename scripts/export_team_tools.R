@@ -6,12 +6,17 @@ source("R/cap_manager_engine.R")
 read <- function(name) readr::read_csv(paste0("data/",name,".csv"),show_col_types=FALSE,num_threads=1)
 meta <- read("score_metadata")
 season <- meta$season[1]
-week <- as.integer(meta$official_week[1])
+# Publish the latest completed snapshot for estimates, retaining its official cutoff.
+week <- min(16L, as.integer(meta$week[1]))
+official_week <- min(16L, as.integer(meta$official_week[1]))
+stopifnot(official_week >= 0L, official_week <= week,
+          official_week == week || (meta$status[1] == "unofficial" && meta$unofficial_week[1] == week))
 options(adl.pr_starter_floor_season=season)
 players <- read("ext_candidates")
 curves <- read("salary_curves")
 sn <- read("pr_weekly_snapshots")
 hi <- read("pr_history")
+stopifnot(any(sn$season == season & sn$snapshot_week == week))
 byId <- split(sn,sn$player_id)
 hist <- split(hi,hi$player_id)
 cap <- jsonlite::fromJSON("data/cap_manager.json")
@@ -50,12 +55,12 @@ quotes <- lapply(seq_len(nrow(players)),function(i){
        years=x$prev_years,note=x$eligibility_note,prices=prices(opt),
        option=if(isTRUE(row$fifth_year_option_available)&&is.finite(row$fifth_year_option_salary))prices(row$fifth_year_option_salary) else NULL)
 })
-result <- list(season=season,week=week,scoreDate=meta$refreshed_at[1],rosterDate=cap$refreshed_at,
+result <- list(season=season,week=week,officialWeek=official_week,scoreDate=meta$refreshed_at[1],rosterDate=cap$refreshed_at,
                minimum=cap_vet_min(season),leagueCap=cap$league_cap,teams=tools,quotes=quotes,
                comp=comp[c("brands","rates","award_year","built_at","teams","events","below_threshold_events","cancel","conferences")])
 source("scripts/ext_views.R")
 result$extDisplay <- ext_display()
-# Sidebar reference data only. Keep the official pricing snapshot unchanged.
+# Sidebar reference data only. Keep the pricing snapshot unchanged.
 schedule_file <- sprintf("data/nfl_schedule_%d.csv", season)
 if (file.exists(schedule_file)) {
   games <- read.csv(schedule_file, stringsAsFactors=FALSE)

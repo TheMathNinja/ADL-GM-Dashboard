@@ -3,6 +3,7 @@ let bank;
 async function loadExt(d){
  const bytes=Uint8Array.from(atob(d.extDisplay),c=>c.charCodeAt(0));
  bank=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).json();
+ bank.week=d.week;
  if(bank.views.length!==d.quotes.length)throw Error('Incomplete EXT display');
 }
 function rankContent(p){
@@ -27,7 +28,7 @@ function rankContent(p){
  if(p.note)add(box,'div',p.note,'rank-popover-note');
  const rows=bank.points[[p.year,p.position,p.metric].join(' ')]||[];
  if(avg)add(box,'div',!current?'Ranked pool: 8+ games. Gray players are excluded.':rows.length?
-  'PPG comparison pool: '+bank.min+'+ Active games (maximum NFL games played at start of week = '+bank.max+')':'PPG comparison pool unavailable.','rank-popover-note');
+  'PPG comparison pool: '+bank.min+'+ Active games (maximum NFL games through Week '+bank.week+' = '+bank.max+')':'PPG comparison pool unavailable.','rank-popover-note');
  if(!rows.length)add(box,'p','No scores available for this week.');
  else{
   const table=add(add(box,'div',null,'rank-popover-scroll'),'table'),head=add(add(table,'thead'),'tr');
@@ -94,13 +95,14 @@ function extension(d){
   const kickoff=cal?.kickoffs?.[team+'-'+now];
   if(kickoff)add(week,'div',team+' Week '+now+' begins at '+kickoff,'slider-helper');
   const status=add(week,'div',null,'score-publication-helper');
-  add(status,'span',null,'score-publication-dot official');
-  add(status,'span','Week '+d.week+' scores are official');
+  const preliminary=d.officialWeek<d.week;
+  add(status,'span',null,'score-publication-dot '+(preliminary?'unofficial':'official'));
+  add(status,preliminary?'strong':'span','Week '+d.week+(preliminary?' scores are UNOFFICIAL · Estimated prices':' scores are official'));
   add(week,'div','Unofficial ranks published Tues 1 a.m. ET','slider-helper rank-availability-helper');
   add(week,'div','Official ranks published Thurs 5 a.m. ET','slider-helper rank-availability-helper');
   // The static calculator publishes one priced week. Never imply other weeks have quotes.
   const track=add(week,'div',null,'ext-track published-week');
-  track.title='Published extension week. Use the original tool below for other weeks.';
+  track.title='Published extension week.';
   track.style.setProperty('--point',position(d.week,0,16));
   add(track,'span',d.week,'ext-bubble');
   const grid=add(week,'div',null,'slider-grid week-grid');
