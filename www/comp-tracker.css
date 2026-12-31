@@ -179,3 +179,28 @@
   .comp-summary-scroll tr>:first-child{padding-left:4px}
   .comp-summary-scroll tr>:last-child{padding-right:4px}
 }
+
+/* Pick details sit outside the scrolling table so the card isn't clipped. */
+.comp-board-table .comp-tip-trigger{
+  border:0;border-radius:3px;background:transparent;padding:0;display:block;
+  font:inherit;color:inherit;text-align:inherit;cursor:help;width:100%;
+  text-decoration:underline dotted #9aacc0;text-underline-offset:3px;
+}
+.comp-board-team .comp-tip-trigger{display:flex;gap:inherit;align-items:center}
+.comp-board-table .comp-tip-trigger:is(:hover,:focus-visible,[aria-describedby]){
+  color:var(--board-accent);text-decoration-color:currentColor;
+}
+.comp-board-table .comp-tip-trigger:focus-visible{outline:2px solid var(--board-accent);outline-offset:3px}
+#comp-pick-tip{
+  position:fixed;z-index:1100;width:min(315px,calc(100vw - 16px));max-height:calc(100dvh - 16px);
+  box-sizing:border-box;overflow:auto;border:1px solid #d1dce7;border-radius:12px;
+  background:white;color:#233e59;box-shadow:0 8px 30px #112c4a30;padding:15px 17px;
+  font:12px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+#comp-pick-tip .comp-tip-label{color:#526f90;font-size:10px;font-weight:750;letter-spacing:1px;text-transform:uppercase}
+#comp-pick-tip .comp-tip-heading{display:block;font-size:15px;line-height:1.25;margin:4px 0 10px}
+#comp-pick-tip dl{display:grid;grid-template-columns:auto 1fr;margin:0}
+#comp-pick-tip :is(dt,dd){border-top:1px solid #e6ecf3;padding:5px 0;margin:0}
+#comp-pick-tip dt{color:#536b83}
+#comp-pick-tip dd{text-align:right;font-weight:650;padding-left:8px}
+#comp-pick-tip p{margin:7px 0 0;color:#51647a;font-size:11px}

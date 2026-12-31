@@ -4,11 +4,18 @@ suppressPackageStartupMessages(library(shiny))
 source("R/player_photos.R")
 source("R/cap_manager_module.R")
 source("R/comp_module.R")
+source("R/comp_auctions.R")
 money <- function(x) ifelse(is.na(x), "—", sprintf("%s$%.2fm", ifelse(x<0,"-",""), abs(x)))
 render <- function(x) as.character(htmltools::renderTags(x)$html)
 export_views <- function(cap, comp, players, clean_name=nflreadr::clean_player_names) {
   dir <- "docs/team-tools/views"
   dir.create(dir,showWarnings=FALSE)
+  cache <- Sys.getenv("ADL_COMP_CACHE_DIR", "data/comp_raw")
+  transactions <- file.path(cache, paste0("transactions_", comp$season, ".rds"))
+  if (file.exists(transactions)) {
+    auction_data <- comp_auction_details(comp, readRDS(transactions))
+    jsonlite::write_json(auction_data, file.path(dir, "comp-auctions.json"), auto_unbox=TRUE, na="null")
+  }
   menu <- inner_join(comp$teams,comp$brands[c("franchise_name","franchise")],by="franchise_name")
   menu <- menu[order(menu$franchise),]
   stopifnot(nrow(menu)==32,!anyDuplicated(menu$franchise),all(grepl("^[A-Z]{2,3}$",menu$franchise)))
