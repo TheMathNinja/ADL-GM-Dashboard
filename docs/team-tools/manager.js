@@ -239,35 +239,90 @@ function applyCompPlayerLabels({board,ledger,labels}){
     if(suffix)row.cells[2].textContent=award.Player+suffix;
   });
 }
+function compLogo(parent,comp,team){
+  const logo=comp.brands.find(b=>b.franchise_name===team.franchise_name)?.team_logo_espn;
+  if(!logo?.startsWith('https://'))return;
+  const img=el(parent,'img');
+  img.alt='';img.loading='lazy';img.onerror=()=>img.hidden=true;img.src=logo;
+}
 function applyDraftOrder(d,selected,forecast){
   const conf=selected.conference,board=d.comp.conferences[conf];
+  const counts=new Map();
+  function award(id){counts.set(id,(counts.get(id)??0)+1)}
+  for(const pick of board.picks){
+    if(pick.pick_source!=='FILLER')award(pick.franchise_id);
+  }
   const fillers=board.picks.filter(p=>p.pick_source==='FILLER').length;
-  if(!fillers)return;
+  if(!fillers)return counts;
   const order=finalDraftOrder(forecast,d,conf);
   // The last fifth-round slots follow conference order, after all CFA and bonus awards.
   const rows=[...out.querySelectorAll('.comp-board-table tbody tr')].slice(-fillers);
-  let count=board.picks.filter(p=>p.franchise_id===selected.franchise_id).length;
   rows.forEach((row,i)=>{
     const slot=i+1,team=order?.get(slot);
     const cell=row.querySelector('.comp-board-team');
     cell.replaceChildren();
-    const logo=team&&d.comp.brands.find(b=>b.franchise_name===team.franchise_name)?.team_logo_espn;
-    if(logo?.startsWith('https://')){
-      const img=el(cell,'img');
-      img.alt='';img.loading='lazy';img.onerror=()=>img.hidden=true;img.src=logo;
-    }
+    if(team)compLogo(cell,d.comp,team);
     el(cell,'span',team?.franchise_name??'Pending');
     row.cells[2].textContent=conf+' draft order #'+slot;
-    const owned=team?.franchise_id===selected.franchise_id;
-    row.classList.toggle('is-selected-team',owned);
-    if(owned)count++;
+    row.classList.toggle('is-selected-team',team?.franchise_id===selected.franchise_id);
+    if(team)award(team.franchise_id);
   });
-  for(const total of out.querySelectorAll('.comp-total strong, .comp-summary-picks strong'))total.textContent=count;
   const note=out.querySelector('.comp-board-note');
   note.append(order?' Remaining fifth-round picks follow finalized conference slots in ':' ');
   el(note,'a','Draft Forecast').href='../playoff-picture/?tab=draft';
   note.append(order?'. Pending slots are excluded from team totals.':
     ' is unavailable for this season. Draft-order picks are pending and excluded from team totals.');
+  return counts;
+}
+function conferenceSummary(comp,teams,selected,counts){
+  const conf=selected.conference;
+  const board=out.querySelector('.comp-pick-board');
+  const pair=document.createElement('div');
+  pair.className='comp-conference-boards';
+  board.before(pair);
+  const switcher=el(pair,'div',null,'comp-board-switch');
+  switcher.setAttribute('role','group');
+  switcher.setAttribute('aria-label','Conference tables');
+  pair.append(board);
+  const summary=el(pair,'section',null,'comp-ledger comp-conference-summary comp-board-'+conf.toLowerCase());
+  function show(view){
+    out.dataset.boardView=pair.dataset.view=view;
+    picksButton.setAttribute('aria-pressed',String(view==='picks'));
+    summaryButton.setAttribute('aria-pressed',String(view==='summary'));
+  }
+  const picksButton=button(switcher,'Projected picks',()=>show('picks'));
+  const summaryButton=button(switcher,'Team summary',()=>show('summary'));
+  show(out.dataset.boardView??'picks');
+
+  const title=conf+' CFA Summary by Team';
+  el(el(summary,'div',null,'comp-section-head'),'h3',title);
+  const table=el(el(summary,'div',null,'comp-summary-scroll'),'table');
+  table.setAttribute('aria-label',title);
+  const header=el(el(table,'thead'),'tr');
+  for(const name of ['Team','Lost','Gained','Net CFAs','Net Picks','Net Salary'])el(header,'th',name).scope='col';
+  const body=el(table,'tbody');
+  // Start with all franchises. Teams without qualifying events have no team_net row.
+  const totals=new Map(comp.cancel.team_net.map(r=>[r.franchise_id,r]));
+  const rows=teams.filter(t=>t.conference===conf).map(team=>{
+    const r=totals.get(team.franchise_id);
+    const lost=r?.n_lost??0,gained=r?.n_gained??0;
+    const salary=Math.round(((r?.salary_lost_total??0)-(r?.salary_gained_total??0))*100);
+    return {team,lost,gained,net:lost-gained,picks:counts.get(team.franchise_id)??0,salary};
+  });
+  rows.sort((a,b)=>b.picks-a.picks||b.net-a.net||b.salary-a.salary||a.team.code.localeCompare(b.team.code));
+  for(const {team,lost,gained,net,picks,salary} of rows){
+    const row=el(body,'tr');
+    if(team.franchise_id===selected.franchise_id)row.setAttribute('aria-current','true');
+    const cell=el(row,'th');
+    cell.scope='row';
+    const identity=el(cell,'div',null,'comp-summary-team');
+    compLogo(identity,comp,team);
+    el(identity,'abbr',team.code).title=team.franchise_name;
+    for(const n of [lost,gained,net])el(row,'td',n);
+    el(el(row,'td'),'span',picks,picks?'comp-pick-count':'');
+    el(row,'td',(salary<0?'−':'')+'$'+(Math.abs(salary)/100).toFixed(2)+'m');
+  }
+  el(summary,'p','Net CFAs and salary are losses minus gains. Net picks include projected CFA and bonus awards plus finalized draft-order picks.','comp-board-note');
 }
 async function start(){
   const comp=tool==='comp';
@@ -311,7 +366,11 @@ async function start(){
       if(comp){
         fragment(out,v.comp);
         applyCompPlayerLabels(labels);
-        applyDraftOrder(d,t,order);
+        const counts=applyDraftOrder(d,t,order);
+        for(const total of out.querySelectorAll('.comp-total strong, .comp-summary-picks strong')){
+          total.textContent=counts.get(t.franchise_id)??0;
+        }
+        conferenceSummary(d.comp,teams,t,counts);
         download.onclick=()=>{
           const a=document.createElement('a');
           a.href=URL.createObjectURL(new Blob([v.events],{type:'text/csv'}));a.download='comp-picks-'+t.franchise_id+'.csv';a.click();
