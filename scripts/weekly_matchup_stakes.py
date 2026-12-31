@@ -32,7 +32,7 @@ class GameOfTheWeekBanner(HTMLParser):
         super().__init__()
         self.selection = None
         self.pattern = re.compile(
-            rf"{league} Game of the Week,\s*Week (\d+):\s*(.+?)\s+"
+            rf"{league} Game of the Week,\s*Week (\d+)(?: Super Bowl)?:\s*(.+?)\s+"
             r"(?:at|vs\.?)\s+(.+?)\s+(?:—|–|-)\s+(.+)",
             re.I,
         )

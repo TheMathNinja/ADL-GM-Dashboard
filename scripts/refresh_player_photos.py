@@ -3,9 +3,9 @@ Reads all 32 official NFL rosters, then checks official profiles for remaining
 current players. Public source data only; never reads league rosters or EXT.
 """
 if __package__:
-    from .mfl_budget import guarded_open
+    from .mfl_budget import guarded_open, _PermitUnavailable
 else:
-    from mfl_budget import guarded_open
+    from mfl_budget import guarded_open, _PermitUnavailable
 import csv,io,argparse,concurrent.futures,datetime,html,json,pathlib,re,time,unicodedata,urllib.request
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 TEAMS={'ARI':'arizona-cardinals','ATL':'atlanta-falcons','BAL':'baltimore-ravens','BUF':'buffalo-bills','CAR':'carolina-panthers','CHI':'chicago-bears','CIN':'cincinnati-bengals','CLE':'cleveland-browns','DAL':'dallas-cowboys','DEN':'denver-broncos','DET':'detroit-lions','GBP':'green-bay-packers','HOU':'houston-texans','IND':'indianapolis-colts','JAC':'jacksonville-jaguars','KCC':'kansas-city-chiefs','LAC':'los-angeles-chargers','LAR':'los-angeles-rams','LVR':'las-vegas-raiders','MIA':'miami-dolphins','MIN':'minnesota-vikings','NEP':'new-england-patriots','NOS':'new-orleans-saints','NYG':'new-york-giants','NYJ':'new-york-jets','PHI':'philadelphia-eagles','PIT':'pittsburgh-steelers','SEA':'seattle-seahawks','SFO':'san-francisco-49ers','TBB':'tampa-bay-buccaneers','TEN':'tennessee-titans','WAS':'washington-commanders'}
@@ -22,6 +22,15 @@ def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; CHI player photo directory)'})
  with guarded_open(urllib.request.urlopen, req,timeout=25)as r:return r.read().decode('utf-8')
 
+def directory(year):
+ # Only an unavailable permit before sending may be retried. Preserve
+ # the unscoped catalog and never restart the subsequent NFL crawl.
+ url=f'https://api.myfantasyleague.com/{year}/export?TYPE=players&DETAILS=1&JSON=1'
+ try:return get(url)
+ except _PermitUnavailable:
+  time.sleep(65)
+  return get(url)
+
 def asset(url):
  url=html.unescape(url)
  m=re.search(r'https://static\.www\.nfl\.com/image/(upload|private)/([^"<> ]*?)/league/([A-Za-z0-9_-]+)',url)
@@ -36,7 +45,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--year',type=int,default=datetime.datetime.now().year);parser.add_argument('--offline',action='store_true');args=parser.parse_args()
  folder=ROOT/'work/player-photos';folder.mkdir(parents=True,exist_ok=True)
  authority=folder/'mfl-players.json'
- if not args.offline:authority.write_text(get(f'https://api.myfantasyleague.com/{args.year}/export?TYPE=players&DETAILS=1&JSON=1'),encoding='utf-8')
+ if not args.offline:authority.write_text(directory(args.year),encoding='utf-8')
  raw=json.loads(authority.read_text(encoding='utf-8'))['players']['player'];current={str(p['id']):p for p in raw if p.get('position')in {'QB','RB','WR','TE','PK','PN','DT','DE','LB','CB','S'}}
  def roster(item):
   team,slug=item;file=folder/(team+'-roster.html');url='https://www.nfl.com/teams/'+slug+'/roster/'

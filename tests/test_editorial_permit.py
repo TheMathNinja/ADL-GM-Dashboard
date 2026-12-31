@@ -59,3 +59,14 @@ class Editorial(unittest.TestCase):
             self.run_build(outage, outage)
         with self.assertRaises(CoordinationError):
             self.run_build(CoordinationError(str(outage)))
+
+class ChampionshipBanner(unittest.TestCase):
+    def test_official_super_bowl(self):
+        for league, teams in [('ADL', ('WAS','BUF')), ('FAFL', ('PHI','LAC'))]:
+            parser = stakes.GameOfTheWeekBanner(league)
+            parser.feed(f'<img alt="{league} Game of the Week, Week 17 Super Bowl: {teams[0]} vs. {teams[1]} — A &amp; B">')
+            self.assertEqual(parser.selection, dict(week=17, team_a=teams[0],team_b=teams[1],blurb='A & B'))
+        for prefix in ('FAFL Game of the Week, Week 17 Super Bowl','ADL Game of the Week, Week 17 Preview'):
+            parser = stakes.GameOfTheWeekBanner('ADL')
+            parser.feed(f'<img alt="{prefix}: A vs. B — Other">')
+            self.assertIsNone(parser.selection)

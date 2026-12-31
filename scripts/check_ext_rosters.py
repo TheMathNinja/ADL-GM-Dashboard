@@ -17,7 +17,8 @@ from urllib.request import urlopen
 
 def fetch(season, endpoint):
     # Retry only the failed public read, never the downstream rebuild.
-    hosts = ("api", "www46", "api", "api")
+    # Start on the live ADL server to avoid an extra redirect and permit.
+    hosts = ("www46", "www46", "api", "api")
     for attempt, host in enumerate(hosts):
         url = f"https://{host}.myfantasyleague.com/{season}/export?TYPE={endpoint}&L=60206&JSON=1"
         try:

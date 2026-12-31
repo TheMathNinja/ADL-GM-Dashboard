@@ -128,3 +128,13 @@ class CoordinatorRecovery(unittest.TestCase):
         with patch.object(check, "guarded_open", side_effect=[down, io.BytesIO(b'{"league":{"id":"60206"}}')]), patch.object(check.time, "sleep") as sleep:
             self.assertEqual(check.fetch(2026, "league")["league"]["id"], "60206")
             sleep.assert_called_once_with(65)
+
+class RegionalFeed(unittest.TestCase):
+    def test_direct_read(self):
+        from unittest.mock import patch
+        from io import BytesIO
+        from scripts import check_ext_rosters as c
+        for feed in ('league','rosters'):
+            with patch.object(c,'guarded_open',return_value=BytesIO(b'{"league":{"id":"60206"}}')) as send:
+                c.fetch(2026,feed)
+                self.assertEqual(send.call_args.args[1],f'https://www46.myfantasyleague.com/2026/export?TYPE={feed}&L=60206&JSON=1')
