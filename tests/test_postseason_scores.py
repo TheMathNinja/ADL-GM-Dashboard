@@ -36,3 +36,54 @@ class PostseasonScores(unittest.TestCase):
                 self.assertEqual(current[conf+'2']['seed'],2)
         self.assertTrue(any(g['week']==15 and g['title']=='Divisional Round'
                             and {t['name'] for t in g['teams']}=={'NFC1','NFC7'} for g in games))
+
+    def test_schedule_matches_gameday_columns(self):
+        """Tuesday, revised upcoming slate and completed Thursday reconciliation."""
+        import subprocess
+        from preview import plan
+        from write_mfl import schedule_rows
+        root = Path(__file__).resolve().parents[1]
+        games = json.loads((root/'tests/fixtures/adl_2025_bracket.json').read_text())['games']
+        teams = [t for g in games if g['week'] == 13 for t in g['teams']]
+        directory = [dict(name=t['name'], id=f'{n:04}') for n,t in enumerate(teams,1)]
+        names = {t['id']:t['name'] for t in directory}
+        for g in games:
+            if g['category'] == 'ladder':
+                g['title'] = g['title'].replace('Ladder Championship','Ladder Game 1').replace('Ladder Game','Consolation Game')
+        js = """
+        globalThis.BonusLiveWatchCore={};
+        require('./docs/assets/weekly-matchups.js');
+        const {orderGames,conferenceColumns}=globalThis.WeeklyMatchupsCore;
+        const games=JSON.parse(require('fs').readFileSync(0,'utf8'));
+        const conf={};
+        for(const g of games.filter(g=>g.week===13))for(const t of g.teams)conf[t.name]=g.conference;
+        const expected=[];
+        for(let w=13;w<=17;w++){
+          const clubs=games.filter(g=>g.week===w&&g.teams.length>1)
+            .map(g=>g.teams.map(t=>({id:t.name,name:t.name})));
+          const entries=orderGames(clubs,w,games,conf).map(clubs=>({clubs}));
+          const cross=e=>new Set(e.clubs.map(t=>conf[t.name])).size>1;
+          expected.push([...entries.filter(cross),...conferenceColumns(entries.filter(e=>!cross(e)),conf)]
+            .map(e=>e.clubs.map(t=>t.name)));
+        }
+        console.log(JSON.stringify(expected));
+        """
+        expected = json.loads(subprocess.check_output(['node','-e',js],cwd=root,
+                              input=json.dumps(games),text=True))
+        for league, lid in [('ADL','60206'),('FAFL','22686')]:
+            for g in games:
+                if g['conference'] not in ('NFC','AFC'):
+                    g['conference'] = league
+            export = dict(league=dict(id=lid,franchises=dict(franchise=directory)))
+            for week, order in enumerate(expected,13):
+                for completed, revised in [(False,False),(False,True),(True,True)]:
+                    through = week if completed else week-1
+                    bracket = dict(league=league,season=2025,completedWeek=through,
+                                   games=games[::-1] if revised else games)
+                    slate = plan(bracket,export,through,completed=completed,reconcile=completed)
+                    rows = [(names[a],names[h]) for a,h in schedule_rows(slate) if h!='BYE']
+                    self.assertEqual(len(rows),len(order))
+                    for pair, card in zip(rows,order):
+                        self.assertTrue(set(pair)<=set(card),(league,week,pair,card))
+                    if week == 17:
+                        self.assertEqual(slate['games'][0]['title'],'Super Bowl')

@@ -26,7 +26,7 @@ def schedule_rows(plan):
     return rows
 
 
-def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
+def sync(plan, previous_plan=None, *, completed=False, original_plan=None, order_only=False):
     host, league_id = HOSTS[plan['league']]
     season = current_season()
     if str(plan['leagueId']) != league_id or plan['season'] != season:
@@ -84,11 +84,21 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
                 if {side.get('isHome') for side in sides} != {'0', '1'}:
                     raise RuntimeError('Missing MFL home/away flags')
                 pairs.append(tuple(side['id'] for side in sorted(sides, key=lambda s: s['isHome'])))
-        return collections.Counter(pairs)
+        return pairs
 
     rows = schedule_rows(plan)
     expected = collections.Counter(rows)
     existing = snapshot()
+    same_pairs = collections.Counter(existing) == expected
+    if order_only and (completed or not same_pairs):
+        raise RuntimeError('Reordering requires exactly the published matchups and byes')
+
+    def matches(actual):
+        # Completed results are never rewritten for presentation. MFL may
+        # group BYE placeholders separately from the displayed games.
+        return collections.Counter(actual) == expected and (
+            completed or [p for p in actual if p[1] != 'BYE'] ==
+            [p for p in rows if p[1] != 'BYE'])
 
     def results_match(*, check_results=True):
         data = json.loads(get(f'export?TYPE=weeklyResults&L={league_id}&W={week}&JSON=1'))['weeklyResults']
@@ -126,14 +136,14 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
                 time.sleep(5)
         raise RuntimeError(f'MFL Week {week} results did not reflect the verified schedule')
 
-    if existing == expected:
+    if matches(existing):
         if completed:
             verify_results()
         print(f'Week {week} already matches and was verified')
         return
     known = [collections.Counter(schedule_rows(candidate))
              for candidate in (previous_plan, original_plan) if candidate is not None]
-    if (completed or existing) and existing not in known:
+    if (completed or existing) and not same_pairs and collections.Counter(existing) not in known:
         raise RuntimeError(f'MFL Week {week} differs from the previously published slate; review required')
 
     kickoffs = []
@@ -181,11 +191,11 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None):
     if snapshot() != existing or (kickoffs and min(kickoffs) <= time.time()):
         raise RuntimeError('MFL slate or kickoff state changed during preparation')
     response = get('csetup', fields)
-    saved = snapshot() == expected
+    saved = matches(snapshot())
     if completed and not saved:
         for _ in range(4):
             time.sleep(5)
-            if snapshot() == expected:
+            if matches(snapshot()):
                 saved = True
                 break
     if not saved or (not completed and f'Week {week} Schedule Saved' not in response):
@@ -209,6 +219,7 @@ if __name__ == '__main__':
     parser.add_argument('--previous-bracket', type=Path)
     parser.add_argument('--verified-plan', type=Path)
     parser.add_argument('--reconcile-completed', action='store_true')
+    parser.add_argument('--order-only', action='store_true')
     args = parser.parse_args()
     host, league_id = HOSTS[args.league]
     bracket = json.loads(Path('docs/playoff-picture/bracket-data.json').read_text(encoding='utf-8'))
@@ -239,6 +250,6 @@ if __name__ == '__main__':
     if (args.league == 'ADL' and bracket['season'] == 2026 and args.official_week == 14
             and not args.reconcile_completed and previous is not None):
         original = json.loads(Path('data/preliminary_week15_2026.json').read_text())
-    sync(current, previous_plan=previous, completed=args.reconcile_completed, original_plan=original)
+    sync(current, previous_plan=previous, completed=args.reconcile_completed, original_plan=original, order_only=args.order_only)
     if args.verified_plan:
         args.verified_plan.write_text(json.dumps(current), encoding='utf-8')

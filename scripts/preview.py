@@ -2,6 +2,7 @@
 import argparse
 import html
 import json
+import re
 from pathlib import Path
 
 
@@ -26,12 +27,37 @@ def plan(bracket, league_export, official_week, *, completed=False, reconcile=Fa
         raise ValueError('Incomplete MFL franchise directory')
 
     used = set()
+    # Gameday reads across the two conference columns, then down. Within
+    # each round it uses the best original qualifying seed (weekly-matchups.js).
+    seeds = {t['name']: t['seed'] for g in bracket['games'] if g['week'] == 13
+             for t in g['teams']}
+
+    def display_key(game):
+        title = game['title']
+        if game['category'] == 'championship':
+            priority = 0
+        elif game['category'] == 'placement':
+            place = title.removeprefix('Bragging Rights Game ').split()[0]
+            priority = int(re.match(r'^[0-9]+', place).group())
+        elif game['category'] == 'ladder':
+            priority = 100 + int(title.split()[-1])
+        else:
+            raise ValueError('Unknown postseason matchup category')
+        best = min(seeds.get(t['name'], t['seed']) for t in game['teams'])
+        return priority, best if priority == 0 else 0
+
+    current = [g for g in bracket['games'] if g['week'] == week]
+    cross = sorted((g for g in current if g['conference'] == league), key=display_key)
+    columns = [sorted((g for g in current if g['conference'] == conf), key=display_key)
+               for conf in ('NFC', 'AFC')]
+    if len(columns[0]) != len(columns[1]) or (week == 17 and
+            (len(cross) != 7 or cross[0]['title'] != 'Super Bowl')):
+        raise ValueError('Incomplete Gameday conference columns or finals')
+    ordered = cross + [g for pair in zip(*columns) for g in pair]
     games = []
     byes = []
     scores = {}
-    for game in bracket['games']:
-        if game['week'] != week:
-            continue
+    for game in ordered:
         teams = game['teams']
         if not 1 <= len(teams) <= 3:
             raise ValueError('Invalid game size')
