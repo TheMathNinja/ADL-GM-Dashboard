@@ -66,9 +66,12 @@ def check(page, conf, order):
     assert page.locator('.comp-ledger-footer').is_visible()
     # Compare all 16 franchises against the qualifying events and the resolved board.
     table = page.locator('.comp-conference-summary table')
+    assert table.locator('thead th').all_text_contents() == [
+        'Team', 'Lost', 'Gained', 'Net CFAs', 'Bonus Pick', 'Net Picks', 'Net Salary']
+    bonuses = Counter(p['franchise_id'] for p in awards['picks'] if p['pick_source'] == 'BONUS')
     rows = table.locator('tbody tr').evaluate_all('rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))')
     assert len(rows) == 16
-    assert [int(r[4]) for r in rows] == sorted((int(r[4]) for r in rows), reverse=True)
+    assert [int(r[5]) for r in rows] == sorted((int(r[5]) for r in rows), reverse=True)
     actual = {r[0]: r[1:] for r in rows}
     for team in (t for t in comp['teams'] if t['conference'] == conf):
         code = next(b['franchise'] for b in comp['brands'] if b['franchise_name'] == team['franchise_name'])
@@ -77,7 +80,7 @@ def check(page, conf, order):
         gained = [e['win_bid'] for e in events if e['cfa_event'] == 'GAINED']
         salary = round(sum(lost) - sum(gained), 2)
         assert actual[code] == [str(len(lost)), str(len(gained)), str(len(lost)-len(gained)),
-                                str(expected.count(team['franchise_name'])),
+                                str(bonuses[team['franchise_id']]), str(expected.count(team['franchise_name'])),
                                 ('−' if salary < 0 else '') + f'${abs(salary):.2f}m'], code
     assert table.locator('tr[aria-current=true] abbr').get_attribute('title') == selected
 
@@ -99,7 +102,9 @@ with sync_playwright() as playwright:
         picks = page.locator('.comp-pick-board')
         page.get_by_role('button', name='Team summary').click()
         assert summary.is_visible() and not picks.is_visible()
-        assert page.locator('.comp-summary-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        for width in (390, 320):
+            page.set_viewport_size({'width': width, 'height': 840})
+            assert page.locator('.comp-summary-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1'), width
         page.set_viewport_size({'width': 1366, 'height': 900})
         assert picks.is_visible() and summary.bounding_box()['x'] > picks.bounding_box()['x']
         assert summary.bounding_box()['y'] == picks.bounding_box()['y']

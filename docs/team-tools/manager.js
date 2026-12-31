@@ -294,10 +294,11 @@ function conferenceSummary(comp,teams,selected,counts){
   const table=el(el(summary,'div',null,'comp-summary-scroll'),'table');
   table.setAttribute('aria-label',title);
   const header=el(el(table,'thead'),'tr');
-  for(const name of ['Team','Lost','Gained','Net CFAs','Net Picks','Net Salary'])el(header,'th',name).scope='col';
+  for(const name of ['Team','Lost','Gained','Net CFAs','Bonus Pick','Net Picks','Net Salary'])el(header,'th',name).scope='col';
   const body=el(table,'tbody');
   // Start with all franchises. Teams without qualifying events have no team_net row.
   const totals=new Map(comp.cancel.team_net.map(r=>[r.franchise_id,r]));
+  const bonuses=new Set(comp.conferences[conf].picks.filter(p=>p.pick_source==='BONUS').map(p=>p.franchise_id));
   const rows=teams.filter(t=>t.conference===conf).map(team=>{
     const r=totals.get(team.franchise_id);
     const lost=r?.n_lost??0,gained=r?.n_gained??0;
@@ -313,11 +314,11 @@ function conferenceSummary(comp,teams,selected,counts){
     const identity=el(cell,'div',null,'comp-summary-team');
     compLogo(identity,comp,team);
     el(identity,'abbr',team.code).title=team.franchise_name;
-    for(const n of [lost,gained,net])el(row,'td',n);
+    for(const n of [lost,gained,net,bonuses.has(team.franchise_id)?1:0])el(row,'td',n);
     el(el(row,'td'),'span',picks,picks?'comp-pick-count':'');
     el(row,'td',(salary<0?'−':'')+'$'+(Math.abs(salary)/100).toFixed(2)+'m');
   }
-  el(summary,'p','Net CFAs and salary are losses minus gains. Net picks include projected CFA and bonus awards plus finalized draft-order picks.','comp-board-note');
+  el(summary,'p','Net CFAs and salary are losses minus gains. Net picks include CFA awards, salary bonus picks and finalized draft-order picks.','comp-board-note');
 }
 async function start(){
   const comp=tool==='comp';
