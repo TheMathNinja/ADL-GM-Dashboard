@@ -40,3 +40,23 @@ class Test(unittest.TestCase):
         self.player['injury']='O'
         with self.assertRaisesRegex(ValueError,'No supported'):reconcile(self.req,self.now)
         self.assertFalse(self.writes)
+
+    def test_rejected_write_is_redacted_and_checked_once(self):
+        from urllib.error import HTTPError
+        import io, contextlib
+        for body in (b'{"code":"TARGET_SOURCE_UNAVAILABLE","source":"injuries","error":"PRIVATE"}',
+                     b'<html>PRIVATE</html>'):
+            self.writes=0
+            def blocked(*args,**kwargs):
+                if kwargs.get('value'):
+                    self.writes+=1
+                    raise HTTPError('PRIVATE',503,'PRIVATE',{},io.BytesIO(body))
+                return self.req(*args,**kwargs)
+            output=io.StringIO()
+            with contextlib.redirect_stdout(output),self.assertRaises(SystemExit):
+                reconcile(blocked,self.now)
+            self.assertEqual(self.writes,1)
+            self.assertNotIn('PRIVATE',output.getvalue())
+            self.assertIn('HTTP 503',output.getvalue())
+            if body.startswith(b'{'):
+                self.assertIn('TARGET_SOURCE_UNAVAILABLE injuries',output.getvalue())

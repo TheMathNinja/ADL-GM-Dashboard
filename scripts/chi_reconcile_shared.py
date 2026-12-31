@@ -1,6 +1,27 @@
 """One guarded official refresh using only surviving signed-in editorial evidence."""
 from datetime import datetime, timezone, timedelta
 from chi_snapshot_check import check
+from urllib.error import HTTPError
+from http.client import IncompleteRead
+import json
+
+
+def rejection(error):
+    # Never log raw response text or credentials, even when the body is HTML.
+    detail = f'HTTP {error.code}'
+    try:
+        data = json.loads(error.read(4096))
+        if isinstance(data, dict):
+            if data.get('code') in ('OFFICIAL_SOURCE_REGRESSION', 'OFFICIAL_SOURCE_CONFLICT',
+                                    'SHARED_REVIEW_CHANGED', 'TARGET_INPUT_PENDING', 'TARGET_SOURCE_UNAVAILABLE'):
+                detail += ' ' + data['code']
+            if data.get('source') in ('injuries','player-directory','schedule','bye-weeks'):
+                detail += ' ' + data['source']
+    except (ValueError, OSError, TypeError, EOFError, IncompleteRead):
+        pass
+    finally:
+        error.close()
+    return detail
 
 ENDPOINT = 'defensive-playing-news'
 
@@ -74,9 +95,11 @@ def reconcile(request, now=None):
     try:
         request(ENDPOINT,value=dict(version=1,season=2026,week=week,
                                    generatedAt=now.isoformat(),players=reviews))
+    except HTTPError as error:
+        print('CHI reconciliation response', rejection(error), 'checking publication without retry')
     except OSError:
         # Lost acknowledgement: check observed state once, never replay.
-        pass
+        print("CHI acknowledgement unavailable, checking publication without retry")
     result = check(request,now)
     for item in reviews:
         saved = result['players'][str(item['id'])]
