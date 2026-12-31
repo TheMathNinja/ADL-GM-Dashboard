@@ -210,11 +210,17 @@ if __name__=='__main__':unittest.main()
 class WatchIsolation(unittest.TestCase):
  def test_offline_watch_steps_cannot_use_live_permits(self):
   workflow=(Path(__file__).resolve().parents[1]/'.github/workflows/live_bonus_watch.yml').read_text()
-  step=workflow.split('name: Refresh public MFL live scores',1)[1]
-  before,offline=step.split('unset MFL_ACTIONS_TOKEN GH_TOKEN',1)
-  self.assertIn('MFL_ACTIONS_TOKEN: $'+'{{ secrets.MFL_ACTIONS_TOKEN }}',before)
+  offline,live=workflow.split('name: Test Live Bonus Watch offline',1)[1].split('name: Refresh public MFL live scores',1)
+  self.assertNotIn('secrets.',offline)
+  self.assertNotIn('github.token',offline)
+  before,tests=offline.split('unset MFL_ACTIONS_TOKEN GH_TOKEN',1)
   self.assertNotIn('python3 -m unittest',before)
-  tests,live=offline.split('\n          )\n',1)
   self.assertIn('test_live_bonus.py',tests)
+  self.assertNotIn('collect_live_bonus.py',offline)
   self.assertNotIn('python3 -m unittest',live)
+  self.assertNotIn('node tests/',live)
+  self.assertIn('MFL_ACTIONS_TOKEN: $'+'{{ secrets.MFL_ACTIONS_TOKEN }}',live)
   self.assertIn('python3 scripts/collect_live_bonus.py',live)
+  for part in [offline,live]:
+   self.assertIn("if: steps.window.outputs.active == 'true'",part)
+   self.assertNotIn('continue-on-error',part)

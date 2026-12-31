@@ -97,22 +97,9 @@ jobs:
       - name: Install live simulation dependency
         if: steps.window.outputs.active == 'true'
         run: python -m pip install "numpy==2.3.5" "pandas==2.3.3" "scipy==1.18.1"
-      - name: Refresh public MFL live scores
+      - name: Test Live Bonus Watch offline
         if: steps.window.outputs.active == 'true'
-        env:
-          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
-          WATCH_ONCE: ${{ inputs.once || steps.window.outputs.single_pass == 'true' }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          PREVIEW_WEEK: ${{ inputs.preview_week }}
-          ROLLOVER_WEEK: ${{ inputs.rollover_week }}
-          SOURCE_RUN: ${{ inputs.source_run }}
         run: |
-          args=()
-          if [ "$WATCH_ONCE" = "true" ]; then args+=(--once); fi
-          if [ "$DRY_RUN" = "true" ]; then args+=(--once --dry-run); fi
-          if [ -n "$PREVIEW_WEEK" ]; then args+=(--preview-week "$PREVIEW_WEEK"); fi
-          if [ -n "$ROLLOVER_WEEK" ]; then args+=(--once --rollover-after-week "$ROLLOVER_WEEK" --source-run "$SOURCE_RUN"); fi
           # Offline fixtures must never request real MFL permits.
           (
             set -e
@@ -134,5 +121,21 @@ jobs:
           node tests/test_live_manual_refresh.cjs
           python3 -m unittest discover -s tests -p test_live_continuous_nig.py -v
           )
+      - name: Refresh public MFL live scores
+        if: steps.window.outputs.active == 'true'
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          WATCH_ONCE: ${{ inputs.once || steps.window.outputs.single_pass == 'true' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          PREVIEW_WEEK: ${{ inputs.preview_week }}
+          ROLLOVER_WEEK: ${{ inputs.rollover_week }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+        run: |
+          args=()
+          if [ "$WATCH_ONCE" = "true" ]; then args+=(--once); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--once --dry-run); fi
+          if [ -n "$PREVIEW_WEEK" ]; then args+=(--preview-week "$PREVIEW_WEEK"); fi
+          if [ -n "$ROLLOVER_WEEK" ]; then args+=(--once --rollover-after-week "$ROLLOVER_WEEK" --source-run "$SOURCE_RUN"); fi
           python3 scripts/collect_live_bonus.py --league ADL "${args[@]}"
 
