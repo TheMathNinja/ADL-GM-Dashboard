@@ -1,6 +1,6 @@
 comp_tracker_ui <- function(id) {
   ns <- NS(id)
-  tagList(tags$link(rel = "stylesheet", href = "comp-tracker.css?v=watch-6"),
+  tagList(tags$link(rel = "stylesheet", href = "comp-tracker.css?v=compact-tables-1"),
     div(class = "comp-tracker",
       div(class = "gm-conference-toggle", radioButtons(ns("conference"), tags$span(class = "visually-hidden", "Conference"),
         choices = c("NFC", "AFC"), selected = "NFC", inline = TRUE)),
@@ -201,7 +201,6 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
         div(class = "comp-summary-stat", strong(nrow(losses) - nrow(gains)), span("Net CFAs Lost")),
         div(class = "comp-summary-stat comp-summary-picks", strong(nrow(picks)), span(paste("Projected", s$award_year, "Rookie Draft Picks"))),
         div(class = "comp-summary-stat", strong(cash(sum(losses$win_bid) - sum(gains$win_bid))), span("net salary lost")))),
-    div(class = "comp-note", "Projection only. Team (4) and conference (16) limits apply after cancellations. Positive Net Salary Lost may add a fifth-round pick for teams with 0 Net CFAs, if conference slots remain."),
     div(class = "comp-ledger comp-resigned",
       div(class = "comp-section-head", h3("Re-signed players")),
       {
