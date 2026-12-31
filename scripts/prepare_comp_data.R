@@ -19,8 +19,11 @@ read_comp_source <- function(kind, year) {
   saveRDS(value, path)
   value
 }
-comp_inputs <- list(rosters = read_comp_source("rosters", season),
-  prior_rosters = read_comp_source("rosters", season - 1L),
+source("R/end_salary.R")
+final <- end_salary_snapshot(season)
+previous <- end_salary_snapshot(season - 1L)
+comp_inputs <- list(rosters = if (is.null(final)) read_comp_source("rosters", season) else final$rosters,
+  prior_rosters = if (is.null(previous)) read_comp_source("rosters", season - 1L) else previous$rosters,
   transactions = read_comp_source("transactions", season))
 franchises <- read_comp_source("franchises", season)
 if (!"bid_amount" %in% names(comp_inputs$transactions)) {
@@ -63,7 +66,7 @@ transaction_labels <- comp_inputs$transactions %>%
   transmute(franchise_id = as.character(franchise_id), player_id = as.character(player_id),
     conference, date, acquired = if_else(type == "AUCTION_WON", "auction", "trade"),
     win_bid = bid_amount, trade_partner = as.character(trade_partner)) %>% distinct()
-snapshot <- list(season = season, award_year = season + 1L, built_at = format(Sys.time(), tz = "UTC", usetz = TRUE),
+snapshot <- list(salary_source = final$source, salary_as_of = final$published_at, season = season, award_year = season + 1L, built_at = format(Sys.time(), tz = "UTC", usetz = TRUE),
   source_at = format(min(file.info(source_paths)$mtime), tz = "UTC", usetz = TRUE),
   teams = teams, thresholds = thresholds, events = events, below_threshold_events = below_threshold_events,
   cancel = cancel, conferences = conferences, photos = photos, transaction_labels = transaction_labels,

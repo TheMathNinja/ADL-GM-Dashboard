@@ -118,6 +118,14 @@ jobs:
           Rscript tests/test_ext_free_agents.R
           Rscript tests/test_partial_robust_ppg.R
           node tests/test_pr_popover_position.js
+      - name: Import verified ADL salary rankings when due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REFRESH_REASON: ${{ inputs.reason }}
+        run: |
+          python3 scripts/import_end26.py
+          Rscript tests/test_end_salary.R
+
       - name: Refresh NFL schedule cache
         env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
@@ -142,6 +150,12 @@ jobs:
 
       - name: Export the GM dashboard team tools
         run: Rscript scripts/export_team_tools.R
+
+      - name: Verify salary consumers before publication
+        run: |
+          if test -s data/salary_snapshots/end26.json && test "$CURRENT_SEASON" = 2026; then
+            Rscript -e 'source("R/end_salary.R"); snapshot <- end_salary_snapshot(2026); c <- read.csv("data/salary_curves.csv"); b <- jsonlite::read_json("docs/team-tools/board.json"); stopifnot(identical(b$comp$salary_source, snapshot$source),isTRUE(all.equal(c$salary[c$salary_source == snapshot$source],snapshot$curve$salary)))'
+          fi
 
       - name: Commit generated data
         run: |

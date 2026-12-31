@@ -3,6 +3,7 @@ library(readr)
 library(tibble)
 
 source("R/cap_money.R")
+source("R/end_salary.R")
 
 raw_league_data_dir <- function() {
   Sys.getenv(
@@ -201,17 +202,20 @@ july1_status_path <- function(season) {
 
 build_salary_curves_from_scrapes <- function(current_season = get_current_season()) {
   end_season <- current_season - 1L
-  amended_end_rosters <- read_amended_ff_rosters(end_season)
-  dir.create(file.path("data", "salary_snapshots"), recursive = TRUE, showWarnings = FALSE)
-  saveRDS(amended_end_rosters, amended_ff_rosters_path(end_season, "rds"))
-  write_csv(amended_end_rosters, amended_ff_rosters_path(end_season, "csv"), na = "")
-
-  end_curve <- salary_curve_from_rosters(
-    amended_end_rosters,
-    salary_source = paste0("End", substr(end_season, 3, 4), " Sal"),
-    max_contract_year = end_season
-  ) |>
-    mutate(salary_source = "End25 Sal")
+  previous <- end_salary_snapshot(end_season)
+  final <- end_salary_snapshot(current_season)
+  if (!is.null(previous)) {
+    end_curve <- previous$curve
+  } else {
+    if (end_season == 2026L) stop("Missing certified End26 Sal. Do not reconstruct from offseason rosters.")
+    amended_end_rosters <- read_amended_ff_rosters(end_season)
+    dir.create(file.path("data", "salary_snapshots"), recursive = TRUE, showWarnings = FALSE)
+    saveRDS(amended_end_rosters, amended_ff_rosters_path(end_season, "rds"))
+    write_csv(amended_end_rosters, amended_ff_rosters_path(end_season, "csv"), na = "")
+    end_curve <- salary_curve_from_rosters(
+      amended_end_rosters, salary_source = paste0("End", substr(end_season, 3, 4), " Sal"),
+      max_contract_year = end_season)
+  }
 
   commissioner_july1_curve <- read_commissioner_july1_salary_curve(current_season)
   july1_final <- final_july1_salary_curve_path(current_season)
@@ -232,7 +236,7 @@ build_salary_curves_from_scrapes <- function(current_season = get_current_season
     )
   }
 
-  bind_rows(end_curve, july1_curve)
+  bind_rows(end_curve, july1_curve, final$curve)
 }
 
 write_july1_review_prompt <- function(season) {

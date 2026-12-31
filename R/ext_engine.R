@@ -88,11 +88,13 @@ salary_component_lookup <- function(position, rank, salary_curves, salary_source
 
 salary_curve_context <- function(week = 1, as_of = Sys.Date(), salary_curves = NULL) {
   week <- as.numeric(week)
-  july_first <- as.Date(paste0(format(as_of, "%Y"), "-07-01"))
+  season <- as.integer(getOption("adl.pr_starter_floor_season", Sys.getenv("CURRENT_SEASON", "2026")))
+  prior <- sprintf("End%02d Sal", (season - 1L) %% 100)
+  july_first <- as.Date(paste0(season, "-07-01"))
 
   if (!is.na(week) && week == 0) {
     return(list(
-      salary_source = "End25 Sal",
+      salary_source = prior,
       source_multiplier = 1.1,
       estimated = FALSE,
       label = "oEXT curve"
@@ -101,10 +103,10 @@ salary_curve_context <- function(week = 1, as_of = Sys.Date(), salary_curves = N
 
   if (as_of < july_first) {
     return(list(
-      salary_source = "End25 Sal",
+      salary_source = prior,
       source_multiplier = 1.1,
       estimated = TRUE,
-      label = "Using 110% End25 Sal as iEXT estimate"
+      label = paste("Using 110%", prior, "as iEXT estimate")
     ))
   }
 
@@ -113,10 +115,10 @@ salary_curve_context <- function(week = 1, as_of = Sys.Date(), salary_curves = N
 
   if (!has_final_july1) {
     return(list(
-      salary_source = "End25 Sal",
+      salary_source = prior,
       source_multiplier = 1.1,
       estimated = TRUE,
-      label = "July 1 raw pending review: End25 Sal + 10%"
+      label = paste("July 1 raw pending review:", prior, "+ 10%")
     ))
   }
 

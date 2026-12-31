@@ -57,7 +57,7 @@ quotes <- lapply(seq_len(nrow(players)),function(i){
 })
 result <- list(season=season,week=week,officialWeek=official_week,scoreDate=meta$refreshed_at[1],rosterDate=cap$refreshed_at,
                minimum=cap_vet_min(season),leagueCap=cap$league_cap,teams=tools,quotes=quotes,
-               comp=comp[c("brands","rates","award_year","built_at","teams","events","below_threshold_events","cancel","conferences")])
+               comp=comp[c("brands","salary_source","salary_as_of","rates","award_year","built_at","teams","events","below_threshold_events","cancel","conferences")])
 source("scripts/ext_views.R")
 result$extDisplay <- ext_display()
 # Sidebar reference data only. Keep the pricing snapshot unchanged.
