@@ -29,3 +29,10 @@ ADL/FAFL publication. It cannot prove a particular PUT succeeded. Never replay
 a writer or disclose credentials or player data. Record stale or absent evidence.
 
 During Gameday monitoring, check the existing Watch samples and score-only hover path for every nonzero starter and bench score. Verify scoringDetails week, player, event sum and total. Record persistent gaps in the private repair ledger even when team totals pass. Avoid additional provider calls.
+
+## Game of the Week banners
+
+Follow the [shared ADL and FAFL banner requirements](https://github.com/TheMathNinja/ADL-Commissioner-Dashboard/blob/main/docs/gotw-editorial.md)
+for every new or revised banner. Before publishing, visually verify that all
+banner text is in ALL CAPS, the two helmets face each other, and the fans
+on each side wear the colors of the team on that side.
