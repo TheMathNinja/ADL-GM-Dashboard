@@ -201,7 +201,7 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
         div(class = "comp-summary-stat", strong(nrow(losses) - nrow(gains)), span("Net CFAs Lost")),
         div(class = "comp-summary-stat comp-summary-picks", strong(nrow(picks)), span(paste("Projected", s$award_year, "Rookie Draft Picks"))),
         div(class = "comp-summary-stat", strong(cash(sum(losses$win_bid) - sum(gains$win_bid))), span("net salary lost")))),
-    div(class = "comp-note", "Projection only. Team (4) and conference (16) limits apply after cancellations. Positive Net Salary Lost may add a fifth-round pick for teams with 0 Net CFAs, if conference slots remain. Salary ties, including ties at the conference cutoff, await draft order."),
+    div(class = "comp-note", "Projection only. Team (4) and conference (16) limits apply after cancellations. Positive Net Salary Lost may add a fifth-round pick for teams with 0 Net CFAs, if conference slots remain."),
     div(class = "comp-ledger comp-resigned",
       div(class = "comp-section-head", h3("Re-signed players")),
       {
@@ -226,7 +226,9 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
             tags$td(if (is.na(r$Player)) "Draft order" else r$Player),
             tags$td(class = "comp-board-salary", if (is.na(r$Salary)) "\u2014" else r$Salary))
         })))),
-      p(class = "comp-board-note", "(t) marks a salary tie. Pick numbers and cutoff outcomes remain provisional until draft order resolves ties.")),
+      p(class = "comp-board-note", paste0(
+        "Projected picks may change until ADL finalizes its end-of-season salary rankings.",
+        if (any(endsWith(board$display$Pick, "(t)"), na.rm = TRUE)) " (t) marks a salary tie." else ""))),
     tags$details(tags$summary("Qualification thresholds & rules"),
       p(strong("Who counts? "), paste("A compensatory free agent (CFA) is a player whose qualifying June auction winning bid amount meets the minimum shown above. This tracker compares your", s$season - 1L, "roster with qualifying acquisitions in", s$season, "within your conference. Re-signing your own player has no effect.")),
       p(strong("Which dates count? "), paste("Eligible auction wins run from", format(s$ufa_window$start, "%B %d, %Y at %I:%M %p", tz = "America/New_York"), "Eastern until July 1 (exclusive). A trade counts only if it occurs on a later Eastern calendar day than the qualifying auction win. Trades after July 1 can still count.")),
@@ -239,5 +241,5 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
         " Greyed-out ledger rows meet the SD-based minimum but fall below the current CFA cutoff. They do not affect totals, offsets, or picks. The cutoffs update when roster data refreshes; the snapshot date above shows which data you are viewing."),
       p(strong("How do gains offset losses? "), "Each qualifying gain offsets one qualifying loss. The tracker first matches within the same round, then looks to later rounds, and finally earlier rounds. Within those groups, the rules match higher salaries first, except when moving to an earlier round, where lower salaries go first. Matched players appear on the same ledger row; losses left over may earn picks."),
       p(strong("How many picks can a team receive? "), "A team can earn up to four picks from net CFA losses, with 16 compensatory picks available per conference. If space remains, teams with equal numbers of CFAs lost and gained but a net salary loss may receive a fifth-round bonus pick. Remaining spots are filled by draft order."),
-      p(strong("Are these picks final? "), "These are projections. Team and conference limits can leave some losses without a pick, and salary ties need draft order to determine the final order. The conference board shows the current projected allocation.")))
+      p(strong("Are these picks final? "), "No. Final ADL salary rankings set the qualifying thresholds for each round. Changes to those thresholds can affect which players qualify, how gains offset losses and which teams receive picks.")))
 }
