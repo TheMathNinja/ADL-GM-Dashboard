@@ -34,4 +34,25 @@ class Pages(unittest.TestCase):
         for name in ('war-room/tracker.js','ext/index.html','comp/index.html','cap/index.html'):
             self.assertNotRegex((ROOT/'docs'/name).read_text(),r'posit[.]cloud|shinyapps[.]io')
         for p in (ROOT/'.github/workflows').glob('*.yml'):
-            self.assertNotIn('deploy_shinyapps.R',p.read_text())
+            self.assertNotRegex(p.read_text(),r'(?i)deploy_shinyapps[.]R|rsconnect|POSIT_(?:ACCOUNT|CLIENT|EXT)|SHINYAPPS_|ADL_DEPLOY_TARGET')
+        for name in ('deploy_shinyapps.R', 'dashboard_targets.R'):
+            source = (ROOT/'scripts'/name).read_text()
+            self.assertIn('Hosted publishing retired',source)
+            self.assertNotRegex(source, r'(?i)rsconnect|deployApp|Sys.getenv')
+        for folder in ('team-tools','ext','cap','comp','war-room'):
+            for path in (ROOT/'docs'/folder).rglob('*'):
+                if path.suffix in ('.js','.css','.html','.json'):
+                    self.assertNotRegex(path.read_text(), r'(?i)posit[.]cloud|shinyapps[.]io',str(path))
+
+    def test_manager_assets(self):
+        import json
+        folder = ROOT / 'docs/team-tools'
+        board = json.loads((folder/'board.json').read_text())
+        for css in ('cap-manager.css','comp-tracker.css','gm-conference.css'):
+            self.assertEqual((ROOT/'www'/css).read_bytes(),(folder/css).read_bytes())
+        for team in board['teams']:
+            view=json.loads((folder/'views'/(team['id']+'.json')).read_text())
+            self.assertEqual((view['code'],view['rosterDate'],view['built']),
+                             (team['id'],board['rosterDate'],board['comp']['built_at']))
+            for key,token in [('summary','cap-equation'),('comp','comp-pick-board'),('roster','cap-roster-table')]:
+                self.assertIn(token,view[key])

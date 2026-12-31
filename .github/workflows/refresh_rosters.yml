@@ -89,7 +89,7 @@ jobs:
 
           packages <- c(
             "bslib", "dplyr", "ffscrapr", "ggplot2", "httr", "jsonlite", "lubridate",
-            "nflreadr", "purrr", "readr", "readxl", "rsconnect", "scales",
+            "nflreadr", "purrr", "readr", "readxl", "scales",
             "shiny", "stringr", "tibble", "tidyr"
           )
           missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
@@ -102,11 +102,6 @@ jobs:
             )
           }
 
-          min_rsconnect_version <- "1.10.1"
-          if (requireNamespace("rsconnect", quietly = TRUE) && packageVersion("rsconnect") < min_rsconnect_version) {
-            message("Updating rsconnect from ", packageVersion("rsconnect"), " to at least ", min_rsconnect_version, ".")
-            install.packages("rsconnect", dependencies = c("Depends", "Imports", "LinkingTo"))
-          }
           still_missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
           if (length(still_missing) > 0) {
             stop("R packages still not installed: ", paste(still_missing, collapse = ", "))
@@ -152,7 +147,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/team-tools/board.json data docs/war-room/snapshot.json
+          git add docs/team-tools/board.json docs/team-tools/views data docs/war-room/snapshot.json
           git diff --cached --quiet && exit 0
           git commit -m "Automated roster refresh"
 

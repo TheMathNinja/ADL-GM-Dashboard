@@ -186,13 +186,7 @@ cap_manager_server <- function(id, players_data, snapshots_data, history_data, s
     }
     context <- shiny::reactive(player_context(selected()))
     output$team_banner <- shiny::renderUI({
-      shiny::req(input$team)
-      brand <- cap_team_brand(players_data(),input$team)
-      shiny::div(class="cap-team-banner",style=paste0("--cap-team-primary:",brand$primary,
-        ";--cap-team-secondary:",brand$secondary,";--cap-team-text:",brand$text,";"),
-        if(!is.na(brand$logo) && nzchar(brand$logo)) shiny::div(class="cap-team-logo",
-          shiny::tags$img(src=brand$logo,alt=paste(brand$name,"logo"))),
-        shiny::div(shiny::tags$h2(brand$name)))
+      pages_team_banner(input, players_data)
     })
     output$freshness <- shiny::renderUI({
       if(is.null(data())) return(shiny::div(role="alert","Cap data is unavailable. Use Refresh to retry."))
@@ -420,73 +414,8 @@ cap_manager_server <- function(id, players_data, snapshots_data, history_data, s
       i <- match(as.character(input$remove_move),keys)
       if(length(i)==1 && !is.na(i)) moves(moves()[-i])
     })
-    metric_text <- function(value) {
-      if(!is.character(value) || length(value)!=1) return(value)
-      value <- gsub(" (", "\n(", value, fixed=TRUE)
-      value <- gsub("ADL Salary Cap + ", "ADL Salary Cap +\n", value, fixed=TRUE)
-      lines <- strsplit(value,"\n",fixed=TRUE)[[1]]
-      shiny::tagList(lapply(seq_along(lines),function(i)
-        shiny::tagList(if(i>1) shiny::tags$br(),lines[i])))
-    }
-    metric <- function(label,value,note=NULL,change=NULL,lower_better=FALSE) {
-      shiny::div(class="cap-metric",shiny::tags$span(
-        if(grepl("^Current [0-9]{4} Rollover \\(Cap Space\\)$",label)) shiny::tags$span(style="white-space:nowrap;display:inline;font-size:inherit;color:inherit",label) else metric_text(label)),
-        shiny::tags$strong(if(is.na(value)) "\u2014" else money(value)),
-        if(!is.null(change) && is.finite(change)) shiny::tags$small(
-          class=paste("cap-change",if(change==0) "neutral" else if((change<0)==lower_better) "favorable" else "unfavorable"),
-          paste0(if(change>0) "+" else if(change<0) "-" else "",money(abs(change))," vs current")),
-        if(!is.null(note)) shiny::tags$small(class="cap-metric-note",metric_text(note)))
-    }
     output$current <- shiny::renderUI({
-      shiny::req(data(),input$team)
-      c <- current(); b <- baseline(); cash <- cash_status()
-      cash_trades <- data()$cash_trades
-      if(!is.null(cash_trades)) cash_trades <- cash_trades[cash_trades$franchise==input$team,,drop=FALSE]
-      shiny::tagList(
-        if(any(b$snapshot_balances<0))
-          shiny::div(class="alert alert-warning",role="status",paste0("Confirmed cumulative cap overages: ",
-            paste(vapply(which(b$snapshot_balances<0),function(w) paste("Week",w,money(-b$snapshot_balances[w])),
-              character(1)),collapse=", "), ".")),
-        shiny::div(class="cap-equation",
-          metric(paste(season,"Franchise Cap"),team()$franchise_cap,note=paste(
-          money(data()$league_cap),"ADL Salary Cap +",money(round_salary(team()$franchise_cap-data()$league_cap)),season-1,"Cap Rollover")),
-          shiny::div(class="cap-equation-sign",`aria-label`="minus","\u2212"),
-          metric("Cumulative Expenditures",b$average,note=if(b$weeks) paste0("weekly avg. Weeks 1-",b$weeks) else "No recorded weeks"),
-          shiny::div(class="cap-equation-sign",`aria-label`="equals","=",
-            if(is.finite(b$average) && team()$franchise_cap-b$average > data()$league_cap*.1)
-              shiny::tags$small("after rollover cap")),
-          metric(paste("Current",season+1,"Rollover (Cap Space)"),b$expected_rollover,
-          note=paste("Maximum rollover:",money(data()$league_cap*.1),"(10% of ADL Salary Cap)"))),
-        shiny::div(class="cap-equation cap-equation-projected",
-          metric(paste(season,"Franchise Cap"),team()$franchise_cap,note=paste(
-            money(data()$league_cap),"ADL Salary Cap +",money(round_salary(team()$franchise_cap-data()$league_cap)),season-1,"Cap Rollover")),
-          shiny::div(class="cap-equation-sign",`aria-label`="minus","\u2212"),
-          metric("Projected Seasonlong Expenditures (at current spending)",b$projected_average,
-            note=paste(c(
-              if(b$weeks>0) paste0("Weeks 1-",b$weeks,": ",money(b$average)),
-              if(b$remaining>0) paste0("Weeks ",b$weeks+1,"-17: ",money(c$spending))),collapse="\n")),
-          shiny::div(class="cap-equation-sign",`aria-label`="equals","=",
-            if(is.finite(b$projected_average) && team()$franchise_cap-b$projected_average > data()$league_cap*.1)
-              shiny::tags$small("after rollover cap")),
-          metric(paste("Projected",season+1,"Rollover (at current spending)"),b$projected_rollover,
-            note=paste("Maximum rollover:",money(data()$league_cap*.1),"(10% of ADL Salary Cap)"))),
-      shiny::div(class="cap-metrics",
-        metric("Current Expenditures",c$spending,note=sprintf(
-          "Salaries: %s \u2022 Empty Roster Slots: $%.2f (%d paid players) \u2022 Adjustments: %s",
-          money(c$roster),c$vacancy,c$paid,money(c$adjustment))),
-        if(b$remaining>0) metric(paste("Week",b$weeks+1L,"Snapshot Headroom"),b$next_balance,
-          note=paste0("Spending limit for this snapshot: ",money(b$next_limit),".")),
-        metric("Effective Cap Space",b$effective,note="Additional weekly spending if held constant through Week 17."),
-        metric("Net Cash Charge via Trades",-team()$net_cash_received,
-          note=shiny::tagList(metric_text(paste0("Min Allowed: -",money(cash$limit)," | Max Allowed: ",money(cash$limit)," (5% of ADL Salary Cap)")),
-            if(!is.null(cash_trades) && nrow(cash_trades)) shiny::div(class="cap-cash-ledger",
-              lapply(seq_len(nrow(cash_trades)),function(i) {
-                entry <- cash_trades[i,]
-                date <- if(is.na(entry$date)) "Date unavailable" else entry$date
-                partner <- if(is.na(entry$partner)) "Partner unavailable" else entry$partner
-                shiny::div(paste(date,if(entry$amount>0) paste("Sent",partner,money(entry$amount)) else paste(partner,"sent",money(abs(entry$amount))),
-                  paste0("[",if(entry$amount>=0) "+" else "\u2212",money(abs(entry$amount)),"]")))
-              }))))))
+      pages_current(data, input, current, baseline, cash_status, team, season)
     })
 
     scenario <- shiny::reactive({
@@ -511,19 +440,19 @@ cap_manager_server <- function(id, players_data, snapshots_data, history_data, s
       component_change <- function(value) paste0(if(value>0) "+" else if(value<0) "\u2212" else "",money(abs(value)))
       components <- s$components
       tagList(shiny::div(class="cap-metrics",
-        metric("Current Expenditures (scenario)",s$forward,
+        cap_metric("Current Expenditures (scenario)",s$forward,
           note=paste0("Salaries: ",money(components$roster)," (",component_change(components$salary_delta),")\n",
             "Empty Roster Slots: ",money(components$vacancy)," (",component_change(components$vacancy_delta),")\n",
             "Adjustments: ",money(components$adjustment)," (",component_change(components$adjustment_delta),")"),
           change=round_salary(s$forward-current()$spending),lower_better=TRUE),
-        if(s$remaining>0) metric(paste("Week",s$weeks+1L,"Snapshot Headroom (scenario)"),s$next_balance,
+        if(s$remaining>0) cap_metric(paste("Week",s$weeks+1L,"Snapshot Headroom (scenario)"),s$next_balance,
           note=paste0("Spending limit for this snapshot: ",money(s$next_limit),"."),
           change=round_salary(s$next_balance-b$next_balance)),
-        metric("Projected Seasonlong Expenditures (scenario)",s$projected_average,
+        cap_metric("Projected Seasonlong Expenditures (scenario)",s$projected_average,
           note=paste(c(if(s$weeks) paste0("Weeks 1-",s$weeks,": ",money(s$average)),
             if(s$remaining>0) paste0("Weeks ",s$weeks+1,"-17: ",money(s$forward))),collapse="\n"),
           change=round_salary(s$projected_average-b$projected_average),lower_better=TRUE),
-        metric(paste("Projected",season+1,"Rollover (scenario)"),s$projected_rollover,
+        cap_metric(paste("Projected",season+1,"Rollover (scenario)"),s$projected_rollover,
           note=paste("Maximum rollover:",money(data()$league_cap*.1),"(10% of ADL Salary Cap)"),
           change=round_salary(s$projected_rollover-b$projected_rollover))),
         if(s$remaining==0) shiny::div(class="alert alert-info","All 17 weeks are recorded. Transactions cannot change this year's rollover."),
@@ -535,81 +464,17 @@ cap_manager_server <- function(id, players_data, snapshots_data, history_data, s
           "in empty-slot charges. Added next-year penalties:",money(sum(vapply(moves(),function(m)m$next_year,numeric(1)))))))
     })
     output$weekly_ledger <- shiny::renderUI({
-      shiny::req(data(),input$team)
-      ledger <- data()$ledger
-      if(is.null(ledger) || !nrow(ledger)) return(shiny::tags$p("Weekly Ledger is unavailable. Use Refresh ADL Rosters to retry."))
-      ledger <- ledger[ledger$franchise==input$team,,drop=FALSE]
-      ledger <- ledger[order(ledger$week),,drop=FALSE]
-      if(!nrow(ledger)) return(shiny::tags$p("No completed weekly snapshots are recorded yet."))
-      fields <- c("A","IR","S","TE","Yrs","Paid","Vac$","RostSal","Adj","Corr","Final")
-      definitions <- c("Active roster players","Injured-reserve players","Suspended/holdout players",
-        "Non-suspended/non-holdout taxi players","Contract years excluding IR and suspended/holdout taxi",
-        "Paid players, excluding suspended/holdout taxi",
-        "Veteran-minimum charges for paid slots below 45","Paid roster salaries",
-        "Salary adjustments","Corrections","Vac$ + RostSal + Adj + Corr")
-      currency <- c("Vac$","RostSal","Adj","Corr","Final")
-      format_cell <- function(value,field,average=FALSE) {
-        if(field=="Ill?") return(as.character(value))
-        if(is.na(value)) return("\u2014")
-        if(field %in% currency) return(sprintf(if(field=="Final") "$%.2fm" else "$%.2f",round_salary(as.numeric(value))))
-        if(average) sprintf("%.0f",value) else format(value,trim=TRUE,scientific=FALSE)
-      }
-      cumulative <- cap_ledger_cumulative(ledger)
-      illegal <- cap_ledger_illegal(ledger[["Ill?"]])
-      shiny::tagList(shiny::div(class="cap-ledger-scroll",
-        shiny::tags$table(class="table table-striped cap-ledger",
-          shiny::tags$thead(shiny::tags$tr(shiny::tags$th("Week",scope="col"),
-            lapply(seq_along(fields),function(i) shiny::tags$th(fields[i],title=definitions[i],scope="col")))),
-          shiny::tags$tbody(lapply(seq_len(nrow(ledger)),function(i) shiny::tags$tr(class=if(illegal[i]) "cap-ledger-illegal" else NULL,
-            shiny::tags$th(paste("Week",ledger$week[i]),scope="row"),
-            lapply(fields,function(field) {
-              value <- format_cell(ledger[[field]][i],field)
-              note <- if (field=="Corr") ledger[["correction_note"]][i] else NULL
-              if (length(note) && !is.na(note) && nzchar(note)) {
-                value <- bslib::tooltip(shiny::tags$span(value, tabindex="0"), shiny::tags$span(style="white-space:pre-line", note))
-              }
-              shiny::tags$td(value)
-            })))),
-          shiny::tags$tfoot(shiny::tags$tr(shiny::tags$th(shiny::tags$strong("Average"),scope="row"),
-            lapply(fields,function(field) shiny::tags$td(shiny::tags$strong(format_cell(cumulative[[field]],field,average=TRUE)))))))),
-        shiny::tags$p(class="cap-source","Hover over a column heading for its definition."),
-        shiny::tags$p(class="cap-source","Illegal rosters at snapshot displayed in red."))
+      pages_weekly_ledger(data, input)
     })
     next_outlook <- shiny::reactive({
       shiny::req(input$team)
       tryCatch(cap_next_outlook(data(),input$team,moves(),scenario()$projected_rollover),error=identity)
     })
     output$next_season <- shiny::renderUI({
-      n <- next_outlook()
-      if(inherits(n,"error")) return(shiny::div(class="alert alert-warning",conditionMessage(n)))
-      b <- cap_next_outlook(data(),input$team,list(),baseline()$projected_rollover)
-      tagList(
-        shiny::div(class="cap-equation",
-          metric(paste(n$year,"projected franchise cap"),n$franchise_cap,note=paste(money(n$league_cap),"ADL Salary Cap +",money(n$rollover),n$year-1,"Cap Rollover")),
-          shiny::div(class="cap-equation-sign",`aria-label`="minus","\u2212"),
-          metric(paste(n$year,"projected expenditures"),n$spending,change=round_salary(n$spending-b$spending),lower_better=TRUE),
-          shiny::div(class="cap-equation-sign",`aria-label`="equals","="),
-          metric(paste(n$year,"projected cap space"),n$space,change=round_salary(n$space-b$space))),
-        shiny::div(class="cap-metrics",
-        metric(paste(n$year,"projected ADL league cap"),n$league_cap),
-        metric("Returning players and assumed ERFA salaries",round_salary(n$salaries-sum(n$picks$salary))),
-        metric("Projected rookie salaries",round_salary(sum(n$picks$salary))),
-        metric("Recorded next-year salary adjustments",n$official_adjustments,note="Contract Admin; includes 2026 drops already recorded"),
-        metric("Added next-year penalties from scenario drops",n$scenario_penalties),
-        metric("Next-year empty-slot spending",n$vacancy,note=paste(n$empty,"empty paid slots at",money(cap_vet_min(n$year))))),
-        shiny::tags$p(paste(n$paid,"projected paid players, including",n$erfas,"assumed ERFA tags and",nrow(n$picks),"draft picks.")),
-        shiny::tags$p("Changes compare with next season at current spending and no queued moves. Empty spots are paid-slot reserves below 45, after including assumed rookies and ERFA tags."),
-        shiny::tags$p("Projection assumes all owned draft picks are signed and all retained players return to paid status; current IR and suspension exclusions do not automatically carry forward. Expiring non-ERFAs leave unless extended in this scenario. ERFA tags assume the shared eligibility projection; RFA/franchise tags and unexercised fifth-year options are not assumed. No future cash trades or other unrecorded adjustments are assumed."),
-        shiny::tags$p("CHI projection methods: linear ADL cap fit to 2022-2026; rookie-class wages grow by the 2026/2025 total first-year pool ratio (11.0007%); existing contracts rise 10%. Franchise cap = projected league cap + scenario rollover. All amounts are nominal next-season dollars."),
-        shiny::tags$p(paste("Draft slots:",data()$next_season$draft_source,
-          "ERFA accrued-season observations through Week",data()$next_season$tag_through_week,
-          "with remaining-season accrual projected. Outlook inputs updated",cap_time_et(data()$next_season$refreshed_at))))
+      pages_next_season(next_outlook, data, input, baseline)
     })
     output$next_roster <- shiny::renderUI({
-      n <- next_outlook(); shiny::validate(shiny::need(!inherits(n,"error"),"Next-season roster unavailable."))
-      original <- data()$next_season$roster
-      n$departures <- original[original$franchise==input$team & !original$player_id %in% n$roster$player_id,,drop=FALSE]
-      cap_next_roster_table(n)
+      pages_next_roster(next_outlook, data, input)
     })
     output$moves <- shiny::renderUI({
       if(!length(moves())) return(NULL)
@@ -721,3 +586,159 @@ cap_scenario_move_title <- function(move) {
 
 
 
+
+cap_metric_text <- function(value) {
+  if(!is.character(value) || length(value)!=1) return(value)
+  value <- gsub(" (", "\n(", value, fixed=TRUE)
+  value <- gsub("ADL Salary Cap + ", "ADL Salary Cap +\n", value, fixed=TRUE)
+  lines <- strsplit(value,"\n",fixed=TRUE)[[1]]
+  shiny::tagList(lapply(seq_along(lines),function(i)
+    shiny::tagList(if(i>1) shiny::tags$br(),lines[i])))
+}
+cap_metric <- function(label,value,note=NULL,change=NULL,lower_better=FALSE) {
+  shiny::div(class="cap-metric",shiny::tags$span(
+    if(grepl("^Current [0-9]{4} Rollover \\(Cap Space\\)$",label)) shiny::tags$span(style="white-space:nowrap;display:inline;font-size:inherit;color:inherit",label) else cap_metric_text(label)),
+    shiny::tags$strong(if(is.na(value)) "\u2014" else money(value)),
+    if(!is.null(change) && is.finite(change)) shiny::tags$small(
+      class=paste("cap-change",if(change==0) "neutral" else if((change<0)==lower_better) "favorable" else "unfavorable"),
+      paste0(if(change>0) "+" else if(change<0) "-" else "",money(abs(change))," vs current")),
+    if(!is.null(note)) shiny::tags$small(class="cap-metric-note",cap_metric_text(note)))
+}
+
+pages_team_banner <- function(input, players_data) {
+  shiny::req(input$team)
+  brand <- cap_team_brand(players_data(),input$team)
+  shiny::div(class="cap-team-banner",style=paste0("--cap-team-primary:",brand$primary,
+    ";--cap-team-secondary:",brand$secondary,";--cap-team-text:",brand$text,";"),
+    if(!is.na(brand$logo) && nzchar(brand$logo)) shiny::div(class="cap-team-logo",
+      shiny::tags$img(src=brand$logo,alt=paste(brand$name,"logo"))),
+    shiny::div(shiny::tags$h2(brand$name)))
+}
+
+pages_current <- function(data, input, current, baseline, cash_status, team, season) {
+  shiny::req(data(),input$team)
+  c <- current(); b <- baseline(); cash <- cash_status()
+  cash_trades <- data()$cash_trades
+  if(!is.null(cash_trades)) cash_trades <- cash_trades[cash_trades$franchise==input$team,,drop=FALSE]
+  shiny::tagList(
+    if(any(b$snapshot_balances<0))
+      shiny::div(class="alert alert-warning",role="status",paste0("Confirmed cumulative cap overages: ",
+        paste(vapply(which(b$snapshot_balances<0),function(w) paste("Week",w,money(-b$snapshot_balances[w])),
+          character(1)),collapse=", "), ".")),
+    shiny::div(class="cap-equation",
+      cap_metric(paste(season,"Franchise Cap"),team()$franchise_cap,note=paste(
+      money(data()$league_cap),"ADL Salary Cap +",money(round_salary(team()$franchise_cap-data()$league_cap)),season-1,"Cap Rollover")),
+      shiny::div(class="cap-equation-sign",`aria-label`="minus","\u2212"),
+      cap_metric("Cumulative Expenditures",b$average,note=if(b$weeks) paste0("weekly avg. Weeks 1-",b$weeks) else "No recorded weeks"),
+      shiny::div(class="cap-equation-sign",`aria-label`="equals","=",
+        if(is.finite(b$average) && team()$franchise_cap-b$average > data()$league_cap*.1)
+          shiny::tags$small("after rollover cap")),
+      cap_metric(paste("Current",season+1,"Rollover (Cap Space)"),b$expected_rollover,
+      note=paste("Maximum rollover:",money(data()$league_cap*.1),"(10% of ADL Salary Cap)"))),
+    shiny::div(class="cap-equation cap-equation-projected",
+      cap_metric(paste(season,"Franchise Cap"),team()$franchise_cap,note=paste(
+        money(data()$league_cap),"ADL Salary Cap +",money(round_salary(team()$franchise_cap-data()$league_cap)),season-1,"Cap Rollover")),
+      shiny::div(class="cap-equation-sign",`aria-label`="minus","\u2212"),
+      cap_metric("Projected Seasonlong Expenditures (at current spending)",b$projected_average,
+        note=paste(c(
+          if(b$weeks>0) paste0("Weeks 1-",b$weeks,": ",money(b$average)),
+          if(b$remaining>0) paste0("Weeks ",b$weeks+1,"-17: ",money(c$spending))),collapse="\n")),
+      shiny::div(class="cap-equation-sign",`aria-label`="equals","=",
+        if(is.finite(b$projected_average) && team()$franchise_cap-b$projected_average > data()$league_cap*.1)
+          shiny::tags$small("after rollover cap")),
+      cap_metric(paste("Projected",season+1,"Rollover (at current spending)"),b$projected_rollover,
+        note=paste("Maximum rollover:",money(data()$league_cap*.1),"(10% of ADL Salary Cap)"))),
+  shiny::div(class="cap-metrics",
+    cap_metric("Current Expenditures",c$spending,note=sprintf(
+      "Salaries: %s \u2022 Empty Roster Slots: $%.2f (%d paid players) \u2022 Adjustments: %s",
+      money(c$roster),c$vacancy,c$paid,money(c$adjustment))),
+    if(b$remaining>0) cap_metric(paste("Week",b$weeks+1L,"Snapshot Headroom"),b$next_balance,
+      note=paste0("Spending limit for this snapshot: ",money(b$next_limit),".")),
+    cap_metric("Effective Cap Space",b$effective,note="Additional weekly spending if held constant through Week 17."),
+    cap_metric("Net Cash Charge via Trades",-team()$net_cash_received,
+      note=shiny::tagList(cap_metric_text(paste0("Min Allowed: -",money(cash$limit)," | Max Allowed: ",money(cash$limit)," (5% of ADL Salary Cap)")),
+        if(!is.null(cash_trades) && nrow(cash_trades)) shiny::div(class="cap-cash-ledger",
+          lapply(seq_len(nrow(cash_trades)),function(i) {
+            entry <- cash_trades[i,]
+            date <- if(is.na(entry$date)) "Date unavailable" else entry$date
+            partner <- if(is.na(entry$partner)) "Partner unavailable" else entry$partner
+            shiny::div(paste(date,if(entry$amount>0) paste("Sent",partner,money(entry$amount)) else paste(partner,"sent",money(abs(entry$amount))),
+              paste0("[",if(entry$amount>=0) "+" else "\u2212",money(abs(entry$amount)),"]")))
+          }))))))
+}
+
+pages_weekly_ledger <- function(data, input, static=FALSE) {
+  shiny::req(data(),input$team)
+  ledger <- data()$ledger
+  if(is.null(ledger) || !nrow(ledger)) return(shiny::tags$p("Weekly Ledger is unavailable. Use Refresh ADL Rosters to retry."))
+  ledger <- ledger[ledger$franchise==input$team,,drop=FALSE]
+  ledger <- ledger[order(ledger$week),,drop=FALSE]
+  if(!nrow(ledger)) return(shiny::tags$p("No completed weekly snapshots are recorded yet."))
+  fields <- c("A","IR","S","TE","Yrs","Paid","Vac$","RostSal","Adj","Corr","Final")
+  definitions <- c("Active roster players","Injured-reserve players","Suspended/holdout players",
+    "Non-suspended/non-holdout taxi players","Contract years excluding IR and suspended/holdout taxi",
+    "Paid players, excluding suspended/holdout taxi",
+    "Veteran-minimum charges for paid slots below 45","Paid roster salaries",
+    "Salary adjustments","Corrections","Vac$ + RostSal + Adj + Corr")
+  currency <- c("Vac$","RostSal","Adj","Corr","Final")
+  format_cell <- function(value,field,average=FALSE) {
+    if(field=="Ill?") return(as.character(value))
+    if(is.na(value)) return("\u2014")
+    if(field %in% currency) return(sprintf(if(field=="Final") "$%.2fm" else "$%.2f",round_salary(as.numeric(value))))
+    if(average) sprintf("%.0f",value) else format(value,trim=TRUE,scientific=FALSE)
+  }
+  cumulative <- cap_ledger_cumulative(ledger)
+  illegal <- cap_ledger_illegal(ledger[["Ill?"]])
+  shiny::tagList(shiny::div(class="cap-ledger-scroll",
+    shiny::tags$table(class="table table-striped cap-ledger",
+      shiny::tags$thead(shiny::tags$tr(shiny::tags$th("Week",scope="col"),
+        lapply(seq_along(fields),function(i) shiny::tags$th(fields[i],title=definitions[i],scope="col")))),
+      shiny::tags$tbody(lapply(seq_len(nrow(ledger)),function(i) shiny::tags$tr(class=if(illegal[i]) "cap-ledger-illegal" else NULL,
+        shiny::tags$th(paste("Week",ledger$week[i]),scope="row"),
+        lapply(fields,function(field) {
+          value <- format_cell(ledger[[field]][i],field)
+          note <- if (field=="Corr") ledger[["correction_note"]][i] else NULL
+          if (length(note) && !is.na(note) && nzchar(note)) {
+            value <- if (static) shiny::tags$span(value, tabindex="0", title=note) else bslib::tooltip(shiny::tags$span(value, tabindex="0"), shiny::tags$span(style="white-space:pre-line", note))
+          }
+          shiny::tags$td(value)
+        })))),
+      shiny::tags$tfoot(shiny::tags$tr(shiny::tags$th(shiny::tags$strong("Average"),scope="row"),
+        lapply(fields,function(field) shiny::tags$td(shiny::tags$strong(format_cell(cumulative[[field]],field,average=TRUE)))))))),
+    shiny::tags$p(class="cap-source","Hover over a column heading for its definition."),
+    shiny::tags$p(class="cap-source","Illegal rosters at snapshot displayed in red."))
+}
+
+pages_next_season <- function(next_outlook, data, input, baseline) {
+  n <- next_outlook()
+  if(inherits(n,"error")) return(shiny::div(class="alert alert-warning",conditionMessage(n)))
+  b <- cap_next_outlook(data(),input$team,list(),baseline()$projected_rollover)
+  tagList(
+    shiny::div(class="cap-equation",
+      cap_metric(paste(n$year,"projected franchise cap"),n$franchise_cap,note=paste(money(n$league_cap),"ADL Salary Cap +",money(n$rollover),n$year-1,"Cap Rollover")),
+      shiny::div(class="cap-equation-sign",`aria-label`="minus","\u2212"),
+      cap_metric(paste(n$year,"projected expenditures"),n$spending,change=round_salary(n$spending-b$spending),lower_better=TRUE),
+      shiny::div(class="cap-equation-sign",`aria-label`="equals","="),
+      cap_metric(paste(n$year,"projected cap space"),n$space,change=round_salary(n$space-b$space))),
+    shiny::div(class="cap-metrics",
+    cap_metric(paste(n$year,"projected ADL league cap"),n$league_cap),
+    cap_metric("Returning players and assumed ERFA salaries",round_salary(n$salaries-sum(n$picks$salary))),
+    cap_metric("Projected rookie salaries",round_salary(sum(n$picks$salary))),
+    cap_metric("Recorded next-year salary adjustments",n$official_adjustments,note="Contract Admin; includes 2026 drops already recorded"),
+    cap_metric("Added next-year penalties from scenario drops",n$scenario_penalties),
+    cap_metric("Next-year empty-slot spending",n$vacancy,note=paste(n$empty,"empty paid slots at",money(cap_vet_min(n$year))))),
+    shiny::tags$p(paste(n$paid,"projected paid players, including",n$erfas,"assumed ERFA tags and",nrow(n$picks),"draft picks.")),
+    shiny::tags$p("Changes compare with next season at current spending and no queued moves. Empty spots are paid-slot reserves below 45, after including assumed rookies and ERFA tags."),
+    shiny::tags$p("Projection assumes all owned draft picks are signed and all retained players return to paid status; current IR and suspension exclusions do not automatically carry forward. Expiring non-ERFAs leave unless extended in this scenario. ERFA tags assume the shared eligibility projection; RFA/franchise tags and unexercised fifth-year options are not assumed. No future cash trades or other unrecorded adjustments are assumed."),
+    shiny::tags$p("CHI projection methods: linear ADL cap fit to 2022-2026; rookie-class wages grow by the 2026/2025 total first-year pool ratio (11.0007%); existing contracts rise 10%. Franchise cap = projected league cap + scenario rollover. All amounts are nominal next-season dollars."),
+    shiny::tags$p(paste("Draft slots:",data()$next_season$draft_source,
+      "ERFA accrued-season observations through Week",data()$next_season$tag_through_week,
+      "with remaining-season accrual projected. Outlook inputs updated",cap_time_et(data()$next_season$refreshed_at))))
+}
+
+pages_next_roster <- function(next_outlook, data, input) {
+  n <- next_outlook(); shiny::validate(shiny::need(!inherits(n,"error"),"Next-season roster unavailable."))
+  original <- data()$next_season$roster
+  n$departures <- original[original$franchise==input$team & !original$player_id %in% n$roster$player_id,,drop=FALSE]
+  cap_next_roster_table(n)
+}

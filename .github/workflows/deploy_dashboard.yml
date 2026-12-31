@@ -80,7 +80,7 @@ jobs:
 
           packages <- c(
             "bslib", "dplyr", "ffscrapr", "ggplot2", "httr", "jsonlite", "lubridate",
-            "nflreadr", "purrr", "readr", "readxl", "rsconnect", "scales",
+            "nflreadr", "purrr", "readr", "readxl", "scales",
             "shiny", "stringr", "svglite", "tibble", "tidyr", "xml2"
           )
           missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
@@ -93,11 +93,6 @@ jobs:
             )
           }
 
-          min_rsconnect_version <- "1.11.2"
-          if (requireNamespace("rsconnect", quietly = TRUE) && packageVersion("rsconnect") < min_rsconnect_version) {
-            message("Updating rsconnect from ", packageVersion("rsconnect"), " to at least ", min_rsconnect_version, ".")
-            install.packages("rsconnect", dependencies = c("Depends", "Imports", "LinkingTo"))
-          }
           still_missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
           if (length(still_missing) > 0) {
             stop("R packages still not installed: ", paste(still_missing, collapse = ", "))

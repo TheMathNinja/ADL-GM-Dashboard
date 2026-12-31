@@ -75,3 +75,5 @@ if (file.exists(schedule_file)) {
   )
 }
 jsonlite::write_json(result,"docs/team-tools/board.json",auto_unbox=TRUE,digits=NA,na="null",null="null")
+source("scripts/export_manager_views.R")
+export_views(cap,comp,players)

@@ -108,12 +108,28 @@ with sync_playwright() as p:
                 page.locator('select').nth(1).select_option(str(i),force=True)
                 assert page.locator('details .scroll tbody tr td:last-child').all_text_contents()==['$%.2fM'%v[1] for v in q['prices']]
         else:
-            for x in (data['teams'] if tool=='cap' else data['comp']['teams']):
-                page.locator('select').first.select_option(x['id'] if tool=='cap' else x['franchise_id'])
-                if tool=='cap':
-                    assert page.locator('strong').last.inner_text()=='$%.2fM'%x['projection']['projected_rollover'],x['id']
-                else:
-                    assert page.locator('tbody').first.locator('tr').count()==len(data['comp']['conferences'][x['conference']]['display'])
+            for width in (390,1366):
+                page.set_viewport_size(dict(width=width,height=844))
+                for x in (data['teams'] if tool=='cap' else data['comp']['teams']):
+                    if tool=='comp':
+                        page.locator('.radio-inline span',has_text=x['conference']).click()
+                    code=x['id'] if tool=='cap' else next(b['franchise'] for b in data['comp']['brands'] if b['franchise_name']==x['franchise_name'])
+                    page.locator('select').first.select_option(code if tool=='cap' else x['franchise_id'])
+                    page.wait_for_selector(f'#output[data-team="{code}"] tbody tr',timeout=4000)
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(tool,width,code)
+                    if tool=='cap':
+                        assert page.locator('strong').last.inner_text()=='$%.2fM'%x['projection']['projected_rollover'],code
+                        assert page.locator('.cap-equation').count()>=3
+                        assert page.locator('.cap-ledger th[title]').count()==11
+                        assert page.locator('.cap-history-chart svg circle').count()==x['projection']['weeks']
+                        page.get_by_role('tab').nth(1).click()
+                        assert page.locator('.cap-roster-table').first.is_visible()
+                        page.get_by_role('tab').nth(2).click()
+                        assert page.locator('input[type=number]').is_visible()
+                    else:
+                        assert page.locator('tbody').first.locator('tr').count()==len(data['comp']['conferences'][x['conference']]['display'])
+                        assert page.locator('.comp-team-identity h2').inner_text()==x['franchise_name']
+                        assert page.locator('.comp-threshold').count()==3 and page.locator('.comp-ledger-footer').is_visible()
         print(tool,'passed')
     assert not errors,errors
     b.close()

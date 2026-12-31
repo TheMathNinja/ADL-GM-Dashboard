@@ -109,6 +109,11 @@ with sync_playwright() as engine:
         if '?tool=war-room-feed' in url:
             assert url.startswith(base + 'war-room/snapshot.json?')
             route.fulfill(json=feed)
+        elif url == base + 'war-room/snapshot.json' and route.request.frame.page == globals().get('preview'):
+            # Freeze the preview bootstrap before the simulated Dec 25 refresh.
+            saved = json.loads((root / 'war-room/snapshot.json').read_text())
+            saved['updated'] = {key: 1798177860 for key in saved['updated']}
+            route.fulfill(json=saved)
         elif url.startswith(base):
             asset = root / url[len(base):].split('?')[0]
             route.fulfill(path=asset/'index.html' if asset.is_dir() else asset)
@@ -140,6 +145,7 @@ with sync_playwright() as engine:
     preview.route('**/*', route_request)
     preview.clock.install(time='2027-05-03T11:59:50Z')
     preview.clock.pause_at('2027-05-03T11:59:59Z')
+    original_future = feed['updated']['future']
     feed['updated']['future'] = 1798177920  # Dec 25, 2026 at 05:52 UTC
     preview.goto(base + 'war-room/')
     expect(preview.locator('#wr-status')).to_have_text('Last updated: Dec 25, 12:52 AM ET')
@@ -159,6 +165,7 @@ with sync_playwright() as engine:
     expect(countdown).to_be_hidden()
     expect(preview.locator('#wr-start')).to_have_text('Started May 4 at 8 a.m. ET')
     preview.close()
+    feed['updated']['future'] = original_future
     del feed['serverTime']
 
     page.clock.install(time='2027-02-02T12:00:00Z')

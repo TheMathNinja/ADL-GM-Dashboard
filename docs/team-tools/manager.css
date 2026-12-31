@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#212529;font:16px/1.5 Inter,system-ui,sans-serif}
+h2,h3,h4,p{margin:0 0 .5rem}
+h3{font-size:1.75rem}h4{font-size:1.5rem}
+p{margin-bottom:1rem}
+button,select,input{font:inherit;color:inherit;accent-color:#235789}
+select,input[type=number],button{border:1px solid #ced4da;border-radius:.375rem;background:white;padding:.45rem .85rem;max-width:100%}
+select{width:100%;font-size:14px}
+button{cursor:pointer;font-size:14px}
+.btn-primary{background:#235789;border-color:#235789;color:white}
+.form-group{display:block;font-weight:600}
+.form-group select,.form-group input{display:block;margin-top:5px;font-weight:400}
+#status{margin:0;color:#50667e;font-size:13px}
+#status[data-state=review],.alert-warning{background:#fff3cd;color:#664d03;padding:12px}
+#status:empty,[hidden]{display:none!important}
+#output,#filters,.cap-manager>*,.cap-manager .card,.cap-history-pane{min-width:0}
+.cap-manager{grid-template-columns:minmax(0,1fr)}
+.cap-manager .card{background:white;overflow:hidden}
+.card-body,.card-header{padding:16px}
+.card-header{padding:9px 16px;border-bottom:1px solid #dee2e6}
+.cap-manager table{border-collapse:collapse;width:100%}
+.table-striped tbody tr:nth-child(odd){background:#0000000d}
+.nav-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #dee2e6;margin-top:20px}
+.nav-tabs button{color:#235789;background:transparent;border-color:transparent;font-size:16px;padding:9px 15px}
+.nav-tabs button[aria-selected=true]{color:#212529;background:white;border-color:#dee2e6 #dee2e6 white;border-radius:6px 6px 0 0;margin-bottom:-1px}
+.cap-history-lines{margin:14px 0}
+.cap-history-lines label,.cap-comparison-body label{cursor:pointer;margin-right:8px}
+.cap-history-lines input{margin:0 5px 0 0}
+.cap-move-editor input{width:100%}
+.cap-team-controls .form-group{width:300px}
+.comp-toolbar{flex-wrap:wrap}
+.comp-toolbar button{white-space:nowrap}
+.comp-tracker summary{cursor:pointer}
+.comp-tracker table{border-collapse:collapse}
+.comp-tracker .comp-team-identity h2{overflow-wrap:anywhere}
+@media(max-width:600px){.nav-tabs button{padding:8px;font-size:13px}.cap-team-controls .form-group{width:100%}.comp-toolbar{gap:8px}.cap-manager .card-body{padding:10px}}

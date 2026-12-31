@@ -1,0 +1,193 @@
+'use strict';
+const tool=document.body.dataset.tool, out=document.querySelector('#output'), filters=document.querySelector('#filters'), statusBox=document.querySelector('#status');
+const params=new URLSearchParams(location.search);
+function el(parent,tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!=null)node.textContent=text;
+  if(cls)node.className=cls;
+  parent.append(node);
+  return node;
+}
+function button(parent,name,action,cls){
+  const b=el(parent,'button',name,cls);b.type='button';b.onclick=action;return b;
+}
+function fragment(parent,html){
+  // Only locally built, escaped R markup, never HTML from a live provider.
+  const tpl=document.createElement('template');
+  tpl.innerHTML=html;
+  for(const n of tpl.content.querySelectorAll('*')){
+    if(!/^(DIV|P|SPAN|STRONG|SMALL|IMG|TABLE|THEAD|TBODY|TFOOT|TH|TD|TR|BR|H[234]|A|DETAILS|SUMMARY|UL|LI|B|EM)$/.test(n.tagName))throw Error(n.tagName);
+    for(const a of [...n.attributes]){
+      if(a.name.startsWith('on'))n.removeAttribute(a.name);
+      if(['src','href'].includes(a.name)&&!a.value.startsWith('https://'))n.removeAttribute(a.name);
+    }
+    if(n.tagName==='IMG')n.onerror=()=>n.hidden=true;
+  }
+  parent.append(tpl.content);
+}
+async function json(path){
+  const res=await fetch('../team-tools/'+path,{cache:'no-cache',signal:AbortSignal.timeout(12000)});
+  if(!res.ok)throw Error();
+  return res.json();
+}
+function warning(text){statusBox.dataset.state='review';statusBox.textContent=text;}
+function chart(parent,v,t,d){
+  const controls=el(parent,'div'), lines=el(parent,'div',null,'cap-history-lines');
+  el(lines,'b','Show lines');
+  const grid=el(lines,'div',null,'shiny-options-group'), graph=el(parent,'div',null,'cap-history-chart');
+  let view=0;
+  const colors={Franchise:'#235789',Conference:'#b7791f',ADL:'#098579'}, selected=new Set(['Franchise - Weekly']);
+  ['Expenditures','Cap Space'].forEach((name,i)=>{
+    const label=el(controls,'label'),r=el(label,'input');r.type='radio';r.name='view';r.checked=i===0;
+    r.onchange=()=>{view=i;draw()};label.append(' '+name);
+  });
+  for(const kind of ['Weekly','Cumulative avg.'])for(const group in colors){
+    const key=group+' - '+kind,label=el(grid,'label',null,'checkbox-inline'),c=el(label,'input');
+    c.type='checkbox';c.checked=selected.has(key);label.append(group+' ('+(kind==='Weekly'?(group==='Franchise'?'Weekly Spend':'Weekly avg.'):kind)+')');
+    c.onchange=()=>{if(c.checked)selected.add(key);else selected.delete(key);draw()};
+  }
+  function draw(){
+    graph.replaceChildren();
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    graph.append(svg);svg.setAttribute('viewBox','0 0 520 344');svg.setAttribute('role','img');svg.setAttribute('aria-label',view?'Weekly cap space':'Weekly expenditures');
+    function mark(tag,attrs,text){
+      const n=document.createElementNS(svg.namespaceURI,tag);
+      for(const [a,b] of Object.entries(attrs))n.setAttribute(a,b);
+      if(text)n.textContent=text;svg.append(n);return n;
+    }
+    const h=v.history[view],limits=view?[0,d.leagueCap*.1]:[t.limit,t.limit-d.leagueCap*.1];
+    const values=[...limits,...Array.from(selected,k=>h[k]).flat().filter(Number.isFinite)];
+    const low=Math.floor(Math.min(...values)/5)*5-5,high=Math.ceil(Math.max(...values)/5)*5+5;
+    const x=i=>52+i*28,y=n=>280-(n-low)/(high-low)*250;
+    const txt=(a,b,s,color='#536374',anchor='middle')=>mark('text',{x:a,y:b,'text-anchor':anchor,'font-size':11,fill:color},s);
+    mark('rect',{x:45,width:464,y:y(Math.max(...limits)),height:Math.abs(y(limits[0])-y(limits[1])),fill:'#94a3b8',opacity:.07});
+    for(let n=low;n<=high;n+=Math.ceil((high-low)/35)*5){
+      mark('line',{x1:45,x2:508,y1:y(n),y2:y(n),stroke:'#e5e7eb'});txt(40,y(n)+4,'$'+n,'#536374','end');
+    }
+    for(let i=0;i<17;i++)txt(x(i),299,String(i+1));
+    limits.forEach((n,i)=>{
+      mark('line',{x1:45,x2:508,y1:y(n),y2:y(n),stroke:'#9ca3af','stroke-dasharray':'2 3'});
+      txt(502,y(n)-5,(i?'Max rollover':'Franchise cap')+': $'+n.toFixed(2)+'m','#6b7280','end');
+    });
+    for(const key of selected){
+      const color=colors[key.split(' ')[0]];
+      h[key].forEach((n,i,a)=>{
+        if(!Number.isFinite(n))return;
+        if(Number.isFinite(a[i-1]))mark('line',{x1:x(i-1),x2:x(i),y1:y(a[i-1]),y2:y(n),stroke:color,'stroke-width':2,'stroke-dasharray':key.includes('Cumulative')?'6 4':'none'});
+        const dot=mark('circle',{cx:x(i),cy:y(n),r:3,fill:color});
+        dot.append(mark('title',{},key+' · Week '+(i+1)+' · $'+n.toFixed(2)+'m'));
+      });
+    }
+    Object.keys(colors).forEach((k,i)=>txt(135+i*120,320,k,colors[k]));
+    txt(260,340,'Weekly (solid)     ·     Cumulative avg. (dashed)');
+  }
+  draw();
+}
+function cap(v,t,d){
+  fragment(out,v.banner);
+  const tabs=el(out,'div',null,'nav-tabs'),panels=[];
+  function tab(label){
+    const b=button(tabs,label,()=>panels.forEach(([key,p])=>{
+      key.setAttribute('aria-selected',String(key===b));p.hidden=key!==b;
+    }));
+    b.setAttribute('role','tab');
+    const pane=el(out,'section',null,'cap-tab-content');panels.push([b,pane]);return pane;
+  }
+  tabs.setAttribute('role','tablist');
+  const current=tab(d.season+' Cap Manager'), next=tab((d.season+1)+' Cap Manager'),scenario=tab('Scenario Builder');
+  const card=(p,name)=>{
+    const c=el(p,'div',null,'card');if(name)el(c,'div',name,'card-header');
+    return el(c,'div',null,'card-body');
+  };
+  fragment(el(card(current),'div',null,'cap-current-summary'),v.summary);
+  const history=el(current,'div',null,'cap-history-comparison');
+  el(history,'div','Weekly Ledger','card-header');
+  const pane=()=>el(el(history,'div',null,'cap-history-pane'),'div',null,'cap-comparison-body');
+  fragment(pane(),v.ledger);chart(pane(),v,t,d);
+  const future=card(next,'Next-season cap and roster outlook');
+  fragment(future,v.outlook);el(future,'h4','Next-season roster snapshot','cap-roster-heading');fragment(future,v.roster);
+  const controls=el(card(scenario,'Build a Scenario'),'div',null,'cap-scenario-controls');
+  const editor=el(controls,'div',null,'cap-move-editor'),queue=el(controls,'div',null,'cap-move-queue');
+  const delta=el(el(editor,'label','Hypothetical weekly spending change ($M)','form-group'),'input');
+  delta.type='number';delta.step='0.01';delta.value='0';
+  el(editor,'p','Applies to the remaining '+t.projection.remaining+' weeks. This preview does not change your roster.');
+  el(queue,'h4','Roster Scenario');
+  const metrics=el(queue,'div',null,'cap-metrics');
+  function project(){
+    metrics.replaceChildren();
+    const n=t.projection.remaining, amount=t.spend.spending+delta.valueAsNumber;
+    if(!delta.validity.valid||!Number.isFinite(amount)||amount<0)return el(metrics,'p','Enter a valid amount in $0.01m increments.');
+    const cents=a=>Math.round(a*100);
+    const total=t.finals.slice(0,t.projection.weeks).reduce((a,b)=>a+cents(b),0)+n*cents(amount);
+    const avg=Math.round(total/17)/100,roll=Math.min(cents(t.limit)-cents(avg),Math.round(d.leagueCap*10))/100;
+    for(const [key,val] of [['Weekly spend',amount],['Projected average',avg],['Projected rollover',roll]]){
+      const cell=el(metrics,'div',null,'cap-metric');el(cell,'span',key);el(cell,'strong','$'+val.toFixed(2)+'M');
+    }
+  }
+  delta.oninput=project;button(editor,'Clear Scenario',()=>{delta.value='0';project()});project();
+  const roster=card(scenario,'Roster'),table=el(el(roster,'div',null,'cap-roster-scroll'),'table',null,'cap-roster-table');
+  const heading=el(el(table,'thead'),'tr');
+  for(const label of ['Player','Status','Salary','Years','Counts'])el(heading,'th',label);
+  const body=el(table,'tbody');
+  for(const r of t.roster){
+    const row=el(body,'tr');
+    for(const value of [r.player,r.roster_status,'$'+r.prev_salary.toFixed(2)+'m',r.prev_years,r.paid?'Yes':'No'])el(row,'td',value);
+  }
+  panels[0][0].click();
+}
+async function start(){
+  const d=await json('board.json'),comp=tool==='comp';
+  const teams=d.comp.teams.map(t=>({...t,code:d.comp.brands.find(b=>b.franchise_name===t.franchise_name).franchise})).sort((a,b)=>a.code.localeCompare(b.code));
+  if(new Set(teams.map(t=>t.code)).size!==32)throw Error();
+  const initial=teams.find(t=>[t.code,t.franchise_id].includes(params.get('team')));
+  let conf=initial?.conference||(params.get('conference')==='AFC'?'AFC':'NFC'),version=0,download;
+  if(comp){
+    const radios=el(el(filters,'div',null,'gm-conference-toggle'),'div',null,'shiny-options-group');
+    for(const name of ['NFC','AFC']){
+      const label=el(radios,'label',null,'radio-inline'),r=el(label,'input');
+      r.type='radio';r.name='conference';r.value=name;r.checked=name===conf;el(label,'span',name);
+      r.onchange=()=>{conf=name;options();draw()};
+    }
+  }
+  const bar=el(filters,'div',null,comp?'comp-toolbar':'cap-team-controls');
+  const select=el(el(bar,'label',comp?'':'ADL Franchise','form-group shiny-input-container'),'select');
+  select.setAttribute('aria-label',comp?'Team':'ADL Franchise');
+  if(comp)download=button(bar,'↓  Download team events',()=>{});
+  else{
+    button(bar,'Refresh ADL Rosters',()=>location.reload(),'btn-primary').title='Reload the latest published ADL rosters';
+    el(el(bar,'p',null,'cap-source'),'strong','Last Updated: '+new Date(d.rosterDate.replace(' ','T')+'Z').toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' ET');
+  }
+  function options(){
+    select.replaceChildren();
+    for(const t of teams.filter(t=>!comp||t.conference===conf))el(select,'option',comp?t.franchise_name:t.code).value=comp?t.franchise_id:t.code;
+  }
+  async function draw(){
+    const ticket=++version;
+    out.replaceChildren();statusBox.textContent='Loading published data…';
+    if(download)download.disabled=true;
+    try{
+      const t=teams.find(t=>(comp?t.franchise_id:t.code)===select.value);
+      if(!/^[A-Z]{2,3}$/.test(t.code))throw Error();
+      const v=await json('views/'+t.code+'.json');
+      if(ticket!==version)return;
+      if(v.code!==t.code||(comp?v.built!==d.comp.built_at:v.rosterDate!==d.rosterDate))throw Error();
+      if(comp){
+        fragment(out,v.comp);
+        download.onclick=()=>{
+          const a=document.createElement('a');
+          a.href=URL.createObjectURL(new Blob([v.events],{type:'text/csv'}));a.download='comp-picks-'+t.franchise_id+'.csv';a.click();
+          setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+        };
+        download.disabled=false;
+      }else cap(v,d.teams.find(r=>r.id===t.code),d);
+      out.dataset.team=t.code;statusBox.textContent='';delete statusBox.dataset.state;
+      const stamp=Date.parse((comp?v.built:v.rosterDate+' UTC').replace(' ','T').replace(' UTC','Z'));
+      if(!Number.isFinite(stamp)||Date.now()-stamp>86400000)warning('Check freshness before relying on this snapshot.');
+    }catch(e){
+      if(ticket===version){out.replaceChildren();warning('Published team data unavailable or out of sync. Reload to retry.');}
+    }
+  }
+  options();if(initial)select.value=comp?initial.franchise_id:initial.code;
+  select.onchange=draw;await draw();
+}
+start().catch(()=>warning('Published data unavailable. Reload to retry.'));
