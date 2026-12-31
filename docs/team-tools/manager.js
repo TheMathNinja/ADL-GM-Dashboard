@@ -164,8 +164,66 @@ function cap(v,t,d){
   }
   panels[0][0].click();
 }
+// Read the same published JSON as war_order() in R/war_room.R. Never execute the report.
+async function draftForecast(){
+  const res=await fetch('../playoff-picture/index.html',{cache:'no-cache',signal:AbortSignal.timeout(6000)});
+  if(!res.ok)throw Error();
+  const html=await res.text();
+  const season=html.match(/<title>ADL (\d{4}) Playoff Picture<\/title>/)?.[1];
+  const payload=html.match(/const draft=(\{[\s\S]*?\});const /)?.[1];
+  return {season:Number(season),draft:JSON.parse(payload)};
+}
+function finalDraftOrder(forecast,d,conference){
+  if(forecast?.season!==d.season||d.comp.award_year!==d.season+1)return null;
+  const rows=forecast.draft?.[conference];
+  const teams=d.comp.teams.filter(t=>t.conference===conference);
+  if(!Array.isArray(rows)||rows.length!==16||new Set(rows.map(r=>r?.franchise_id)).size!==16)return null;
+  const order=new Map();
+  for(const row of rows){
+    const team=teams.find(t=>t.franchise_id===row?.franchise_id);
+    if(!team)return null;
+    const p=row.postseason;
+    if(!p)continue; // Regular-season projections cannot award a pick.
+    if(p.franchise_id!==team.franchise_id||!Number.isInteger(p.currentPick)||
+       p.currentPick<1||p.currentPick>16||order.has(p.currentPick))return null;
+    order.set(p.currentPick,p.final===true?team:null);
+  }
+  return order;
+}
+function applyDraftOrder(d,selected,forecast){
+  const conf=selected.conference,board=d.comp.conferences[conf];
+  const fillers=board.picks.filter(p=>p.pick_source==='FILLER').length;
+  if(!fillers)return;
+  const order=finalDraftOrder(forecast,d,conf);
+  // The last fifth-round slots follow conference order, after all CFA and bonus awards.
+  const rows=[...out.querySelectorAll('.comp-board-table tbody tr')].slice(-fillers);
+  let count=board.picks.filter(p=>p.franchise_id===selected.franchise_id).length;
+  rows.forEach((row,i)=>{
+    const slot=i+1,team=order?.get(slot);
+    const cell=row.querySelector('.comp-board-team');
+    cell.replaceChildren();
+    const logo=team&&d.comp.brands.find(b=>b.franchise_name===team.franchise_name)?.team_logo_espn;
+    if(logo?.startsWith('https://')){
+      const img=el(cell,'img');
+      img.alt='';img.loading='lazy';img.onerror=()=>img.hidden=true;img.src=logo;
+    }
+    el(cell,'span',team?.franchise_name??'Pending');
+    row.cells[2].textContent=conf+' draft order #'+slot;
+    const owned=team?.franchise_id===selected.franchise_id;
+    row.classList.toggle('is-selected-team',owned);
+    if(owned)count++;
+  });
+  for(const total of out.querySelectorAll('.comp-total strong, .comp-summary-picks strong'))total.textContent=count;
+  const note=out.querySelector('.comp-board-note');
+  note.append(order?' Remaining fifth-round picks follow finalized conference slots in ':' ');
+  el(note,'a','Draft Forecast').href='../playoff-picture/?tab=draft';
+  note.append(order?'. Pending slots are excluded from team totals.':
+    ' is unavailable for this season. Draft-order picks are pending and excluded from team totals.');
+}
 async function start(){
-  const d=await json('board.json'),comp=tool==='comp';
+  const comp=tool==='comp';
+  const forecast=comp?draftForecast().catch(()=>null):null;
+  const d=await json('board.json');
   const teams=d.comp.teams.map(t=>({...t,code:d.comp.brands.find(b=>b.franchise_name===t.franchise_name).franchise})).sort((a,b)=>a.code.localeCompare(b.code));
   if(new Set(teams.map(t=>t.code)).size!==32)throw Error();
   const initial=teams.find(t=>[t.code,t.franchise_id].includes(params.get('team')));
@@ -197,11 +255,12 @@ async function start(){
     try{
       const t=teams.find(t=>(comp?t.franchise_id:t.code)===select.value);
       if(!/^[A-Z]{2,3}$/.test(t.code))throw Error();
-      const v=await json('views/'+t.code+'.json');
+      const [v,order]=await Promise.all([json('views/'+t.code+'.json'),forecast]);
       if(ticket!==version)return;
       if(v.code!==t.code||(comp?v.built!==d.comp.built_at:v.rosterDate!==d.rosterDate))throw Error();
       if(comp){
         fragment(out,v.comp);
+        applyDraftOrder(d,t,order);
         download.onclick=()=>{
           const a=document.createElement('a');
           a.href=URL.createObjectURL(new Blob([v.events],{type:'text/csv'}));a.download='comp-picks-'+t.franchise_id+'.csv';a.click();

@@ -8,6 +8,12 @@ Register new modules in `docs/assets/gm-module-directory.js`. The directory sort
 
 Run `python tests/gm_directory_browser.py` with Playwright and Chromium or Chrome before publishing navigation changes. The **Check ADL dashboard navigation** workflow runs this test for relevant pull requests and pushes. It discovers module pages, compares their links with the dashboard, checks template script versions and simulates a new module appearing while Gameday stays open.
 
+## Compensatory Picks Tracker
+
+On each visit, [the tracker](https://themathninja.github.io/ADL-GM-Dashboard/comp/) reads the same `const draft` JSON in `playoff-picture/index.html` as the War Room. After CFA and bonus awards, remaining fifth-round picks go to the original franchises in conference order. Only `postseason.currentPick` slots marked `final` count toward team totals. Unconfirmed slots stay pending if the forecast is unavailable or belongs to another season.
+
+Run `python tests/comp_draft_browser.py` with Playwright and Chromium to verify both conference boards and the fallback behavior.
+
 ## War Room
 
 Open [Team Management → War Room](https://themathninja.github.io/ADL-GM-Dashboard/war-room/). Switch conferences and draft years to see the current MFL draft and the projected order for next year. Filter picks by round or team. For drafts with player selections, you can also filter by position independently of the Draftable Players panel.
