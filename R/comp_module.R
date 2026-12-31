@@ -214,21 +214,24 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
     div(class = paste("comp-ledger comp-pick-board", paste0("comp-board-", tolower(team$conference))),
       div(class = "comp-section-head", h3(paste("Projected", s$award_year, team$conference, "Compensatory Draft Picks"))),
       div(class = "comp-board-table", tags$table(
-        tags$thead(tags$tr(lapply(c("Pick", "Team", "Player / reason", "Salary"), tags$th))),
+        tags$thead(tags$tr(lapply(c("Pick", "Team", "Player / reason", "Winning Bid"), tags$th))),
         tags$tbody(lapply(seq_len(nrow(board$display)), function(i) {
           r <- board$display[i, ]
+          # The snapshot stores the team net loss in the same field as individual bids.
+          bonus <- isTRUE(startsWith(r$Player, "BONUS PICK"))
+          reason <- if (bonus) paste0("Bonus pick (", r$Salary, " net salary lost)") else if (is.na(r$Player)) "Draft order" else r$Player
           logo <- branding()$team_logo_espn[match(r$Team, branding()$franchise_name)]
           tags$tr(class = if (r$Team == team$franchise_name) "is-selected-team" else NULL,
             tags$td(span(class = paste("comp-board-pick", paste0("comp-level-", substr(r$Pick, 1, 1))), r$Pick)),
             tags$td(div(class = "comp-board-team",
               if (!is.na(logo) && nzchar(logo)) tags$img(src = logo, alt = "", loading = "lazy"),
               span(r$Team))),
-            tags$td(if (is.na(r$Player)) "Draft order" else r$Player),
-            tags$td(class = "comp-board-salary", if (is.na(r$Salary)) "\u2014" else r$Salary))
+            tags$td(reason),
+            tags$td(class = "comp-board-salary", if (bonus || is.na(r$Salary)) "\u2014" else r$Salary))
         })))),
       p(class = "comp-board-note", paste0(
         "Projected picks may change until ADL finalizes its end-of-season salary rankings.",
-        if (any(endsWith(board$display$Pick, "(t)"), na.rm = TRUE)) " (t) marks a salary tie." else ""))),
+        if (any(endsWith(board$display$Pick, "(t)"), na.rm = TRUE)) " (t) marks a tie within the same round and pick type." else ""))),
     tags$details(tags$summary("Qualification thresholds & rules"),
       p(strong("Who counts? "), paste("A compensatory free agent (CFA) is a player whose qualifying June auction winning bid amount meets the minimum shown above. This tracker compares your", s$season - 1L, "roster with qualifying acquisitions in", s$season, "within your conference. Re-signing your own player has no effect.")),
       p(strong("Which dates count? "), paste("Eligible auction wins run from", format(s$ufa_window$start, "%B %d, %Y at %I:%M %p", tz = "America/New_York"), "Eastern until July 1 (exclusive). A trade counts only if it occurs on a later Eastern calendar day than the qualifying auction win. Trades after July 1 can still count.")),

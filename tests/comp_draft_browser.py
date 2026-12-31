@@ -48,17 +48,21 @@ def check(page, conf, order):
     note = page.locator('.comp-pick-board .comp-board-note')
     tied = any(r['Pick'].endswith('(t)') for r in awards['display'])
     assert note.inner_text() == ('Projected picks may change until ADL finalizes its end-of-season salary rankings.'
-                                 + (' (t) marks a salary tie.' if tied else ''))
+                                 + (' (t) marks a tie within the same round and pick type.' if tied else ''))
     assert note.locator('a').count() == 0
     assert 'salary ties' not in page.locator('#output').text_content().lower()
+    assert page.locator('.comp-board-table th:last-child').inner_text() == 'Winning Bid'
+    bids = page.locator('.comp-board-table tbody td:last-child').all_text_contents()
     reasons = page.locator('.comp-board-table tbody td:nth-child(3)').all_text_contents()
     players = sorted((p for p in awards['picks'] if p['pick_source'] == 'NET'),
                      key=lambda p: (p['comp_round'], -p['win_bid'], p['franchise_name'], p['player_name']))
     for i, pick in enumerate(players):
+        assert bids[i] == f"${pick['win_bid']:.1f}m"
         name = awards['display'][i]['Player']
         assert reasons[i] == ' '.join((name, *positions.get(pick['player_id'], ()))), reasons[i]
     for i in range(len(players), len(reasons) - count):
-        assert reasons[i] == awards['display'][i]['Player']
+        assert reasons[i] == f"Bonus pick ({awards['display'][i]['Salary']} net salary lost)"
+    assert bids[len(players):] == ['—'] * (len(bids) - len(players))
     assert reasons[len(reasons)-count:] == [f'{conf} draft order #{i+1}' for i in range(count)]
     assert page.locator('.comp-board-team img').count() == 16 - expected.count('Pending')
     assert page.locator('tr.is-selected-team .comp-board-team span').all_text_contents() == [selected]*expected.count(selected)
@@ -112,6 +116,9 @@ with sync_playwright() as playwright:
         page.set_viewport_size({'width': 390, 'height': 840})
         page.get_by_role('button', name='Projected picks').click()
         assert picks.is_visible() and not summary.is_visible()
+        for width in (320, 390):
+            page.set_viewport_size({'width': width, 'height': 840})
+            assert picks.locator('.comp-board-table').evaluate('e=>e.scrollWidth<=e.clientWidth+1'), width
         if 1 in order:
             page.get_by_role('combobox', name='Team').select_option(label=order[1])
             page.locator('.comp-team-identity h2', has_text=order[1]).wait_for()
