@@ -1,0 +1,39 @@
+name: Audit Thursday stat corrections
+on:
+  schedule:
+    - cron: '45 8,15 * 1,9-12 4'
+      timezone: America/New_York
+    - cron: '45 8 * 1,9-12 5'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      week:
+        description: Optional scoring week (1-17)
+        type: string
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Reconcile published changes, player scores and team results
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          WEEK: ${{ inputs.week }}
+        run: |
+          args=()
+          if [[ -n "$WEEK" ]]; then args+=(--week "$WEEK"); fi
+          python3 scripts/audit_thursday.py ADL "${args[@]}"
+      - uses: actions/upload-artifact@v6
+        if: always() && hashFiles('correction-audit.json') != ''
+        with:
+          name: correction-audit
+          path: correction-audit.json
+          retention-days: 90

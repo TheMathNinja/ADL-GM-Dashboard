@@ -235,3 +235,21 @@ Special teams tackles and assists roll into the combined scoring categories.
 The breakdown retains the original subtotal and the published changes in
 `siteNews`. Unconfirmed changes never alter official scores, lineups or payouts.
 The correction receipt includes a separate fresh event audit for the target week.
+
+### Independent Thursday reconciliation
+
+[Audit Thursday stat corrections](.github/workflows/audit_thursday_scores.yml) runs
+at 8:45 a.m. and 3:45 p.m. Thursday and 8:45 a.m. Friday Eastern for the
+completed league week, even if the 4 a.m. correction poll sees no score change.
+Dispatch it manually with a week number to recheck an earlier week.
+
+The read-only audit compares MFL Site News with nflverse weekly player
+statistics and nflfastR play-by-play for tackle splits. These are secondary
+sources. It recalculates every MFL player score from events and league rules,
+checks the processed snapshot, dashboard histories and matchup details,
+and checks starters, bench scores and all 32 team totals against weeklyResults.
+Missing or unsupported evidence, including a missing correction bulletin or
+historical snapshot, requires review. A failed scheduled run enters Commissioner
+failure monitoring. Inspect the Actions summary and correction-audit.json artifact,
+then rerun after the feeds or dashboard catch up. Only the existing correction
+refresh publishes score changes. The audit never modifies MFL or historical receipts.
