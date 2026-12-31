@@ -82,12 +82,13 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
   board <- s$conferences[[team$conference]]
   picks <- board$picks[!is.na(board$picks$franchise_id) & board$picks$franchise_id == input$team, ]
   cash <- function(x) sprintf("$%.2fm", x)
+  fixed <- identical(s$salary_source, sprintf("End%02d Sal", s$season %% 100))
   threshold_at <- function(p) as.numeric(sub("$", "", s$thresholds$thresholds$Salary[s$thresholds$thresholds$`ADL Percentile` == p], fixed = TRUE))
   third_min <- threshold_at(90)
   fourth_min <- threshold_at(80)
   fifth_min <- s$thresholds$meta$cfa_cutoff_m
   threshold_tile <- function(round, amount, detail) div(class = paste0("comp-threshold comp-threshold-", round),
-    span(paste("ROUND", round, "\u00b7 ESTIMATE")), strong(paste0(cash(amount), "+")), tags$small(detail))
+    span(paste("ROUND", round, if (fixed) "\u00b7 FINAL CUTOFF" else "\u00b7 ESTIMATE")), strong(paste0(cash(amount), "+")), tags$small(detail))
   badge <- function(text, cls = "") span(class = paste("comp-badge", cls), text)
   metric <- function(value, label, detail) div(class = "comp-metric", span(label), strong(value), tags$small(detail))
   person <- function(id, name, detail, status = NULL) {
@@ -226,19 +227,19 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
             tags$td(class = "comp-board-salary", if (is.na(r$Salary)) "\u2014" else r$Salary))
         })))),
       p(class = "comp-board-note", paste0(
-        "Projected picks may change until ADL finalizes its end-of-season salary rankings.",
+        if (fixed) "Salary cutoffs are final. Pick order remains subject to draft order and tiebreakers." else "Projected picks may change until ADL finalizes its end-of-season salary rankings.",
         if (any(endsWith(board$display$Pick, "(t)"), na.rm = TRUE)) " (t) marks a tie within the same round and pick type." else ""))),
     tags$details(tags$summary("Qualification thresholds & rules"),
       p(strong("Who counts? "), paste("A compensatory free agent (CFA) is a player whose qualifying June auction winning bid amount meets the minimum shown above. This tracker compares your", s$season - 1L, "roster with qualifying acquisitions in", s$season, "within your conference. Re-signing your own player has no effect.")),
       p(strong("Which dates count? "), paste("Eligible auction wins run from", format(s$ufa_window$start, "%B %d, %Y at %I:%M %p", tz = "America/New_York"), "Eastern until July 1 (exclusive). A trade counts only if it occurs on a later Eastern calendar day than the qualifying auction win. Trades after July 1 can still count.")),
       p(strong("What determines the round? "), paste("The player's winning bid amount determines their round. Assigning multiple contract years can reduce their salary, but does not change the winning bid amount used here. Currently,", cash(third_min), "or more qualifies for Round 3;", cash(fourth_min), "up to the Round 3 cutoff qualifies for Round 4; and", cash(fifth_min), "up to the Round 4 cutoff qualifies for Round 5. A winning bid exactly on a cutoff earns the higher round. Winning bids below", cash(fifth_min), "do not count.")),
-      p(strong("Why can the cutoffs change? "), "They are based on current ADL roster salaries across both conferences: roughly the top 10% for Round 3, top 20% for Round 4, and top 35% for Round 5. ",
+      p(strong("How are cutoffs calculated? "), "ADL uses salaries from both conferences. Round 3 uses the top 10%, Round 4 the top 20% and Round 5 the top 35%. ",
         paste("The", s$season, "SD salary base is", cash(s$thresholds$meta$sd_base_m),
           "\u2014 rounded up to", cash(s$thresholds$meta$sd_min_bid_m),
           "for the minimum bid. Adding $100,000 gives an SD-based CFA minimum of", paste0(cash(s$thresholds$meta$sd_plus_100k_m), "."),
           "The actual CFA cutoff is the higher of that minimum and the top-35% salary cutoff, currently", paste0(cash(fifth_min), ".")),
-        " Greyed-out ledger rows meet the SD-based minimum but fall below the current CFA cutoff. They do not affect totals, offsets, or picks. The cutoffs update when roster data refreshes; the snapshot date above shows which data you are viewing."),
+        " Greyed-out ledger rows meet the SD-based minimum but fall below the current CFA cutoff. They do not affect totals, offsets, or picks. ", if (fixed) "The year-end salary rankings set these cutoffs." else "The cutoffs update with roster data."),
       p(strong("How do gains offset losses? "), "Each qualifying gain offsets one qualifying loss. The tracker first matches within the same round, then looks to later rounds, and finally earlier rounds. Within those groups, the rules match higher salaries first, except when moving to an earlier round, where lower salaries go first. Matched players appear on the same ledger row; losses left over may earn picks."),
       p(strong("How many picks can a team receive? "), "A team can earn up to four picks from net CFA losses, with 16 compensatory picks available per conference. If space remains, teams with equal numbers of CFAs lost and gained but a net salary loss may receive a fifth-round bonus pick. Remaining spots are filled by draft order."),
-      p(strong("Are these picks final? "), "No. Final ADL salary rankings set the qualifying thresholds for each round. Changes to those thresholds can affect which players qualify, how gains offset losses and which teams receive picks.")))
+      p(strong("Are these picks final? "), if (fixed) "The salary cutoffs are final. The league confirms pick assignments after resolving draft order and ties." else "No. Final ADL salary rankings set the qualifying thresholds for each round. Changes to those thresholds can affect which players qualify, how gains offset losses and which teams receive picks.")))
 }
