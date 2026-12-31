@@ -15,6 +15,7 @@ from pathlib import Path
 from football_season import current_season, scheduled_week, EASTERN
 from mfl_budget import guarded_open
 from mfl_changes import CODES, identity, parse_news, read_events, corrected_events
+from weekly_scoring_audit import diagnose
 from mfl_stat_details import raw_stats, details_from_raw
 from score_readiness import request, rows, ROOT
 from score_corrections import snapshot
@@ -214,9 +215,13 @@ def reconcile(root, league, year, week, scores, results, players, rules, raw, ch
     def events(detail):
         return sorted((r['event'],r['points']) for r in detail.get('rows',[]) if r['points'])
 
+    differences = []
     for pid, score in scores.items():
         detail = details.get(pid)
         if not detail or detail['total']!=score:
+            if detail:
+                differences.append(dict(id=pid,name=players[pid].get('name',pid),
+                    calculated=detail['total'],official=score,difference=round(detail['total']-score,6)))
             errors.append(f'{pid}: MFL event calculation differs from {score} or is missing')
             continue
         line = published.get(pid)
@@ -230,7 +235,10 @@ def reconcile(root, league, year, week, scores, results, players, rules, raw, ch
             if (detail and detail.get('week')!=week) or events(detail)!=events(details.get(p['id'],{})):
                 errors.append(f"{t['id']}/{p['id']}: matchup events differ")
     count = check_teams(results, archive, scores, errors)
-    return dict(players=len(scores), teams=count, raw_timestamp=stamp,
+    diagnosis = diagnose(scores,players,raw,rules,labels,changes,differences,year,lid,week)
+    if diagnosis['missingFromMFL']:
+        errors.append('Published corrections absent from MFL player totals')
+    return dict(players=len(scores), teams=count, raw_timestamp=stamp,reconciliation=diagnosis,
                 corrections=corrections, errors=errors)
 
 
@@ -253,6 +261,7 @@ def run(league, year, week):
     report = reconcile(ROOT,league,year,week,scores,results,players,rules,raw,changes,nfl_data(year,week))
     report['player_score_digest'] = before['digest']
     if before['digest']!=points()['digest']:
+        report.pop('reconciliation',None)
         report['errors'].append('MFL player scores changed during audit')
     return report
 
@@ -279,6 +288,18 @@ def main():
     lines = [f"### {args.league} Week {week} correction audit — {report['status']}",
              f"{report.get('players',0)} player scores, {report.get('teams',0)} teams, "
              f"{len(report.get('corrections',[]))} Site News changes", '']
+    diagnosis = report.get('reconciliation')
+    if diagnosis is not None:
+        for key, title in [('missingFromMFL','Corrections missing from MFL scores'),
+                           ('eventFeedOnly','MFL score correct, raw event feed behind'),
+                           ('unexplained','Unexplained scoring differences')]:
+            lines.append(f"**{title} ({len(diagnosis[key])})**")
+            for r in diagnosis[key]:
+                expected = r.get('corrected', r.get('calculated'))
+                raw = f", raw {r['raw']:.1f}" if 'raw' in r else ''
+                lines.append(f"- {html.escape(r['name'])} ({r['id']}) — MFL {r['official']:.1f}{raw}, expected {expected:.1f}")
+        if diagnosis['unverifiedNotices']:
+            lines.append('Unverified notices — '+html.escape(', '.join(diagnosis['unverifiedNotices'])))
     lines.extend('- '+html.escape(e) for e in report['errors'][:40])
     for row in report.get('corrections',[]):
         lines.append("- {player}: {stat} {before} → {after}, nflverse {nflverse}, {status}".format(**row))
