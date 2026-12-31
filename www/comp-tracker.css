@@ -156,6 +156,10 @@
   .comp-conference-boards[data-view=summary] .comp-pick-board{display:none}
 }
 @media(max-width:600px){
+  .comp-board-table th{white-space:normal;letter-spacing:0}
+  .comp-board-table :is(th,td){padding-inline:4px}
+  .comp-board-pick{padding-inline:4px}
+  .comp-board-team{min-width:0}
   .comp-summary-scroll table{font-size:11px}
   .comp-summary-scroll :is(th,td){padding:7px 3px}
   .comp-summary-scroll thead th{letter-spacing:0}
@@ -167,5 +171,11 @@
   .comp-pick-count{min-width:22px;padding:2px}
 }
 @media(max-width:420px){
-  .comp-summary-team img{display:none}
+  .comp-board-team img,.comp-summary-team img{display:none}
+}
+@media(max-width:359px){
+  .comp-summary-scroll :is(th,td){padding-inline:2px}
+  .comp-summary-scroll thead th{font-size:9px}
+  .comp-summary-scroll tr>:first-child{padding-left:4px}
+  .comp-summary-scroll tr>:last-child{padding-right:4px}
 }

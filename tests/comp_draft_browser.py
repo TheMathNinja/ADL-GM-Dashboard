@@ -48,17 +48,23 @@ def check(page, conf, order):
     note = page.locator('.comp-pick-board .comp-board-note')
     tied = any(r['Pick'].endswith('(t)') for r in awards['display'])
     assert note.inner_text() == ('Projected picks may change until ADL finalizes its end-of-season salary rankings.'
-                                 + (' (t) marks a salary tie.' if tied else ''))
+                                 + (' (t) marks a tie within the same round and pick type.' if tied else ''))
     assert note.locator('a').count() == 0
     assert 'salary ties' not in page.locator('#output').text_content().lower()
+    assert page.locator('.comp-board-table thead th').all_text_contents() == [
+        'Pick', 'Team', 'Earned By', 'Bid/Sal']
+    bids = page.locator('.comp-board-table tbody td:last-child').all_text_contents()
     reasons = page.locator('.comp-board-table tbody td:nth-child(3)').all_text_contents()
     players = sorted((p for p in awards['picks'] if p['pick_source'] == 'NET'),
                      key=lambda p: (p['comp_round'], -p['win_bid'], p['franchise_name'], p['player_name']))
     for i, pick in enumerate(players):
+        assert bids[i] == f"${pick['win_bid']:.1f}m"
         name = awards['display'][i]['Player']
         assert reasons[i] == ' '.join((name, *positions.get(pick['player_id'], ()))), reasons[i]
     for i in range(len(players), len(reasons) - count):
         assert reasons[i] == awards['display'][i]['Player']
+        assert bids[i] == awards['display'][i]['Salary']
+    assert bids[len(bids)-count:] == ['—'] * count
     assert reasons[len(reasons)-count:] == [f'{conf} draft order #{i+1}' for i in range(count)]
     assert page.locator('.comp-board-team img').count() == 16 - expected.count('Pending')
     assert page.locator('tr.is-selected-team .comp-board-team span').all_text_contents() == [selected]*expected.count(selected)
@@ -66,9 +72,13 @@ def check(page, conf, order):
     assert page.locator('.comp-ledger-footer').is_visible()
     # Compare all 16 franchises against the qualifying events and the resolved board.
     table = page.locator('.comp-conference-summary table')
+    assert table.locator('thead th').all_text_contents() == [
+        'Team', 'Lost', 'Gained', 'Net CFAs', 'Bonus Pick', 'Net Picks', 'Net Salary']
+    bonuses = Counter(p['franchise_name'] for p in awards['picks'] if p['pick_source'] == 'BONUS')
+    bonuses.update(order[slot] for slot in range(1, count + 1) if slot in order)
     rows = table.locator('tbody tr').evaluate_all('rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))')
     assert len(rows) == 16
-    assert [int(r[4]) for r in rows] == sorted((int(r[4]) for r in rows), reverse=True)
+    assert [int(r[5]) for r in rows] == sorted((int(r[5]) for r in rows), reverse=True)
     actual = {r[0]: r[1:] for r in rows}
     for team in (t for t in comp['teams'] if t['conference'] == conf):
         code = next(b['franchise'] for b in comp['brands'] if b['franchise_name'] == team['franchise_name'])
@@ -77,7 +87,7 @@ def check(page, conf, order):
         gained = [e['win_bid'] for e in events if e['cfa_event'] == 'GAINED']
         salary = round(sum(lost) - sum(gained), 2)
         assert actual[code] == [str(len(lost)), str(len(gained)), str(len(lost)-len(gained)),
-                                str(expected.count(team['franchise_name'])),
+                                str(bonuses[team['franchise_name']]), str(expected.count(team['franchise_name'])),
                                 ('−' if salary < 0 else '') + f'${abs(salary):.2f}m'], code
     assert table.locator('tr[aria-current=true] abbr').get_attribute('title') == selected
 
@@ -99,13 +109,18 @@ with sync_playwright() as playwright:
         picks = page.locator('.comp-pick-board')
         page.get_by_role('button', name='Team summary').click()
         assert summary.is_visible() and not picks.is_visible()
-        assert page.locator('.comp-summary-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        for width in (390, 320):
+            page.set_viewport_size({'width': width, 'height': 840})
+            assert page.locator('.comp-summary-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1'), width
         page.set_viewport_size({'width': 1366, 'height': 900})
         assert picks.is_visible() and summary.bounding_box()['x'] > picks.bounding_box()['x']
         assert summary.bounding_box()['y'] == picks.bounding_box()['y']
         page.set_viewport_size({'width': 390, 'height': 840})
         page.get_by_role('button', name='Projected picks').click()
         assert picks.is_visible() and not summary.is_visible()
+        for width in (320, 390):
+            page.set_viewport_size({'width': width, 'height': 840})
+            assert picks.locator('.comp-board-table').evaluate('e=>e.scrollWidth<=e.clientWidth+1'), width
         if 1 in order:
             page.get_by_role('combobox', name='Team').select_option(label=order[1])
             page.locator('.comp-team-identity h2', has_text=order[1]).wait_for()
@@ -126,6 +141,13 @@ with sync_playwright() as playwright:
         print(conf, 'CFA player labels passed')
 
     # Change the forecast alone. Slot one is provisional and must not shift slot two.
+    # Give slot two to a salary bonus recipient to exercise both awards on one row.
+    nfc = draft['NFC']
+    bonus_id = next((p['franchise_id'] for p in comp['conferences']['NFC']['picks']
+                     if p['pick_source'] == 'BONUS'), None)
+    if bonus_id:
+        i = next(i for i, row in enumerate(nfc) if row['franchise_id'] == bonus_id)
+        nfc[i], nfc[-2] = nfc[-2], nfc[i]
     for conf, rows in draft.items():
         for slot, row in enumerate(reversed(rows), 1):
             row['postseason'] = dict(franchise_id=row['franchise_id'], currentPick=slot, final=slot == 2)

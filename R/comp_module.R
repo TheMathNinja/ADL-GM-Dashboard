@@ -214,7 +214,7 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
     div(class = paste("comp-ledger comp-pick-board", paste0("comp-board-", tolower(team$conference))),
       div(class = "comp-section-head", h3(paste("Projected", s$award_year, team$conference, "Compensatory Draft Picks"))),
       div(class = "comp-board-table", tags$table(
-        tags$thead(tags$tr(lapply(c("Pick", "Team", "Player / reason", "Salary"), tags$th))),
+        tags$thead(tags$tr(lapply(c("Pick", "Team", "Earned By", "Bid/Sal"), tags$th))),
         tags$tbody(lapply(seq_len(nrow(board$display)), function(i) {
           r <- board$display[i, ]
           logo <- branding()$team_logo_espn[match(r$Team, branding()$franchise_name)]
@@ -228,7 +228,7 @@ pages_dashboard <- function(snapshot, input, branding, clean_name = nflreadr::cl
         })))),
       p(class = "comp-board-note", paste0(
         "Projected picks may change until ADL finalizes its end-of-season salary rankings.",
-        if (any(endsWith(board$display$Pick, "(t)"), na.rm = TRUE)) " (t) marks a salary tie." else ""))),
+        if (any(endsWith(board$display$Pick, "(t)"), na.rm = TRUE)) " (t) marks a tie within the same round and pick type." else ""))),
     tags$details(tags$summary("Qualification thresholds & rules"),
       p(strong("Who counts? "), paste("A compensatory free agent (CFA) is a player whose qualifying June auction winning bid amount meets the minimum shown above. This tracker compares your", s$season - 1L, "roster with qualifying acquisitions in", s$season, "within your conference. Re-signing your own player has no effect.")),
       p(strong("Which dates count? "), paste("Eligible auction wins run from", format(s$ufa_window$start, "%B %d, %Y at %I:%M %p", tz = "America/New_York"), "Eastern until July 1 (exclusive). A trade counts only if it occurs on a later Eastern calendar day than the qualifying auction win. Trades after July 1 can still count.")),

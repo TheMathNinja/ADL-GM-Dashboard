@@ -248,9 +248,14 @@ function compLogo(parent,comp,team){
 function applyDraftOrder(d,selected,forecast){
   const conf=selected.conference,board=d.comp.conferences[conf];
   const counts=new Map();
-  function award(id){counts.set(id,(counts.get(id)??0)+1)}
+  function award(id,source){
+    const tally=counts.get(id)??{picks:0,bonus:0};
+    tally.picks++;
+    if(source==='BONUS'||source==='FILLER')tally.bonus++;
+    counts.set(id,tally);
+  }
   for(const pick of board.picks){
-    if(pick.pick_source!=='FILLER')award(pick.franchise_id);
+    if(pick.pick_source!=='FILLER')award(pick.franchise_id,pick.pick_source);
   }
   const fillers=board.picks.filter(p=>p.pick_source==='FILLER').length;
   if(!fillers)return counts;
@@ -265,7 +270,7 @@ function applyDraftOrder(d,selected,forecast){
     el(cell,'span',team?.franchise_name??'Pending');
     row.cells[2].textContent=conf+' draft order #'+slot;
     row.classList.toggle('is-selected-team',team?.franchise_id===selected.franchise_id);
-    if(team)award(team.franchise_id);
+    if(team)award(team.franchise_id,'FILLER');
   });
   return counts;
 }
@@ -294,7 +299,7 @@ function conferenceSummary(comp,teams,selected,counts){
   const table=el(el(summary,'div',null,'comp-summary-scroll'),'table');
   table.setAttribute('aria-label',title);
   const header=el(el(table,'thead'),'tr');
-  for(const name of ['Team','Lost','Gained','Net CFAs','Net Picks','Net Salary'])el(header,'th',name).scope='col';
+  for(const name of ['Team','Lost','Gained','Net CFAs','Bonus Pick','Net Picks','Net Salary'])el(header,'th',name).scope='col';
   const body=el(table,'tbody');
   // Start with all franchises. Teams without qualifying events have no team_net row.
   const totals=new Map(comp.cancel.team_net.map(r=>[r.franchise_id,r]));
@@ -302,10 +307,11 @@ function conferenceSummary(comp,teams,selected,counts){
     const r=totals.get(team.franchise_id);
     const lost=r?.n_lost??0,gained=r?.n_gained??0;
     const salary=Math.round(((r?.salary_lost_total??0)-(r?.salary_gained_total??0))*100);
-    return {team,lost,gained,net:lost-gained,picks:counts.get(team.franchise_id)??0,salary};
+    const {bonus=0,picks=0}=counts.get(team.franchise_id)??{};
+    return {team,lost,gained,net:lost-gained,bonus,picks,salary};
   });
   rows.sort((a,b)=>b.picks-a.picks||b.net-a.net||b.salary-a.salary||a.team.code.localeCompare(b.team.code));
-  for(const {team,lost,gained,net,picks,salary} of rows){
+  for(const {team,lost,gained,net,bonus,picks,salary} of rows){
     const row=el(body,'tr');
     if(team.franchise_id===selected.franchise_id)row.setAttribute('aria-current','true');
     const cell=el(row,'th');
@@ -313,11 +319,11 @@ function conferenceSummary(comp,teams,selected,counts){
     const identity=el(cell,'div',null,'comp-summary-team');
     compLogo(identity,comp,team);
     el(identity,'abbr',team.code).title=team.franchise_name;
-    for(const n of [lost,gained,net])el(row,'td',n);
+    for(const n of [lost,gained,net,bonus])el(row,'td',n);
     el(el(row,'td'),'span',picks,picks?'comp-pick-count':'');
     el(row,'td',(salary<0?'−':'')+'$'+(Math.abs(salary)/100).toFixed(2)+'m');
   }
-  el(summary,'p','Net CFAs and salary are losses minus gains. Net picks include projected CFA and bonus awards plus finalized draft-order picks.','comp-board-note');
+  el(summary,'p','Net CFAs and salary are losses minus gains. Bonus picks include net salary awards and finalized draft-order picks. Net picks include all awards.','comp-board-note');
 }
 async function start(){
   const comp=tool==='comp';
@@ -363,7 +369,7 @@ async function start(){
         applyCompPlayerLabels(labels);
         const counts=applyDraftOrder(d,t,order);
         for(const total of out.querySelectorAll('.comp-total strong, .comp-summary-picks strong')){
-          total.textContent=counts.get(t.franchise_id)??0;
+          total.textContent=counts.get(t.franchise_id)?.picks??0;
         }
         conferenceSummary(d.comp,teams,t,counts);
         download.onclick=()=>{
