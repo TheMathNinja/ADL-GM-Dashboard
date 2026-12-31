@@ -1,3 +1,5 @@
+> Retired. Do not follow the historical migration steps below. See README.md for GitHub Pages publication. No hosted Shiny deployment is required.
+
 # EXT calculator migration
 
 Scope is analyticsff/adl-ext-calculator (17375209) only. Keep the original

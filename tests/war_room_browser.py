@@ -106,11 +106,12 @@ with sync_playwright() as engine:
     base = 'https://themathninja.github.io/ADL-GM-Dashboard/'
     def route_request(route):
         url = route.request.url
-        if url.startswith(base):
+        if '?tool=war-room-feed' in url:
+            assert url.startswith(base + 'war-room/snapshot.json?')
+            route.fulfill(json=feed)
+        elif url.startswith(base):
             asset = root / url[len(base):].split('?')[0]
             route.fulfill(path=asset/'index.html' if asset.is_dir() else asset)
-        elif '?tool=war-room-feed' in url:
-            route.fulfill(json=feed, headers={'Access-Control-Allow-Origin': 'https://themathninja.github.io'})
         else:
             route.abort()
 
@@ -767,11 +768,13 @@ with sync_playwright() as engine:
     moved = next(p for p in feed['rights']['2028'] if p['from'] == 'NYG' and p['round'] == 4)
     moved['owner'] = 'NYG'
     page.click('#wr-refresh')
+    expect(page.locator('#wr-refresh')).to_be_enabled(timeout=20000)
     expect(page.locator('#wr-pick-error')).to_contain_text('no longer available')
     expect(team_total).to_have_text('—')
     expect(get_asset.last.locator('option').filter(has_text='2028 Rd 4 · NYG')).to_have_count(1)
     moved['owner'] = 'CHI'
     page.click('#wr-refresh')
+    expect(page.locator('#wr-refresh')).to_be_enabled(timeout=20000)
     expect(page.locator('#wr-pick-error')).to_be_empty()
     expect(give_slot).to_have_value('1')
     page.click('[data-mode=free]')

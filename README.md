@@ -28,9 +28,9 @@ Open [Team Management → War Room](https://themathninja.github.io/ADL-GM-Dashbo
 - The interactive chart and the six-column ADL Trade Chart sit side by side on wide screens and stack on narrow screens. The curve always shows all 96 picks on a linear points axis. Hover to preview a value or click to select a pick. The slider, calculator and table share the same selection.
 - **+ Future pick** lets the GM choose a year and round, then enter the projected slot (1–16). The calculator stays anchored to the dashboard season when viewing a historical board. The sole valuation source is the ADL Draft Pick Trade Chart project. The annual discount is 32.99% and the cumulative discount after two years is 55.09%. Round starts are 1, 17, 33, 54 and 75 for modern drafts. `docs/war-room/future-values.js` contains the discounted points for each horizon, round and slot. Refresh both files from the approved league-wide chart together. The calculator adds those values directly and takes the slot from the GM.
 
-Visible War Room pages check live drafts every 30 seconds. Once both conferences have 96 picks resolved (including recorded skips) during the draft year or the following January, Pages checks the dated static snapshot every five minutes. Use Refresh for live ownership and trades. Hidden pages suspend automatic checks. Automatic checks share a process cache for ownership (five minutes), player details (one hour) and franchise metadata and timer settings (five minutes during a draft, one day otherwise). Refresh can recheck each feed after 15 seconds. A failed feed retains its last good data with a warning. When live data is needed, Pages requests the live feed from the hosted dashboard at `?tool=war-room-feed`. The server strips personal information and comments from MFL responses.
+War Room reads the dated Pages snapshot. Hidden pages suspend refreshes. Checking the published board does not request live MFL data. Follow the live MFL link for picks between roster updates. Failed exports keep the last complete publication and fail the maintenance check.
 
-Run `Rscript scripts/prepare_war_room.R` to replace the bundled fallback after refreshing the season’s Playoff Picture and compensatory data. Run `Rscript tests/test_war_room.R`, `Rscript tests/test_cap_app_environment.R` `node tests/test_war_room.cjs` and `python tests/war_room_browser.py` (Playwright with Chromium). Publish both the Pages site and the Shiny deployment to update the module and its live feed.
+Run `Rscript scripts/prepare_war_room.R` to replace the bundled fallback after refreshing the season’s Playoff Picture and compensatory data. Run `Rscript tests/test_war_room.R`, `Rscript tests/test_cap_app_environment.R` `node tests/test_war_room.cjs` and `python tests/war_room_browser.py` (Playwright with Chromium). Publish the Pages site.
 
 ## Salary Cap Manager
 
@@ -56,22 +56,9 @@ Repo: https://github.com/TheMathNinja/ADL-GM-Dashboard
 
 GM Dashboard landing page: https://themathninja.github.io/ADL-GM-Dashboard/
 
-Note: the landing page is hosted by GitHub Pages. The Contract Extension Calculator itself is a Shiny app, so it needs a Shiny-capable host such as shinyapps.io, Posit Connect, or a league-controlled R server for the live interactive app.
+## Dashboard publication
 
-## Shiny Deployment
-
-The repeatable shinyapps.io deployment entrypoint is:
-
-```r
-Rscript scripts/deploy_shinyapps.R
-```
-
-Before running it, set these environment variables locally or in a secure deployment environment:
-
-- `SHINYAPPS_ACCOUNT`
-- `SHINYAPPS_TOKEN`
-- `SHINYAPPS_SECRET`
-- `SHINYAPPS_APP_NAME`, optional; defaults to `adl-ext-calculator`
+GitHub Pages serves EXT, Cap, Comp and War Room. Roster maintenance exports the filtered draft board and team tools and verifies the published files. Weekly scoring verifies EXT after Pages publication. War Room refresh reads the latest published snapshot. Use the MFL draft report for immediate activity between publications. Prepare a new season baseline with scripts/prepare_war_room.R before changing seasons. The original Shiny application is retained for local comparisons.
 
 ## Local Setup
 

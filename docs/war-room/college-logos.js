@@ -84,6 +84,7 @@ window.ADL_COLLEGE_LOGOS = {
   "SMU": 2567,
   "San Diego State": 21,
   "South Carolina": 2579,
+  "South Dakota": 233,
   "Southeastern Louisiana": 2545,
   "Stanford": 24,
   "Stephen F. Austin": 2617,

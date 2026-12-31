@@ -51,7 +51,7 @@ ordered_steps = [
     "Require synchronized quarterly forecasts before publication",
     "Commit generated data",
     "Publish updated reports on GitHub Pages",
-    "Dispatch independent calculator deployment",
+    "Verify published EXT board on Pages",
     "Confirm official weekly cap snapshot and Cap Rollover update",
     "Confirm weekly publication and record processed scores",
 ]

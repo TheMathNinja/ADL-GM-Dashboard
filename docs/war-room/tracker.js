@@ -235,7 +235,7 @@
     position.title = projected ? 'Positions are available once players are selected.' : '';
     if (position.disabled) position.value = '';
     options('team', 'All teams', [...teams.values()].filter(t => t.conf === conf).map(t => t.code).sort());
-    el('note').textContent = settled(data) ? 'Saved board checks every 5 minutes. Refresh for live ownership and trades.' : projected ?
+    el('note').textContent = settled(data) ? 'Saved board checks every 5 minutes. Refresh checks the published board.' : projected ?
       '* Projected team.' :
       'MFL draft results · ' + (complete ? 'Checks every 5 minutes.' : 'Checks every 30 seconds.');
     const key = el('year').value;
@@ -272,6 +272,7 @@
     const url = `https://www46.myfantasyleague.com/${season}/options?L=60206`;
     el('waits').hidden = false;
     el('wait-season').textContent = `${season} ${conf}`;
+    el('mfl-report').href = url + '&O=17';
     el('wait-source').href = url + '&O=17&DISPLAY=' + (conf === 'NFC' ? 'CONFERENCE00' : 'CONFERENCE01');
     const body = el('wait-body');
     const counts = new Map();
@@ -1291,10 +1292,8 @@
     draft();
   }
 
-  // Same-origin in the Shiny preview. Pages reads the public, filtered MFL feed.
-  const endpoint = location.hostname === 'themathninja.github.io'
-    ? 'https://themathninja-adl-ext-calculator.share.connect.posit.cloud/?tool=war-room-feed'
-    : new URL('../?tool=war-room-feed', document.baseURI).href;
+  // Pages always reads the filtered board exported by roster maintenance.
+  const endpoint = 'snapshot.json?tool=war-room-feed';
   let timer, pending = false, booting = true;
   // The annual saved board cannot establish completion for a new league year.
   function settled(board) {
@@ -1336,13 +1335,16 @@
     }
     pending = true;
     el('refresh').disabled = true;
-    el('status').textContent = 'Checking MFL…';
+    el('status').textContent = 'Checking published board…';
     try {
       const feed = await read(endpoint + (manual ? '&refresh=1' : ''));
       if (Number.isFinite(feed.serverTime)) {
         serverOffset = feed.serverTime * 1000 - performance.now();
         showCountdown();
       }
+      if (data && (feed.season < data.season || (feed.season === data.season &&
+          Object.keys(data.updated || {}).some(k => Number(feed.updated?.[k] || 0) < data.updated[k]))))
+        throw new Error('Older published board');
       receive(feed);
     } catch {
       if (data) receive({...data, errors: ['results', 'players', 'future', 'trades']});

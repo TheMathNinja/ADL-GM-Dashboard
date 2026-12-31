@@ -12,7 +12,7 @@ class IdentityRecoveryTests(unittest.TestCase):
    postseason_prizes({'completedWeek':6,'season':2026},[],12,2026)
  def test_manual_preview_cannot_publish(self):
   workflow=(Path(__file__).resolve().parents[1]/'.github/workflows/refresh_extension_calculator.yml').read_text(encoding='utf-8')
-  for name in ['Commit generated data','Publish updated reports on GitHub Pages','Dispatch independent calculator deployment']:
+  for name in ['Commit generated data','Publish updated reports on GitHub Pages','Verify published EXT board on Pages']:
    block=workflow.split('- name: '+name,1)[1].split('- name:',1)[0]
    self.assertIn('inputs.authorize_official_writes == true',block)
  def test_suffix_and_comma_order(self):

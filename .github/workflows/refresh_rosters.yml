@@ -28,10 +28,6 @@ jobs:
     env:
       ADL_RAW_LEAGUE_DATA_DIR: cache/raw_league_data
       R_LIBS_USER: ${{ github.workspace }}/_lib
-      SHINYAPPS_ACCOUNT: ${{ secrets.SHINYAPPS_ACCOUNT }}
-      SHINYAPPS_TOKEN: ${{ secrets.SHINYAPPS_TOKEN }}
-      SHINYAPPS_SECRET: ${{ secrets.SHINYAPPS_SECRET }}
-      SHINYAPPS_APP_NAME: adl-ext-calculator
       ADL_GITHUB_WORKFLOW_TOKEN: ${{ secrets.ADL_GITHUB_WORKFLOW_TOKEN }}
       ADL_LEAGUE_ID: ${{ secrets.ADL_LEAGUE_ID }}
       MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
@@ -143,7 +139,11 @@ jobs:
         env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           R_PROFILE_USER: ${{ github.workspace }}/scripts/mfl_actions.R
-        run: Rscript scripts/prepare_comp_data.R
+        run: |
+          Rscript scripts/prepare_comp_data.R
+          if ! Rscript scripts/export_war_room.R; then
+            echo "WAR_EXPORT_FAILED=true" >> "$GITHUB_ENV"
+          fi
 
       - name: Export the GM dashboard team tools
         run: Rscript scripts/export_team_tools.R
@@ -152,7 +152,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/team-tools/board.json data
+          git add docs/team-tools/board.json data docs/war-room/snapshot.json
           git diff --cached --quiet && exit 0
           git commit -m "Automated roster refresh"
 
@@ -173,9 +173,15 @@ jobs:
           exit 1
 
       - name: Dispatch verified calculator deployment
+        timeout-minutes: 6
         env:
           GH_TOKEN: ${{ secrets.ADL_GITHUB_WORKFLOW_TOKEN || github.token }}
-        run: gh workflow run deploy_dashboard.yml --ref main -f rebuild_ext_scores=false
+        run: |
+          python3 scripts/verify_ext_pages.py --publish-if-needed --war
+          if [[ "$WAR_EXPORT_FAILED" == true ]]; then
+            echo "::error::War Room export failed. Previous dated board retained."
+            exit 1
+          fi
 
       - name: Cache only new or changed league data
         if: >-
