@@ -267,11 +267,6 @@ function applyDraftOrder(d,selected,forecast){
     row.classList.toggle('is-selected-team',team?.franchise_id===selected.franchise_id);
     if(team)award(team.franchise_id);
   });
-  const note=out.querySelector('.comp-board-note');
-  note.append(order?' Remaining fifth-round picks follow finalized conference slots in ':' ');
-  el(note,'a','Draft Forecast').href='../playoff-picture/?tab=draft';
-  note.append(order?'. Pending slots are excluded from team totals.':
-    ' is unavailable for this season. Draft-order picks are pending and excluded from team totals.');
   return counts;
 }
 function conferenceSummary(comp,teams,selected,counts){

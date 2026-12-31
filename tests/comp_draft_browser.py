@@ -45,6 +45,12 @@ def check(page, conf, order):
     selected = page.locator('.comp-team-identity h2').inner_text()
     assert page.locator('.comp-board-team span').all_text_contents() == expected
     assert page.locator('.comp-board-pick').all_text_contents() == [r['Pick'] for r in awards['display']]
+    note = page.locator('.comp-pick-board .comp-board-note')
+    tied = any(r['Pick'].endswith('(t)') for r in awards['display'])
+    assert note.inner_text() == ('Projected picks may change until ADL finalizes its end-of-season salary rankings.'
+                                 + (' (t) marks a salary tie.' if tied else ''))
+    assert note.locator('a').count() == 0
+    assert 'salary ties' not in page.locator('#output').text_content().lower()
     reasons = page.locator('.comp-board-table tbody td:nth-child(3)').all_text_contents()
     players = sorted((p for p in awards['picks'] if p['pick_source'] == 'NET'),
                      key=lambda p: (p['comp_round'], -p['win_bid'], p['franchise_name'], p['player_name']))
