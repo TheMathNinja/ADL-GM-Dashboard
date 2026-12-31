@@ -127,7 +127,7 @@ season,week,franchise_id,franchise_name,potential_points,mfl_selected,correction
 2026,4,0012,Tampa Bay Buccaneers,291.1,291.1,0
 2026,4,0028,Tennessee Titans,304.1,304.1,0
 2026,4,0004,Washington Commanders,249.1,249.1,0
-2026,5,0013,Arizona Cardinals,236.4,236.4,0
+2026,5,0013,Arizona Cardinals,236.4,233,3.4
 2026,5,0009,Atlanta Falcons,212.7,212.7,0
 2026,5,0021,Baltimore Ravens,266.8,262.2,4.6
 2026,5,0017,Buffalo Bills,381,381,0
@@ -146,7 +146,7 @@ season,week,franchise_id,franchise_name,potential_points,mfl_selected,correction
 2026,5,0031,Las Vegas Raiders,313.7,313.7,0
 2026,5,0032,Los Angeles Chargers,211,211,0
 2026,5,0014,Los Angeles Rams,256,256,0
-2026,5,0018,Miami Dolphins,309.6,309.6,0
+2026,5,0018,Miami Dolphins,309.6,308.1,1.5
 2026,5,0008,Minnesota Vikings,270.3,267.4,2.9
 2026,5,0019,New England Patriots,289.7,289.7,0
 2026,5,0011,New Orleans Saints,261.7,261.7,0
@@ -482,32 +482,32 @@ season,week,franchise_id,franchise_name,potential_points,mfl_selected,correction
 2026,16,0013,Arizona Cardinals,177.2,177.2,0
 2026,16,0009,Atlanta Falcons,255.8,255.8,0
 2026,16,0021,Baltimore Ravens,218.8,218.8,0
-2026,16,0017,Buffalo Bills,283.4,283.4,0
+2026,16,0017,Buffalo Bills,288.4,288.4,0
 2026,16,0010,Carolina Panthers,284.9,284.9,0
 2026,16,0005,Chicago Bears,237.2,237.2,0
-2026,16,0022,Cincinnati Bengals,266.9,266.9,0
-2026,16,0023,Cleveland Browns,293.7,293.7,0
+2026,16,0022,Cincinnati Bengals,265.7,265.7,0
+2026,16,0023,Cleveland Browns,295.2,295.2,0
 2026,16,0001,Dallas Cowboys,302.40000000000003,302.40000000000003,0
 2026,16,0029,Denver Broncos,304.4,304.4,0
-2026,16,0006,Detroit Lions,269.6,269.6,0
+2026,16,0006,Detroit Lions,268.1,268.1,0
 2026,16,0007,Green Bay Packers,229.8,229.8,0
-2026,16,0025,Houston Texans,227,227,0
+2026,16,0025,Houston Texans,226.5,226.5,0
 2026,16,0026,Indianapolis Colts,319.4,319.4,0
 2026,16,0027,Jacksonville Jaguars,302.8,302.8,0
 2026,16,0030,Kansas City Chiefs,202.6,202.6,0
 2026,16,0031,Las Vegas Raiders,273.4,273.4,0
 2026,16,0032,Los Angeles Chargers,238.5,238.5,0
-2026,16,0014,Los Angeles Rams,193.29999999999998,193.29999999999998,0
-2026,16,0018,Miami Dolphins,196,196,0
+2026,16,0014,Los Angeles Rams,192.79999999999998,192.79999999999998,0
+2026,16,0018,Miami Dolphins,198,198,0
 2026,16,0008,Minnesota Vikings,213.4,213.4,0
 2026,16,0019,New England Patriots,257.5,257.5,0
 2026,16,0011,New Orleans Saints,266.2,266.2,0
 2026,16,0002,New York Giants,202.6,202.6,0
 2026,16,0020,New York Jets,212.9,212.9,0
-2026,16,0003,Philadelphia Eagles,280.3,280.3,0
+2026,16,0003,Philadelphia Eagles,280.8,280.8,0
 2026,16,0024,Pittsburgh Steelers,209,209,0
-2026,16,0015,San Francisco 49ers,265.9,265.9,0
-2026,16,0016,Seattle Seahawks,222.8,222.8,0
-2026,16,0012,Tampa Bay Buccaneers,248.7,248.7,0
+2026,16,0015,San Francisco 49ers,271.4,271.4,0
+2026,16,0016,Seattle Seahawks,223.8,223.8,0
+2026,16,0012,Tampa Bay Buccaneers,247.7,247.7,0
 2026,16,0028,Tennessee Titans,194.2,194.2,0
-2026,16,0004,Washington Commanders,313,313,0
+2026,16,0004,Washington Commanders,311.8,311.8,0
