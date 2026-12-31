@@ -34,3 +34,12 @@ button{cursor:pointer;font-size:14px}
 .comp-tracker table{border-collapse:collapse}
 .comp-tracker .comp-team-identity h2{overflow-wrap:anywhere}
 @media(max-width:600px){.nav-tabs button{padding:8px;font-size:13px}.cap-team-controls .form-group{width:100%}.comp-toolbar{gap:8px}.cap-manager .card-body{padding:10px}}
+.cap-move-editor .form-group,.scenario-check{display:block;margin-bottom:14px}
+.cap-move-editor select,.cap-move-editor input[type=search]{width:100%;text-overflow:ellipsis}
+.cap-move-editor input[type=search]{margin:0 0 8px;padding:8px 12px;border:1px solid #ced4da;border-radius:6px;font:inherit}
+.cap-move-editor .scenario-check input{width:auto}
+.cap-move-editor .scenario-check{font-size:14px}
+.cap-move-queue .cap-queue-total{margin-bottom:12px}
+.cap-move-queue .cap-move-remove{padding:0}
+.cap-move-queue,.cap-move-editor{overflow-wrap:anywhere}
+.cap-tab-content summary{cursor:pointer}

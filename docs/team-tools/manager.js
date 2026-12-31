@@ -58,16 +58,16 @@ function chart(parent,v,t,d){
     const h=v.history[view],limits=view?[0,d.leagueCap*.1]:[t.limit,t.limit-d.leagueCap*.1];
     const values=[...limits,...Array.from(selected,k=>h[k]).flat().filter(Number.isFinite)];
     const low=Math.floor(Math.min(...values)/5)*5-5,high=Math.ceil(Math.max(...values)/5)*5+5;
-    const x=i=>52+i*28,y=n=>280-(n-low)/(high-low)*250;
+    const x=i=>52+i*28,y=n=>251-(n-low)/(high-low)*221;
     const txt=(a,b,s,color='#536374',anchor='middle')=>mark('text',{x:a,y:b,'text-anchor':anchor,'font-size':11,fill:color},s);
     mark('rect',{x:45,width:464,y:y(Math.max(...limits)),height:Math.abs(y(limits[0])-y(limits[1])),fill:'#94a3b8',opacity:.07});
     for(let n=low;n<=high;n+=Math.ceil((high-low)/35)*5){
-      mark('line',{x1:45,x2:508,y1:y(n),y2:y(n),stroke:'#e5e7eb'});txt(40,y(n)+4,'$'+n,'#536374','end');
+      mark('line',{x1:45,x2:508,y1:y(n),y2:y(n),stroke:'#e9edf2'});txt(40,y(n)+4,String(n),'#536374','end');
     }
-    for(let i=0;i<17;i++)txt(x(i),299,String(i+1));
+    for(let i=0;i<17;i++)txt(x(i),269,String(i+1));
     limits.forEach((n,i)=>{
       mark('line',{x1:45,x2:508,y1:y(n),y2:y(n),stroke:'#9ca3af','stroke-dasharray':'2 3'});
-      txt(502,y(n)-5,(i?'Max rollover':'Franchise cap')+': $'+n.toFixed(2)+'m','#6b7280','end');
+      txt(502,y(n)-5,(view?(i?'Max rollover: $'+n.toFixed(2)+'m space':'Franchise cap: $0 space'):(i?'Max rollover spending level':'Franchise salary cap')+': $'+n.toFixed(2)+'m'),'#6b7280','end');
     });
     for(const key of selected){
       const color=colors[key.split(' ')[0]];
@@ -78,11 +78,21 @@ function chart(parent,v,t,d){
         dot.append(mark('title',{},key+' · Week '+(i+1)+' · $'+n.toFixed(2)+'m'));
       });
     }
-    Object.keys(colors).forEach((k,i)=>txt(135+i*120,320,k,colors[k]));
-    txt(260,340,'Weekly (solid)     ·     Cumulative avg. (dashed)');
+    txt(270,286,'Week','#344357');
+    mark('text',{transform:'translate(11 142) rotate(-90)','text-anchor':'middle','font-size':10,'font-weight':700,fill:'#344357'},view?'Cap space ($m)':'Expenditures ($m)');
+    const groups=Object.keys(colors).filter(g=>[...selected].some(k=>k.startsWith(g)));
+    function legend(i,count,step,y,text,color,dash){
+      const pos=260+(i-(count-1)/2)*step-step/2+8;
+      mark('line',{x1:pos,x2:pos+24,y1:y,y2:y,stroke:color,'stroke-width':2,'stroke-dasharray':dash?'6 4':'none'});
+      txt(pos+29,y+4,text,'#344357','start');
+    }
+    groups.forEach((g,i)=>legend(i,groups.length,115,307,g,colors[g],false));
+    const kinds=['Weekly','Cumulative avg.'].filter(k=>[...selected].some(line=>line.endsWith(k)));
+    kinds.forEach((k,i)=>legend(i,kinds.length,175,328,k+(k==='Weekly'?' (solid)':' (dashed)'),'#1f2937',k!=='Weekly'));
   }
   draw();
 }
+let scenarioData;
 function cap(v,t,d){
   fragment(out,v.banner);
   const tabs=el(out,'div',null,'nav-tabs'),panels=[];
@@ -106,7 +116,26 @@ function cap(v,t,d){
   fragment(pane(),v.ledger);chart(pane(),v,t,d);
   const future=card(next,'Next-season cap and roster outlook');
   fragment(future,v.outlook);el(future,'h4','Next-season roster snapshot','cap-roster-heading');fragment(future,v.roster);
-  const controls=el(card(scenario,'Build a Scenario'),'div',null,'cap-scenario-controls');
+  const builder=el(card(scenario,'Build a Scenario'),'div',null,'cap-scenario-controls');
+  const open=panels[2][0],display=open.onclick;
+  open.onclick=async()=>{
+    display();
+    if(builder.dataset.loading)return;
+    builder.dataset.loading='true';builder.textContent='Loading contracts…';
+    try{
+      scenarioData??=json('views/scenarios.json');
+      const s=await scenarioData;
+      if(s.scoreDate!==d.scoreDate||s.rosterDate!==d.rosterDate||s.season!==d.season)throw Error();
+      capScenarios.mount(builder,future,s,d,t);
+      builder.dataset.ready='true';
+    }catch(e){
+      scenarioData=null;delete builder.dataset.loading;
+      builder.textContent='Contract snapshot unavailable or out of sync. Reopen Scenario Builder to retry.';
+    }
+  };
+  const quick=el(scenario,'details',null,'card');
+  el(quick,'summary','Quick spending estimate (independent of queued moves)','card-header');
+  const controls=el(quick,'div',null,'cap-scenario-controls card-body');
   const editor=el(controls,'div',null,'cap-move-editor'),queue=el(controls,'div',null,'cap-move-queue');
   const delta=el(el(editor,'label','Hypothetical weekly spending change ($M)','form-group'),'input');
   delta.type='number';delta.step='0.01';delta.value='0';

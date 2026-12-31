@@ -125,7 +125,8 @@ with sync_playwright() as p:
                         page.get_by_role('tab').nth(1).click()
                         assert page.locator('.cap-roster-table').first.is_visible()
                         page.get_by_role('tab').nth(2).click()
-                        assert page.locator('input[type=number]').is_visible()
+                        page.locator('.cap-scenario-controls[data-ready=true]').wait_for(timeout=6000)
+                        assert page.locator('select').nth(1).locator('option').count()==6
                     else:
                         assert page.locator('tbody').first.locator('tr').count()==len(data['comp']['conferences'][x['conference']]['display'])
                         assert page.locator('.comp-team-identity h2').inner_text()==x['franchise_name']
