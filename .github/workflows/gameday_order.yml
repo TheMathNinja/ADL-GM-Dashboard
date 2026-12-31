@@ -1,0 +1,29 @@
+name: Align Gameday opener or backfill completed weeks
+on:
+  schedule:
+    - cron: '37 11 * 8,9 *'
+  workflow_dispatch:
+    inputs:
+      history:
+        type: boolean
+        description: Reorder completed weeks of the current season only
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: gm-dashboard-data-writes
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Verify unchanged opponents and home sides before reordering
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
+          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
+        run: python3 scripts/gameday_order.py ADL ${{ inputs.history == true && '--history' || '--opener' }}

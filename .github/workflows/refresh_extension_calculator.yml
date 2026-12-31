@@ -493,6 +493,16 @@ jobs:
             python scripts/verify_gameday_schedule.py "$RUNNER_TEMP/verified-postseason-plan.json"
           fi
 
+      - name: Align regular season MFL order with the new Gameday ratings
+        if: steps.schedule.outputs.should_run == 'true' && steps.bonus_dashboard.outcome == 'success' && inputs.authorize_official_writes == true && inputs.ready_week != '' && fromJSON(inputs.ready_week) < 12
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
+          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
+          READY_WEEK: ${{ inputs.ready_week }}
+        run: python3 scripts/gameday_order.py ADL --after "$READY_WEEK"
+
+
       - name: Build and reconcile dashboard Payouts
         id: payouts_postseason
         continue-on-error: true

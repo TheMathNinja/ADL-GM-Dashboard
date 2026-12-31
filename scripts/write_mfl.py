@@ -26,13 +26,15 @@ def schedule_rows(plan):
     return rows
 
 
-def sync(plan, previous_plan=None, *, completed=False, original_plan=None, order_only=False):
+def sync(plan, previous_plan=None, *, completed=False, original_plan=None, order_only=False, preserve_sides=False):
     host, league_id = HOSTS[plan['league']]
     season = current_season()
     if str(plan['leagueId']) != league_id or plan['season'] != season:
         raise ValueError('Wrong league or season')
     week = plan['week']
-    if not 13 <= week <= 17 or plan['officialThroughWeek'] != week - (0 if completed else 1):
+    if preserve_sides and not order_only:
+        raise ValueError('Existing sides require reorder-only mode')
+    if not (1 if preserve_sides else 13) <= week <= 17 or plan['officialThroughWeek'] != week - (0 if completed else 1):
         raise ValueError('Wrong postseason week')
     base = f'https://{host}.myfantasyleague.com/{season}/'
     body = urllib.parse.urlencode({
@@ -87,25 +89,46 @@ def sync(plan, previous_plan=None, *, completed=False, original_plan=None, order
         return pairs
 
     rows = schedule_rows(plan)
-    expected = collections.Counter(rows)
     existing = snapshot()
+    if preserve_sides:
+        # Gameday identifies the two clubs, MFL owns home-field assignments.
+        sides = {frozenset(pair): pair for pair in existing}
+        if any(frozenset(pair) not in sides for pair in rows):
+            raise RuntimeError(f'Week {week} opponents differ from Gameday')
+        rows = [sides[frozenset(pair)] for pair in rows]
+    expected = collections.Counter(rows)
     same_pairs = collections.Counter(existing) == expected
-    if order_only and (completed or not same_pairs):
+    if order_only and ((completed and not preserve_sides) or not same_pairs):
         raise RuntimeError('Reordering requires exactly the published matchups and byes')
 
     def matches(actual):
-        # Completed results are never rewritten for presentation. MFL may
+        # Only explicit history runs reorder completed games. MFL may
         # group BYE placeholders separately from the displayed games.
         return collections.Counter(actual) == expected and (
-            completed or [p for p in actual if p[1] != 'BYE'] ==
+            (completed and not preserve_sides) or [p for p in actual if p[1] != 'BYE'] ==
             [p for p in rows if p[1] != 'BYE'])
 
+    baseline = None
+
     def results_match(*, check_results=True):
+        nonlocal baseline
         data = json.loads(get(f'export?TYPE=weeklyResults&L={league_id}&W={week}&JSON=1'))['weeklyResults']
         if int(data['week']) != week:
             raise RuntimeError('MFL returned the wrong scoring week')
         games = data['matchup']
         franchises = {team['id']: team for game in games for team in game['franchise'] if team['id'] != 'BYE'}
+        if preserve_sides:
+            # Capture every official score and result before the edit, including
+            # byes. Never infer or rewrite historical W/L/T from current rules.
+            if set(franchises) != {f'{n:04}' for n in range(1,33)}:
+                raise RuntimeError('Incomplete historical results')
+            actual = collections.Counter(frozenset(t['id'] for t in g['franchise']) for g in games)
+            if actual != collections.Counter(map(frozenset, rows)):
+                raise RuntimeError('Results do not match the live schedule')
+            values = {fid:(team['score'],team.get('result')) for fid,team in franchises.items()}
+            if baseline is None:
+                baseline = values
+            return values == baseline
         scores = plan['scores']
         if set(franchises) != set(scores) or any(
             score is None or abs(float(franchises[fid]['score']) - score) > .001

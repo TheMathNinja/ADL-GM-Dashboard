@@ -87,3 +87,27 @@ class PostseasonScores(unittest.TestCase):
                         self.assertTrue(set(pair)<=set(card),(league,week,pair,card))
                     if week == 17:
                         self.assertEqual(slate['games'][0]['title'],'Super Bowl')
+
+    def test_regular_gameday_order(self):
+        from unittest.mock import patch
+        import os
+        from gameday_order import build
+        from write_mfl import schedule_rows
+        root = Path(__file__).resolve().parents[1]
+        ids = [f'{i:04}' for i in range(1,33)]
+        conf = {fid:'NFC' if i < 16 else 'AFC' for i,fid in enumerate(ids)}
+        data = dict(week=2,season=2030,league='ADL',final=False,
+                    teams=[dict(id=fid,elo=1500+i,opponentIds=[ids[i^1]]) for i,fid in enumerate(ids)])
+        previous = Path.cwd()
+        try:
+            os.chdir(root)
+            with patch('gameday_order.read',return_value=data), patch.object(
+                    Path,'read_text',return_value='const CONFERENCES='+json.dumps(conf)+';'):
+                rows = schedule_rows(build('ADL',2030,2,False))
+                self.assertEqual(rows[:2],[('0015','0016'),('0031','0032')])
+                data['teams'][0]['elo'] += 100
+                self.assertEqual(schedule_rows(build('ADL',2030,2,False))[0],('0001','0002'))
+                with self.assertRaises(ValueError):
+                    build('ADL',2030,2,True)
+        finally:
+            os.chdir(previous)
