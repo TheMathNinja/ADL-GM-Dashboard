@@ -106,3 +106,29 @@ class PermitRecovery(unittest.TestCase):
         with self.assertRaises(CoordinationError):
             sessions.read_with_retry(None, req, 45, 'private trade publication')
         sleep.assert_not_called()
+
+class IndependentPublication(unittest.TestCase):
+    @patch.object(sessions, 'publish_office_session')
+    @patch.object(sessions, 'read_with_retry')
+    @patch.object(sessions, 'owner_login', return_value=b'<status MFL_USER_ID="fixture"/>')
+    @patch.dict(os.environ, MFL_USERNAME='u', MFL_PASSWORD='p', CHI_SITE_SERVICE_TOKEN='t',
+                ADL_LEAGUE_OFFICE_VERIFY_TEST_LEAGUE='false')
+    def test_upload_failure_does_not_cancel_other_league(self,login,read,office):
+        for failed in ('ADL','FAFL'):
+            for failure in (RuntimeError('returned HTTP 500'), b'no json', b'{"ok":false}'):
+                office.reset_mock()
+                posts=[]
+                def send(opener,req,timeout,stage,**kwargs):
+                    if req.get_method()=='GET':
+                        return b'{"pendingTrades":{}}' if 'pendingTrades' in stage else b'{"rosters":{"franchise":[]}}'
+                    league=json.loads(req.data)['league']
+                    posts.append(league)
+                    if league==failed:
+                        if isinstance(failure,Exception):raise failure
+                        return failure
+                    return json.dumps(dict(ok=True,league=league,trades=0,roster=0)).encode()
+                read.side_effect=send
+                with self.assertRaisesRegex(RuntimeError,failed+' private trade publication'):
+                    sessions.run()
+                self.assertEqual(posts,['ADL','FAFL'])
+                self.assertEqual(office.call_count,int(failed=='FAFL'))

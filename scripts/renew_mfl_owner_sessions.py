@@ -215,6 +215,7 @@ def run():
             if 'pendingTrades' not in result:raise RuntimeError('Unexpected MFL pending-trade response')
             verified_cookies[league]=header.removeprefix('MFL_USER_ID=')
         return result
+    publication_errors = {}
     def refresh(league,lid,recovery):
         pending=get('pendingTrades',lid,recovery)
         raw=get('rosters',lid,recovery)
@@ -230,20 +231,34 @@ def run():
         snapshot=dict(league=league,trades=trades,roster=roster,syncedAt=now.isoformat(),session=session)
         # A separate opener prevents MFL cookies from accompanying the Site upload.
         req=urllib.request.Request(SITE+'/api/trade-sync',data=json.dumps(snapshot,allow_nan=False).encode(),headers={'Content-Type':'application/json','User-Agent': 'CHI-Team-Tools/2.0', 'OAI-Sites-Authorization':'Bearer '+token},method='POST')
-        result=json.loads(read_with_retry(urllib.request.urlopen,req,45,league+' private trade publication'))
-        if (result.get('ok') is not True or result.get('skipped') or result.get('league')!=league
-                or result.get('trades')!=len(trades) or result.get('roster')!=len(roster)):
-            raise RuntimeError(league+' private snapshot acknowledgement mismatch')
+        # A failed POST may already have committed. Never replay it or let
+        # its ambiguous outcome suppress the other league's scheduled work.
+        try:
+            result=json.loads(read_with_retry(urllib.request.urlopen,req,45,league+' private trade publication'))
+        except (RuntimeError,ValueError,OSError) as exc:
+            import re
+            status=re.search(r'HTTP ([45][0-9]{2})\b',str(exc)) if type(exc) is RuntimeError else None
+            publication_errors[league]='HTTP '+status[1] if status else 'no verified response'
+            return
+        if (not isinstance(result,dict) or result.get('ok') is not True or result.get('skipped')
+                or result.get('league')!=league or type(result.get('trades')) is not int
+                or type(result.get('roster')) is not int or result.get('trades')!=len(trades)
+                or result.get('roster')!=len(roster)):
+            publication_errors[league]='acknowledgement mismatch'
+            return
         print(league+': private CHI trade snapshot updated.')
 
     failed=refresh_leagues(refresh)
     if os.environ.get('ADL_LEAGUE_OFFICE_VERIFY_TEST_LEAGUE') == 'true':
         get('pendingTrades','18070')
         print('ADL test league 18070: authenticated MFL access verified.')
-    if 'ADL' not in failed:
+    if 'ADL' not in failed and 'ADL' not in publication_errors:
         publish_office_session(verified_cookies['60206'],issued_at,get)
+    issues=[league+' private trade publication unverified ('+reason+')' for league,reason in publication_errors.items()]
     if failed:
-        raise RuntimeError('MFL export still unavailable after delayed recovery for '+', '.join(failed))
+        issues.append('MFL export still unavailable after delayed recovery for '+', '.join(failed))
+    if issues:
+        raise RuntimeError('. '.join(issues))
 
 if __name__=='__main__':
     try:run()
