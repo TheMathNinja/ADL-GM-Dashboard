@@ -13,6 +13,9 @@ from live_win_probability import load_model,attach_h2h_probabilities,attach_post
 
 class MatchupCollector(Collector):
     """Use one spaced retry budget for the batch, not nested retry loops."""
+    # Let one shared directory read wait through coordinator contention.
+    # No extra outer retries, direct MFL fallback or longer live-score waits.
+    directory_timeout = 30
     read_timeouts=(12,20,25,25,25)
     request_spacing=3
     max_retry_delay=30

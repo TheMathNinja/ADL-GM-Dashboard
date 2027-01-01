@@ -370,6 +370,8 @@ class Collector:
         if self.request_spacing:time.sleep(self.request_spacing)
         for attempt,timeout in enumerate(self.read_timeouts):
             try:
+                if attempt == 0 and kind == 'players' and extra == '&DETAILS=1' and ttl > 0:
+                    timeout = getattr(self, 'directory_timeout', timeout)
                 with guarded_open(urllib.request.urlopen, req,timeout=timeout) as response:data=json.load(response)
                 break
             except (OSError,IncompleteRead,json.JSONDecodeError) as error:
