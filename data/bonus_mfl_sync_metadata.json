@@ -1,6 +1,6 @@
 {
-  "run_id": "52939284796",
-  "source_sha256": "9061e60b981fd8e6b9e4c438c3889cd71f34d8a82bda0b0dbab7b1f108dd5e0b",
+  "run_id": "53082793385",
+  "source_sha256": "f2bd9e352bf60e9e26e46b48d47070479c9c240227889879fbf730b45467854b",
   "league": "ADL",
   "season": 2026,
   "week": 16,
@@ -880,7 +880,7 @@
           "W": 1,
           "L": 0,
           "T": 1,
-          "note": "Q4 Bonus Game (#10 - 56 APW) + RS Bonus Game T"
+          "note": "Q4 Bonus Game (#10 - 57 APW) + RS Bonus Game T"
         },
         {
           "id": "0003",
@@ -891,7 +891,7 @@
           "note": "Q4 Bonus Game (#11 - 52.5 APW) + RS Bonus Game W"
         },
         {
-          "id": "0004",
+          "id": "0011",
           "week": 12,
           "W": 2,
           "L": 0,
@@ -899,20 +899,20 @@
           "note": "Q4 Bonus Game (#12 - 49 APW) + RS Bonus Game W"
         },
         {
-          "id": "0011",
-          "week": 12,
-          "W": 2,
-          "L": 0,
-          "T": 0,
-          "note": "Q4 Bonus Game (#13 - 49 APW) + RS Bonus Game W"
-        },
-        {
-          "id": "0028",
+          "id": "0006",
           "week": 12,
           "W": 1,
           "L": 1,
           "T": 0,
-          "note": "Q4 Bonus Game (#14 - 49 APW) + RS Bonus Game L"
+          "note": "Q4 Bonus Game (#13 - 49 APW) + RS Bonus Game L"
+        },
+        {
+          "id": "0004",
+          "week": 12,
+          "W": 2,
+          "L": 0,
+          "T": 0,
+          "note": "Q4 Bonus Game (#14 - 48 APW) + RS Bonus Game W"
         },
         {
           "id": "0027",
@@ -923,7 +923,7 @@
           "note": "Q4 Bonus Game (#15 - 48 APW) + RS Bonus Game W"
         },
         {
-          "id": "0006",
+          "id": "0028",
           "week": 12,
           "W": 0,
           "L": 1,
@@ -1016,7 +1016,7 @@
           "W": 1,
           "L": 1,
           "T": 0,
-          "note": "Q4 Bonus Game (#27 - 28 APW) + RS Bonus Game W"
+          "note": "Q4 Bonus Game (#27 - 28.5 APW) + RS Bonus Game W"
         },
         {
           "id": "0032",
@@ -1040,7 +1040,7 @@
           "W": 0,
           "L": 2,
           "T": 0,
-          "note": "Q4 Bonus Game (#30 - 17.5 APW) + RS Bonus Game L"
+          "note": "Q4 Bonus Game (#30 - 17 APW) + RS Bonus Game L"
         },
         {
           "id": "0002",
@@ -1062,5 +1062,5 @@
       "missing_before": 0
     }
   ],
-  "verified_at": "2026-12-31T09:31:40.041Z"
+  "verified_at": "2027-01-01T03:40:58.589Z"
 }

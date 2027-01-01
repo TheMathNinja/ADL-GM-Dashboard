@@ -406,7 +406,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 11675,WR,LAR,7.8,False,14,LAR,,,,True,IR,,2026-12-20,,2026,ADL,provided
 11675,WR,LAR,7.8,False,15,LAR,,,,True,IR,,2026-12-25,8.3,2026,ADL,provided
 11675,WR,LAR,7.8,False,16,LAR,,,,True,IR-R,,2027-01-03,9.1,2026,ADL,provided
-11675,WR,LAR,7.8,False,17,LAR,,,,False,IR-R,,,7.1,2026,ADL,provided
+11675,WR,LAR,7.8,False,17,LAR,,,,False,IR-R,,,,2026,ADL,provided
 11679,WR,NYG,-0.1,False,1,NYG,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,provided
 11679,WR,NYG,-0.1,False,2,NYG,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,provided
 11679,WR,NYG,-0.1,False,3,NYG,-1.0,-1.0,-1.0,False,,0.0,,-0.2,2026,ADL,provided
@@ -508,7 +508,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 11769,DE,SEA,10.6,False,14,SEA,2.0,2.0,2.0,False,,0.0,,7.9,2026,ADL,provided
 11769,DE,SEA,10.6,False,15,SEA,,,,True,OUT,,2026-12-25,7.2,2026,ADL,provided
 11769,DE,SEA,10.6,False,16,SEA,7.5,7.5,7.5,False,,0.0,,7.9,2026,ADL,provided
-11769,DE,SEA,10.6,False,17,SEA,,,,False,QUESTIONABLE,,,8.1,2026,ADL,provided
+11769,DE,SEA,10.6,False,17,SEA,,,,False,QUESTIONABLE,,,7.7,2026,ADL,provided
 11793,DT,NEP,,True,1,NEP,,,,False,,,,,2026,ADL,no_projection
 11793,DT,NEP,,True,2,NEP,2.5,2.5,2.5,False,,0.0,,,2026,ADL,no_projection
 11793,DT,NEP,,True,3,NEP,2.5,2.5,2.5,False,,0.0,,,2026,ADL,no_projection
@@ -525,7 +525,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 11793,DT,NEP,,True,14,NEP,1.5,1.5,1.5,False,,0.0,,2.6,2026,ADL,no_projection
 11793,DT,NEP,,True,15,NEP,1.5,1.5,1.5,False,,0.0,,2.5,2026,ADL,no_projection
 11793,DT,NEP,,True,16,NEP,10.5,10.5,10.5,False,,0.0,,2.7,2026,ADL,no_projection
-11793,DT,NEP,,True,17,NEP,,,,False,,,,2.9,2026,ADL,no_projection
+11793,DT,NEP,,True,17,NEP,,,,False,,,,3.1,2026,ADL,no_projection
 11872,DT,NYG,4.9,False,1,NYG,0.0,0.0,0.0,False,,0.0,,4.9,2026,ADL,provided
 11872,DT,NYG,4.9,False,2,NYG,2.5,2.5,2.5,False,,0.0,,4.0,2026,ADL,provided
 11872,DT,NYG,4.9,False,3,NYG,-0.5,-0.5,-0.5,False,,0.0,,4.1,2026,ADL,provided
@@ -559,7 +559,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 11936,PK,PIT,0.5,False,14,PIT,12.2,12.2,12.2,False,,0.0,,0.3,2026,ADL,provided
 11936,PK,PIT,0.5,False,15,PIT,,,,True,OUT,,2026-12-27,0.6,2026,ADL,provided
 11936,PK,PIT,0.5,False,16,PIT,-6.0,-6.0,-6.0,False,,0.0,,0.2,2026,ADL,provided
-11936,PK,PIT,0.5,False,17,PIT,,,,False,QUESTIONABLE,,,0.4,2026,ADL,provided
+11936,PK,PIT,0.5,False,17,PIT,,,,False,QUESTIONABLE,,,0.2,2026,ADL,provided
 11945,PK,CHI,0.6,False,1,CHI,3.4,3.4,3.4,False,,0.0,,0.6,2026,ADL,provided
 11945,PK,CHI,0.6,False,2,CHI,1.0,1.0,1.0,False,,0.0,,0.8,2026,ADL,provided
 11945,PK,CHI,0.6,False,3,CHI,7.1,7.1,7.1,False,,0.0,,0.3,2026,ADL,provided
@@ -712,7 +712,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12217,DE,SEA,2.1,False,14,SEA,11.2,11.2,11.2,False,,0.0,,3.2,2026,ADL,provided
 12217,DE,SEA,2.1,False,15,SEA,3.5,3.5,3.5,False,,0.0,,4.2,2026,ADL,provided
 12217,DE,SEA,2.1,False,16,SEA,3.0,3.0,3.0,False,,0.0,,3.8,2026,ADL,provided
-12217,DE,SEA,2.1,False,17,SEA,,,,False,,,,3.7,2026,ADL,provided
+12217,DE,SEA,2.1,False,17,SEA,,,,False,,,,4.1,2026,ADL,provided
 12218,DT,JAC,6.0,False,1,JAC,4.0,4.0,4.0,False,,0.0,,6.0,2026,ADL,provided
 12218,DT,JAC,6.0,False,2,JAC,4.5,4.5,4.5,False,,0.0,,4.4,2026,ADL,provided
 12218,DT,JAC,6.0,False,3,JAC,4.0,4.0,4.0,False,,0.0,,4.4,2026,ADL,provided
@@ -780,7 +780,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12225,DT,SEA,7.0,False,14,SEA,16.9,16.9,16.9,False,,0.0,,7.7,2026,ADL,provided
 12225,DT,SEA,7.0,False,15,SEA,9.5,9.5,9.5,False,,0.0,,8.3,2026,ADL,provided
 12225,DT,SEA,7.0,False,16,SEA,4.5,4.5,4.5,False,,0.0,,8.5,2026,ADL,provided
-12225,DT,SEA,7.0,False,17,SEA,,,,False,,,,7.6,2026,ADL,provided
+12225,DT,SEA,7.0,False,17,SEA,,,,False,,,,8.0,2026,ADL,provided
 12231,LB,BUF,,True,1,BUF,,,,False,,,,,2026,ADL,no_projection
 12231,LB,BUF,,True,2,BUF,,,,False,,,,,2026,ADL,no_projection
 12231,LB,BUF,,True,3,BUF,,,,False,,,,,2026,ADL,no_projection
@@ -882,7 +882,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12301,DE,ATL,5.3,False,14,ATL,1.5,1.5,1.5,False,,0.0,,,2026,ADL,provided
 12301,DE,ATL,5.3,False,15,ATL,7.4,7.4,7.4,False,,0.0,,,2026,ADL,provided
 12301,DE,ATL,5.3,False,16,ATL,3.0,3.0,3.0,False,,0.0,,,2026,ADL,provided
-12301,DE,ATL,5.3,False,17,ATL,,,,False,,,,,2026,ADL,provided
+12301,DE,ATL,5.3,False,17,ATL,,,,False,QUESTIONABLE,,,,2026,ADL,provided
 12305,DT,CHI,5.4,False,1,CHI,6.0,6.0,6.0,False,,0.0,,5.4,2026,ADL,provided
 12305,DT,CHI,5.4,False,2,CHI,4.0,4.0,4.0,False,,0.0,,6.3,2026,ADL,provided
 12305,DT,CHI,5.4,False,3,CHI,1.5,1.5,1.5,False,,0.0,,5.0,2026,ADL,provided
@@ -1154,7 +1154,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12677,TE,ATL,1.9,False,14,ATL,-2.0,-2.0,-2.0,False,,0.0,,2.4,2026,ADL,provided
 12677,TE,ATL,1.9,False,15,ATL,-0.7,-0.7,-0.7,False,,0.0,,1.6,2026,ADL,provided
 12677,TE,ATL,1.9,False,16,ATL,,,,True,OUT,,2027-01-03,1.3,2026,ADL,provided
-12677,TE,ATL,1.9,False,17,ATL,,,,False,,,,1.2,2026,ADL,provided
+12677,TE,ATL,1.9,False,17,ATL,,,,False,,,,1.3,2026,ADL,provided
 12678,TE,LAR,2.3,False,1,LAR,-4.6,-4.6,-4.6,False,,0.0,,2.3,2026,ADL,provided
 12678,TE,LAR,2.3,False,2,LAR,0.0,0.0,0.0,False,,0.0,,1.9,2026,ADL,provided
 12678,TE,LAR,2.3,False,3,LAR,12.4,12.4,12.4,False,,0.0,,2.0,2026,ADL,provided
@@ -1273,7 +1273,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12698,DT,SEA,5.5,False,14,SEA,,,,True,OUT,,2026-12-19,,2026,ADL,provided
 12698,DT,SEA,5.5,False,15,SEA,1.5,1.5,1.5,False,,0.0,,6.4,2026,ADL,provided
 12698,DT,SEA,5.5,False,16,SEA,0.5,0.5,0.5,False,,0.0,,6.3,2026,ADL,provided
-12698,DT,SEA,5.5,False,17,SEA,,,,False,,,,5.8,2026,ADL,provided
+12698,DT,SEA,5.5,False,17,SEA,,,,False,,,,6.1,2026,ADL,provided
 12699,DT,ARI,,True,1,ARI,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 12699,DT,ARI,,True,2,ARI,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 12699,DT,ARI,,True,3,ARI,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -1375,7 +1375,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12741,DT,KCC,4.6,False,14,KCC,8.0,8.0,8.0,False,,0.0,,5.4,2026,ADL,provided
 12741,DT,KCC,4.6,False,15,KCC,26.3,26.3,26.3,False,,0.0,,6.3,2026,ADL,provided
 12741,DT,KCC,4.6,False,16,KCC,2.5,2.5,2.5,False,,0.0,,7.0,2026,ADL,provided
-12741,DT,KCC,4.6,False,17,KCC,,,,False,,,,6.3,2026,ADL,provided
+12741,DT,KCC,4.6,False,17,KCC,,,,False,,,,6.9,2026,ADL,provided
 12744,DE,NYG,,True,1,NYG,,,,False,,,,,2026,ADL,no_projection
 12744,DE,NYG,,True,2,NYG,,,,False,,,,,2026,ADL,no_projection
 12744,DE,NYG,,True,3,NYG,,,,False,,,,,2026,ADL,no_projection
@@ -1443,7 +1443,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12758,DT,DAL,,True,14,DAL,,,,False,,,,,2026,ADL,no_projection
 12758,DT,DAL,,True,15,DAL,5.5,5.5,5.5,False,,0.0,,,2026,ADL,no_projection
 12758,DT,DAL,,True,16,DAL,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
-12758,DT,DAL,,True,17,DAL,,,,False,,,,,2026,ADL,no_projection
+12758,DT,DAL,,True,17,DAL,,,,False,,,,3.2,2026,ADL,no_projection
 12764,DT,GBP,5.3,False,1,GBP,2.5,2.5,2.5,False,,0.0,,5.3,2026,ADL,provided
 12764,DT,GBP,5.3,False,2,GBP,,,,True,OUT,,2026-09-24,,2026,ADL,provided
 12764,DT,GBP,5.3,False,3,GBP,8.5,8.5,8.5,False,,0.0,,4.2,2026,ADL,provided
@@ -1698,7 +1698,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 12988,CB,PHI,3.0,False,14,PHI,,,,True,OUT,,2026-12-19,,2026,ADL,provided
 12988,CB,PHI,3.0,False,15,PHI,6.0,6.0,6.0,False,,0.0,,,2026,ADL,provided
 12988,CB,PHI,3.0,False,16,PHI,,,,True,OUT,,2027-01-03,6.4,2026,ADL,provided
-12988,CB,PHI,3.0,False,17,PHI,,,,False,QUESTIONABLE,,,6.0,2026,ADL,provided
+12988,CB,PHI,3.0,False,17,PHI,,,,False,QUESTIONABLE,,,6.2,2026,ADL,provided
 13066,WR,CHI,2.2,False,1,CHI,14.3,14.3,14.3,False,,0.0,,2.2,2026,ADL,provided
 13066,WR,CHI,2.2,False,2,CHI,6.5,6.5,6.5,False,,0.0,,3.6,2026,ADL,provided
 13066,WR,CHI,2.2,False,3,CHI,20.0,20.0,20.0,False,,0.0,,3.8,2026,ADL,provided
@@ -1817,7 +1817,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13130,RB,SFO,14.0,False,14,SFO,12.2,12.2,12.2,False,,0.0,,13.3,2026,ADL,provided
 13130,RB,SFO,14.0,False,15,SFO,26.4,26.4,26.4,False,,0.0,,16.6,2026,ADL,provided
 13130,RB,SFO,14.0,False,16,SFO,0.4,0.4,0.4,False,,0.0,,15.3,2026,ADL,provided
-13130,RB,SFO,14.0,False,17,SFO,,,,False,,,,15.3,2026,ADL,provided
+13130,RB,SFO,14.0,False,17,SFO,,,,False,DOUBTFUL,,,11.4,2026,ADL,provided
 13131,RB,SEA,,True,1,SEA,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
 13131,RB,SEA,,True,2,SEA,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
 13131,RB,SEA,,True,3,SEA,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -2038,7 +2038,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13198,DE,LAR,8.0,False,14,LAR,0.0,0.0,0.0,False,,0.0,,6.8,2026,ADL,provided
 13198,DE,LAR,8.0,False,15,LAR,24.7,24.7,24.7,False,,0.0,,7.3,2026,ADL,provided
 13198,DE,LAR,8.0,False,16,LAR,3.5,3.5,3.5,False,,0.0,,8.8,2026,ADL,provided
-13198,DE,LAR,8.0,False,17,LAR,,,,False,QUESTIONABLE,,,8.3,2026,ADL,provided
+13198,DE,LAR,8.0,False,17,LAR,,,,False,QUESTIONABLE,,,7.8,2026,ADL,provided
 13199,DT,TEN,1.7,False,1,TEN,0.0,0.0,0.0,False,,0.0,,1.7,2026,ADL,provided
 13199,DT,TEN,1.7,False,2,TEN,7.0,7.0,7.0,False,,0.0,,1.5,2026,ADL,provided
 13199,DT,TEN,1.7,False,3,TEN,0.0,0.0,0.0,False,,0.0,,2.3,2026,ADL,provided
@@ -2055,7 +2055,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13199,DT,TEN,1.7,False,14,TEN,1.5,1.5,1.5,False,,0.0,,3.7,2026,ADL,provided
 13199,DT,TEN,1.7,False,15,TEN,2.5,2.5,2.5,False,,0.0,,3.8,2026,ADL,provided
 13199,DT,TEN,1.7,False,16,TEN,4.5,4.5,4.5,False,,0.0,,4.0,2026,ADL,provided
-13199,DT,TEN,1.7,False,17,TEN,,,,False,QUESTIONABLE,,,3.5,2026,ADL,provided
+13199,DT,TEN,1.7,False,17,TEN,,,,False,QUESTIONABLE,,,3.4,2026,ADL,provided
 13201,DE,CLE,2.8,False,1,CLE,0.0,0.0,0.0,False,,0.0,,2.8,2026,ADL,provided
 13201,DE,CLE,2.8,False,2,CLE,6.0,6.0,6.0,False,,0.0,,3.0,2026,ADL,provided
 13201,DE,CLE,2.8,False,3,CLE,6.5,6.5,6.5,False,,0.0,,3.0,2026,ADL,provided
@@ -2072,7 +2072,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13201,DE,CLE,2.8,False,14,CLE,0.0,0.0,0.0,False,,0.0,,2.5,2026,ADL,provided
 13201,DE,CLE,2.8,False,15,CLE,0.0,0.0,0.0,False,,0.0,,3.4,2026,ADL,provided
 13201,DE,CLE,2.8,False,16,CLE,,,,True,OUT,,2027-01-03,2.4,2026,ADL,provided
-13201,DE,CLE,2.8,False,17,CLE,,,,False,,,,3.3,2026,ADL,provided
+13201,DE,CLE,2.8,False,17,CLE,,,,False,,,,3.6,2026,ADL,provided
 13202,DE,IND,,True,1,IND,,,,False,,,,,2026,ADL,no_projection
 13202,DE,IND,,True,2,IND,,,,False,,,,,2026,ADL,no_projection
 13202,DE,IND,,True,3,IND,,,,False,,,,,2026,ADL,no_projection
@@ -2140,7 +2140,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13223,CB,BAL,11.4,False,14,BAL,9.4,9.4,9.4,False,,0.0,,10.4,2026,ADL,provided
 13223,CB,BAL,11.4,False,15,BAL,20.0,20.0,20.0,False,,0.0,,8.7,2026,ADL,provided
 13223,CB,BAL,11.4,False,16,BAL,3.2,3.2,3.2,False,,0.0,,10.3,2026,ADL,provided
-13223,CB,BAL,11.4,False,17,BAL,,,,False,OUT,,,8.7,2026,ADL,provided
+13223,CB,BAL,11.4,False,17,BAL,,,,False,OUT,,,,2026,ADL,provided
 13227,CB,JAC,8.1,False,1,JAC,3.2,3.2,3.2,False,,0.0,,8.1,2026,ADL,provided
 13227,CB,JAC,8.1,False,2,JAC,16.8,16.8,16.8,False,,0.0,,7.6,2026,ADL,provided
 13227,CB,JAC,8.1,False,3,JAC,0.0,0.0,0.0,False,,0.0,,9.2,2026,ADL,provided
@@ -2259,7 +2259,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13263,CB,BAL,4.4,False,14,BAL,1.2,1.2,1.2,False,,0.0,,,2026,ADL,provided
 13263,CB,BAL,4.4,False,15,BAL,2.4,2.4,2.4,False,,0.0,,3.1,2026,ADL,provided
 13263,CB,BAL,4.4,False,16,BAL,0.0,0.0,0.0,False,,0.0,,3.5,2026,ADL,provided
-13263,CB,BAL,4.4,False,17,BAL,,,,False,OUT,,,4.0,2026,ADL,provided
+13263,CB,BAL,4.4,False,17,BAL,,,,False,OUT,,,,2026,ADL,provided
 13267,DE,NYG,,True,1,NYG,,,,False,,,,,2026,ADL,no_projection
 13267,DE,NYG,,True,2,NYG,,,,False,,,,,2026,ADL,no_projection
 13267,DE,NYG,,True,3,NYG,,,,False,,,,,2026,ADL,no_projection
@@ -2565,7 +2565,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13330,DE,TBB,2.2,False,14,TBB,11.0,11.0,11.0,False,,0.0,,2.4,2026,ADL,provided
 13330,DE,TBB,2.2,False,15,TBB,2.0,2.0,2.0,False,,0.0,,3.4,2026,ADL,provided
 13330,DE,TBB,2.2,False,16,TBB,15.7,15.7,15.7,False,,0.0,,2.4,2026,ADL,provided
-13330,DE,TBB,2.2,False,17,TBB,,,,False,QUESTIONABLE,,,3.3,2026,ADL,provided
+13330,DE,TBB,2.2,False,17,TBB,,,,False,,,,3.4,2026,ADL,provided
 13332,DT,DEN,6.7,False,1,DEN,1.5,1.5,1.5,False,,0.0,,6.7,2026,ADL,provided
 13332,DT,DEN,6.7,False,2,DEN,2.5,2.5,2.5,False,,0.0,,5.7,2026,ADL,provided
 13332,DT,DEN,6.7,False,3,DEN,1.5,1.5,1.5,False,,0.0,,,2026,ADL,provided
@@ -2752,7 +2752,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13448,DT,LVR,5.8,False,14,LVR,5.5,5.5,5.5,False,,0.0,,5.9,2026,ADL,provided
 13448,DT,LVR,5.8,False,15,LVR,5.0,5.0,5.0,False,,0.0,,5.3,2026,ADL,provided
 13448,DT,LVR,5.8,False,16,LVR,24.5,24.5,24.5,False,,0.0,,5.7,2026,ADL,provided
-13448,DT,LVR,5.8,False,17,LVR,,,,False,,,,6.4,2026,ADL,provided
+13448,DT,LVR,5.8,False,17,LVR,,,,False,,,,6.7,2026,ADL,provided
 13455,RB,NYG,-0.1,False,1,NYG,5.0,5.0,5.0,False,,0.0,,-0.1,2026,ADL,provided
 13455,RB,NYG,-0.1,False,2,NYG,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,provided
 13455,RB,NYG,-0.1,False,3,NYG,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
@@ -3239,7 +3239,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13693,DT,NYJ,7.1,False,8,NYJ,5.5,5.5,5.5,False,,0.0,,6.0,2026,ADL,provided
 13693,DT,NYJ,7.1,False,9,NYJ,1.5,1.5,1.5,False,,0.0,,5.3,2026,ADL,provided
 13693,DT,NYJ,7.1,False,10,NYJ,19.0,19.0,19.0,False,,0.0,,5.5,2026,ADL,provided
-13693,DT,NYJ,7.1,False,11,NYJ,18.0,18.0,18.0,False,,0.0,,5.9,2026,ADL,provided
+13693,DT,NYJ,7.1,False,11,NYJ,19.5,19.5,19.5,False,,0.0,,5.9,2026,ADL,provided
 13693,DT,NYJ,7.1,False,12,NYJ,0.0,0.0,0.0,False,,0.0,,6.5,2026,ADL,provided
 13693,DT,NYJ,7.1,False,13,NYJ,,,,False,,,,,2026,ADL,provided
 13693,DT,NYJ,7.1,False,14,NYJ,1.5,1.5,1.5,False,,0.0,,5.9,2026,ADL,provided
@@ -3262,7 +3262,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13694,DT,WAS,2.9,False,14,WAS,10.5,10.5,10.5,False,,0.0,,3.2,2026,ADL,provided
 13694,DT,WAS,2.9,False,15,WAS,8.4,8.4,8.4,False,,0.0,,3.6,2026,ADL,provided
 13694,DT,WAS,2.9,False,16,WAS,4.0,4.0,4.0,False,,0.0,,4.0,2026,ADL,provided
-13694,DT,WAS,2.9,False,17,WAS,,,,False,QUESTIONABLE,,,3.9,2026,ADL,provided
+13694,DT,WAS,2.9,False,17,WAS,,,,False,,,,3.9,2026,ADL,provided
 13696,LB,BAL,7.7,False,1,BAL,23.7,23.7,23.7,False,,0.0,,7.7,2026,ADL,provided
 13696,LB,BAL,7.7,False,2,BAL,5.0,5.0,5.0,False,,0.0,,9.5,2026,ADL,provided
 13696,LB,BAL,7.7,False,3,BAL,16.8,16.8,16.8,False,,0.0,,9.2,2026,ADL,provided
@@ -3330,7 +3330,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13704,DE,SEA,6.7,False,14,SEA,1.0,1.0,1.0,False,,0.0,,7.5,2026,ADL,provided
 13704,DE,SEA,6.7,False,15,SEA,17.7,17.7,17.7,False,,0.0,,7.3,2026,ADL,provided
 13704,DE,SEA,6.7,False,16,SEA,-0.7,-0.7,-0.7,False,,0.0,,7.9,2026,ADL,provided
-13704,DE,SEA,6.7,False,17,SEA,,,,False,,,,6.9,2026,ADL,provided
+13704,DE,SEA,6.7,False,17,SEA,,,,False,,,,7.3,2026,ADL,provided
 13707,CB,CLE,8.1,False,1,CLE,11.2,11.2,11.2,False,,0.0,,8.1,2026,ADL,provided
 13707,CB,CLE,8.1,False,2,CLE,10.6,10.6,10.6,False,,0.0,,8.6,2026,ADL,provided
 13707,CB,CLE,8.1,False,3,CLE,3.6,3.6,3.6,False,,0.0,,7.5,2026,ADL,provided
@@ -3347,7 +3347,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13707,CB,CLE,8.1,False,14,CLE,13.6,13.6,13.6,False,,0.0,,12.8,2026,ADL,provided
 13707,CB,CLE,8.1,False,15,CLE,5.8,5.8,5.8,False,,0.0,,11.3,2026,ADL,provided
 13707,CB,CLE,8.1,False,16,CLE,26.4,26.4,26.4,False,,0.0,,11.3,2026,ADL,provided
-13707,CB,CLE,8.1,False,17,CLE,,,,False,,,,11.2,2026,ADL,provided
+13707,CB,CLE,8.1,False,17,CLE,,,,False,,,,12.3,2026,ADL,provided
 13709,S,TEN,,True,1,TEN,,,,False,,,,,2026,ADL,no_projection
 13709,S,TEN,,True,2,TEN,,,,False,,,,,2026,ADL,no_projection
 13709,S,TEN,,True,3,TEN,,,,False,,,,,2026,ADL,no_projection
@@ -3364,7 +3364,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13709,S,TEN,,True,14,TEN,2.0,2.0,2.0,False,,0.0,,1.6,2026,ADL,no_projection
 13709,S,TEN,,True,15,TEN,0.0,0.0,0.0,False,,0.0,,1.4,2026,ADL,no_projection
 13709,S,TEN,,True,16,TEN,3.0,3.0,3.0,False,,0.0,,1.4,2026,ADL,no_projection
-13709,S,TEN,,True,17,TEN,,,,False,,,,1.2,2026,ADL,no_projection
+13709,S,TEN,,True,17,TEN,,,,False,,,,1.3,2026,ADL,no_projection
 13710,CB,NEP,8.7,False,1,NEP,3.4,3.4,3.4,False,,0.0,,8.7,2026,ADL,provided
 13710,CB,NEP,8.7,False,2,NEP,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 13710,CB,NEP,8.7,False,3,NEP,14.5,14.5,14.5,False,,0.0,,,2026,ADL,provided
@@ -3585,7 +3585,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13742,DT,CIN,5.3,False,14,CIN,8.0,8.0,8.0,False,,0.0,,6.9,2026,ADL,provided
 13742,DT,CIN,5.3,False,15,CIN,8.0,8.0,8.0,False,,0.0,,7.0,2026,ADL,provided
 13742,DT,CIN,5.3,False,16,CIN,4.0,4.0,4.0,False,,0.0,,5.9,2026,ADL,provided
-13742,DT,CIN,5.3,False,17,CIN,,,,False,,,,7.4,2026,ADL,provided
+13742,DT,CIN,5.3,False,17,CIN,,,,False,,,,5.0,2026,ADL,provided
 13743,LB,SFO,8.9,False,1,SFO,17.0,17.0,17.0,False,,0.0,,8.9,2026,ADL,provided
 13743,LB,SFO,8.9,False,2,SFO,10.7,10.7,10.7,False,,0.0,,11.1,2026,ADL,provided
 13743,LB,SFO,8.9,False,3,SFO,11.5,11.5,11.5,False,,0.0,,9.1,2026,ADL,provided
@@ -3908,7 +3908,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 13798,DT,LVR,,True,14,LVR,0.0,0.0,0.0,False,,0.0,,4.7,2026,ADL,no_projection
 13798,DT,LVR,,True,15,LVR,-1.0,-1.0,-1.0,False,,0.0,,4.1,2026,ADL,no_projection
 13798,DT,LVR,,True,16,LVR,2.5,2.5,2.5,False,,0.0,,4.2,2026,ADL,no_projection
-13798,DT,LVR,,True,17,LVR,,,,False,QUESTIONABLE,,,4.0,2026,ADL,no_projection
+13798,DT,LVR,,True,17,LVR,,,,False,QUESTIONABLE,,,3.7,2026,ADL,no_projection
 13802,DE,TEN,3.9,False,1,TEN,1.5,1.5,1.5,False,,0.0,,3.9,2026,ADL,provided
 13802,DE,TEN,3.9,False,2,TEN,7.2,7.2,7.2,False,,0.0,,3.3,2026,ADL,provided
 13802,DE,TEN,3.9,False,3,TEN,-1.5,-1.5,-1.5,False,,0.0,,4.3,2026,ADL,provided
@@ -4520,7 +4520,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14073,RB,GBP,,True,14,GBP,14.7,14.7,14.7,False,,0.0,,6.0,2026,ADL,confirmed_unavailable
 14073,RB,GBP,,True,15,GBP,15.5,15.5,15.5,False,,0.0,,7.5,2026,ADL,confirmed_unavailable
 14073,RB,GBP,,True,16,GBP,-2.8,-2.8,-2.8,False,,0.0,,8.2,2026,ADL,confirmed_unavailable
-14073,RB,GBP,,True,17,GBP,,,,False,,,,6.8,2026,ADL,confirmed_unavailable
+14073,RB,GBP,,True,17,GBP,,,,False,QUESTIONABLE,,,6.5,2026,ADL,confirmed_unavailable
 14080,RB,NYG,3.9,False,1,NYG,7.6,7.6,7.6,False,,0.0,,3.9,2026,ADL,provided
 14080,RB,NYG,3.9,False,2,NYG,-0.7,-0.7,-0.7,False,,0.0,,4.1,2026,ADL,provided
 14080,RB,NYG,3.9,False,3,NYG,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -4979,7 +4979,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14157,DT,DAL,7.2,False,14,DAL,,,,False,,,,,2026,ADL,provided
 14157,DT,DAL,7.2,False,15,DAL,10.5,10.5,10.5,False,,0.0,,12.4,2026,ADL,provided
 14157,DT,DAL,7.2,False,16,DAL,19.3,19.3,19.3,False,,0.0,,11.4,2026,ADL,provided
-14157,DT,DAL,7.2,False,17,DAL,,,,False,QUESTIONABLE,,,11.1,2026,ADL,provided
+14157,DT,DAL,7.2,False,17,DAL,,,,False,QUESTIONABLE,,,10.5,2026,ADL,provided
 14158,DT,BUF,7.6,False,1,BUF,18.0,18.0,18.0,False,,0.0,,7.6,2026,ADL,provided
 14158,DT,BUF,7.6,False,2,BUF,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 14158,DT,BUF,7.6,False,3,BUF,7.0,7.0,7.0,False,,0.0,,9.2,2026,ADL,provided
@@ -4996,7 +4996,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14158,DT,BUF,7.6,False,14,BUF,4.6,4.6,4.6,False,,0.0,,7.1,2026,ADL,provided
 14158,DT,BUF,7.6,False,15,BUF,8.1,8.1,8.1,False,,0.0,,6.1,2026,ADL,provided
 14158,DT,BUF,7.6,False,16,BUF,1.5,1.5,1.5,False,,0.0,,6.1,2026,ADL,provided
-14158,DT,BUF,7.6,False,17,BUF,,,,False,,,,5.7,2026,ADL,provided
+14158,DT,BUF,7.6,False,17,BUF,,,,False,,,,6.0,2026,ADL,provided
 14159,DT,CIN,5.4,False,1,CIN,1.5,1.5,1.5,False,,0.0,,5.4,2026,ADL,provided
 14159,DT,CIN,5.4,False,2,CIN,10.0,10.0,10.0,False,,0.0,,5.9,2026,ADL,provided
 14159,DT,CIN,5.4,False,3,CIN,20.8,20.8,20.8,False,,0.0,,5.3,2026,ADL,provided
@@ -5126,7 +5126,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14170,LB,CHI,6.2,False,8,CHI,9.1,9.1,9.1,False,,0.0,,6.1,2026,ADL,provided
 14170,LB,CHI,6.2,False,9,CHI,14.0,14.0,14.0,False,,0.0,,5.8,2026,ADL,provided
 14170,LB,CHI,6.2,False,10,CHI,,,,False,,,,,2026,ADL,provided
-14170,LB,CHI,6.2,False,11,CHI,5.5,5.5,5.5,False,,0.0,,6.3,2026,ADL,provided
+14170,LB,CHI,6.2,False,11,CHI,8.5,8.5,8.5,False,,0.0,,6.3,2026,ADL,provided
 14170,LB,CHI,6.2,False,12,CHI,2.5,2.5,2.5,False,,0.0,,7.1,2026,ADL,provided
 14170,LB,CHI,6.2,False,13,CHI,4.5,4.5,4.5,False,,0.0,,5.7,2026,ADL,provided
 14170,LB,CHI,6.2,False,14,CHI,1.5,1.5,1.5,False,,0.0,,4.6,2026,ADL,provided
@@ -5370,7 +5370,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14221,LB,CLE,5.2,False,14,CLE,-1.0,-1.0,-1.0,False,,0.0,,9.3,2026,ADL,provided
 14221,LB,CLE,5.2,False,15,CLE,6.5,6.5,6.5,False,,0.0,,9.2,2026,ADL,provided
 14221,LB,CLE,5.2,False,16,CLE,9.0,9.0,9.0,False,,0.0,,8.4,2026,ADL,provided
-14221,LB,CLE,5.2,False,17,CLE,,,,False,QUESTIONABLE,,,7.5,2026,ADL,provided
+14221,LB,CLE,5.2,False,17,CLE,,,,False,,,,7.1,2026,ADL,provided
 14224,S,BUF,6.6,False,1,BUF,7.0,7.0,7.0,False,,0.0,,6.6,2026,ADL,provided
 14224,S,BUF,6.6,False,2,BUF,1.0,1.0,1.0,False,,0.0,,6.9,2026,ADL,provided
 14224,S,BUF,6.6,False,3,BUF,24.5,24.5,24.5,False,,0.0,,6.1,2026,ADL,provided
@@ -5659,7 +5659,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14270,S,PHI,6.5,False,14,PHI,9.5,9.5,9.5,False,,0.0,,4.9,2026,ADL,provided
 14270,S,PHI,6.5,False,15,PHI,0.0,0.0,0.0,False,,0.0,,5.5,2026,ADL,provided
 14270,S,PHI,6.5,False,16,PHI,6.5,6.5,6.5,False,,0.0,,6.9,2026,ADL,provided
-14270,S,PHI,6.5,False,17,PHI,,,,False,QUESTIONABLE,,,6.1,2026,ADL,provided
+14270,S,PHI,6.5,False,17,PHI,,,,False,IR,,,5.8,2026,ADL,provided
 14302,S,CAR,7.0,False,1,CAR,6.0,6.0,6.0,False,,0.0,,7.0,2026,ADL,provided
 14302,S,CAR,7.0,False,2,CAR,6.0,6.0,6.0,False,,0.0,,7.0,2026,ADL,provided
 14302,S,CAR,7.0,False,3,CAR,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -5812,7 +5812,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14379,LB,ATL,,True,14,ATL,0.0,0.0,0.0,False,,0.0,,1.6,2026,ADL,no_projection
 14379,LB,ATL,,True,15,ATL,0.0,0.0,0.0,False,,0.0,,1.6,2026,ADL,no_projection
 14379,LB,ATL,,True,16,ATL,1.0,1.0,1.0,False,,0.0,,1.7,2026,ADL,no_projection
-14379,LB,ATL,,True,17,ATL,,,,False,,,,1.1,2026,ADL,no_projection
+14379,LB,ATL,,True,17,ATL,,,,False,,,,1.7,2026,ADL,no_projection
 14405,DE,NOS,7.9,False,1,NOS,7.4,7.4,7.4,False,,0.0,,7.9,2026,ADL,provided
 14405,DE,NOS,7.9,False,2,NOS,14.0,14.0,14.0,False,,0.0,,7.0,2026,ADL,provided
 14405,DE,NOS,7.9,False,3,NOS,5.0,5.0,5.0,False,,0.0,,7.1,2026,ADL,provided
@@ -5931,7 +5931,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14467,LB,LAC,0.1,False,14,LAC,15.4,15.4,15.4,False,,0.0,,4.8,2026,ADL,provided
 14467,LB,LAC,0.1,False,15,LAC,5.5,5.5,5.5,False,,0.0,,5.4,2026,ADL,provided
 14467,LB,LAC,0.1,False,16,LAC,18.0,18.0,18.0,False,,0.0,,4.9,2026,ADL,provided
-14467,LB,LAC,0.1,False,17,LAC,,,,False,,,,6.4,2026,ADL,provided
+14467,LB,LAC,0.1,False,17,LAC,,,,False,,,,5.8,2026,ADL,provided
 14472,LB,CAR,,True,1,CAR,,,,False,,,,,2026,ADL,no_projection
 14472,LB,CAR,,True,2,CAR,,,,True,OUT,,2026-09-27,,2026,ADL,no_projection
 14472,LB,CAR,,True,3,CAR,3.5,3.5,3.5,False,,0.0,,,2026,ADL,no_projection
@@ -5959,7 +5959,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14488,TE,CHI,,True,8,CHI,,,,False,,,,,2026,ADL,no_projection
 14488,TE,CHI,,True,9,CHI,,,,False,,,,,2026,ADL,no_projection
 14488,TE,CHI,,True,10,CHI,,,,False,,,,,2026,ADL,no_projection
-14488,TE,CHI,,True,11,CHI,,,,False,,,,,2026,ADL,no_projection
+14488,TE,CHI,,True,11,CHI,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 14488,TE,CHI,,True,12,CHI,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
 14488,TE,CHI,,True,13,CHI,-1.0,-1.0,-1.0,False,,0.0,,,2026,ADL,no_projection
 14488,TE,CHI,,True,14,CHI,-1.0,-1.0,-1.0,False,,0.0,,,2026,ADL,no_projection
@@ -6220,7 +6220,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14727,RB,WAS,,True,14,WAS,,,,False,,,,,2026,ADL,no_projection
 14727,RB,WAS,,True,15,WAS,,,,False,,,,2.9,2026,ADL,no_projection
 14727,RB,WAS,,True,16,TBB,0.0,0.0,0.0,False,,0.0,,0.5,2026,ADL,no_projection
-14727,RB,WAS,,True,17,TBB,,,,False,,,,1.4,2026,ADL,no_projection
+14727,RB,WAS,,True,17,TBB,,,,False,,,,0.3,2026,ADL,no_projection
 14737,LB,CIN,,True,1,CIN,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
 14737,LB,CIN,,True,2,CIN,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
 14737,LB,CIN,,True,3,CIN,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
@@ -6492,7 +6492,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14833,WR,CLE,4.8,False,14,CLE,-5.0,-5.0,-5.0,False,,0.0,,4.6,2026,ADL,provided
 14833,WR,CLE,4.8,False,15,CLE,2.8,2.8,2.8,False,,0.0,,6.1,2026,ADL,provided
 14833,WR,CLE,4.8,False,16,CLE,2.4,2.4,2.4,False,,0.0,,4.1,2026,ADL,provided
-14833,WR,CLE,4.8,False,17,CLE,,,,False,,,,4.0,2026,ADL,provided
+14833,WR,CLE,4.8,False,17,CLE,,,,False,,,,4.2,2026,ADL,provided
 14835,WR,CIN,10.1,False,1,CIN,8.8,8.8,8.8,False,,0.0,,10.1,2026,ADL,provided
 14835,WR,CIN,10.1,False,2,CIN,14.0,14.0,14.0,False,,0.0,,9.6,2026,ADL,provided
 14835,WR,CIN,10.1,False,3,CIN,20.0,20.0,20.0,False,,0.0,,9.7,2026,ADL,provided
@@ -6543,7 +6543,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14839,WR,MIA,,True,14,MIA,-1.8,-1.8,-1.8,False,,0.0,,-0.1,2026,ADL,no_projection
 14839,WR,MIA,,True,15,MIA,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,no_projection
 14839,WR,MIA,,True,16,MIA,,,,True,OUT,,2027-01-03,-0.1,2026,ADL,no_projection
-14839,WR,MIA,,True,17,MIA,,,,False,QUESTIONABLE,,,-0.1,2026,ADL,no_projection
+14839,WR,MIA,,True,17,MIA,,,,False,,,,-0.1,2026,ADL,no_projection
 14840,WR,SFO,2.9,False,1,SFO,,,,True,HOLDOUT,,2026-09-20,2.9,2026,ADL,provided_but_unavailable
 14840,WR,SFO,2.9,False,2,SFO,,,,True,HOLDOUT,,2026-09-27,,2026,ADL,provided_but_unavailable
 14840,WR,SFO,2.9,False,3,SFO,,,,True,HOLDOUT,,2027-02-15,,2026,ADL,provided_but_unavailable
@@ -6560,7 +6560,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14840,WR,SFO,2.9,False,14,SFO,,,,False,,,,0.2,2026,ADL,provided_but_unavailable
 14840,WR,SFO,2.9,False,15,SFO,,,,False,,,,,2026,ADL,provided_but_unavailable
 14840,WR,SFO,2.9,False,16,SFO,,,,True,OUT,,2027-01-02,,2026,ADL,provided_but_unavailable
-14840,WR,SFO,2.9,False,17,WAS,,,,False,,,,-0.1,2026,ADL,provided_but_unavailable
+14840,WR,SFO,2.9,False,17,WAS,,,,False,OUT,,,,2026,ADL,provided_but_unavailable
 14842,WR,PIT,3.4,False,1,PIT,9.6,9.6,9.6,False,,0.0,,3.4,2026,ADL,provided
 14842,WR,PIT,3.4,False,2,PIT,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 14842,WR,PIT,3.4,False,3,PIT,-1.8,-1.8,-1.8,False,,0.0,,3.7,2026,ADL,provided
@@ -6611,7 +6611,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14858,WR,WAS,,True,14,WAS,2.8,2.8,2.8,False,,0.0,,2.1,2026,ADL,no_projection
 14858,WR,WAS,,True,15,WAS,-1.0,-1.0,-1.0,False,,0.0,,1.1,2026,ADL,no_projection
 14858,WR,WAS,,True,16,WAS,0.0,0.0,0.0,False,,0.0,,1.0,2026,ADL,no_projection
-14858,WR,WAS,,True,17,WAS,,,,False,,,,1.1,2026,ADL,no_projection
+14858,WR,WAS,,True,17,WAS,,,,False,,,,3.0,2026,ADL,no_projection
 14860,WR,MIN,3.6,False,1,MIN,-1.0,-1.0,-1.0,False,,0.0,,3.6,2026,ADL,provided
 14860,WR,MIN,3.6,False,2,MIN,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 14860,WR,MIN,3.6,False,3,MIN,-1.3,-1.3,-1.3,False,,0.0,,1.7,2026,ADL,provided
@@ -6764,7 +6764,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14879,DE,PHI,,True,14,PHI,,,,False,,,,,2026,ADL,no_projection
 14879,DE,PHI,,True,15,PHI,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
 14879,DE,PHI,,True,16,PHI,1.0,1.0,1.0,False,,0.0,,3.0,2026,ADL,no_projection
-14879,DE,PHI,,True,17,PHI,,,,False,,,,2.6,2026,ADL,no_projection
+14879,DE,PHI,,True,17,PHI,,,,False,,,,3.0,2026,ADL,no_projection
 14880,DE,SFO,,True,1,SFO,3.0,3.0,3.0,False,,0.0,,,2026,ADL,no_projection
 14880,DE,SFO,,True,2,SFO,3.0,3.0,3.0,False,,0.0,,,2026,ADL,no_projection
 14880,DE,SFO,,True,3,SFO,6.0,6.0,6.0,False,,0.0,,,2026,ADL,no_projection
@@ -6917,7 +6917,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14894,DE,NOS,2.6,False,14,NOS,8.0,8.0,8.0,False,,0.0,,3.4,2026,ADL,provided
 14894,DE,NOS,2.6,False,15,NOS,0.0,0.0,0.0,False,,0.0,,3.8,2026,ADL,provided
 14894,DE,NOS,2.6,False,16,NOS,,,,True,OUT,,2027-01-03,3.8,2026,ADL,provided
-14894,DE,NOS,2.6,False,17,NOS,,,,False,QUESTIONABLE,,,2.7,2026,ADL,provided
+14894,DE,NOS,2.6,False,17,NOS,,,,False,,,,2.7,2026,ADL,provided
 14896,LB,PIT,6.3,False,1,PIT,5.0,5.0,5.0,False,,0.0,,6.3,2026,ADL,provided
 14896,LB,PIT,6.3,False,2,PIT,12.5,12.5,12.5,False,,0.0,,8.1,2026,ADL,provided
 14896,LB,PIT,6.3,False,3,PIT,13.5,13.5,13.5,False,,0.0,,7.7,2026,ADL,provided
@@ -7002,7 +7002,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14901,DT,CHI,3.7,False,14,CHI,2.5,2.5,2.5,False,,0.0,,3.1,2026,ADL,provided
 14901,DT,CHI,3.7,False,15,CHI,1.5,1.5,1.5,False,,0.0,,3.2,2026,ADL,provided
 14901,DT,CHI,3.7,False,16,CHI,0.0,0.0,0.0,False,,0.0,,3.1,2026,ADL,provided
-14901,DT,CHI,3.7,False,17,CHI,,,,False,,,,3.0,2026,ADL,provided
+14901,DT,CHI,3.7,False,17,CHI,,,,False,,,,2.5,2026,ADL,provided
 14903,CB,SEA,,True,1,SEA,,,,False,,,,,2026,ADL,no_projection
 14903,CB,SEA,,True,2,SEA,,,,False,,,,,2026,ADL,no_projection
 14903,CB,SEA,,True,3,SEA,,,,False,,,,,2026,ADL,no_projection
@@ -7053,7 +7053,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14905,CB,ATL,4.3,False,14,ATL,13.6,13.6,13.6,False,,0.0,,7.3,2026,ADL,provided
 14905,CB,ATL,4.3,False,15,ATL,3.6,3.6,3.6,False,,0.0,,7.5,2026,ADL,provided
 14905,CB,ATL,4.3,False,16,ATL,,,,True,OUT,,2027-01-03,8.9,2026,ADL,provided
-14905,CB,ATL,4.3,False,17,ATL,,,,False,,,,8.0,2026,ADL,provided
+14905,CB,ATL,4.3,False,17,ATL,,,,False,,,,8.9,2026,ADL,provided
 14907,S,CLE,6.6,False,1,CLE,6.0,6.0,6.0,False,,0.0,,6.6,2026,ADL,provided
 14907,S,CLE,6.6,False,2,CLE,6.0,6.0,6.0,False,,0.0,,6.8,2026,ADL,provided
 14907,S,CLE,6.6,False,3,CLE,3.0,3.0,3.0,False,,0.0,,5.0,2026,ADL,provided
@@ -7070,7 +7070,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14907,S,CLE,6.6,False,14,CLE,11.0,11.0,11.0,False,,0.0,,6.1,2026,ADL,provided
 14907,S,CLE,6.6,False,15,CLE,3.5,3.5,3.5,False,,0.0,,5.8,2026,ADL,provided
 14907,S,CLE,6.6,False,16,CLE,9.0,9.0,9.0,False,,0.0,,5.8,2026,ADL,provided
-14907,S,CLE,6.6,False,17,CLE,,,,False,QUESTIONABLE,,,5.7,2026,ADL,provided
+14907,S,CLE,6.6,False,17,CLE,,,,False,QUESTIONABLE,,,5.4,2026,ADL,provided
 14908,S,GBP,9.0,False,1,GBP,1.6,1.6,1.6,False,,0.0,,9.0,2026,ADL,provided
 14908,S,GBP,9.0,False,2,GBP,3.0,3.0,3.0,False,,0.0,,8.5,2026,ADL,provided
 14908,S,GBP,9.0,False,3,GBP,17.3,17.3,17.3,False,,0.0,,7.7,2026,ADL,provided
@@ -7138,7 +7138,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14911,S,SFO,,True,14,SFO,0.0,0.0,0.0,False,,0.0,,2.0,2026,ADL,no_projection
 14911,S,SFO,,True,15,SFO,6.5,6.5,6.5,False,,0.0,,2.6,2026,ADL,no_projection
 14911,S,SFO,,True,16,SFO,1.0,1.0,1.0,False,,0.0,,2.5,2026,ADL,no_projection
-14911,S,SFO,,True,17,SFO,,,,False,,,,2.4,2026,ADL,no_projection
+14911,S,SFO,,True,17,SFO,,,,False,,,,2.7,2026,ADL,no_projection
 14918,CB,ATL,9.3,False,1,ATL,2.1,2.1,2.1,False,,0.0,,9.3,2026,ADL,provided
 14918,CB,ATL,9.3,False,2,ATL,1.2,1.2,1.2,False,,0.0,,7.4,2026,ADL,provided
 14918,CB,ATL,9.3,False,3,ATL,,,,True,IR,,2026-10-25,,2026,ADL,provided
@@ -7155,7 +7155,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14918,CB,ATL,9.3,False,14,ATL,10.4,10.4,10.4,False,,0.0,,7.8,2026,ADL,provided
 14918,CB,ATL,9.3,False,15,ATL,5.6,5.6,5.6,False,,0.0,,8.0,2026,ADL,provided
 14918,CB,ATL,9.3,False,16,ATL,13.0,13.0,13.0,False,,0.0,,8.8,2026,ADL,provided
-14918,CB,ATL,9.3,False,17,ATL,,,,False,,,,8.3,2026,ADL,provided
+14918,CB,ATL,9.3,False,17,ATL,,,,False,,,,8.8,2026,ADL,provided
 14919,CB,CLE,,True,1,CLE,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 14919,CB,CLE,,True,2,CLE,2.4,2.4,2.4,False,,0.0,,,2026,ADL,confirmed_unavailable
 14919,CB,CLE,,True,3,CLE,0.0,0.0,0.0,False,,0.0,,,2026,ADL,confirmed_unavailable
@@ -7206,7 +7206,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14924,CB,CHI,7.1,False,14,CHI,4.4,4.4,4.4,False,,0.0,,9.8,2026,ADL,provided
 14924,CB,CHI,7.1,False,15,CHI,2.4,2.4,2.4,False,,0.0,,9.8,2026,ADL,provided
 14924,CB,CHI,7.1,False,16,CHI,11.4,11.4,11.4,False,,0.0,,9.2,2026,ADL,provided
-14924,CB,CHI,7.1,False,17,CHI,,,,False,QUESTIONABLE,,,8.5,2026,ADL,provided
+14924,CB,CHI,7.1,False,17,CHI,,,,False,,,,9.3,2026,ADL,provided
 14925,DE,MIA,5.0,False,1,MIA,5.0,5.0,5.0,False,,0.0,,5.0,2026,ADL,provided
 14925,DE,MIA,5.0,False,2,MIA,10.5,10.5,10.5,False,,0.0,,5.6,2026,ADL,provided
 14925,DE,MIA,5.0,False,3,MIA,6.0,6.0,6.0,False,,0.0,,7.1,2026,ADL,provided
@@ -7342,7 +7342,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14942,S,TEN,,True,14,TEN,0.0,0.0,0.0,False,,0.0,,1.1,2026,ADL,no_projection
 14942,S,TEN,,True,15,TEN,2.5,2.5,2.5,False,,0.0,,1.0,2026,ADL,no_projection
 14942,S,TEN,,True,16,TEN,2.5,2.5,2.5,False,,0.0,,1.0,2026,ADL,no_projection
-14942,S,TEN,,True,17,TEN,,,,False,,,,1.4,2026,ADL,no_projection
+14942,S,TEN,,True,17,TEN,,,,False,,,,1.5,2026,ADL,no_projection
 14943,LB,IND,5.0,False,1,IND,6.5,6.5,6.5,False,,0.0,,5.0,2026,ADL,provided
 14943,LB,IND,5.0,False,2,IND,12.5,12.5,12.5,False,,0.0,,5.0,2026,ADL,provided
 14943,LB,IND,5.0,False,3,IND,8.0,8.0,8.0,False,,0.0,,6.3,2026,ADL,provided
@@ -7370,13 +7370,13 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14947,DE,DET,6.0,False,8,DET,3.0,3.0,3.0,False,,0.0,,4.5,2026,ADL,provided
 14947,DE,DET,6.0,False,9,DET,,,,True,OUT,,2026-11-15,3.3,2026,ADL,provided
 14947,DE,DET,6.0,False,10,DET,15.9,15.9,15.9,False,,0.0,,2.9,2026,ADL,provided
-14947,DE,DET,6.0,False,11,DET,23.6,23.6,23.6,False,,0.0,,3.9,2026,ADL,provided
+14947,DE,DET,6.0,False,11,DET,22.6,22.6,22.6,False,,0.0,,3.9,2026,ADL,provided
 14947,DE,DET,6.0,False,12,DET,,,,True,OUT,,2026-12-06,5.1,2026,ADL,provided
 14947,DE,DET,6.0,False,13,DET,0.0,0.0,0.0,False,,0.0,,6.6,2026,ADL,provided
 14947,DE,DET,6.0,False,14,DET,14.8,14.8,14.8,False,,0.0,,5.6,2026,ADL,provided
 14947,DE,DET,6.0,False,15,DET,10.5,10.5,10.5,False,,0.0,,5.4,2026,ADL,provided
 14947,DE,DET,6.0,False,16,DET,5.5,5.5,5.5,False,,0.0,,6.2,2026,ADL,provided
-14947,DE,DET,6.0,False,17,DET,,,,False,,,,5.7,2026,ADL,provided
+14947,DE,DET,6.0,False,17,DET,,,,False,QUESTIONABLE,,,5.4,2026,ADL,provided
 14950,S,BAL,,True,1,BAL,,,,False,,,,,2026,ADL,no_projection
 14950,S,BAL,,True,2,BAL,,,,False,,,,,2026,ADL,no_projection
 14950,S,BAL,,True,3,BAL,,,,True,OUT,,2026-10-04,,2026,ADL,no_projection
@@ -7427,7 +7427,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14953,LB,LAC,2.4,False,14,LAC,6.5,6.5,6.5,False,,0.0,,3.4,2026,ADL,provided
 14953,LB,LAC,2.4,False,15,LAC,-3.0,-3.0,-3.0,False,,0.0,,4.4,2026,ADL,provided
 14953,LB,LAC,2.4,False,16,LAC,1.5,1.5,1.5,False,,0.0,,3.1,2026,ADL,provided
-14953,LB,LAC,2.4,False,17,LAC,,,,False,,,,3.4,2026,ADL,provided
+14953,LB,LAC,2.4,False,17,LAC,,,,False,,,,4.0,2026,ADL,provided
 14954,S,BAL,10.9,False,1,BAL,1.5,1.5,1.5,False,,0.0,,10.9,2026,ADL,provided
 14954,S,BAL,10.9,False,2,BAL,4.0,4.0,4.0,False,,0.0,,13.7,2026,ADL,provided
 14954,S,BAL,10.9,False,3,BAL,6.5,6.5,6.5,False,,0.0,,10.8,2026,ADL,provided
@@ -7478,7 +7478,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14957,CB,WAS,6.1,False,14,WAS,12.4,12.4,12.4,False,,0.0,,7.4,2026,ADL,provided
 14957,CB,WAS,6.1,False,15,WAS,29.8,29.8,29.8,False,,0.0,,8.4,2026,ADL,provided
 14957,CB,WAS,6.1,False,16,WAS,19.2,19.2,19.2,False,,0.0,,10.2,2026,ADL,provided
-14957,CB,WAS,6.1,False,17,WAS,,,,False,QUESTIONABLE,,,10.4,2026,ADL,provided
+14957,CB,WAS,6.1,False,17,WAS,,,,False,,,,10.4,2026,ADL,provided
 14962,DE,CAR,2.0,False,1,CAR,4.5,4.5,4.5,False,,0.0,,2.0,2026,ADL,provided
 14962,DE,CAR,2.0,False,2,CAR,1.0,1.0,1.0,False,,0.0,,2.8,2026,ADL,provided
 14962,DE,CAR,2.0,False,3,CAR,7.0,7.0,7.0,False,,0.0,,2.5,2026,ADL,provided
@@ -7512,7 +7512,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14963,S,CLE,,True,14,CLE,0.5,0.5,0.5,False,,0.0,,0.6,2026,ADL,confirmed_unavailable
 14963,S,CLE,,True,15,CLE,2.0,2.0,2.0,False,,0.0,,0.5,2026,ADL,confirmed_unavailable
 14963,S,CLE,,True,16,CLE,3.0,3.0,3.0,False,,0.0,,0.5,2026,ADL,confirmed_unavailable
-14963,S,CLE,,True,17,CLE,,,,False,,,,0.5,2026,ADL,confirmed_unavailable
+14963,S,CLE,,True,17,CLE,,,,False,,,,0.6,2026,ADL,confirmed_unavailable
 14964,CB,HOU,,True,1,HOU,,,,False,,,,,2026,ADL,no_projection
 14964,CB,HOU,,True,2,HOU,,,,False,,,,,2026,ADL,no_projection
 14964,CB,HOU,,True,3,HOU,,,,False,,,,,2026,ADL,no_projection
@@ -7580,7 +7580,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 14974,WR,NYG,2.6,False,14,NYG,-1.0,-1.0,-1.0,False,,0.0,,1.5,2026,ADL,provided
 14974,WR,NYG,2.6,False,15,NYG,,,,True,OUT,,2026-12-28,1.2,2026,ADL,provided
 14974,WR,NYG,2.6,False,16,NYG,,,,True,OUT,,2027-01-03,1.3,2026,ADL,provided
-14974,WR,NYG,2.6,False,17,NYG,,,,False,,,,1.4,2026,ADL,provided
+14974,WR,NYG,2.6,False,17,NYG,,,,False,QUESTIONABLE,,,1.4,2026,ADL,provided
 14975,DT,LAR,,True,1,LAR,,,,False,,,,,2026,ADL,no_projection
 14975,DT,LAR,,True,2,LAR,,,,False,,,,,2026,ADL,no_projection
 14975,DT,LAR,,True,3,LAR,,,,False,,,,,2026,ADL,no_projection
@@ -7937,7 +7937,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15094,S,DAL,1.8,False,14,DAL,,,,False,,,,,2026,ADL,provided
 15094,S,DAL,1.8,False,15,DAL,0.0,0.0,0.0,False,,0.0,,6.4,2026,ADL,provided
 15094,S,DAL,1.8,False,16,DAL,5.5,5.5,5.5,False,,0.0,,7.9,2026,ADL,provided
-15094,S,DAL,1.8,False,17,DAL,,,,False,,,,2.6,2026,ADL,provided
+15094,S,DAL,1.8,False,17,DAL,,,,False,,,,2.7,2026,ADL,provided
 15097,TE,IND,,True,1,IND,,,,False,QUESTIONABLE,,2027-02-15,,2026,ADL,no_projection
 15097,TE,IND,,True,2,IND,,,,False,QUESTIONABLE,,2027-02-15,,2026,ADL,no_projection
 15097,TE,IND,,True,3,IND,,,,False,QUESTIONABLE,,2027-02-15,,2026,ADL,no_projection
@@ -8039,7 +8039,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15140,S,CHI,7.7,False,14,CHI,1.0,1.0,1.0,False,,0.0,,7.9,2026,ADL,provided
 15140,S,CHI,7.7,False,15,CHI,,,,True,OUT,,2026-12-25,5.8,2026,ADL,provided
 15140,S,CHI,7.7,False,16,CHI,20.5,20.5,20.5,False,,0.0,,7.5,2026,ADL,provided
-15140,S,CHI,7.7,False,17,CHI,,,,False,,,,8.4,2026,ADL,provided
+15140,S,CHI,7.7,False,17,CHI,,,,False,QUESTIONABLE,,,8.0,2026,ADL,provided
 15148,S,BUF,,True,1,BUF,-3.1,-3.1,-3.1,False,,0.0,,,2026,ADL,no_projection
 15148,S,BUF,,True,2,BUF,-1.5,-1.5,-1.5,False,,0.0,,,2026,ADL,no_projection
 15148,S,BUF,,True,3,BUF,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
@@ -8294,7 +8294,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15259,RB,NEP,9.1,False,14,NEP,-2.5,-2.5,-2.5,False,,0.0,,11.2,2026,ADL,provided
 15259,RB,NEP,9.1,False,15,NEP,10.8,10.8,10.8,False,,0.0,,9.1,2026,ADL,provided
 15259,RB,NEP,9.1,False,16,NEP,5.3,5.3,5.3,False,,0.0,,10.4,2026,ADL,provided
-15259,RB,NEP,9.1,False,17,NEP,,,,False,QUESTIONABLE,,,9.0,2026,ADL,provided
+15259,RB,NEP,9.1,False,17,NEP,,,,False,QUESTIONABLE,,,8.6,2026,ADL,provided
 15261,RB,CAR,6.6,False,1,CAR,20.9,20.9,20.9,False,,0.0,,6.6,2026,ADL,provided
 15261,RB,CAR,6.6,False,2,CAR,12.3,12.3,12.3,False,,0.0,,7.9,2026,ADL,provided
 15261,RB,CAR,6.6,False,3,CAR,12.5,12.5,12.5,False,,0.0,,9.4,2026,ADL,provided
@@ -8379,7 +8379,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15282,WR,PHI,10.1,False,14,PHI,-4.0,-4.0,-4.0,False,,0.0,,9.8,2026,ADL,provided
 15282,WR,PHI,10.1,False,15,PHI,20.3,20.3,20.3,False,,0.0,,8.4,2026,ADL,provided
 15282,WR,PHI,10.1,False,16,PHI,4.3,4.3,4.3,False,,0.0,,9.2,2026,ADL,provided
-15282,WR,PHI,10.1,False,17,PHI,,,,False,QUESTIONABLE,,,9.5,2026,ADL,provided
+15282,WR,PHI,10.1,False,17,PHI,,,,False,QUESTIONABLE,,,9.4,2026,ADL,provided
 15284,WR,DEN,8.5,False,1,DEN,-2.1,-2.1,-2.1,False,,0.0,,8.5,2026,ADL,provided
 15284,WR,DEN,8.5,False,2,DEN,23.1,23.1,23.1,False,,0.0,,5.3,2026,ADL,provided
 15284,WR,DEN,8.5,False,3,DEN,2.3,2.3,2.3,False,,0.0,,12.1,2026,ADL,provided
@@ -8566,7 +8566,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15329,TE,ATL,6.2,False,14,ATL,0.6,0.6,0.6,False,,0.0,,4.9,2026,ADL,provided
 15329,TE,ATL,6.2,False,15,ATL,11.9,11.9,11.9,False,,0.0,,4.6,2026,ADL,provided
 15329,TE,ATL,6.2,False,16,ATL,2.2,2.2,2.2,False,,0.0,,5.4,2026,ADL,provided
-15329,TE,ATL,6.2,False,17,ATL,,,,False,QUESTIONABLE,,,4.6,2026,ADL,provided
+15329,TE,ATL,6.2,False,17,ATL,,,,False,QUESTIONABLE,,,4.4,2026,ADL,provided
 15330,TE,HOU,,True,1,HOU,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 15330,TE,HOU,,True,2,HOU,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 15330,TE,HOU,,True,3,HOU,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -8702,7 +8702,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15341,TE,JAC,0.5,False,14,JAC,0.0,0.0,0.0,False,,0.0,,0.7,2026,ADL,provided
 15341,TE,JAC,0.5,False,15,JAC,1.0,1.0,1.0,False,,0.0,,0.7,2026,ADL,provided
 15341,TE,JAC,0.5,False,16,JAC,1.0,1.0,1.0,False,,0.0,,0.6,2026,ADL,provided
-15341,TE,JAC,0.5,False,17,JAC,,,,False,,,,0.7,2026,ADL,provided
+15341,TE,JAC,0.5,False,17,JAC,,,,False,,,,0.8,2026,ADL,provided
 15344,TE,WAS,0.9,False,1,WAS,0.6,0.6,0.6,False,,0.0,,0.9,2026,ADL,provided
 15344,TE,WAS,0.9,False,2,WAS,0.0,0.0,0.0,False,,0.0,,3.8,2026,ADL,provided
 15344,TE,WAS,0.9,False,3,WAS,-0.2,-0.2,-0.2,False,,0.0,,3.4,2026,ADL,provided
@@ -8753,7 +8753,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15346,DE,BUF,6.4,False,14,BUF,,,,True,OUT,,2026-12-19,,2026,ADL,provided
 15346,DE,BUF,6.4,False,15,BUF,,,,True,OUT,,2026-12-25,7.2,2026,ADL,provided
 15346,DE,BUF,6.4,False,16,BUF,3.5,3.5,3.5,False,,0.0,,7.4,2026,ADL,provided
-15346,DE,BUF,6.4,False,17,BUF,,,,False,QUESTIONABLE,,,7.8,2026,ADL,provided
+15346,DE,BUF,6.4,False,17,BUF,,,,False,QUESTIONABLE,,,7.4,2026,ADL,provided
 15349,DE,CAR,7.5,False,1,CAR,9.2,9.2,9.2,False,,0.0,,7.5,2026,ADL,provided
 15349,DE,CAR,7.5,False,2,CAR,8.7,8.7,8.7,False,,0.0,,8.5,2026,ADL,provided
 15349,DE,CAR,7.5,False,3,CAR,3.5,3.5,3.5,False,,0.0,,8.0,2026,ADL,provided
@@ -8889,7 +8889,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15357,DT,NEP,6.8,False,14,NEP,0.0,0.0,0.0,False,,0.0,,5.2,2026,ADL,provided
 15357,DT,NEP,6.8,False,15,HOU,0.0,0.0,0.0,False,,0.0,,6.0,2026,ADL,provided
 15357,DT,NEP,6.8,False,16,HOU,-1.5,-1.5,-1.5,False,,0.0,,,2026,ADL,provided
-15357,DT,NEP,6.8,False,17,HOU,,,,False,,,,,2026,ADL,provided
+15357,DT,NEP,6.8,False,17,HOU,,,,False,QUESTIONABLE,,,,2026,ADL,provided
 15358,DT,HOU,10.4,False,1,HOU,4.0,4.0,4.0,False,,0.0,,10.4,2026,ADL,provided
 15358,DT,HOU,10.4,False,2,HOU,10.0,10.0,10.0,False,,0.0,,8.7,2026,ADL,provided
 15358,DT,HOU,10.4,False,3,HOU,16.0,16.0,16.0,False,,0.0,,8.9,2026,ADL,provided
@@ -9110,7 +9110,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15380,CB,CLE,10.2,False,14,CLE,6.2,6.2,6.2,False,,0.0,,11.7,2026,ADL,provided
 15380,CB,CLE,10.2,False,15,CLE,1.2,1.2,1.2,False,,0.0,,10.2,2026,ADL,provided
 15380,CB,CLE,10.2,False,16,CLE,,,,True,OUT,,2027-01-03,9.5,2026,ADL,provided
-15380,CB,CLE,10.2,False,17,CLE,,,,False,DOUBTFUL,,,7.1,2026,ADL,provided
+15380,CB,CLE,10.2,False,17,CLE,,,,False,DOUBTFUL,,,8.0,2026,ADL,provided
 15382,DT,DET,,True,1,DET,,,,False,,,,,2026,ADL,no_projection
 15382,DT,DET,,True,2,DET,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 15382,DT,DET,,True,3,DET,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
@@ -9178,7 +9178,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15386,DE,CHI,,True,14,CHI,,,,True,IR,,2026-12-19,,2026,ADL,no_projection
 15386,DE,CHI,,True,15,CHI,,,,True,IR,,2026-12-25,2.3,2026,ADL,no_projection
 15386,DE,CHI,,True,16,CHI,,,,True,IR,,2027-01-03,,2026,ADL,no_projection
-15386,DE,CHI,,True,17,CHI,,,,False,IR,,,1.9,2026,ADL,no_projection
+15386,DE,CHI,,True,17,CHI,,,,False,IR,,,,2026,ADL,no_projection
 15387,LB,NOS,4.7,False,1,NOS,10.0,10.0,10.0,False,,0.0,,4.7,2026,ADL,provided
 15387,LB,NOS,4.7,False,2,NOS,14.1,14.1,14.1,False,,0.0,,5.6,2026,ADL,provided
 15387,LB,NOS,4.7,False,3,NOS,4.0,4.0,4.0,False,,0.0,,5.7,2026,ADL,provided
@@ -9229,7 +9229,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15390,DT,DET,4.5,False,14,DET,4.0,4.0,4.0,False,,0.0,,5.6,2026,ADL,provided
 15390,DT,DET,4.5,False,15,DET,7.7,7.7,7.7,False,,0.0,,4.5,2026,ADL,provided
 15390,DT,DET,4.5,False,16,DET,10.2,10.2,10.2,False,,0.0,,4.9,2026,ADL,provided
-15390,DT,DET,4.5,False,17,DET,,,,False,,,,4.8,2026,ADL,provided
+15390,DT,DET,4.5,False,17,DET,,,,False,,,,5.0,2026,ADL,provided
 15391,DT,NEP,5.9,False,1,NEP,5.0,5.0,5.0,False,,0.0,,5.9,2026,ADL,provided
 15391,DT,NEP,5.9,False,2,NEP,1.5,1.5,1.5,False,,0.0,,5.7,2026,ADL,provided
 15391,DT,NEP,5.9,False,3,NEP,9.0,9.0,9.0,False,,0.0,,6.2,2026,ADL,provided
@@ -9314,7 +9314,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15395,DE,LVR,3.5,False,14,LVR,2.0,2.0,2.0,False,,0.0,,3.9,2026,ADL,provided
 15395,DE,LVR,3.5,False,15,LVR,6.0,6.0,6.0,False,,0.0,,3.5,2026,ADL,provided
 15395,DE,LVR,3.5,False,16,LVR,8.0,8.0,8.0,False,,0.0,,4.0,2026,ADL,provided
-15395,DE,LVR,3.5,False,17,LVR,,,,False,,,,3.7,2026,ADL,provided
+15395,DE,LVR,3.5,False,17,LVR,,,,False,,,,3.8,2026,ADL,provided
 15396,LB,ATL,6.1,False,1,ATL,12.0,12.0,12.0,False,,0.0,,6.1,2026,ADL,provided
 15396,LB,ATL,6.1,False,2,ATL,3.0,3.0,3.0,False,,0.0,,4.3,2026,ADL,provided
 15396,LB,ATL,6.1,False,3,ATL,6.0,6.0,6.0,False,,0.0,,4.9,2026,ADL,provided
@@ -9331,7 +9331,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15396,LB,ATL,6.1,False,14,ATL,,,,True,IR,,2027-01-03,,2026,ADL,provided
 15396,LB,ATL,6.1,False,15,ATL,,,,True,IR,,2027-01-03,,2026,ADL,provided
 15396,LB,ATL,6.1,False,16,ATL,,,,True,IR,,2027-01-03,,2026,ADL,provided
-15396,LB,ATL,6.1,False,17,ATL,,,,False,IR,,,4.8,2026,ADL,provided
+15396,LB,ATL,6.1,False,17,ATL,,,,False,IR,,,,2026,ADL,provided
 15397,DE,NYG,2.9,False,1,NYG,6.0,6.0,6.0,False,,0.0,,2.9,2026,ADL,provided
 15397,DE,NYG,2.9,False,2,NYG,8.0,8.0,8.0,False,,0.0,,2.7,2026,ADL,provided
 15397,DE,NYG,2.9,False,3,NYG,4.0,4.0,4.0,False,,0.0,,3.4,2026,ADL,provided
@@ -9631,7 +9631,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15428,LB,NYJ,7.9,False,8,NYJ,9.5,9.5,9.5,False,,0.0,,9.6,2026,ADL,provided
 15428,LB,NYJ,7.9,False,9,NYJ,7.0,7.0,7.0,False,,0.0,,8.7,2026,ADL,provided
 15428,LB,NYJ,7.9,False,10,NYJ,6.5,6.5,6.5,False,,0.0,,10.0,2026,ADL,provided
-15428,LB,NYJ,7.9,False,11,NYJ,15.5,15.5,15.5,False,,0.0,,9.8,2026,ADL,provided
+15428,LB,NYJ,7.9,False,11,NYJ,15.0,15.0,15.0,False,,0.0,,9.8,2026,ADL,provided
 15428,LB,NYJ,7.9,False,12,NYJ,3.0,3.0,3.0,False,,0.0,,7.7,2026,ADL,provided
 15428,LB,NYJ,7.9,False,13,NYJ,,,,False,,,,,2026,ADL,provided
 15428,LB,NYJ,7.9,False,14,NYJ,4.0,4.0,4.0,False,,0.0,,8.6,2026,ADL,provided
@@ -9705,7 +9705,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15441,CB,SFO,,True,14,SFO,0.0,0.0,0.0,False,,0.0,,2.9,2026,ADL,confirmed_unavailable
 15441,CB,SFO,,True,15,SFO,11.4,11.4,11.4,False,,0.0,,,2026,ADL,confirmed_unavailable
 15441,CB,SFO,,True,16,SFO,5.2,5.2,5.2,False,,0.0,,,2026,ADL,confirmed_unavailable
-15441,CB,SFO,,True,17,SFO,,,,False,QUESTIONABLE,,,,2026,ADL,confirmed_unavailable
+15441,CB,SFO,,True,17,SFO,,,,False,QUESTIONABLE,,,2.9,2026,ADL,confirmed_unavailable
 15443,LB,SFO,,True,1,SFO,2.0,2.0,2.0,False,,0.0,,,2026,ADL,no_projection
 15443,LB,SFO,,True,2,SFO,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
 15443,LB,SFO,,True,3,SFO,3.5,3.5,3.5,False,,0.0,,,2026,ADL,no_projection
@@ -9960,7 +9960,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15492,DT,KCC,3.7,False,14,KCC,7.0,7.0,7.0,False,,0.0,,4.4,2026,ADL,provided
 15492,DT,KCC,3.7,False,15,KCC,2.5,2.5,2.5,False,,0.0,,5.3,2026,ADL,provided
 15492,DT,KCC,3.7,False,16,KCC,12.5,12.5,12.5,False,,0.0,,5.1,2026,ADL,provided
-15492,DT,KCC,3.7,False,17,KCC,,,,False,,,,5.3,2026,ADL,provided
+15492,DT,KCC,3.7,False,17,KCC,,,,False,,,,5.4,2026,ADL,provided
 15498,LB,LAR,0.6,False,1,LAR,0.0,0.0,0.0,False,,0.0,,0.6,2026,ADL,provided
 15498,LB,LAR,0.6,False,2,LAR,0.0,0.0,0.0,False,,0.0,,1.3,2026,ADL,provided
 15498,LB,LAR,0.6,False,3,LAR,0.5,0.5,0.5,False,,0.0,,1.3,2026,ADL,provided
@@ -10113,7 +10113,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15565,DE,BUF,1.9,False,14,BUF,1.0,1.0,1.0,False,,0.0,,2.1,2026,ADL,provided
 15565,DE,BUF,1.9,False,15,BUF,1.0,1.0,1.0,False,,0.0,,2.1,2026,ADL,provided
 15565,DE,BUF,1.9,False,16,BUF,-0.5,-0.5,-0.5,False,,0.0,,2.1,2026,ADL,provided
-15565,DE,BUF,1.9,False,17,BUF,,,,False,,,,2.1,2026,ADL,provided
+15565,DE,BUF,1.9,False,17,BUF,,,,False,,,,2.2,2026,ADL,provided
 15585,DT,CLE,,True,1,CLE,,,,False,,,,,2026,ADL,no_projection
 15585,DT,CLE,,True,2,CLE,,,,False,,,,,2026,ADL,no_projection
 15585,DT,CLE,,True,3,CLE,,,,False,,,,,2026,ADL,no_projection
@@ -10181,7 +10181,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15595,S,NYG,0.9,False,14,NYG,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
 15595,S,NYG,0.9,False,15,NYG,1.0,1.0,1.0,False,,0.0,,,2026,ADL,provided
 15595,S,NYG,0.9,False,16,NYG,2.0,2.0,2.0,False,,0.0,,,2026,ADL,provided
-15595,S,NYG,0.9,False,17,NYG,,,,False,,,,,2026,ADL,provided
+15595,S,NYG,0.9,False,17,NYG,,,,False,QUESTIONABLE,,,,2026,ADL,provided
 15612,DT,CLE,,True,1,CLE,,,,False,,,,,2026,ADL,no_projection
 15612,DT,CLE,,True,2,CLE,,,,False,,,,,2026,ADL,no_projection
 15612,DT,CLE,,True,3,CLE,,,,False,,,,,2026,ADL,no_projection
@@ -10351,7 +10351,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15676,S,MIA,12.4,False,14,MIA,1.0,1.0,1.0,False,,0.0,,3.2,2026,ADL,provided
 15676,S,MIA,12.4,False,15,MIA,5.0,5.0,5.0,False,,0.0,,1.6,2026,ADL,provided
 15676,S,MIA,12.4,False,16,MIA,,,,True,OUT,,2027-01-03,1.6,2026,ADL,provided
-15676,S,MIA,12.4,False,17,MIA,,,,False,QUESTIONABLE,,,1.5,2026,ADL,provided
+15676,S,MIA,12.4,False,17,MIA,,,,False,,,,1.6,2026,ADL,provided
 15681,LB,NEP,6.6,False,1,NEP,3.5,3.5,3.5,False,,0.0,,6.6,2026,ADL,provided
 15681,LB,NEP,6.6,False,2,NEP,20.1,20.1,20.1,False,,0.0,,7.8,2026,ADL,provided
 15681,LB,NEP,6.6,False,3,NEP,3.5,3.5,3.5,False,,0.0,,7.4,2026,ADL,provided
@@ -10385,7 +10385,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15684,CB,CLE,,True,14,CLE,,,,False,,,,,2026,ADL,no_projection
 15684,CB,CLE,,True,15,CLE,,,,False,,,,,2026,ADL,no_projection
 15684,CB,CLE,,True,16,CLE,,,,False,,,,,2026,ADL,no_projection
-15684,CB,CLE,,True,17,CLE,,,,False,,,,,2026,ADL,no_projection
+15684,CB,CLE,,True,17,CLE,,,,False,,,,4.1,2026,ADL,no_projection
 15692,QB,CAR,2.6,False,1,CAR,3.8,3.8,3.8,False,,0.0,,2.6,2026,ADL,provided
 15692,QB,CAR,2.6,False,2,CAR,-1.3,-1.3,-1.3,False,,0.0,,2.0,2026,ADL,provided
 15692,QB,CAR,2.6,False,3,CAR,,,,False,,,,1.6,2026,ADL,provided
@@ -10742,7 +10742,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15730,RB,DAL,,True,14,DAL,,,,True,IR,,2026-12-20,,2026,ADL,no_projection
 15730,RB,DAL,,True,15,DAL,,,,True,IR,,2026-12-27,1.4,2026,ADL,no_projection
 15730,RB,DAL,,True,16,DAL,2.7,2.7,2.7,False,,0.0,,1.2,2026,ADL,no_projection
-15730,RB,DAL,,True,17,DAL,,,,False,QUESTIONABLE,,,1.9,2026,ADL,no_projection
+15730,RB,DAL,,True,17,DAL,,,,False,QUESTIONABLE,,,1.8,2026,ADL,no_projection
 15733,RB,GBP,,True,1,GBP,,,,False,QUESTIONABLE,,2026-09-20,,2026,ADL,no_projection
 15733,RB,GBP,,True,2,GBP,,,,False,QUESTIONABLE,,2026-09-20,,2026,ADL,no_projection
 15733,RB,GBP,,True,3,GBP,,,,False,QUESTIONABLE,,2026-09-20,,2026,ADL,no_projection
@@ -10810,7 +10810,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15749,RB,DET,,True,14,DET,8.9,8.9,8.9,False,,0.0,,0.7,2026,ADL,confirmed_unavailable
 15749,RB,DET,,True,15,DET,,,,True,OUT,,2026-12-28,1.5,2026,ADL,confirmed_unavailable
 15749,RB,DET,,True,16,DET,,,,True,OUT,,2027-01-03,1.5,2026,ADL,confirmed_unavailable
-15749,RB,DET,,True,17,DET,,,,False,,,,1.5,2026,ADL,confirmed_unavailable
+15749,RB,DET,,True,17,DET,,,,False,,,,1.7,2026,ADL,confirmed_unavailable
 15751,WR,ATL,11.6,False,1,ATL,3.0,3.0,3.0,False,,0.0,,11.6,2026,ADL,provided
 15751,WR,ATL,11.6,False,2,ATL,9.8,9.8,9.8,False,,0.0,,9.2,2026,ADL,provided
 15751,WR,ATL,11.6,False,3,ATL,36.8,36.8,36.8,False,,0.0,,10.4,2026,ADL,provided
@@ -10844,7 +10844,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15752,WR,WAS,,True,14,WAS,-1.0,-1.0,-1.0,False,,0.0,,5.0,2026,ADL,confirmed_unavailable
 15752,WR,WAS,,True,15,WAS,17.3,17.3,17.3,False,,0.0,,2.9,2026,ADL,confirmed_unavailable
 15752,WR,WAS,,True,16,WAS,,,,True,OUT,,2027-01-02,3.0,2026,ADL,confirmed_unavailable
-15752,WR,WAS,,True,17,WAS,,,,False,QUESTIONABLE,,,3.9,2026,ADL,confirmed_unavailable
+15752,WR,WAS,,True,17,WAS,,,,False,OUT,,,,2026,ADL,confirmed_unavailable
 15753,WR,NYJ,8.9,False,1,NYJ,11.8,11.8,11.8,False,,0.0,,8.9,2026,ADL,provided
 15753,WR,NYJ,8.9,False,2,NYJ,12.9,12.9,12.9,False,,0.0,,9.2,2026,ADL,provided
 15753,WR,NYJ,8.9,False,3,NYJ,20.4,20.4,20.4,False,,0.0,,9.7,2026,ADL,provided
@@ -11218,7 +11218,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15794,TE,ARI,9.8,False,14,ARI,,,,False,,,,,2026,ADL,provided
 15794,TE,ARI,9.8,False,15,ARI,5.7,5.7,5.7,False,,0.0,,10.8,2026,ADL,provided
 15794,TE,ARI,9.8,False,16,ARI,-2.6,-2.6,-2.6,False,,0.0,,9.1,2026,ADL,provided
-15794,TE,ARI,9.8,False,17,ARI,,,,False,QUESTIONABLE,,,7.7,2026,ADL,provided
+15794,TE,ARI,9.8,False,17,ARI,,,,False,QUESTIONABLE,,,7.3,2026,ADL,provided
 15795,TE,LAC,3.8,False,1,LAC,-1.5,-1.5,-1.5,False,,0.0,,3.8,2026,ADL,provided
 15795,TE,LAC,3.8,False,2,LAC,3.2,3.2,3.2,False,,0.0,,3.7,2026,ADL,provided
 15795,TE,LAC,3.8,False,3,LAC,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -11456,7 +11456,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15812,DT,HOU,4.0,False,14,HOU,2.0,2.0,2.0,False,,0.0,,,2026,ADL,provided
 15812,DT,HOU,4.0,False,15,HOU,,,,True,OUT,,2026-12-24,,2026,ADL,provided
 15812,DT,HOU,4.0,False,16,HOU,1.5,1.5,1.5,False,,0.0,,,2026,ADL,provided
-15812,DT,HOU,4.0,False,17,HOU,,,,False,,,,,2026,ADL,provided
+15812,DT,HOU,4.0,False,17,HOU,,,,False,QUESTIONABLE,,,,2026,ADL,provided
 15813,DE,NYJ,5.1,False,1,NYJ,6.2,6.2,6.2,False,,0.0,,5.1,2026,ADL,provided
 15813,DE,NYJ,5.1,False,2,NYJ,15.0,15.0,15.0,False,,0.0,,4.7,2026,ADL,provided
 15813,DE,NYJ,5.1,False,3,NYJ,5.0,5.0,5.0,False,,0.0,,6.2,2026,ADL,provided
@@ -11490,7 +11490,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15814,DE,ATL,2.1,False,14,ATL,7.5,7.5,7.5,False,,0.0,,5.6,2026,ADL,provided
 15814,DE,ATL,2.1,False,15,ATL,11.7,11.7,11.7,False,,0.0,,4.9,2026,ADL,provided
 15814,DE,ATL,2.1,False,16,ATL,11.0,11.0,11.0,False,,0.0,,5.7,2026,ADL,provided
-15814,DE,ATL,2.1,False,17,ATL,,,,False,,,,5.8,2026,ADL,provided
+15814,DE,ATL,2.1,False,17,ATL,,,,False,QUESTIONABLE,,,5.5,2026,ADL,provided
 15815,DE,JAC,7.4,False,1,JAC,9.8,9.8,9.8,False,,0.0,,7.4,2026,ADL,provided
 15815,DE,JAC,7.4,False,2,JAC,4.5,4.5,4.5,False,,0.0,,5.7,2026,ADL,provided
 15815,DE,JAC,7.4,False,3,JAC,4.0,4.0,4.0,False,,0.0,,5.2,2026,ADL,provided
@@ -11501,7 +11501,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15815,DE,JAC,7.4,False,8,JAC,8.8,8.8,8.8,False,,0.0,,5.3,2026,ADL,provided
 15815,DE,JAC,7.4,False,9,JAC,10.5,10.5,10.5,False,,0.0,,4.8,2026,ADL,provided
 15815,DE,JAC,7.4,False,10,JAC,5.0,5.0,5.0,False,,0.0,,4.4,2026,ADL,provided
-15815,DE,JAC,7.4,False,11,JAC,7.0,7.0,7.0,False,,0.0,,4.9,2026,ADL,provided
+15815,DE,JAC,7.4,False,11,JAC,8.5,8.5,8.5,False,,0.0,,4.9,2026,ADL,provided
 15815,DE,JAC,7.4,False,12,JAC,12.0,12.0,12.0,False,,0.0,,5.1,2026,ADL,provided
 15815,DE,JAC,7.4,False,13,JAC,5.0,5.0,5.0,False,,0.0,,5.5,2026,ADL,provided
 15815,DE,JAC,7.4,False,14,JAC,24.0,24.0,24.0,False,,0.0,,5.5,2026,ADL,provided
@@ -11711,7 +11711,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15834,S,BAL,8.6,False,14,BAL,16.5,16.5,16.5,False,,0.0,,8.4,2026,ADL,provided
 15834,S,BAL,8.6,False,15,BAL,7.5,7.5,7.5,False,,0.0,,7.9,2026,ADL,provided
 15834,S,BAL,8.6,False,16,BAL,7.8,7.8,7.8,False,,0.0,,8.4,2026,ADL,provided
-15834,S,BAL,8.6,False,17,BAL,,,,False,OUT,,,6.6,2026,ADL,provided
+15834,S,BAL,8.6,False,17,BAL,,,,False,OUT,,,,2026,ADL,provided
 15835,S,PIT,7.6,False,1,PIT,18.5,18.5,18.5,False,,0.0,,7.6,2026,ADL,provided
 15835,S,PIT,7.6,False,2,PIT,3.5,3.5,3.5,False,,0.0,,9.7,2026,ADL,provided
 15835,S,PIT,7.6,False,3,PIT,5.5,5.5,5.5,False,,0.0,,9.5,2026,ADL,provided
@@ -11745,7 +11745,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15836,CB,CIN,9.3,False,14,CIN,4.6,4.6,4.6,False,,0.0,,8.7,2026,ADL,provided
 15836,CB,CIN,9.3,False,15,CIN,4.4,4.4,4.4,False,,0.0,,8.8,2026,ADL,provided
 15836,CB,CIN,9.3,False,16,CIN,15.7,15.7,15.7,False,,0.0,,7.8,2026,ADL,provided
-15836,CB,CIN,9.3,False,17,CIN,,,,False,OUT,,,9.0,2026,ADL,provided
+15836,CB,CIN,9.3,False,17,CIN,,,,False,OUT,,,,2026,ADL,provided
 15839,S,WAS,8.2,False,1,WAS,10.5,10.5,10.5,False,,0.0,,8.2,2026,ADL,provided
 15839,S,WAS,8.2,False,2,WAS,5.0,5.0,5.0,False,,0.0,,8.3,2026,ADL,provided
 15839,S,WAS,8.2,False,3,WAS,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -11841,7 +11841,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15849,CB,DET,2.6,False,8,DET,4.6,4.6,4.6,False,,0.0,,5.3,2026,ADL,provided
 15849,CB,DET,2.6,False,9,DET,10.8,10.8,10.8,False,,0.0,,5.5,2026,ADL,provided
 15849,CB,DET,2.6,False,10,DET,26.1,26.1,26.1,False,,0.0,,5.3,2026,ADL,provided
-15849,CB,DET,2.6,False,11,DET,8.2,8.2,8.2,False,,0.0,,5.5,2026,ADL,provided
+15849,CB,DET,2.6,False,11,DET,9.2,9.2,9.2,False,,0.0,,5.5,2026,ADL,provided
 15849,CB,DET,2.6,False,12,DET,19.0,19.0,19.0,False,,0.0,,8.8,2026,ADL,provided
 15849,CB,DET,2.6,False,13,DET,13.2,13.2,13.2,False,,0.0,,8.5,2026,ADL,provided
 15849,CB,DET,2.6,False,14,DET,5.6,5.6,5.6,False,,0.0,,8.4,2026,ADL,provided
@@ -11881,7 +11881,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15851,DE,PHI,2.4,False,14,PHI,5.0,5.0,5.0,False,,0.0,,4.1,2026,ADL,provided
 15851,DE,PHI,2.4,False,15,PHI,0.0,0.0,0.0,False,,0.0,,3.1,2026,ADL,provided
 15851,DE,PHI,2.4,False,16,PHI,10.5,10.5,10.5,False,,0.0,,7.3,2026,ADL,provided
-15851,DE,PHI,2.4,False,17,PHI,,,,False,,,,6.9,2026,ADL,provided
+15851,DE,PHI,2.4,False,17,PHI,,,,False,,,,7.3,2026,ADL,provided
 15852,CB,CHI,4.5,False,1,CHI,,,,True,IR-PUP,,2026-10-11,4.5,2026,ADL,provided_but_unavailable
 15852,CB,CHI,4.5,False,2,CHI,,,,True,IR-PUP,,2026-10-11,,2026,ADL,provided_but_unavailable
 15852,CB,CHI,4.5,False,3,CHI,,,,True,IR-PUP,,2026-10-11,,2026,ADL,provided_but_unavailable
@@ -11898,7 +11898,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15852,CB,CHI,4.5,False,14,CHI,1.0,1.0,1.0,False,,0.0,,6.3,2026,ADL,provided_but_unavailable
 15852,CB,CHI,4.5,False,15,CHI,,,,False,,,,6.6,2026,ADL,provided_but_unavailable
 15852,CB,CHI,4.5,False,16,CHI,,,,True,OUT,,2027-01-03,5.4,2026,ADL,provided_but_unavailable
-15852,CB,CHI,4.5,False,17,CHI,,,,False,DOUBTFUL,,,4.3,2026,ADL,provided_but_unavailable
+15852,CB,CHI,4.5,False,17,CHI,,,,False,DOUBTFUL,,,5.0,2026,ADL,provided_but_unavailable
 15853,DE,CIN,6.0,False,1,CIN,16.6,16.6,16.6,False,,0.0,,6.0,2026,ADL,provided
 15853,DE,CIN,6.0,False,2,CIN,3.0,3.0,3.0,False,,0.0,,7.1,2026,ADL,provided
 15853,DE,CIN,6.0,False,3,CIN,1.0,1.0,1.0,False,,0.0,,5.6,2026,ADL,provided
@@ -11949,7 +11949,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15857,DE,CLE,,True,14,CLE,0.0,0.0,0.0,False,,0.0,,3.1,2026,ADL,no_projection
 15857,DE,CLE,,True,15,CLE,6.5,6.5,6.5,False,,0.0,,4.2,2026,ADL,no_projection
 15857,DE,CLE,,True,16,CLE,3.0,3.0,3.0,False,,0.0,,2.9,2026,ADL,no_projection
-15857,DE,CLE,,True,17,CLE,,,,False,,,,3.2,2026,ADL,no_projection
+15857,DE,CLE,,True,17,CLE,,,,False,,,,3.5,2026,ADL,no_projection
 15859,CB,IND,,True,1,IND,,,,True,SUSPENDED,,2026-09-20,,2026,ADL,confirmed_unavailable
 15859,CB,IND,,True,2,IND,5.2,5.2,5.2,False,,0.0,,1.9,2026,ADL,confirmed_unavailable
 15859,CB,IND,,True,3,IND,0.0,0.0,0.0,False,,0.0,,2.4,2026,ADL,confirmed_unavailable
@@ -12068,7 +12068,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15866,CB,TEN,5.8,False,14,TEN,13.8,13.8,13.8,False,,0.0,,7.2,2026,ADL,provided
 15866,CB,TEN,5.8,False,15,TEN,1.2,1.2,1.2,False,,0.0,,7.3,2026,ADL,provided
 15866,CB,TEN,5.8,False,16,TEN,1.2,1.2,1.2,False,,0.0,,7.2,2026,ADL,provided
-15866,CB,TEN,5.8,False,17,TEN,,,,False,QUESTIONABLE,,,6.3,2026,ADL,provided
+15866,CB,TEN,5.8,False,17,TEN,,,,False,QUESTIONABLE,,,6.7,2026,ADL,provided
 15868,CB,NEP,10.6,False,1,NEP,4.6,4.6,4.6,False,,0.0,,10.6,2026,ADL,provided
 15868,CB,NEP,10.6,False,2,NEP,2.2,2.2,2.2,False,,0.0,,8.2,2026,ADL,provided
 15868,CB,NEP,10.6,False,3,NEP,26.4,26.4,26.4,False,,0.0,,,2026,ADL,provided
@@ -12102,7 +12102,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15869,LB,BUF,7.2,False,14,BUF,7.0,7.0,7.0,False,,0.0,,5.1,2026,ADL,provided
 15869,LB,BUF,7.2,False,15,BUF,8.0,8.0,8.0,False,,0.0,,6.2,2026,ADL,provided
 15869,LB,BUF,7.2,False,16,BUF,11.0,11.0,11.0,False,,0.0,,6.7,2026,ADL,provided
-15869,LB,BUF,7.2,False,17,BUF,,,,False,QUESTIONABLE,,,6.0,2026,ADL,provided
+15869,LB,BUF,7.2,False,17,BUF,,,,False,,,,5.8,2026,ADL,provided
 15870,DT,ARI,,True,1,ARI,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
 15870,DT,ARI,,True,2,ARI,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
 15870,DT,ARI,,True,3,ARI,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
@@ -12187,7 +12187,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15874,S,WAS,0.7,False,14,WAS,2.5,2.5,2.5,False,,0.0,,,2026,ADL,provided
 15874,S,WAS,0.7,False,15,WAS,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
 15874,S,WAS,0.7,False,16,WAS,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
-15874,S,WAS,0.7,False,17,WAS,,,,False,QUESTIONABLE,,,,2026,ADL,provided
+15874,S,WAS,0.7,False,17,WAS,,,,False,OUT,,,,2026,ADL,provided
 15875,S,NYJ,6.4,False,1,NYJ,2.5,2.5,2.5,False,,0.0,,6.4,2026,ADL,provided
 15875,S,NYJ,6.4,False,2,NYJ,5.0,5.0,5.0,False,,0.0,,4.5,2026,ADL,provided
 15875,S,NYJ,6.4,False,3,NYJ,9.5,9.5,9.5,False,,0.0,,,2026,ADL,provided
@@ -12238,7 +12238,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15878,DE,IND,3.5,False,14,IND,,,,True,IR-R,,2026-12-20,,2026,ADL,provided
 15878,DE,IND,3.5,False,15,IND,8.8,8.8,8.8,False,,0.0,,,2026,ADL,provided
 15878,DE,IND,3.5,False,16,IND,0.0,0.0,0.0,False,,0.0,,2.9,2026,ADL,provided
-15878,DE,IND,3.5,False,17,IND,,,,False,,,,3.4,2026,ADL,provided
+15878,DE,IND,3.5,False,17,IND,,,,False,,,,3.6,2026,ADL,provided
 15879,CB,LAC,,True,1,LAC,,,,False,QUESTIONABLE,,2026-09-13,,2026,ADL,no_projection
 15879,CB,LAC,,True,2,LAC,,,,False,QUESTIONABLE,,2026-09-13,3.9,2026,ADL,no_projection
 15879,CB,LAC,,True,3,LAC,,,,False,QUESTIONABLE,,2026-09-13,4.0,2026,ADL,no_projection
@@ -12323,7 +12323,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15885,CB,TEN,,True,14,TEN,0.8,0.8,0.8,False,,0.0,,5.5,2026,ADL,confirmed_unavailable
 15885,CB,TEN,,True,15,TEN,-2.7,-2.7,-2.7,False,,0.0,,4.7,2026,ADL,confirmed_unavailable
 15885,CB,TEN,,True,16,TEN,10.0,10.0,10.0,False,,0.0,,4.4,2026,ADL,confirmed_unavailable
-15885,CB,TEN,,True,17,TEN,,,,False,,,,4.7,2026,ADL,confirmed_unavailable
+15885,CB,TEN,,True,17,TEN,,,,False,,,,4.9,2026,ADL,confirmed_unavailable
 15886,CB,LAR,,True,1,LAR,,,,False,,,,,2026,ADL,no_projection
 15886,CB,LAR,,True,2,LAR,,,,False,,,,,2026,ADL,no_projection
 15886,CB,LAR,,True,3,LAR,,,,False,,,,,2026,ADL,no_projection
@@ -12408,7 +12408,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15892,DT,LVR,6.6,False,14,LVR,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 15892,DT,LVR,6.6,False,15,LVR,0.0,0.0,0.0,False,,0.0,,4.5,2026,ADL,provided
 15892,DT,LVR,6.6,False,16,LVR,,,,True,OUT,,2027-01-03,5.1,2026,ADL,provided
-15892,DT,LVR,6.6,False,17,LVR,,,,False,,,,4.6,2026,ADL,provided
+15892,DT,LVR,6.6,False,17,LVR,,,,False,,,,4.9,2026,ADL,provided
 15893,S,ATL,,True,1,ATL,,,,False,QUESTIONABLE,,2026-09-13,,2026,ADL,no_projection
 15893,S,ATL,,True,2,ATL,,,,False,QUESTIONABLE,,2026-09-13,3.0,2026,ADL,no_projection
 15893,S,ATL,,True,3,ATL,,,,False,QUESTIONABLE,,2026-09-13,4.1,2026,ADL,no_projection
@@ -12442,7 +12442,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15894,CB,PHI,5.8,False,14,PHI,,,,True,OUT,,2026-12-19,,2026,ADL,provided
 15894,CB,PHI,5.8,False,15,PHI,,,,True,OUT,,2026-12-24,5.7,2026,ADL,provided
 15894,CB,PHI,5.8,False,16,PHI,,,,True,OUT,,2027-01-03,,2026,ADL,provided
-15894,CB,PHI,5.8,False,17,PHI,,,,False,QUESTIONABLE,,,,2026,ADL,provided
+15894,CB,PHI,5.8,False,17,PHI,,,,False,,,,5.8,2026,ADL,provided
 15895,CB,TBB,9.2,False,1,TBB,20.6,20.6,20.6,False,,0.0,,9.2,2026,ADL,provided
 15895,CB,TBB,9.2,False,2,TBB,3.6,3.6,3.6,False,,0.0,,8.2,2026,ADL,provided
 15895,CB,TBB,9.2,False,3,TBB,9.2,9.2,9.2,False,,0.0,,8.3,2026,ADL,provided
@@ -12476,7 +12476,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15898,DT,DAL,2.8,False,14,DAL,,,,False,QUESTIONABLE,,2026-12-20,,2026,ADL,provided
 15898,DT,DAL,2.8,False,15,DAL,1.5,1.5,1.5,False,,0.0,,4.1,2026,ADL,provided
 15898,DT,DAL,2.8,False,16,DAL,,,,True,OUT,,2027-01-03,3.7,2026,ADL,provided
-15898,DT,DAL,2.8,False,17,DAL,,,,False,QUESTIONABLE,,,3.4,2026,ADL,provided
+15898,DT,DAL,2.8,False,17,DAL,,,,False,QUESTIONABLE,,,3.5,2026,ADL,provided
 15899,LB,CHI,5.0,False,1,CHI,1.0,1.0,1.0,False,,0.0,,5.0,2026,ADL,provided
 15899,LB,CHI,5.0,False,2,CHI,1.5,1.5,1.5,False,,0.0,,5.4,2026,ADL,provided
 15899,LB,CHI,5.0,False,3,CHI,1.5,1.5,1.5,False,,0.0,,4.5,2026,ADL,provided
@@ -12731,7 +12731,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15921,S,MIN,9.6,False,14,MIN,1.0,1.0,1.0,False,,0.0,,2.2,2026,ADL,provided
 15921,S,MIN,9.6,False,15,MIN,0.0,0.0,0.0,False,,0.0,,3.5,2026,ADL,provided
 15921,S,MIN,9.6,False,16,MIN,0.0,0.0,0.0,False,,0.0,,3.4,2026,ADL,provided
-15921,S,MIN,9.6,False,17,MIN,,,,False,,,,3.4,2026,ADL,provided
+15921,S,MIN,9.6,False,17,MIN,,,,False,,,,3.5,2026,ADL,provided
 15923,S,LAR,8.3,False,1,LAR,28.5,28.5,28.5,False,,0.0,,8.3,2026,ADL,provided
 15923,S,LAR,8.3,False,2,LAR,24.5,24.5,24.5,False,,0.0,,7.5,2026,ADL,provided
 15923,S,LAR,8.3,False,3,LAR,5.2,5.2,5.2,False,,0.0,,,2026,ADL,provided
@@ -12799,7 +12799,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 15928,DE,DAL,,True,14,DAL,,,,False,,,,,2026,ADL,no_projection
 15928,DE,DAL,,True,15,DAL,2.0,2.0,2.0,False,,0.0,,,2026,ADL,no_projection
 15928,DE,DAL,,True,16,DAL,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
-15928,DE,DAL,,True,17,DAL,,,,False,QUESTIONABLE,,,,2026,ADL,no_projection
+15928,DE,DAL,,True,17,DAL,,,,False,,,,,2026,ADL,no_projection
 15929,TE,TBB,,True,1,TBB,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 15929,TE,TBB,,True,2,TBB,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 15929,TE,TBB,,True,3,TBB,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
@@ -13275,7 +13275,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16017,LB,HOU,,True,14,HOU,,,,True,IR,,2027-01-04,,2026,ADL,no_projection
 16017,LB,HOU,,True,15,HOU,,,,True,IR,,2027-01-04,,2026,ADL,no_projection
 16017,LB,HOU,,True,16,HOU,,,,True,IR,,2027-01-04,,2026,ADL,no_projection
-16017,LB,HOU,,True,17,HOU,,,,False,IR,,,0.4,2026,ADL,no_projection
+16017,LB,HOU,,True,17,HOU,,,,False,IR,,,,2026,ADL,no_projection
 16018,S,HOU,8.2,False,1,HOU,5.5,5.5,5.5,False,,0.0,,8.2,2026,ADL,provided
 16018,S,HOU,8.2,False,2,HOU,4.0,4.0,4.0,False,,0.0,,8.2,2026,ADL,provided
 16018,S,HOU,8.2,False,3,HOU,23.0,23.0,23.0,False,,0.0,,6.5,2026,ADL,provided
@@ -13615,7 +13615,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16139,CB,MIA,3.2,False,14,MIA,0.0,0.0,0.0,False,,0.0,,3.9,2026,ADL,provided_but_unavailable
 16139,CB,MIA,3.2,False,15,MIA,0.0,0.0,0.0,False,,0.0,,3.8,2026,ADL,provided_but_unavailable
 16139,CB,MIA,3.2,False,16,MIA,6.2,6.2,6.2,False,,0.0,,3.5,2026,ADL,provided_but_unavailable
-16139,CB,MIA,3.2,False,17,MIA,,,,False,,,,3.6,2026,ADL,provided_but_unavailable
+16139,CB,MIA,3.2,False,17,MIA,,,,False,,,,4.0,2026,ADL,provided_but_unavailable
 16144,DT,DAL,,True,1,DAL,,,,False,,,,,2026,ADL,no_projection
 16144,DT,DAL,,True,2,DAL,,,,False,,,,,2026,ADL,no_projection
 16144,DT,DAL,,True,3,DAL,,,,False,,,,,2026,ADL,no_projection
@@ -13785,7 +13785,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16162,RB,DET,13.9,False,14,DET,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 16162,RB,DET,13.9,False,15,DET,25.4,25.4,25.4,False,,0.0,,18.5,2026,ADL,provided
 16162,RB,DET,13.9,False,16,DET,9.3,9.3,9.3,False,,0.0,,20.5,2026,ADL,provided
-16162,RB,DET,13.9,False,17,DET,,,,False,,,,18.1,2026,ADL,provided
+16162,RB,DET,13.9,False,17,DET,,,,False,QUESTIONABLE,,,18.1,2026,ADL,provided
 16164,RB,PHI,4.1,False,1,PHI,0.1,0.1,0.1,False,,0.0,,4.1,2026,ADL,provided
 16164,RB,PHI,4.1,False,2,PHI,6.1,6.1,6.1,False,,0.0,,2.9,2026,ADL,provided
 16164,RB,PHI,4.1,False,3,PHI,-5.5,-5.5,-5.5,False,,0.0,,3.1,2026,ADL,provided
@@ -13819,7 +13819,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16165,RB,TEN,4.1,False,14,TEN,,,,True,IR,,2026-12-20,,2026,ADL,provided
 16165,RB,TEN,4.1,False,15,TEN,,,,True,IR,,2026-12-27,1.7,2026,ADL,provided
 16165,RB,TEN,4.1,False,16,TEN,,,,True,IR,,2027-01-03,1.4,2026,ADL,provided
-16165,RB,TEN,4.1,False,17,TEN,,,,False,IR,,,1.3,2026,ADL,provided
+16165,RB,TEN,4.1,False,17,TEN,,,,False,IR,,,,2026,ADL,provided
 16166,RB,TBB,,True,1,TBB,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 16166,RB,TBB,,True,2,TBB,0.0,0.0,0.0,False,,0.0,,2.9,2026,ADL,confirmed_unavailable
 16166,RB,TBB,,True,3,TBB,0.0,0.0,0.0,False,,0.0,,2.8,2026,ADL,confirmed_unavailable
@@ -14210,7 +14210,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16195,WR,PHI,3.7,False,14,PHI,,,,True,IR,,2026-12-19,,2026,ADL,provided
 16195,WR,PHI,3.7,False,15,PHI,,,,True,IR,,2026-12-24,2.2,2026,ADL,provided
 16195,WR,PHI,3.7,False,16,PHI,,,,True,IR,,2027-01-03,,2026,ADL,provided
-16195,WR,PHI,3.7,False,17,PHI,,,,False,IR,,,,2026,ADL,provided
+16195,WR,PHI,3.7,False,17,PHI,,,,False,IR,,,3.4,2026,ADL,provided
 16197,WR,DAL,-0.4,False,1,DAL,-0.7,-0.7,-0.7,False,,0.0,,-0.4,2026,ADL,provided
 16197,WR,DAL,-0.4,False,2,DAL,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,provided
 16197,WR,DAL,-0.4,False,3,DAL,0.0,0.0,0.0,False,,0.0,,-0.4,2026,ADL,provided
@@ -14227,7 +14227,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16197,WR,DAL,-0.4,False,14,DAL,,,,False,QUESTIONABLE,,2026-12-20,,2026,ADL,provided
 16197,WR,DAL,-0.4,False,15,DAL,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
 16197,WR,DAL,-0.4,False,16,DAL,0.0,0.0,0.0,False,,0.0,,0.1,2026,ADL,provided
-16197,WR,DAL,-0.4,False,17,DAL,,,,False,OUT,,,,2026,ADL,provided
+16197,WR,DAL,-0.4,False,17,DAL,,,,False,IR,,,,2026,ADL,provided
 16201,WR,HOU,3.8,False,1,HOU,2.4,2.4,2.4,False,,0.0,,3.8,2026,ADL,provided
 16201,WR,HOU,3.8,False,2,HOU,0.9,0.9,0.9,False,,0.0,,8.7,2026,ADL,provided
 16201,WR,HOU,3.8,False,3,HOU,7.0,7.0,7.0,False,,0.0,,11.6,2026,ADL,provided
@@ -14499,7 +14499,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16221,TE,DAL,0.8,False,14,DAL,,,,False,,,,,2026,ADL,provided
 16221,TE,DAL,0.8,False,15,DAL,0.0,0.0,0.0,False,,0.0,,0.8,2026,ADL,provided
 16221,TE,DAL,0.8,False,16,DAL,0.7,0.7,0.7,False,,0.0,,1.0,2026,ADL,provided
-16221,TE,DAL,0.8,False,17,DAL,,,,False,OUT,,,,2026,ADL,provided
+16221,TE,DAL,0.8,False,17,DAL,,,,False,IR,,,,2026,ADL,provided
 16222,TE,GBP,5.7,False,1,GBP,10.0,10.0,10.0,False,,0.0,,5.7,2026,ADL,provided
 16222,TE,GBP,5.7,False,2,GBP,-1.5,-1.5,-1.5,False,,0.0,,7.1,2026,ADL,provided
 16222,TE,GBP,5.7,False,3,GBP,6.7,6.7,6.7,False,,0.0,,6.0,2026,ADL,provided
@@ -14584,7 +14584,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16227,DT,ATL,,True,14,ATL,7.0,7.0,7.0,False,,0.0,,5.5,2026,ADL,no_projection
 16227,DT,ATL,,True,15,ATL,4.0,4.0,4.0,False,,0.0,,5.2,2026,ADL,no_projection
 16227,DT,ATL,,True,16,ATL,0.0,0.0,0.0,False,,0.0,,5.3,2026,ADL,no_projection
-16227,DT,ATL,,True,17,ATL,,,,False,QUESTIONABLE,,,5.0,2026,ADL,no_projection
+16227,DT,ATL,,True,17,ATL,,,,False,QUESTIONABLE,,,5.3,2026,ADL,no_projection
 16228,DE,PHI,7.5,False,1,PHI,3.0,3.0,3.0,False,,0.0,,7.5,2026,ADL,provided
 16228,DE,PHI,7.5,False,2,PHI,11.0,11.0,11.0,False,,0.0,,7.7,2026,ADL,provided
 16228,DE,PHI,7.5,False,3,PHI,4.0,4.0,4.0,False,,0.0,,5.6,2026,ADL,provided
@@ -14601,7 +14601,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16228,DE,PHI,7.5,False,14,PHI,7.0,7.0,7.0,False,,0.0,,7.1,2026,ADL,provided
 16228,DE,PHI,7.5,False,15,PHI,1.0,1.0,1.0,False,,0.0,,9.6,2026,ADL,provided
 16228,DE,PHI,7.5,False,16,PHI,3.5,3.5,3.5,False,,0.0,,8.7,2026,ADL,provided
-16228,DE,PHI,7.5,False,17,PHI,,,,False,QUESTIONABLE,,,9.2,2026,ADL,provided
+16228,DE,PHI,7.5,False,17,PHI,,,,False,QUESTIONABLE,,,8.7,2026,ADL,provided
 16229,DE,LAC,,True,1,LAC,,,,False,,,,,2026,ADL,no_projection
 16229,DE,LAC,,True,2,LAC,,,,False,,,,,2026,ADL,no_projection
 16229,DE,LAC,,True,3,LAC,,,,False,,,,,2026,ADL,no_projection
@@ -14669,7 +14669,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16233,DT,PHI,7.5,False,14,PHI,24.1,24.1,24.1,False,,0.0,,10.5,2026,ADL,provided
 16233,DT,PHI,7.5,False,15,PHI,6.5,6.5,6.5,False,,0.0,,8.8,2026,ADL,provided
 16233,DT,PHI,7.5,False,16,PHI,11.0,11.0,11.0,False,,0.0,,8.3,2026,ADL,provided
-16233,DT,PHI,7.5,False,17,PHI,,,,False,QUESTIONABLE,,,8.4,2026,ADL,provided
+16233,DT,PHI,7.5,False,17,PHI,,,,False,QUESTIONABLE,,,10.6,2026,ADL,provided
 16234,LB,BAL,4.4,False,1,BAL,7.5,7.5,7.5,False,,0.0,,4.4,2026,ADL,provided
 16234,LB,BAL,4.4,False,2,BAL,7.5,7.5,7.5,False,,0.0,,4.4,2026,ADL,provided
 16234,LB,BAL,4.4,False,3,BAL,12.9,12.9,12.9,False,,0.0,,3.0,2026,ADL,provided
@@ -14703,7 +14703,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16235,DE,SEA,3.6,False,14,SEA,-2.5,-2.5,-2.5,False,,0.0,,3.8,2026,ADL,provided
 16235,DE,SEA,3.6,False,15,SEA,2.0,2.0,2.0,False,,0.0,,5.1,2026,ADL,provided
 16235,DE,SEA,3.6,False,16,SEA,4.0,4.0,4.0,False,,0.0,,4.7,2026,ADL,provided
-16235,DE,SEA,3.6,False,17,SEA,,,,False,QUESTIONABLE,,,4.3,2026,ADL,provided
+16235,DE,SEA,3.6,False,17,SEA,,,,False,,,,4.3,2026,ADL,provided
 16236,LB,HOU,5.9,False,1,HOU,1.5,1.5,1.5,False,,0.0,,5.9,2026,ADL,provided
 16236,LB,HOU,5.9,False,2,HOU,,,,True,IR,,2026-10-18,,2026,ADL,provided
 16236,LB,HOU,5.9,False,3,HOU,,,,True,IR,,2026-10-18,,2026,ADL,provided
@@ -14822,7 +14822,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16242,CB,PHI,4.5,False,14,PHI,,,,True,OUT,,2026-12-19,,2026,ADL,provided
 16242,CB,PHI,4.5,False,15,PHI,,,,True,OUT,,2026-12-24,3.0,2026,ADL,provided
 16242,CB,PHI,4.5,False,16,PHI,2.4,2.4,2.4,False,,0.0,,3.7,2026,ADL,provided
-16242,CB,PHI,4.5,False,17,PHI,,,,False,,,,3.6,2026,ADL,provided
+16242,CB,PHI,4.5,False,17,PHI,,,,False,,,,4.6,2026,ADL,provided
 16244,S,DET,6.2,False,1,DET,,,,True,IR-PUP,,2026-10-11,6.2,2026,ADL,provided_but_unavailable
 16244,S,DET,6.2,False,2,DET,,,,True,IR-PUP,,2026-10-11,,2026,ADL,provided_but_unavailable
 16244,S,DET,6.2,False,3,DET,,,,True,IR-PUP,,2026-10-11,,2026,ADL,provided_but_unavailable
@@ -14833,7 +14833,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16244,S,DET,6.2,False,8,DET,2.5,2.5,2.5,False,,0.0,,7.5,2026,ADL,provided_but_unavailable
 16244,S,DET,6.2,False,9,DET,3.8,3.8,3.8,False,,0.0,,7.1,2026,ADL,provided_but_unavailable
 16244,S,DET,6.2,False,10,DET,13.5,13.5,13.5,False,,0.0,,6.5,2026,ADL,provided_but_unavailable
-16244,S,DET,6.2,False,11,DET,6.4,6.4,6.4,False,,0.0,,11.8,2026,ADL,provided_but_unavailable
+16244,S,DET,6.2,False,11,DET,5.9,5.9,5.9,False,,0.0,,11.8,2026,ADL,provided_but_unavailable
 16244,S,DET,6.2,False,12,DET,9.5,9.5,9.5,False,,0.0,,13.6,2026,ADL,provided_but_unavailable
 16244,S,DET,6.2,False,13,DET,5.3,5.3,5.3,False,,0.0,,10.7,2026,ADL,provided_but_unavailable
 16244,S,DET,6.2,False,14,DET,17.0,17.0,17.0,False,,0.0,,10.7,2026,ADL,provided_but_unavailable
@@ -15003,13 +15003,13 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16257,DE,KCC,4.4,False,8,KCC,5.0,5.0,5.0,False,,0.0,,4.8,2026,ADL,provided
 16257,DE,KCC,4.4,False,9,KCC,4.5,4.5,4.5,False,,0.0,,5.3,2026,ADL,provided
 16257,DE,KCC,4.4,False,10,KCC,5.5,5.5,5.5,False,,0.0,,4.8,2026,ADL,provided
-16257,DE,KCC,4.4,False,11,KCC,1.0,1.0,1.0,False,,0.0,,5.0,2026,ADL,provided
+16257,DE,KCC,4.4,False,11,KCC,2.5,2.5,2.5,False,,0.0,,5.0,2026,ADL,provided
 16257,DE,KCC,4.4,False,12,KCC,7.0,7.0,7.0,False,,0.0,,4.4,2026,ADL,provided
 16257,DE,KCC,4.4,False,13,KCC,4.0,4.0,4.0,False,,0.0,,4.8,2026,ADL,provided
 16257,DE,KCC,4.4,False,14,KCC,0.0,0.0,0.0,False,,0.0,,4.1,2026,ADL,provided
 16257,DE,KCC,4.4,False,15,KCC,4.6,4.6,4.6,False,,0.0,,4.8,2026,ADL,provided
 16257,DE,KCC,4.4,False,16,KCC,,,,True,OUT,,2027-01-02,3.4,2026,ADL,provided
-16257,DE,KCC,4.4,False,17,KCC,,,,False,QUESTIONABLE,,,4.3,2026,ADL,provided
+16257,DE,KCC,4.4,False,17,KCC,,,,False,OUT,,,4.3,2026,ADL,provided
 16258,DT,MIA,,True,1,MIA,,,,False,,,,,2026,ADL,no_projection
 16258,DT,MIA,,True,2,MIA,,,,False,,,,,2026,ADL,no_projection
 16258,DT,MIA,,True,3,MIA,,,,False,,,,,2026,ADL,no_projection
@@ -15060,7 +15060,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16261,CB,MIA,9.0,False,14,MIA,4.4,4.4,4.4,False,,0.0,,6.1,2026,ADL,provided
 16261,CB,MIA,9.0,False,15,MIA,11.4,11.4,11.4,False,,0.0,,6.4,2026,ADL,provided
 16261,CB,MIA,9.0,False,16,MIA,,,,True,OUT,,2027-01-03,6.9,2026,ADL,provided
-16261,CB,MIA,9.0,False,17,MIA,,,,False,QUESTIONABLE,,,5.8,2026,ADL,provided
+16261,CB,MIA,9.0,False,17,MIA,,,,False,,,,6.4,2026,ADL,provided
 16262,DE,SFO,4.3,False,1,SFO,5.0,5.0,5.0,False,,0.0,,4.3,2026,ADL,provided
 16262,DE,SFO,4.3,False,2,SFO,3.7,3.7,3.7,False,,0.0,,3.6,2026,ADL,provided
 16262,DE,SFO,4.3,False,3,SFO,8.6,8.6,8.6,False,,0.0,,5.8,2026,ADL,provided
@@ -15094,7 +15094,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16263,S,WAS,5.1,False,14,WAS,3.0,3.0,3.0,False,,0.0,,4.0,2026,ADL,provided
 16263,S,WAS,5.1,False,15,WAS,6.0,6.0,6.0,False,,0.0,,6.3,2026,ADL,provided
 16263,S,WAS,5.1,False,16,WAS,,,,True,OUT,,2027-01-02,4.7,2026,ADL,provided
-16263,S,WAS,5.1,False,17,WAS,,,,False,QUESTIONABLE,,,5.8,2026,ADL,provided
+16263,S,WAS,5.1,False,17,WAS,,,,False,OUT,,,,2026,ADL,provided
 16264,DT,PIT,,True,1,PIT,6.5,6.5,6.5,False,,0.0,,,2026,ADL,no_projection
 16264,DT,PIT,,True,2,PIT,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
 16264,DT,PIT,,True,3,PIT,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
@@ -15264,7 +15264,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16274,CB,ARI,,True,14,ARI,,,,False,,,,,2026,ADL,confirmed_unavailable
 16274,CB,ARI,,True,15,ARI,22.7,22.7,22.7,False,,0.0,,,2026,ADL,confirmed_unavailable
 16274,CB,ARI,,True,16,ARI,1.0,1.0,1.0,False,,0.0,,,2026,ADL,confirmed_unavailable
-16274,CB,ARI,,True,17,ARI,,,,False,,,,,2026,ADL,confirmed_unavailable
+16274,CB,ARI,,True,17,ARI,,,,False,,,,5.3,2026,ADL,confirmed_unavailable
 16275,LB,PIT,,True,1,PIT,,,,False,QUESTIONABLE,,2026-09-13,,2026,ADL,no_projection
 16275,LB,PIT,,True,2,PIT,,,,False,,,,,2026,ADL,no_projection
 16275,LB,PIT,,True,3,PIT,,,,False,,,,,2026,ADL,no_projection
@@ -15298,7 +15298,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16276,DE,LAR,6.2,False,14,LAR,6.0,6.0,6.0,False,,0.0,,7.8,2026,ADL,provided
 16276,DE,LAR,6.2,False,15,LAR,1.0,1.0,1.0,False,,0.0,,8.0,2026,ADL,provided
 16276,DE,LAR,6.2,False,16,LAR,10.5,10.5,10.5,False,,0.0,,6.9,2026,ADL,provided
-16276,DE,LAR,6.2,False,17,LAR,,,,False,,,,6.7,2026,ADL,provided
+16276,DE,LAR,6.2,False,17,LAR,,,,False,,,,7.1,2026,ADL,provided
 16278,DE,TBB,5.5,False,1,TBB,4.0,4.0,4.0,False,,0.0,,5.5,2026,ADL,provided
 16278,DE,TBB,5.5,False,2,TBB,7.0,7.0,7.0,False,,0.0,,5.7,2026,ADL,provided
 16278,DE,TBB,5.5,False,3,TBB,4.0,4.0,4.0,False,,0.0,,5.4,2026,ADL,provided
@@ -15349,7 +15349,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16280,LB,LAC,6.7,False,14,LAC,,,,True,OUT,,2026-12-17,,2026,ADL,provided
 16280,LB,LAC,6.7,False,15,LAC,,,,True,OUT,,2026-12-27,8.1,2026,ADL,provided
 16280,LB,LAC,6.7,False,16,LAC,,,,True,OUT,,2027-01-02,6.6,2026,ADL,provided
-16280,LB,LAC,6.7,False,17,LAC,,,,False,QUESTIONABLE,,,7.9,2026,ADL,provided
+16280,LB,LAC,6.7,False,17,LAC,,,,False,OUT,,,7.9,2026,ADL,provided
 16281,S,SFO,7.6,False,1,SFO,3.0,3.0,3.0,False,,0.0,,7.6,2026,ADL,provided
 16281,S,SFO,7.6,False,2,SFO,10.5,10.5,10.5,False,,0.0,,5.1,2026,ADL,provided
 16281,S,SFO,7.6,False,3,SFO,8.0,8.0,8.0,False,,0.0,,5.8,2026,ADL,provided
@@ -15383,7 +15383,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16282,DT,LAR,6.9,False,14,LAR,4.5,4.5,4.5,False,,0.0,,,2026,ADL,provided
 16282,DT,LAR,6.9,False,15,LAR,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
 16282,DT,LAR,6.9,False,16,LAR,17.5,17.5,17.5,False,,0.0,,6.4,2026,ADL,provided
-16282,DT,LAR,6.9,False,17,LAR,,,,False,,,,,2026,ADL,provided
+16282,DT,LAR,6.9,False,17,LAR,,,,False,,,,6.5,2026,ADL,provided
 16283,LB,DAL,7.3,False,1,DAL,0.0,0.0,0.0,False,,0.0,,7.3,2026,ADL,provided
 16283,LB,DAL,7.3,False,2,DAL,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 16283,LB,DAL,7.3,False,3,DAL,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -15417,7 +15417,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16284,LB,BUF,2.5,False,14,BUF,5.0,5.0,5.0,False,,0.0,,5.6,2026,ADL,provided
 16284,LB,BUF,2.5,False,15,BUF,6.5,6.5,6.5,False,,0.0,,6.2,2026,ADL,provided
 16284,LB,BUF,2.5,False,16,BUF,6.5,6.5,6.5,False,,0.0,,6.2,2026,ADL,provided
-16284,LB,BUF,2.5,False,17,BUF,,,,False,,,,5.1,2026,ADL,provided
+16284,LB,BUF,2.5,False,17,BUF,,,,False,,,,5.3,2026,ADL,provided
 16286,PK,BAL,,True,1,BAL,,,,False,,,,,2026,ADL,no_projection
 16286,PK,BAL,,True,2,BAL,,,,False,,,,,2026,ADL,no_projection
 16286,PK,BAL,,True,3,BAL,,,,False,,,,,2026,ADL,no_projection
@@ -15468,7 +15468,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16288,CB,CLE,4.0,False,14,CLE,,,,False,,,,3.6,2026,ADL,provided
 16288,CB,CLE,4.0,False,15,CLE,6.2,6.2,6.2,False,,0.0,,3.6,2026,ADL,provided
 16288,CB,CLE,4.0,False,16,CLE,4.4,4.4,4.4,False,,0.0,,4.2,2026,ADL,provided
-16288,CB,CLE,4.0,False,17,CLE,,,,False,,,,4.4,2026,ADL,provided
+16288,CB,CLE,4.0,False,17,CLE,,,,False,QUESTIONABLE,,,4.8,2026,ADL,provided
 16291,DT,IND,,True,1,IND,4.5,4.5,4.5,False,,0.0,,,2026,ADL,no_projection
 16291,DT,IND,,True,2,IND,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16291,DT,IND,,True,3,IND,11.6,11.6,11.6,False,,0.0,,,2026,ADL,no_projection
@@ -15638,7 +15638,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16302,DE,DET,2.0,False,14,DET,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 16302,DE,DET,2.0,False,15,DET,,,,True,OUT,,2026-12-28,2.6,2026,ADL,provided
 16302,DE,DET,2.0,False,16,DET,7.0,7.0,7.0,False,,0.0,,2.8,2026,ADL,provided
-16302,DE,DET,2.0,False,17,DET,,,,False,QUESTIONABLE,,,3.1,2026,ADL,provided
+16302,DE,DET,2.0,False,17,DET,,,,False,QUESTIONABLE,,,3.3,2026,ADL,provided
 16303,DE,PIT,6.6,False,1,PIT,4.5,4.5,4.5,False,,0.0,,6.6,2026,ADL,provided
 16303,DE,PIT,6.6,False,2,PIT,23.0,23.0,23.0,False,,0.0,,4.6,2026,ADL,provided
 16303,DE,PIT,6.6,False,3,PIT,2.0,2.0,2.0,False,,0.0,,6.6,2026,ADL,provided
@@ -15655,7 +15655,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16303,DE,PIT,6.6,False,14,PIT,4.0,4.0,4.0,False,,0.0,,5.8,2026,ADL,provided
 16303,DE,PIT,6.6,False,15,PIT,0.0,0.0,0.0,False,,0.0,,5.3,2026,ADL,provided
 16303,DE,PIT,6.6,False,16,PIT,9.3,9.3,9.3,False,,0.0,,6.1,2026,ADL,provided
-16303,DE,PIT,6.6,False,17,PIT,,,,False,QUESTIONABLE,,,5.1,2026,ADL,provided
+16303,DE,PIT,6.6,False,17,PIT,,,,False,QUESTIONABLE,,,4.9,2026,ADL,provided
 16304,S,MIN,2.1,False,1,MIN,0.0,0.0,0.0,False,,0.0,,2.1,2026,ADL,provided
 16304,S,MIN,2.1,False,2,MIN,0.5,0.5,0.5,False,,0.0,,1.7,2026,ADL,provided
 16304,S,MIN,2.1,False,3,MIN,0.0,0.0,0.0,False,,0.0,,2.2,2026,ADL,provided
@@ -15672,7 +15672,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16304,S,MIN,2.1,False,14,MIN,1.0,1.0,1.0,False,,0.0,,1.3,2026,ADL,provided
 16304,S,MIN,2.1,False,15,MIN,0.5,0.5,0.5,False,,0.0,,1.8,2026,ADL,provided
 16304,S,MIN,2.1,False,16,MIN,0.0,0.0,0.0,False,,0.0,,1.8,2026,ADL,provided
-16304,S,MIN,2.1,False,17,MIN,,,,False,,,,1.6,2026,ADL,provided
+16304,S,MIN,2.1,False,17,MIN,,,,False,,,,1.7,2026,ADL,provided
 16305,DE,ATL,,True,1,ATL,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16305,DE,ATL,,True,2,ATL,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
 16305,DE,ATL,,True,3,ATL,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
@@ -15893,7 +15893,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16325,CB,ARI,,True,14,ARI,,,,False,,,,,2026,ADL,no_projection
 16325,CB,ARI,,True,15,ARI,3.6,3.6,3.6,False,,0.0,,4.2,2026,ADL,no_projection
 16325,CB,ARI,,True,16,ARI,2.4,2.4,2.4,False,,0.0,,5.0,2026,ADL,no_projection
-16325,CB,ARI,,True,17,ARI,,,,False,,,,4.0,2026,ADL,no_projection
+16325,CB,ARI,,True,17,ARI,,,,False,,,,4.2,2026,ADL,no_projection
 16328,LB,NYG,0.4,False,1,NYG,1.0,1.0,1.0,False,,0.0,,0.4,2026,ADL,provided
 16328,LB,NYG,0.4,False,2,NYG,2.0,2.0,2.0,False,,0.0,,0.4,2026,ADL,provided
 16328,LB,NYG,0.4,False,3,NYG,6.5,6.5,6.5,False,,0.0,,0.5,2026,ADL,provided
@@ -15961,7 +15961,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16333,TE,ARI,1.8,False,14,ARI,,,,False,,,,,2026,ADL,provided
 16333,TE,ARI,1.8,False,15,ARI,5.1,5.1,5.1,False,,0.0,,2.1,2026,ADL,provided
 16333,TE,ARI,1.8,False,16,ARI,0.0,0.0,0.0,False,,0.0,,2.0,2026,ADL,provided
-16333,TE,ARI,1.8,False,17,ARI,,,,False,,,,1.9,2026,ADL,provided
+16333,TE,ARI,1.8,False,17,ARI,,,,False,,,,2.0,2026,ADL,provided
 16335,RB,LAC,,True,1,LAC,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
 16335,RB,LAC,,True,2,LAC,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
 16335,RB,LAC,,True,3,LAC,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
@@ -16063,7 +16063,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16345,CB,DAL,,True,14,DAL,,,,False,,,,,2026,ADL,no_projection
 16345,CB,DAL,,True,15,DAL,2.2,2.2,2.2,False,,0.0,,2.4,2026,ADL,no_projection
 16345,CB,DAL,,True,16,DAL,0.0,0.0,0.0,False,,0.0,,3.1,2026,ADL,no_projection
-16345,CB,DAL,,True,17,DAL,,,,False,,,,2.9,2026,ADL,no_projection
+16345,CB,DAL,,True,17,DAL,,,,False,QUESTIONABLE,,,2.8,2026,ADL,no_projection
 16346,LB,DAL,6.4,False,1,DAL,6.0,6.0,6.0,False,,0.0,,6.4,2026,ADL,provided
 16346,LB,DAL,6.4,False,2,DAL,15.8,15.8,15.8,False,,0.0,,5.2,2026,ADL,provided
 16346,LB,DAL,6.4,False,3,DAL,5.5,5.5,5.5,False,,0.0,,5.6,2026,ADL,provided
@@ -16131,7 +16131,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16352,S,ATL,1.6,False,14,ATL,4.5,4.5,4.5,False,,0.0,,13.7,2026,ADL,provided
 16352,S,ATL,1.6,False,15,ATL,42.5,42.5,42.5,False,,0.0,,13.5,2026,ADL,provided
 16352,S,ATL,1.6,False,16,ATL,9.0,9.0,9.0,False,,0.0,,17.6,2026,ADL,provided
-16352,S,ATL,1.6,False,17,ATL,,,,False,QUESTIONABLE,,,15.5,2026,ADL,provided
+16352,S,ATL,1.6,False,17,ATL,,,,False,QUESTIONABLE,,,14.8,2026,ADL,provided
 16356,CB,GBP,6.9,False,1,GBP,0.0,0.0,0.0,False,,0.0,,6.9,2026,ADL,provided
 16356,CB,GBP,6.9,False,2,GBP,0.0,0.0,0.0,False,,0.0,,6.5,2026,ADL,provided
 16356,CB,GBP,6.9,False,3,GBP,,,,False,,,,6.5,2026,ADL,provided
@@ -16233,7 +16233,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16366,CB,CIN,,True,14,CIN,2.4,2.4,2.4,False,,0.0,,3.0,2026,ADL,no_projection
 16366,CB,CIN,,True,15,CIN,1.2,1.2,1.2,False,,0.0,,3.2,2026,ADL,no_projection
 16366,CB,CIN,,True,16,CIN,2.2,2.2,2.2,False,,0.0,,2.7,2026,ADL,no_projection
-16366,CB,CIN,,True,17,CIN,,,,False,,,,3.2,2026,ADL,no_projection
+16366,CB,CIN,,True,17,CIN,,,,False,,,,5.1,2026,ADL,no_projection
 16367,TE,SFO,,True,1,SFO,,,,False,,,,,2026,ADL,no_projection
 16367,TE,SFO,,True,2,SFO,1.5,1.5,1.5,False,,0.0,,-0.6,2026,ADL,no_projection
 16367,TE,SFO,,True,3,SFO,1.0,1.0,1.0,False,,0.0,,-0.7,2026,ADL,no_projection
@@ -16335,7 +16335,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16376,DE,LAR,2.7,False,14,LAR,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 16376,DE,LAR,2.7,False,15,LAR,,,,True,OUT,,2026-12-25,2.2,2026,ADL,provided
 16376,DE,LAR,2.7,False,16,LAR,,,,True,OUT,,2027-01-03,2.4,2026,ADL,provided
-16376,DE,LAR,2.7,False,17,LAR,,,,False,,,,2.2,2026,ADL,provided
+16376,DE,LAR,2.7,False,17,LAR,,,,False,,,,2.3,2026,ADL,provided
 16383,LB,MIN,2.7,False,1,MIN,5.0,5.0,5.0,False,,0.0,,2.7,2026,ADL,provided
 16383,LB,MIN,2.7,False,2,MIN,1.5,1.5,1.5,False,,0.0,,3.2,2026,ADL,provided
 16383,LB,MIN,2.7,False,3,MIN,4.9,4.9,4.9,False,,0.0,,2.3,2026,ADL,provided
@@ -16403,7 +16403,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16387,RB,GBP,1.8,False,14,GBP,2.1,2.1,2.1,False,,0.0,,1.3,2026,ADL,provided
 16387,RB,GBP,1.8,False,15,GBP,12.8,12.8,12.8,False,,0.0,,2.3,2026,ADL,provided
 16387,RB,GBP,1.8,False,16,GBP,1.0,1.0,1.0,False,,0.0,,3.3,2026,ADL,provided
-16387,RB,GBP,1.8,False,17,GBP,,,,False,,,,2.9,2026,ADL,provided
+16387,RB,GBP,1.8,False,17,GBP,,,,False,,,,3.1,2026,ADL,provided
 16390,RB,CLE,,True,1,CLE,,,,False,,,,,2026,ADL,no_projection
 16390,RB,CLE,,True,2,CLE,-0.9,-0.9,-0.9,False,,0.0,,1.3,2026,ADL,no_projection
 16390,RB,CLE,,True,3,CLE,0.0,0.0,0.0,False,,0.0,,1.3,2026,ADL,no_projection
@@ -16437,7 +16437,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16391,RB,DAL,1.2,False,14,DAL,,,,False,,,,,2026,ADL,provided
 16391,RB,DAL,1.2,False,15,DAL,0.5,0.5,0.5,False,,0.0,,0.8,2026,ADL,provided
 16391,RB,DAL,1.2,False,16,DAL,2.2,2.2,2.2,False,,0.0,,0.8,2026,ADL,provided
-16391,RB,DAL,1.2,False,17,DAL,,,,False,,,,0.9,2026,ADL,provided
+16391,RB,DAL,1.2,False,17,DAL,,,,False,,,,1.0,2026,ADL,provided
 16395,WR,NOS,,True,1,NOS,,,,False,,,,,2026,ADL,no_projection
 16395,WR,NOS,,True,2,NOS,,,,False,,,,,2026,ADL,no_projection
 16395,WR,NOS,,True,3,NOS,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
@@ -16539,7 +16539,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16422,WR,KCC,0.6,False,14,HOU,0.0,0.0,0.0,False,,0.0,,0.1,2026,ADL,provided
 16422,WR,KCC,0.6,False,15,HOU,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
 16422,WR,KCC,0.6,False,16,HOU,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
-16422,WR,KCC,0.6,False,17,HOU,,,,False,,,,,2026,ADL,provided
+16422,WR,KCC,0.6,False,17,HOU,,,,False,QUESTIONABLE,,,,2026,ADL,provided
 16428,WR,LAR,,True,1,LAR,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16428,WR,LAR,,True,2,LAR,-1.0,-1.0,-1.0,False,,0.0,,2.1,2026,ADL,no_projection
 16428,WR,LAR,,True,3,LAR,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
@@ -16556,7 +16556,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16428,WR,LAR,,True,14,LAR,1.4,1.4,1.4,False,,0.0,,1.5,2026,ADL,no_projection
 16428,WR,LAR,,True,15,LAR,5.1,5.1,5.1,False,,0.0,,1.3,2026,ADL,no_projection
 16428,WR,LAR,,True,16,LAR,0.5,0.5,0.5,False,,0.0,,1.1,2026,ADL,no_projection
-16428,WR,LAR,,True,17,LAR,,,,False,,,,1.2,2026,ADL,no_projection
+16428,WR,LAR,,True,17,LAR,,,,False,,,,1.3,2026,ADL,no_projection
 16432,RB,SEA,1.6,False,1,SEA,-0.4,-0.4,-0.4,False,,0.0,,1.6,2026,ADL,provided
 16432,RB,SEA,1.6,False,2,SEA,9.9,9.9,9.9,False,,0.0,,1.9,2026,ADL,provided
 16432,RB,SEA,1.6,False,3,SEA,-1.7,-1.7,-1.7,False,,0.0,,2.8,2026,ADL,provided
@@ -16573,7 +16573,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16432,RB,SEA,1.6,False,14,SEA,9.4,9.4,9.4,False,,0.0,,5.3,2026,ADL,provided
 16432,RB,SEA,1.6,False,15,SEA,5.7,5.7,5.7,False,,0.0,,6.0,2026,ADL,provided
 16432,RB,SEA,1.6,False,16,SEA,14.3,14.3,14.3,False,,0.0,,6.1,2026,ADL,provided
-16432,RB,SEA,1.6,False,17,SEA,,,,False,QUESTIONABLE,,,7.4,2026,ADL,provided
+16432,RB,SEA,1.6,False,17,SEA,,,,False,,,,7.1,2026,ADL,provided
 16436,LB,PHI,,True,1,PHI,,,,False,,,,,2026,ADL,no_projection
 16436,LB,PHI,,True,2,PHI,,,,False,,,,,2026,ADL,no_projection
 16436,LB,PHI,,True,3,PHI,,,,False,,,,,2026,ADL,no_projection
@@ -16641,7 +16641,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16441,QB,NEP,-0.1,False,14,NEP,-13.6,-13.6,-13.6,False,,0.0,,19.9,2026,ADL,provided
 16441,QB,NEP,-0.1,False,15,NEP,23.4,23.4,23.4,False,,0.0,,12.0,2026,ADL,provided
 16441,QB,NEP,-0.1,False,16,NEP,-5.8,-5.8,-5.8,False,,0.0,,23.9,2026,ADL,provided
-16441,QB,NEP,-0.1,False,17,NEP,,,,False,QUESTIONABLE,,,22.5,2026,ADL,provided
+16441,QB,NEP,-0.1,False,17,NEP,,,,False,QUESTIONABLE,,,20.2,2026,ADL,provided
 16443,LB,SEA,0.5,False,1,SEA,0.5,0.5,0.5,False,,0.0,,0.5,2026,ADL,provided
 16443,LB,SEA,0.5,False,2,SEA,0.0,0.0,0.0,False,,0.0,,0.5,2026,ADL,provided
 16443,LB,SEA,0.5,False,3,SEA,0.0,0.0,0.0,False,,0.0,,0.5,2026,ADL,provided
@@ -16998,7 +16998,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16513,DT,ATL,4.7,False,14,ATL,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 16513,DT,ATL,4.7,False,15,ATL,8.0,8.0,8.0,False,,0.0,,6.2,2026,ADL,provided
 16513,DT,ATL,4.7,False,16,ATL,6.5,6.5,6.5,False,,0.0,,7.1,2026,ADL,provided
-16513,DT,ATL,4.7,False,17,ATL,,,,False,,,,6.9,2026,ADL,provided
+16513,DT,ATL,4.7,False,17,ATL,,,,False,,,,7.5,2026,ADL,provided
 16515,S,SEA,,True,1,SEA,,,,False,,,,,2026,ADL,no_projection
 16515,S,SEA,,True,2,SEA,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
 16515,S,SEA,,True,3,SEA,-0.7,-0.7,-0.7,False,,0.0,,,2026,ADL,no_projection
@@ -17049,7 +17049,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16519,CB,ARI,,True,14,ARI,,,,False,,,,,2026,ADL,no_projection
 16519,CB,ARI,,True,15,ARI,2.0,2.0,2.0,False,,0.0,,3.1,2026,ADL,no_projection
 16519,CB,ARI,,True,16,ARI,1.2,1.2,1.2,False,,0.0,,3.4,2026,ADL,no_projection
-16519,CB,ARI,,True,17,ARI,,,,False,,,,2.7,2026,ADL,no_projection
+16519,CB,ARI,,True,17,ARI,,,,False,,,,2.8,2026,ADL,no_projection
 16520,DT,NEP,3.8,False,1,NEP,3.0,3.0,3.0,False,,0.0,,3.8,2026,ADL,provided
 16520,DT,NEP,3.8,False,2,NEP,3.0,3.0,3.0,False,,0.0,,4.0,2026,ADL,provided
 16520,DT,NEP,3.8,False,3,NEP,0.0,0.0,0.0,False,,0.0,,4.8,2026,ADL,provided
@@ -17066,7 +17066,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16520,DT,NEP,3.8,False,14,NEP,4.5,4.5,4.5,False,,0.0,,5.3,2026,ADL,provided
 16520,DT,NEP,3.8,False,15,NEP,8.0,8.0,8.0,False,,0.0,,6.0,2026,ADL,provided
 16520,DT,NEP,3.8,False,16,NEP,4.0,4.0,4.0,False,,0.0,,6.5,2026,ADL,provided
-16520,DT,NEP,3.8,False,17,NEP,,,,False,,,,5.4,2026,ADL,provided
+16520,DT,NEP,3.8,False,17,NEP,,,,False,QUESTIONABLE,,,5.4,2026,ADL,provided
 16527,RB,KCC,,True,1,KCC,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
 16527,RB,KCC,,True,2,KCC,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16527,RB,KCC,,True,3,KCC,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
@@ -17338,7 +17338,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16595,RB,CLE,,True,14,NOS,0.6,0.6,0.6,False,,0.0,,1.7,2026,ADL,confirmed_unavailable
 16595,RB,CLE,,True,15,NOS,20.6,20.6,20.6,False,,0.0,,1.2,2026,ADL,confirmed_unavailable
 16595,RB,CLE,,True,16,NOS,19.9,19.9,19.9,False,,0.0,,1.9,2026,ADL,confirmed_unavailable
-16595,RB,CLE,,True,17,NOS,,,,False,QUESTIONABLE,,,2.2,2026,ADL,confirmed_unavailable
+16595,RB,CLE,,True,17,NOS,,,,False,QUESTIONABLE,,,2.1,2026,ADL,confirmed_unavailable
 16596,RB,NYJ,1.8,False,1,NYJ,3.5,3.5,3.5,False,,0.0,,1.8,2026,ADL,provided
 16596,RB,NYJ,1.8,False,2,NYJ,5.0,5.0,5.0,False,,0.0,,1.9,2026,ADL,provided
 16596,RB,NYJ,1.8,False,3,NYJ,0.9,0.9,0.9,False,,0.0,,2.1,2026,ADL,provided
@@ -17440,7 +17440,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16601,RB,PHI,0.8,False,14,PHI,1.0,1.0,1.0,False,,0.0,,1.7,2026,ADL,provided
 16601,RB,PHI,0.8,False,15,PHI,-0.6,-0.6,-0.6,False,,0.0,,1.1,2026,ADL,provided
 16601,RB,PHI,0.8,False,16,PHI,,,,True,OUT,,2027-01-03,1.1,2026,ADL,provided
-16601,RB,PHI,0.8,False,17,PHI,,,,False,QUESTIONABLE,,,6.0,2026,ADL,provided
+16601,RB,PHI,0.8,False,17,PHI,,,,False,QUESTIONABLE,,,0.9,2026,ADL,provided
 16603,RB,BUF,4.0,False,1,BUF,0.1,0.1,0.1,False,,0.0,,4.0,2026,ADL,provided
 16603,RB,BUF,4.0,False,2,BUF,0.0,0.0,0.0,False,,0.0,,3.5,2026,ADL,provided
 16603,RB,BUF,4.0,False,3,BUF,0.0,0.0,0.0,False,,0.0,,2.7,2026,ADL,provided
@@ -17661,7 +17661,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16618,WR,JAC,7.7,False,14,JAC,-1.5,-1.5,-1.5,False,,0.0,,2.6,2026,ADL,provided
 16618,WR,JAC,7.7,False,15,JAC,-2.0,-2.0,-2.0,False,,0.0,,2.8,2026,ADL,provided
 16618,WR,JAC,7.7,False,16,JAC,2.0,2.0,2.0,False,,0.0,,2.6,2026,ADL,provided
-16618,WR,JAC,7.7,False,17,JAC,,,,False,QUESTIONABLE,,,2.5,2026,ADL,provided
+16618,WR,JAC,7.7,False,17,JAC,,,,False,OUT,,,2.5,2026,ADL,provided
 16619,WR,DEN,3.7,False,1,DEN,-3.0,-3.0,-3.0,False,,0.0,,3.7,2026,ADL,provided
 16619,WR,DEN,3.7,False,2,DEN,4.4,4.4,4.4,False,,0.0,,3.1,2026,ADL,provided
 16619,WR,DEN,3.7,False,3,DEN,4.2,4.2,4.2,False,,0.0,,3.8,2026,ADL,provided
@@ -17695,7 +17695,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16620,WR,KCC,5.1,False,14,KCC,-2.0,-2.0,-2.0,False,,0.0,,4.7,2026,ADL,provided
 16620,WR,KCC,5.1,False,15,KCC,0.9,0.9,0.9,False,,0.0,,4.4,2026,ADL,provided
 16620,WR,KCC,5.1,False,16,KCC,-2.1,-2.1,-2.1,False,,0.0,,3.9,2026,ADL,provided
-16620,WR,KCC,5.1,False,17,KCC,,,,False,QUESTIONABLE,,,2.7,2026,ADL,provided
+16620,WR,KCC,5.1,False,17,KCC,,,,False,OUT,,,2.7,2026,ADL,provided
 16621,WR,BAL,,True,1,BAL,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 16621,WR,BAL,,True,2,BAL,8.4,8.4,8.4,False,,0.0,,4.1,2026,ADL,confirmed_unavailable
 16621,WR,BAL,,True,3,BAL,-1.0,-1.0,-1.0,False,,0.0,,2.7,2026,ADL,confirmed_unavailable
@@ -17831,7 +17831,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16633,WR,LAR,1.5,False,14,LAR,,,,True,IR,,2026-12-20,,2026,ADL,provided
 16633,WR,LAR,1.5,False,15,LAR,,,,True,IR,,2026-12-25,,2026,ADL,provided
 16633,WR,LAR,1.5,False,16,LAR,,,,True,IR,,2027-01-03,,2026,ADL,provided
-16633,WR,LAR,1.5,False,17,LAR,,,,False,IR,,,,2026,ADL,provided
+16633,WR,LAR,1.5,False,17,LAR,,,,False,IR,,,0.2,2026,ADL,provided
 16635,WR,WAS,,True,1,WAS,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 16635,WR,WAS,,True,2,WAS,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 16635,WR,WAS,,True,3,WAS,0.0,0.0,0.0,False,,0.0,,1.4,2026,ADL,confirmed_unavailable
@@ -17865,7 +17865,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16636,WR,CLE,1.0,False,14,CLE,1.0,1.0,1.0,False,,0.0,,0.7,2026,ADL,provided
 16636,WR,CLE,1.0,False,15,CLE,-2.5,-2.5,-2.5,False,,0.0,,0.7,2026,ADL,provided
 16636,WR,CLE,1.0,False,16,CLE,6.4,6.4,6.4,False,,0.0,,0.7,2026,ADL,provided
-16636,WR,CLE,1.0,False,17,CLE,,,,False,,,,0.8,2026,ADL,provided
+16636,WR,CLE,1.0,False,17,CLE,,,,False,,,,0.9,2026,ADL,provided
 16639,WR,CAR,2.9,False,1,CAR,-2.0,-2.0,-2.0,False,,0.0,,2.9,2026,ADL,provided
 16639,WR,CAR,2.9,False,2,CAR,10.3,10.3,10.3,False,,0.0,,2.2,2026,ADL,provided
 16639,WR,CAR,2.9,False,3,CAR,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -18103,7 +18103,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16653,DE,CLE,6.8,False,14,CLE,3.0,3.0,3.0,False,,0.0,,4.2,2026,ADL,provided
 16653,DE,CLE,6.8,False,15,CLE,6.0,6.0,6.0,False,,0.0,,5.0,2026,ADL,provided
 16653,DE,CLE,6.8,False,16,CLE,32.4,32.4,32.4,False,,0.0,,4.3,2026,ADL,provided
-16653,DE,CLE,6.8,False,17,CLE,,,,False,QUESTIONABLE,,,5.9,2026,ADL,provided
+16653,DE,CLE,6.8,False,17,CLE,,,,False,QUESTIONABLE,,,5.6,2026,ADL,provided
 16654,DE,DEN,3.6,False,1,DEN,2.5,2.5,2.5,False,,0.0,,3.6,2026,ADL,provided
 16654,DE,DEN,3.6,False,2,DEN,7.0,7.0,7.0,False,,0.0,,3.1,2026,ADL,provided
 16654,DE,DEN,3.6,False,3,DEN,5.0,5.0,5.0,False,,0.0,,,2026,ADL,provided
@@ -18154,7 +18154,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16657,DT,ATL,4.9,False,14,ATL,5.8,5.8,5.8,False,,0.0,,5.2,2026,ADL,provided
 16657,DT,ATL,4.9,False,15,ATL,6.0,6.0,6.0,False,,0.0,,4.4,2026,ADL,provided
 16657,DT,ATL,4.9,False,16,ATL,18.0,18.0,18.0,False,,0.0,,5.2,2026,ADL,provided
-16657,DT,ATL,4.9,False,17,ATL,,,,False,,,,5.9,2026,ADL,provided
+16657,DT,ATL,4.9,False,17,ATL,,,,False,,,,6.2,2026,ADL,provided
 16660,DT,ARI,6.0,False,1,ARI,1.5,1.5,1.5,False,,0.0,,6.0,2026,ADL,provided
 16660,DT,ARI,6.0,False,2,ARI,14.0,14.0,14.0,False,,0.0,,5.4,2026,ADL,provided
 16660,DT,ARI,6.0,False,3,ARI,-2.0,-2.0,-2.0,False,,0.0,,5.9,2026,ADL,provided
@@ -18188,7 +18188,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16661,DT,CLE,3.0,False,14,CLE,0.0,0.0,0.0,False,,0.0,,3.5,2026,ADL,provided
 16661,DT,CLE,3.0,False,15,CLE,,,,True,OUT,,2026-12-27,4.7,2026,ADL,provided
 16661,DT,CLE,3.0,False,16,CLE,,,,True,OUT,,2027-01-03,3.1,2026,ADL,provided
-16661,DT,CLE,3.0,False,17,CLE,,,,False,QUESTIONABLE,,,2.8,2026,ADL,provided
+16661,DT,CLE,3.0,False,17,CLE,,,,False,QUESTIONABLE,,,3.2,2026,ADL,provided
 16662,DT,CIN,,True,1,CIN,6.3,6.3,6.3,False,,0.0,,,2026,ADL,no_projection
 16662,DT,CIN,,True,2,CIN,2.5,2.5,2.5,False,,0.0,,,2026,ADL,no_projection
 16662,DT,CIN,,True,3,CIN,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
@@ -18358,7 +18358,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16673,CB,BAL,8.9,False,14,BAL,1.2,1.2,1.2,False,,0.0,,7.3,2026,ADL,provided
 16673,CB,BAL,8.9,False,15,BAL,,,,True,OUT,,2026-12-27,5.6,2026,ADL,provided
 16673,CB,BAL,8.9,False,16,BAL,,,,True,OUT,,2026-12-31,6.2,2026,ADL,provided
-16673,CB,BAL,8.9,False,17,BAL,,,,False,,,,6.6,2026,ADL,provided
+16673,CB,BAL,8.9,False,17,BAL,,,,False,,,,7.9,2026,ADL,provided
 16674,CB,ARI,,True,1,ARI,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16674,CB,ARI,,True,2,ARI,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16674,CB,ARI,,True,3,ARI,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
@@ -18375,7 +18375,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16674,CB,ARI,,True,14,ARI,,,,False,,,,,2026,ADL,no_projection
 16674,CB,ARI,,True,15,ARI,0.5,0.5,0.5,False,,0.0,,4.1,2026,ADL,no_projection
 16674,CB,ARI,,True,16,ARI,9.0,9.0,9.0,False,,0.0,,4.6,2026,ADL,no_projection
-16674,CB,ARI,,True,17,ARI,,,,False,,,,4.0,2026,ADL,no_projection
+16674,CB,ARI,,True,17,ARI,,,,False,,,,4.3,2026,ADL,no_projection
 16675,CB,PHI,10.5,False,1,PHI,9.1,9.1,9.1,False,,0.0,,10.5,2026,ADL,provided
 16675,CB,PHI,10.5,False,2,PHI,5.4,5.4,5.4,False,,0.0,,9.9,2026,ADL,provided
 16675,CB,PHI,10.5,False,3,PHI,13.4,13.4,13.4,False,,0.0,,10.1,2026,ADL,provided
@@ -18392,7 +18392,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16675,CB,PHI,10.5,False,14,PHI,12.0,12.0,12.0,False,,0.0,,7.2,2026,ADL,provided
 16675,CB,PHI,10.5,False,15,PHI,9.4,9.4,9.4,False,,0.0,,9.3,2026,ADL,provided
 16675,CB,PHI,10.5,False,16,PHI,14.8,14.8,14.8,False,,0.0,,11.3,2026,ADL,provided
-16675,CB,PHI,10.5,False,17,PHI,,,,False,,,,10.8,2026,ADL,provided
+16675,CB,PHI,10.5,False,17,PHI,,,,False,,,,9.2,2026,ADL,provided
 16676,S,LAR,7.9,False,1,LAR,6.0,6.0,6.0,False,,0.0,,7.9,2026,ADL,provided
 16676,S,LAR,7.9,False,2,LAR,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 16676,S,LAR,7.9,False,3,LAR,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -18443,7 +18443,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16678,RB,DET,4.9,False,14,DET,3.8,3.8,3.8,False,,0.0,,11.8,2026,ADL,provided
 16678,RB,DET,4.9,False,15,DET,,,,True,OUT,,2026-12-28,2.8,2026,ADL,provided
 16678,RB,DET,4.9,False,16,DET,4.9,4.9,4.9,False,,0.0,,2.7,2026,ADL,provided
-16678,RB,DET,4.9,False,17,DET,,,,False,QUESTIONABLE,,,2.7,2026,ADL,provided
+16678,RB,DET,4.9,False,17,DET,,,,False,QUESTIONABLE,,,2.6,2026,ADL,provided
 16679,S,NYG,7.9,False,1,NYG,3.0,3.0,3.0,False,,0.0,,7.9,2026,ADL,provided
 16679,S,NYG,7.9,False,2,NYG,10.5,10.5,10.5,False,,0.0,,7.2,2026,ADL,provided
 16679,S,NYG,7.9,False,3,NYG,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -18562,7 +18562,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16689,DT,SEA,6.9,False,14,SEA,16.0,16.0,16.0,False,,0.0,,7.1,2026,ADL,provided
 16689,DT,SEA,6.9,False,15,SEA,20.9,20.9,20.9,False,,0.0,,8.5,2026,ADL,provided
 16689,DT,SEA,6.9,False,16,SEA,4.5,4.5,4.5,False,,0.0,,8.8,2026,ADL,provided
-16689,DT,SEA,6.9,False,17,SEA,,,,False,,,,7.9,2026,ADL,provided
+16689,DT,SEA,6.9,False,17,SEA,,,,False,,,,8.3,2026,ADL,provided
 16690,CB,PHI,8.3,False,1,PHI,2.4,2.4,2.4,False,,0.0,,8.3,2026,ADL,provided
 16690,CB,PHI,8.3,False,2,PHI,7.0,7.0,7.0,False,,0.0,,7.6,2026,ADL,provided
 16690,CB,PHI,8.3,False,3,PHI,20.2,20.2,20.2,False,,0.0,,7.3,2026,ADL,provided
@@ -18579,7 +18579,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16690,CB,PHI,8.3,False,14,PHI,12.4,12.4,12.4,False,,0.0,,7.7,2026,ADL,provided
 16690,CB,PHI,8.3,False,15,PHI,14.2,14.2,14.2,False,,0.0,,7.4,2026,ADL,provided
 16690,CB,PHI,8.3,False,16,PHI,2.2,2.2,2.2,False,,0.0,,9.6,2026,ADL,provided
-16690,CB,PHI,8.3,False,17,PHI,,,,False,QUESTIONABLE,,,8.7,2026,ADL,provided
+16690,CB,PHI,8.3,False,17,PHI,,,,False,QUESTIONABLE,,,8.6,2026,ADL,provided
 16691,DT,JAC,,True,1,JAC,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
 16691,DT,JAC,,True,2,JAC,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16691,DT,JAC,,True,3,JAC,12.0,12.0,12.0,False,,0.0,,,2026,ADL,no_projection
@@ -18647,7 +18647,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16694,DT,LAR,5.0,False,14,LAR,11.0,11.0,11.0,False,,0.0,,5.0,2026,ADL,provided
 16694,DT,LAR,5.0,False,15,LAR,8.8,8.8,8.8,False,,0.0,,5.7,2026,ADL,provided
 16694,DT,LAR,5.0,False,16,LAR,4.5,4.5,4.5,False,,0.0,,6.2,2026,ADL,provided
-16694,DT,LAR,5.0,False,17,LAR,,,,False,,,,5.4,2026,ADL,provided
+16694,DT,LAR,5.0,False,17,LAR,,,,False,,,,5.7,2026,ADL,provided
 16695,CB,ARI,5.4,False,1,ARI,1.3,1.3,1.3,False,,0.0,,5.4,2026,ADL,provided
 16695,CB,ARI,5.4,False,2,ARI,5.4,5.4,5.4,False,,0.0,,4.5,2026,ADL,provided
 16695,CB,ARI,5.4,False,3,ARI,8.6,8.6,8.6,False,,0.0,,5.1,2026,ADL,provided
@@ -18698,7 +18698,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16697,DT,ATL,,True,14,ATL,13.7,13.7,13.7,False,,0.0,,5.8,2026,ADL,no_projection
 16697,DT,ATL,,True,15,ATL,5.5,5.5,5.5,False,,0.0,,5.7,2026,ADL,no_projection
 16697,DT,ATL,,True,16,ATL,1.0,1.0,1.0,False,,0.0,,6.5,2026,ADL,no_projection
-16697,DT,ATL,,True,17,ATL,,,,False,,,,6.2,2026,ADL,no_projection
+16697,DT,ATL,,True,17,ATL,,,,False,,,,6.5,2026,ADL,no_projection
 16698,CB,WAS,9.9,False,1,WAS,7.8,7.8,7.8,False,,0.0,,9.9,2026,ADL,provided
 16698,CB,WAS,9.9,False,2,WAS,4.6,4.6,4.6,False,,0.0,,9.6,2026,ADL,provided
 16698,CB,WAS,9.9,False,3,WAS,1.2,1.2,1.2,False,,0.0,,9.1,2026,ADL,provided
@@ -18766,7 +18766,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16702,CB,SFO,8.5,False,14,SFO,4.3,4.3,4.3,False,,0.0,,6.5,2026,ADL,provided
 16702,CB,SFO,8.5,False,15,SFO,14.0,14.0,14.0,False,,0.0,,8.5,2026,ADL,provided
 16702,CB,SFO,8.5,False,16,SFO,11.0,11.0,11.0,False,,0.0,,7.0,2026,ADL,provided
-16702,CB,SFO,8.5,False,17,SFO,,,,False,,,,6.9,2026,ADL,provided
+16702,CB,SFO,8.5,False,17,SFO,,,,False,QUESTIONABLE,,,6.6,2026,ADL,provided
 16703,CB,NYG,7.3,False,1,NYG,-3.7,-3.7,-3.7,False,,0.0,,7.3,2026,ADL,provided
 16703,CB,NYG,7.3,False,2,NYG,1.2,1.2,1.2,False,,0.0,,6.1,2026,ADL,provided
 16703,CB,NYG,7.3,False,3,NYG,12.6,12.6,12.6,False,,0.0,,,2026,ADL,provided
@@ -18834,7 +18834,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16707,DE,DAL,,True,14,DAL,,,,False,,,,,2026,ADL,confirmed_unavailable
 16707,DE,DAL,,True,15,DAL,1.0,1.0,1.0,False,,0.0,,2.2,2026,ADL,confirmed_unavailable
 16707,DE,DAL,,True,16,DAL,1.0,1.0,1.0,False,,0.0,,1.8,2026,ADL,confirmed_unavailable
-16707,DE,DAL,,True,17,DAL,,,,False,QUESTIONABLE,,,1.9,2026,ADL,confirmed_unavailable
+16707,DE,DAL,,True,17,DAL,,,,False,,,,1.9,2026,ADL,confirmed_unavailable
 16708,S,TBB,9.7,False,1,TBB,5.9,5.9,5.9,False,,0.0,,9.7,2026,ADL,provided
 16708,S,TBB,9.7,False,2,TBB,10.5,10.5,10.5,False,,0.0,,7.5,2026,ADL,provided
 16708,S,TBB,9.7,False,3,TBB,4.0,4.0,4.0,False,,0.0,,7.9,2026,ADL,provided
@@ -18936,7 +18936,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16713,DT,BUF,,True,14,BUF,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16713,DT,BUF,,True,15,BUF,2.5,2.5,2.5,False,,0.0,,,2026,ADL,no_projection
 16713,DT,BUF,,True,16,BUF,2.5,2.5,2.5,False,,0.0,,,2026,ADL,no_projection
-16713,DT,BUF,,True,17,BUF,,,,False,,,,,2026,ADL,no_projection
+16713,DT,BUF,,True,17,BUF,,,,False,QUESTIONABLE,,,,2026,ADL,no_projection
 16714,CB,JAC,6.5,False,1,JAC,0.0,0.0,0.0,False,,0.0,,6.5,2026,ADL,provided
 16714,CB,JAC,6.5,False,2,JAC,6.2,6.2,6.2,False,,0.0,,6.5,2026,ADL,provided
 16714,CB,JAC,6.5,False,3,JAC,20.1,20.1,20.1,False,,0.0,,6.4,2026,ADL,provided
@@ -19140,7 +19140,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16726,CB,BAL,3.1,False,14,BAL,12.2,12.2,12.2,False,,0.0,,6.2,2026,ADL,provided
 16726,CB,BAL,3.1,False,15,BAL,21.6,21.6,21.6,False,,0.0,,5.8,2026,ADL,provided
 16726,CB,BAL,3.1,False,16,BAL,4.4,4.4,4.4,False,,0.0,,7.8,2026,ADL,provided
-16726,CB,BAL,3.1,False,17,BAL,,,,False,,,,6.1,2026,ADL,provided
+16726,CB,BAL,3.1,False,17,BAL,,,,False,,,,5.5,2026,ADL,provided
 16727,S,KCC,4.4,False,1,KCC,3.0,3.0,3.0,False,,0.0,,4.4,2026,ADL,provided
 16727,S,KCC,4.4,False,2,KCC,8.2,8.2,8.2,False,,0.0,,3.7,2026,ADL,provided
 16727,S,KCC,4.4,False,3,KCC,8.0,8.0,8.0,False,,0.0,,,2026,ADL,provided
@@ -19157,7 +19157,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16727,S,KCC,4.4,False,14,KCC,1.0,1.0,1.0,False,,0.0,,3.2,2026,ADL,provided
 16727,S,KCC,4.4,False,15,KCC,0.5,0.5,0.5,False,,0.0,,2.7,2026,ADL,provided
 16727,S,KCC,4.4,False,16,KCC,-2.5,-2.5,-2.5,False,,0.0,,3.0,2026,ADL,provided
-16727,S,KCC,4.4,False,17,KCC,,,,False,,,,3.0,2026,ADL,provided
+16727,S,KCC,4.4,False,17,KCC,,,,False,,,,2.9,2026,ADL,provided
 16728,CB,SEA,4.7,False,1,SEA,27.5,27.5,27.5,False,,0.0,,4.7,2026,ADL,provided
 16728,CB,SEA,4.7,False,2,SEA,-1.4,-1.4,-1.4,False,,0.0,,3.7,2026,ADL,provided
 16728,CB,SEA,4.7,False,3,SEA,2.2,2.2,2.2,False,,0.0,,4.1,2026,ADL,provided
@@ -19531,7 +19531,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16756,CB,MIA,,True,14,MIA,,,,True,OUT,,2026-12-20,,2026,ADL,no_projection
 16756,CB,MIA,,True,15,MIA,,,,True,OUT,,2026-12-27,1.3,2026,ADL,no_projection
 16756,CB,MIA,,True,16,MIA,3.9,3.9,3.9,False,,0.0,,1.1,2026,ADL,no_projection
-16756,CB,MIA,,True,17,MIA,,,,False,,,,1.5,2026,ADL,no_projection
+16756,CB,MIA,,True,17,MIA,,,,False,,,,1.7,2026,ADL,no_projection
 16757,RB,LAC,3.9,False,1,LAC,0.0,0.0,0.0,False,,0.0,,3.9,2026,ADL,provided
 16757,RB,LAC,3.9,False,2,LAC,1.0,1.0,1.0,False,,0.0,,3.8,2026,ADL,provided
 16757,RB,LAC,3.9,False,3,LAC,2.0,2.0,2.0,False,,0.0,,3.1,2026,ADL,provided
@@ -19565,7 +19565,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16759,LB,NEP,1.5,False,14,NEP,0.0,0.0,0.0,False,,0.0,,1.3,2026,ADL,provided
 16759,LB,NEP,1.5,False,15,NEP,4.0,4.0,4.0,False,,0.0,,1.3,2026,ADL,provided
 16759,LB,NEP,1.5,False,16,NEP,0.0,0.0,0.0,False,,0.0,,1.6,2026,ADL,provided
-16759,LB,NEP,1.5,False,17,NEP,,,,False,QUESTIONABLE,,,1.2,2026,ADL,provided
+16759,LB,NEP,1.5,False,17,NEP,,,,False,QUESTIONABLE,,,1.3,2026,ADL,provided
 16761,LB,HOU,,True,1,HOU,,,,False,,,,,2026,ADL,no_projection
 16761,LB,HOU,,True,2,HOU,-1.5,-1.5,-1.5,False,,0.0,,,2026,ADL,no_projection
 16761,LB,HOU,,True,3,HOU,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
@@ -19599,7 +19599,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16762,DT,DET,,True,14,DET,0.0,0.0,0.0,False,,0.0,,1.6,2026,ADL,confirmed_unavailable
 16762,DT,DET,,True,15,DET,9.2,9.2,9.2,False,,0.0,,1.5,2026,ADL,confirmed_unavailable
 16762,DT,DET,,True,16,DET,0.0,0.0,0.0,False,,0.0,,2.7,2026,ADL,confirmed_unavailable
-16762,DT,DET,,True,17,DET,,,,False,,,,2.5,2026,ADL,confirmed_unavailable
+16762,DT,DET,,True,17,DET,,,,False,,,,2.6,2026,ADL,confirmed_unavailable
 16767,DT,LAR,,True,1,LAR,9.0,9.0,9.0,False,,0.0,,,2026,ADL,no_projection
 16767,DT,LAR,,True,2,LAR,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16767,DT,LAR,,True,3,LAR,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
@@ -19684,7 +19684,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16773,RB,HOU,,True,14,HOU,-1.3,-1.3,-1.3,False,,0.0,,,2026,ADL,no_projection
 16773,RB,HOU,,True,15,HOU,-1.0,-1.0,-1.0,False,,0.0,,2.4,2026,ADL,no_projection
 16773,RB,HOU,,True,16,HOU,,,,False,,,,2.2,2026,ADL,no_projection
-16773,RB,HOU,,True,17,HOU,,,,False,,,,2.4,2026,ADL,no_projection
+16773,RB,HOU,,True,17,HOU,,,,False,,,,2.5,2026,ADL,no_projection
 16774,LB,CLE,,True,1,CLE,-3.0,-3.0,-3.0,False,,0.0,,,2026,ADL,no_projection
 16774,LB,CLE,,True,2,CLE,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
 16774,LB,CLE,,True,3,CLE,,,,True,OUT,,2026-10-25,,2026,ADL,no_projection
@@ -19752,7 +19752,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16777,DE,CIN,,True,14,CIN,5.0,5.0,5.0,False,,0.0,,2.1,2026,ADL,no_projection
 16777,DE,CIN,,True,15,CIN,3.0,3.0,3.0,False,,0.0,,2.7,2026,ADL,no_projection
 16777,DE,CIN,,True,16,CIN,,,,True,OUT,,2026-12-31,,2026,ADL,no_projection
-16777,DE,CIN,,True,17,CIN,,,,False,OUT,,,2.4,2026,ADL,no_projection
+16777,DE,CIN,,True,17,CIN,,,,False,OUT,,,,2026,ADL,no_projection
 16778,WR,DAL,4.9,False,1,DAL,1.9,1.9,1.9,False,,0.0,,4.9,2026,ADL,provided
 16778,WR,DAL,4.9,False,2,DAL,2.1,2.1,2.1,False,,0.0,,4.9,2026,ADL,provided
 16778,WR,DAL,4.9,False,3,DAL,-2.1,-2.1,-2.1,False,,0.0,,4.7,2026,ADL,provided
@@ -19803,7 +19803,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16784,CB,CLE,3.9,False,14,CLE,5.6,5.6,5.6,False,,0.0,,7.2,2026,ADL,provided
 16784,CB,CLE,3.9,False,15,CLE,2.5,2.5,2.5,False,,0.0,,6.3,2026,ADL,provided
 16784,CB,CLE,3.9,False,16,CLE,4.2,4.2,4.2,False,,0.0,,6.4,2026,ADL,provided
-16784,CB,CLE,3.9,False,17,CLE,,,,False,QUESTIONABLE,,,5.8,2026,ADL,provided
+16784,CB,CLE,3.9,False,17,CLE,,,,False,QUESTIONABLE,,,6.1,2026,ADL,provided
 16786,DT,MIN,6.6,False,1,MIN,13.0,13.0,13.0,False,,0.0,,6.6,2026,ADL,provided
 16786,DT,MIN,6.6,False,2,MIN,3.0,3.0,3.0,False,,0.0,,6.9,2026,ADL,provided
 16786,DT,MIN,6.6,False,3,MIN,1.5,1.5,1.5,False,,0.0,,6.7,2026,ADL,provided
@@ -19820,7 +19820,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16786,DT,MIN,6.6,False,14,MIN,8.5,8.5,8.5,False,,0.0,,6.8,2026,ADL,provided
 16786,DT,MIN,6.6,False,15,MIN,14.7,14.7,14.7,False,,0.0,,6.5,2026,ADL,provided
 16786,DT,MIN,6.6,False,16,MIN,3.0,3.0,3.0,False,,0.0,,7.7,2026,ADL,provided
-16786,DT,MIN,6.6,False,17,MIN,,,,False,,,,6.9,2026,ADL,provided
+16786,DT,MIN,6.6,False,17,MIN,,,,False,,,,7.2,2026,ADL,provided
 16787,DT,LVR,7.2,False,1,LVR,1.5,1.5,1.5,False,,0.0,,7.2,2026,ADL,provided
 16787,DT,LVR,7.2,False,2,LVR,4.0,4.0,4.0,False,,0.0,,7.8,2026,ADL,provided
 16787,DT,LVR,7.2,False,3,LVR,0.0,0.0,0.0,False,,0.0,,7.4,2026,ADL,provided
@@ -20103,7 +20103,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16851,PN,MIA,,True,8,MIA,,,,False,,,,,2026,ADL,no_projection
 16851,PN,MIA,,True,9,MIA,,,,False,,,,,2026,ADL,no_projection
 16851,PN,MIA,,True,10,MIA,,,,False,,,,,2026,ADL,no_projection
-16851,PN,MIA,,True,11,MIA,,,,False,,,,,2026,ADL,no_projection
+16851,PN,MIA,,True,11,MIA,-0.2,-0.2,-0.2,False,,0.0,,,2026,ADL,no_projection
 16851,PN,MIA,,True,12,MIA,4.9,4.9,4.9,False,,0.0,,,2026,ADL,no_projection
 16851,PN,MIA,,True,13,MIA,7.9,7.9,7.9,False,,0.0,,,2026,ADL,no_projection
 16851,PN,MIA,,True,14,MIA,2.4,2.4,2.4,False,,0.0,,2.5,2026,ADL,no_projection
@@ -20143,7 +20143,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16869,DE,MIN,2.5,False,14,MIN,,,,True,IR,,2026-12-20,,2026,ADL,provided
 16869,DE,MIN,2.5,False,15,MIN,,,,True,IR,,2026-12-26,2.2,2026,ADL,provided
 16869,DE,MIN,2.5,False,16,MIN,,,,True,IR,,2027-01-03,,2026,ADL,provided
-16869,DE,MIN,2.5,False,17,MIN,,,,False,IR-R,,,,2026,ADL,provided
+16869,DE,MIN,2.5,False,17,MIN,,,,False,IR-R,,,1.7,2026,ADL,provided
 16870,LB,LAR,5.3,False,1,LAR,4.0,4.0,4.0,False,,0.0,,5.3,2026,ADL,provided
 16870,LB,LAR,5.3,False,2,LAR,3.0,3.0,3.0,False,,0.0,,5.6,2026,ADL,provided
 16870,LB,LAR,5.3,False,3,LAR,14.9,14.9,14.9,False,,0.0,,5.4,2026,ADL,provided
@@ -20177,7 +20177,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16872,LB,BUF,1.3,False,14,BUF,1.0,1.0,1.0,False,,0.0,,0.6,2026,ADL,provided
 16872,LB,BUF,1.3,False,15,BUF,1.5,1.5,1.5,False,,0.0,,0.7,2026,ADL,provided
 16872,LB,BUF,1.3,False,16,BUF,1.0,1.0,1.0,False,,0.0,,0.7,2026,ADL,provided
-16872,LB,BUF,1.3,False,17,BUF,,,,False,,,,0.5,2026,ADL,provided
+16872,LB,BUF,1.3,False,17,BUF,,,,False,,,,0.6,2026,ADL,provided
 16877,WR,CHI,,True,1,CHI,5.0,5.0,5.0,False,,0.0,,,2026,ADL,no_projection
 16877,WR,CHI,,True,2,CHI,,,,False,,,,,2026,ADL,no_projection
 16877,WR,CHI,,True,3,CHI,,,,False,,,,,2026,ADL,no_projection
@@ -20273,7 +20273,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16893,DE,MIA,,True,8,MIA,,,,False,,,,,2026,ADL,no_projection
 16893,DE,MIA,,True,9,MIA,,,,False,,,,,2026,ADL,no_projection
 16893,DE,MIA,,True,10,MIA,,,,False,,,,,2026,ADL,no_projection
-16893,DE,MIA,,True,11,MIA,,,,False,,,,,2026,ADL,no_projection
+16893,DE,MIA,,True,11,MIA,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 16893,DE,MIA,,True,12,MIA,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
 16893,DE,MIA,,True,13,MIA,2.0,2.0,2.0,False,,0.0,,,2026,ADL,no_projection
 16893,DE,MIA,,True,14,MIA,0.0,0.0,0.0,False,,0.0,,1.4,2026,ADL,no_projection
@@ -20364,7 +20364,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16907,CB,KCC,,True,14,KCC,4.4,4.4,4.4,False,,0.0,,4.0,2026,ADL,no_projection
 16907,CB,KCC,,True,15,KCC,5.4,5.4,5.4,False,,0.0,,3.8,2026,ADL,no_projection
 16907,CB,KCC,,True,16,KCC,6.1,6.1,6.1,False,,0.0,,4.2,2026,ADL,no_projection
-16907,CB,KCC,,True,17,KCC,,,,False,,,,4.4,2026,ADL,no_projection
+16907,CB,KCC,,True,17,KCC,,,,False,,,,4.8,2026,ADL,no_projection
 16911,LB,NOS,0.9,False,1,NOS,2.5,2.5,2.5,False,,0.0,,0.9,2026,ADL,provided
 16911,LB,NOS,0.9,False,2,NOS,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 16911,LB,NOS,0.9,False,3,NOS,1.5,1.5,1.5,False,,0.0,,0.9,2026,ADL,provided
@@ -20500,7 +20500,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 16927,DT,MIN,8.0,False,14,MIN,24.2,24.2,24.2,False,,0.0,,9.1,2026,ADL,provided
 16927,DT,MIN,8.0,False,15,MIN,10.0,10.0,10.0,False,,0.0,,8.7,2026,ADL,provided
 16927,DT,MIN,8.0,False,16,MIN,6.3,6.3,6.3,False,,0.0,,10.8,2026,ADL,provided
-16927,DT,MIN,8.0,False,17,MIN,,,,False,QUESTIONABLE,,,9.9,2026,ADL,provided
+16927,DT,MIN,8.0,False,17,MIN,,,,False,QUESTIONABLE,,,9.5,2026,ADL,provided
 16928,S,DET,2.9,False,1,DET,7.0,7.0,7.0,False,,0.0,,2.9,2026,ADL,provided
 16928,S,DET,2.9,False,2,DET,6.0,6.0,6.0,False,,0.0,,3.2,2026,ADL,provided
 16928,S,DET,2.9,False,3,DET,,,,True,IR,,2026-11-01,,2026,ADL,provided
@@ -20959,7 +20959,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17043,RB,NEP,,True,14,NEP,,,,True,IR,,2026-12-21,,2026,ADL,confirmed_unavailable
 17043,RB,NEP,,True,15,NEP,,,,True,IR-R,,2026-12-27,3.8,2026,ADL,confirmed_unavailable
 17043,RB,NEP,,True,16,NEP,,,,True,IR-R,,2027-01-03,4.5,2026,ADL,confirmed_unavailable
-17043,RB,NEP,,True,17,NEP,,,,False,IR-R,,,3.9,2026,ADL,confirmed_unavailable
+17043,RB,NEP,,True,17,NEP,,,,False,IR-R,,,4.2,2026,ADL,confirmed_unavailable
 17044,RB,LAC,8.0,False,1,LAC,3.1,3.1,3.1,False,,0.0,,8.0,2026,ADL,provided
 17044,RB,LAC,8.0,False,2,LAC,12.0,12.0,12.0,False,,0.0,,7.2,2026,ADL,provided
 17044,RB,LAC,8.0,False,3,LAC,3.7,3.7,3.7,False,,0.0,,8.3,2026,ADL,provided
@@ -20987,7 +20987,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17045,RB,NYG,10.6,False,8,NYG,,,,False,QUESTIONABLE,,2026-11-08,,2026,ADL,provided
 17045,RB,NYG,10.6,False,9,NYG,,,,True,OUT,,2026-11-12,9.4,2026,ADL,provided
 17045,RB,NYG,10.6,False,10,NYG,24.9,24.9,24.9,False,,0.0,,6.8,2026,ADL,provided
-17045,RB,NYG,10.6,False,11,NYG,-7.9,-7.9,-7.9,False,,0.0,,9.0,2026,ADL,provided
+17045,RB,NYG,10.6,False,11,NYG,-6.9,-6.9,-6.9,False,,0.0,,9.0,2026,ADL,provided
 17045,RB,NYG,10.6,False,12,NYG,6.6,6.6,6.6,False,,0.0,,8.8,2026,ADL,provided
 17045,RB,NYG,10.6,False,13,NYG,,,,True,OUT,,2026-12-13,,2026,ADL,provided
 17045,RB,NYG,10.6,False,14,NYG,5.7,5.7,5.7,False,,0.0,,7.2,2026,ADL,provided
@@ -21129,7 +21129,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17053,RB,HOU,3.8,False,14,HOU,3.5,3.5,3.5,False,,0.0,,5.8,2026,ADL,provided
 17053,RB,HOU,3.8,False,15,HOU,0.2,0.2,0.2,False,,0.0,,4.2,2026,ADL,provided
 17053,RB,HOU,3.8,False,16,HOU,7.8,7.8,7.8,False,,0.0,,4.4,2026,ADL,provided
-17053,RB,HOU,3.8,False,17,HOU,,,,False,,,,4.8,2026,ADL,provided
+17053,RB,HOU,3.8,False,17,HOU,,,,False,QUESTIONABLE,,,4.6,2026,ADL,provided
 17055,RB,SFO,,True,1,SFO,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17055,RB,SFO,,True,2,SFO,1.5,1.5,1.5,False,,0.0,,0.9,2026,ADL,confirmed_unavailable
 17055,RB,SFO,,True,3,SFO,0.0,0.0,0.0,False,,0.0,,1.0,2026,ADL,confirmed_unavailable
@@ -21146,7 +21146,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17055,RB,SFO,,True,14,SFO,0.5,0.5,0.5,False,,0.0,,0.4,2026,ADL,confirmed_unavailable
 17055,RB,SFO,,True,15,SFO,2.0,2.0,2.0,False,,0.0,,0.8,2026,ADL,confirmed_unavailable
 17055,RB,SFO,,True,16,SFO,0.0,0.0,0.0,False,,0.0,,0.7,2026,ADL,confirmed_unavailable
-17055,RB,SFO,,True,17,SFO,,,,False,,,,0.7,2026,ADL,confirmed_unavailable
+17055,RB,SFO,,True,17,SFO,,,,False,,,,0.8,2026,ADL,confirmed_unavailable
 17056,RB,CAR,,True,1,CAR,,,,True,IR-R,,2026-10-18,,2026,ADL,confirmed_unavailable
 17056,RB,CAR,,True,2,CAR,,,,True,IR-R,,2026-10-18,,2026,ADL,confirmed_unavailable
 17056,RB,CAR,,True,3,CAR,,,,True,IR-R,,2026-10-18,,2026,ADL,confirmed_unavailable
@@ -21197,7 +21197,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17059,RB,MIA,1.1,False,14,MIA,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 17059,RB,MIA,1.1,False,15,MIA,,,,True,OUT,,2026-12-27,9.5,2026,ADL,provided
 17059,RB,MIA,1.1,False,16,MIA,8.1,8.1,8.1,False,,0.0,,9.3,2026,ADL,provided
-17059,RB,MIA,1.1,False,17,MIA,,,,False,QUESTIONABLE,,,8.5,2026,ADL,provided
+17059,RB,MIA,1.1,False,17,MIA,,,,False,,,,8.4,2026,ADL,provided
 17060,RB,IND,,True,1,IND,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17060,RB,IND,,True,2,IND,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 17060,RB,IND,,True,3,IND,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -21435,7 +21435,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17076,WR,CLE,1.2,False,14,CLE,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 17076,WR,CLE,1.2,False,15,CLE,,,,True,OUT,,2026-12-27,1.4,2026,ADL,provided
 17076,WR,CLE,1.2,False,16,CLE,,,,True,OUT,,2027-01-03,1.3,2026,ADL,provided
-17076,WR,CLE,1.2,False,17,CLE,,,,False,,,,1.3,2026,ADL,provided
+17076,WR,CLE,1.2,False,17,CLE,,,,False,,,,1.4,2026,ADL,provided
 17077,WR,TEN,,True,1,TEN,,,,False,,,,,2026,ADL,no_projection
 17077,WR,TEN,,True,2,TEN,,,,False,,,,,2026,ADL,no_projection
 17077,WR,TEN,,True,3,TEN,,,,False,,,,,2026,ADL,no_projection
@@ -21877,7 +21877,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17114,DE,CIN,,True,14,CIN,0.0,0.0,0.0,False,,0.0,,2.6,2026,ADL,confirmed_unavailable
 17114,DE,CIN,,True,15,CIN,7.0,7.0,7.0,False,,0.0,,3.1,2026,ADL,confirmed_unavailable
 17114,DE,CIN,,True,16,CIN,2.0,2.0,2.0,False,,0.0,,3.1,2026,ADL,confirmed_unavailable
-17114,DE,CIN,,True,17,CIN,,,,False,OUT,,,2.0,2026,ADL,confirmed_unavailable
+17114,DE,CIN,,True,17,CIN,,,,False,OUT,,,,2026,ADL,confirmed_unavailable
 17115,DE,ATL,,True,1,ATL,,,,True,SUSPENDED,,2026-11-08,,2026,ADL,confirmed_unavailable
 17115,DE,ATL,,True,2,ATL,,,,True,SUSPENDED,,2026-11-08,,2026,ADL,confirmed_unavailable
 17115,DE,ATL,,True,3,ATL,,,,True,SUSPENDED,,2026-11-08,,2026,ADL,confirmed_unavailable
@@ -21911,7 +21911,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17116,DE,PIT,4.3,False,14,PIT,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 17116,DE,PIT,4.3,False,15,PIT,,,,True,OUT,,2026-12-27,2.9,2026,ADL,provided
 17116,DE,PIT,4.3,False,16,PIT,7.0,7.0,7.0,False,,0.0,,3.6,2026,ADL,provided
-17116,DE,PIT,4.3,False,17,PIT,,,,False,,,,3.4,2026,ADL,provided
+17116,DE,PIT,4.3,False,17,PIT,,,,False,,,,3.6,2026,ADL,provided
 17117,DE,BUF,,True,1,BUF,2.0,2.0,2.0,False,,0.0,,,2026,ADL,no_projection
 17117,DE,BUF,,True,2,BUF,-0.1,-0.1,-0.1,False,,0.0,,,2026,ADL,no_projection
 17117,DE,BUF,,True,3,BUF,8.0,8.0,8.0,False,,0.0,,,2026,ADL,no_projection
@@ -21945,7 +21945,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17118,DE,LAR,,True,14,LAR,2.0,2.0,2.0,False,,0.0,,3.4,2026,ADL,no_projection
 17118,DE,LAR,,True,15,LAR,5.0,5.0,5.0,False,,0.0,,2.9,2026,ADL,no_projection
 17118,DE,LAR,,True,16,LAR,4.0,4.0,4.0,False,,0.0,,3.2,2026,ADL,no_projection
-17118,DE,LAR,,True,17,LAR,,,,False,,,,2.8,2026,ADL,no_projection
+17118,DE,LAR,,True,17,LAR,,,,False,,,,3.0,2026,ADL,no_projection
 17119,DE,CAR,,True,1,CAR,,,,True,IR,,2027-02-15,,2026,ADL,confirmed_unavailable
 17119,DE,CAR,,True,2,CAR,,,,True,IR,,2027-02-15,,2026,ADL,confirmed_unavailable
 17119,DE,CAR,,True,3,CAR,,,,True,IR,,2027-02-15,,2026,ADL,confirmed_unavailable
@@ -22030,7 +22030,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17123,LB,PHI,8.0,False,14,PHI,8.0,8.0,8.0,False,,0.0,,6.8,2026,ADL,provided
 17123,LB,PHI,8.0,False,15,PHI,6.5,6.5,6.5,False,,0.0,,7.3,2026,ADL,provided
 17123,LB,PHI,8.0,False,16,PHI,2.5,2.5,2.5,False,,0.0,,7.6,2026,ADL,provided
-17123,LB,PHI,8.0,False,17,PHI,,,,False,QUESTIONABLE,,,7.2,2026,ADL,provided
+17123,LB,PHI,8.0,False,17,PHI,,,,False,,,,6.9,2026,ADL,provided
 17124,LB,CIN,7.5,False,1,CIN,16.5,16.5,16.5,False,,0.0,,7.5,2026,ADL,provided
 17124,LB,CIN,7.5,False,2,CIN,3.5,3.5,3.5,False,,0.0,,8.7,2026,ADL,provided
 17124,LB,CIN,7.5,False,3,CIN,8.5,8.5,8.5,False,,0.0,,8.0,2026,ADL,provided
@@ -22132,7 +22132,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17129,CB,TBB,6.2,False,14,TBB,,,,True,IR,,2026-12-27,,2026,ADL,provided
 17129,CB,TBB,6.2,False,15,TBB,,,,True,IR,,2026-12-27,,2026,ADL,provided
 17129,CB,TBB,6.2,False,16,TBB,,,,True,IR,,2027-01-03,6.2,2026,ADL,provided
-17129,CB,TBB,6.2,False,17,TBB,,,,False,IR,,,5.4,2026,ADL,provided
+17129,CB,TBB,6.2,False,17,TBB,,,,False,IR,,,5.1,2026,ADL,provided
 17130,CB,WAS,,True,1,WAS,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
 17130,CB,WAS,,True,2,WAS,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
 17130,CB,WAS,,True,3,WAS,,,,True,IR-R,,2026-10-11,,2026,ADL,confirmed_unavailable
@@ -22166,7 +22166,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17131,S,ATL,10.0,False,14,ATL,5.5,5.5,5.5,False,,0.0,,8.0,2026,ADL,provided
 17131,S,ATL,10.0,False,15,ATL,6.5,6.5,6.5,False,,0.0,,7.7,2026,ADL,provided
 17131,S,ATL,10.0,False,16,ATL,7.5,7.5,7.5,False,,0.0,,8.5,2026,ADL,provided
-17131,S,ATL,10.0,False,17,ATL,,,,False,,,,7.7,2026,ADL,provided
+17131,S,ATL,10.0,False,17,ATL,,,,False,,,,8.1,2026,ADL,provided
 17132,S,BAL,8.0,False,1,BAL,8.2,8.2,8.2,False,,0.0,,8.0,2026,ADL,provided
 17132,S,BAL,8.0,False,2,BAL,3.5,3.5,3.5,False,,0.0,,8.4,2026,ADL,provided
 17132,S,BAL,8.0,False,3,BAL,5.0,5.0,5.0,False,,0.0,,6.6,2026,ADL,provided
@@ -22200,7 +22200,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17134,WR,NEP,2.1,False,14,NEP,,,,True,OUT,,2026-12-21,,2026,ADL,provided
 17134,WR,NEP,2.1,False,15,NEP,2.6,2.6,2.6,False,,0.0,,0.6,2026,ADL,provided
 17134,WR,NEP,2.1,False,16,NEP,-1.5,-1.5,-1.5,False,,0.0,,0.7,2026,ADL,provided
-17134,WR,NEP,2.1,False,17,NEP,,,,False,,,,0.7,2026,ADL,provided
+17134,WR,NEP,2.1,False,17,NEP,,,,False,QUESTIONABLE,,,0.7,2026,ADL,provided
 17135,DE,DAL,9.4,False,1,DAL,21.3,21.3,21.3,False,,0.0,,9.4,2026,ADL,provided
 17135,DE,DAL,9.4,False,2,DAL,5.0,5.0,5.0,False,,0.0,,9.5,2026,ADL,provided
 17135,DE,DAL,9.4,False,3,DAL,7.0,7.0,7.0,False,,0.0,,9.3,2026,ADL,provided
@@ -22285,7 +22285,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17139,DT,BUF,,True,14,BUF,2.5,2.5,2.5,False,,0.0,,5.5,2026,ADL,confirmed_unavailable
 17139,DT,BUF,,True,15,BUF,,,,True,OUT,,2026-12-25,4.6,2026,ADL,confirmed_unavailable
 17139,DT,BUF,,True,16,BUF,3.0,3.0,3.0,False,,0.0,,4.8,2026,ADL,confirmed_unavailable
-17139,DT,BUF,,True,17,BUF,,,,False,,,,4.5,2026,ADL,confirmed_unavailable
+17139,DT,BUF,,True,17,BUF,,,,False,,,,4.7,2026,ADL,confirmed_unavailable
 17140,LB,PHI,5.9,False,1,PHI,1.0,1.0,1.0,False,,0.0,,5.9,2026,ADL,provided
 17140,LB,PHI,5.9,False,2,PHI,1.0,1.0,1.0,False,,0.0,,1.5,2026,ADL,provided
 17140,LB,PHI,5.9,False,3,PHI,0.5,0.5,0.5,False,,0.0,,1.6,2026,ADL,provided
@@ -22302,7 +22302,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17140,LB,PHI,5.9,False,14,PHI,14.5,14.5,14.5,False,,0.0,,6.8,2026,ADL,provided
 17140,LB,PHI,5.9,False,15,PHI,0.0,0.0,0.0,False,,0.0,,4.7,2026,ADL,provided
 17140,LB,PHI,5.9,False,16,PHI,8.5,8.5,8.5,False,,0.0,,4.0,2026,ADL,provided
-17140,LB,PHI,5.9,False,17,PHI,,,,False,,,,4.0,2026,ADL,provided
+17140,LB,PHI,5.9,False,17,PHI,,,,False,,,,4.2,2026,ADL,provided
 17141,CB,BUF,7.0,False,1,BUF,3.4,3.4,3.4,False,,0.0,,7.0,2026,ADL,provided
 17141,CB,BUF,7.0,False,2,BUF,1.2,1.2,1.2,False,,0.0,,6.6,2026,ADL,provided
 17141,CB,BUF,7.0,False,3,BUF,6.2,6.2,6.2,False,,0.0,,6.2,2026,ADL,provided
@@ -22336,7 +22336,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17142,CB,DAL,,True,14,DAL,,,,False,,,,,2026,ADL,no_projection
 17142,CB,DAL,,True,15,DAL,5.4,5.4,5.4,False,,0.0,,,2026,ADL,no_projection
 17142,CB,DAL,,True,16,DAL,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
-17142,CB,DAL,,True,17,DAL,,,,False,OUT,,,,2026,ADL,no_projection
+17142,CB,DAL,,True,17,DAL,,,,False,IR,,,,2026,ADL,no_projection
 17143,CB,NYJ,4.2,False,1,NYJ,11.8,11.8,11.8,False,,0.0,,4.2,2026,ADL,provided
 17143,CB,NYJ,4.2,False,2,NYJ,2.2,2.2,2.2,False,,0.0,,4.4,2026,ADL,provided
 17143,CB,NYJ,4.2,False,3,NYJ,5.4,5.4,5.4,False,,0.0,,,2026,ADL,provided
@@ -22387,7 +22387,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17145,S,TEN,7.0,False,14,TEN,3.5,3.5,3.5,False,,0.0,,7.1,2026,ADL,provided
 17145,S,TEN,7.0,False,15,TEN,3.5,3.5,3.5,False,,0.0,,6.1,2026,ADL,provided
 17145,S,TEN,7.0,False,16,TEN,2.0,2.0,2.0,False,,0.0,,6.0,2026,ADL,provided
-17145,S,TEN,7.0,False,17,TEN,,,,False,QUESTIONABLE,,,5.5,2026,ADL,provided
+17145,S,TEN,7.0,False,17,TEN,,,,False,QUESTIONABLE,,,5.2,2026,ADL,provided
 17146,DT,DET,3.6,False,1,DET,5.5,5.5,5.5,False,,0.0,,3.6,2026,ADL,provided
 17146,DT,DET,3.6,False,2,DET,12.0,12.0,12.0,False,,0.0,,3.9,2026,ADL,provided
 17146,DT,DET,3.6,False,3,DET,0.0,0.0,0.0,False,,0.0,,4.8,2026,ADL,provided
@@ -22398,13 +22398,13 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17146,DT,DET,3.6,False,8,DET,1.5,1.5,1.5,False,,0.0,,5.6,2026,ADL,provided
 17146,DT,DET,3.6,False,9,DET,5.5,5.5,5.5,False,,0.0,,4.8,2026,ADL,provided
 17146,DT,DET,3.6,False,10,DET,2.5,2.5,2.5,False,,0.0,,5.3,2026,ADL,provided
-17146,DT,DET,3.6,False,11,DET,3.0,3.0,3.0,False,,0.0,,4.7,2026,ADL,provided
+17146,DT,DET,3.6,False,11,DET,4.5,4.5,4.5,False,,0.0,,4.7,2026,ADL,provided
 17146,DT,DET,3.6,False,12,DET,9.5,9.5,9.5,False,,0.0,,4.1,2026,ADL,provided
 17146,DT,DET,3.6,False,13,DET,4.5,4.5,4.5,False,,0.0,,3.9,2026,ADL,provided
 17146,DT,DET,3.6,False,14,DET,11.5,11.5,11.5,False,,0.0,,5.7,2026,ADL,provided
 17146,DT,DET,3.6,False,15,DET,1.5,1.5,1.5,False,,0.0,,5.3,2026,ADL,provided
 17146,DT,DET,3.6,False,16,DET,0.0,0.0,0.0,False,,0.0,,5.6,2026,ADL,provided
-17146,DT,DET,3.6,False,17,DET,,,,False,,,,5.1,2026,ADL,provided
+17146,DT,DET,3.6,False,17,DET,,,,False,,,,5.4,2026,ADL,provided
 17147,LB,CLE,8.4,False,1,CLE,10.0,10.0,10.0,False,,0.0,,8.4,2026,ADL,provided
 17147,LB,CLE,8.4,False,2,CLE,9.5,9.5,9.5,False,,0.0,,8.5,2026,ADL,provided
 17147,LB,CLE,8.4,False,3,CLE,3.5,3.5,3.5,False,,0.0,,6.8,2026,ADL,provided
@@ -22455,7 +22455,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17149,DE,IND,1.9,False,14,IND,4.5,4.5,4.5,False,,0.0,,4.1,2026,ADL,provided
 17149,DE,IND,1.9,False,15,IND,0.0,0.0,0.0,False,,0.0,,4.5,2026,ADL,provided
 17149,DE,IND,1.9,False,16,IND,5.0,5.0,5.0,False,,0.0,,4.2,2026,ADL,provided
-17149,DE,IND,1.9,False,17,IND,,,,False,QUESTIONABLE,,,4.8,2026,ADL,provided
+17149,DE,IND,1.9,False,17,IND,,,,False,,,,4.5,2026,ADL,provided
 17150,DE,TEN,,True,1,TEN,6.0,6.0,6.0,False,,0.0,,,2026,ADL,no_projection
 17150,DE,TEN,,True,2,TEN,2.0,2.0,2.0,False,,0.0,,,2026,ADL,no_projection
 17150,DE,TEN,,True,3,TEN,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
@@ -22472,7 +22472,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17150,DE,TEN,,True,14,TEN,6.5,6.5,6.5,False,,0.0,,2.4,2026,ADL,no_projection
 17150,DE,TEN,,True,15,TEN,7.0,7.0,7.0,False,,0.0,,2.8,2026,ADL,no_projection
 17150,DE,TEN,,True,16,TEN,4.0,4.0,4.0,False,,0.0,,3.1,2026,ADL,no_projection
-17150,DE,TEN,,True,17,TEN,,,,False,,,,3.0,2026,ADL,no_projection
+17150,DE,TEN,,True,17,TEN,,,,False,,,,3.1,2026,ADL,no_projection
 17151,DT,CHI,2.2,False,1,CHI,,,,True,IR-PUP,,2026-10-11,2.2,2026,ADL,provided_but_unavailable
 17151,DT,CHI,2.2,False,2,CHI,,,,True,IR-PUP,,2026-10-11,,2026,ADL,provided_but_unavailable
 17151,DT,CHI,2.2,False,3,CHI,,,,True,IR-PUP,,2026-10-11,,2026,ADL,provided_but_unavailable
@@ -22506,7 +22506,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17152,DT,KCC,1.1,False,14,KCC,,,,True,OUT,,2026-12-21,,2026,ADL,provided_but_unavailable
 17152,DT,KCC,1.1,False,15,KCC,,,,True,OUT,,2026-12-27,,2026,ADL,provided_but_unavailable
 17152,DT,KCC,1.1,False,16,KCC,,,,True,OUT,,2027-01-02,,2026,ADL,provided_but_unavailable
-17152,DT,KCC,1.1,False,17,KCC,,,,False,QUESTIONABLE,,,2.6,2026,ADL,provided_but_unavailable
+17152,DT,KCC,1.1,False,17,KCC,,,,False,OUT,,,2.6,2026,ADL,provided_but_unavailable
 17153,S,PHI,12.3,False,1,PHI,1.0,1.0,1.0,False,,0.0,,12.3,2026,ADL,provided
 17153,S,PHI,12.3,False,2,PHI,4.0,4.0,4.0,False,,0.0,,9.8,2026,ADL,provided
 17153,S,PHI,12.3,False,3,PHI,4.8,4.8,4.8,False,,0.0,,8.9,2026,ADL,provided
@@ -22557,7 +22557,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17155,DE,KCC,3.3,False,14,KCC,8.0,8.0,8.0,False,,0.0,,4.8,2026,ADL,provided
 17155,DE,KCC,3.3,False,15,KCC,7.0,7.0,7.0,False,,0.0,,5.2,2026,ADL,provided
 17155,DE,KCC,3.3,False,16,KCC,23.4,23.4,23.4,False,,0.0,,5.2,2026,ADL,provided
-17155,DE,KCC,3.3,False,17,KCC,,,,False,,,,4.9,2026,ADL,provided
+17155,DE,KCC,3.3,False,17,KCC,,,,False,,,,4.5,2026,ADL,provided
 17156,CB,LVR,5.8,False,1,LVR,10.0,10.0,10.0,False,,0.0,,5.8,2026,ADL,provided
 17156,CB,LVR,5.8,False,2,LVR,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 17156,CB,LVR,5.8,False,3,LVR,1.2,1.2,1.2,False,,0.0,,7.8,2026,ADL,provided
@@ -22880,7 +22880,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17174,DT,BUF,5.2,False,14,BUF,10.0,10.0,10.0,False,,0.0,,6.3,2026,ADL,provided
 17174,DT,BUF,5.2,False,15,BUF,10.1,10.1,10.1,False,,0.0,,7.1,2026,ADL,provided
 17174,DT,BUF,5.2,False,16,BUF,7.0,7.0,7.0,False,,0.0,,7.8,2026,ADL,provided
-17174,DT,BUF,5.2,False,17,BUF,,,,False,,,,7.7,2026,ADL,provided
+17174,DT,BUF,5.2,False,17,BUF,,,,False,,,,8.1,2026,ADL,provided
 17175,WR,NYJ,-0.1,False,1,NYJ,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,provided
 17175,WR,NYJ,-0.1,False,2,NYJ,1.0,1.0,1.0,False,,0.0,,,2026,ADL,provided
 17175,WR,NYJ,-0.1,False,3,NYJ,,,,True,IR,,2027-02-15,,2026,ADL,provided
@@ -22914,7 +22914,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17176,DT,PHI,,True,14,PHI,-2.0,-2.0,-2.0,False,,0.0,,,2026,ADL,no_projection
 17176,DT,PHI,,True,15,PHI,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17176,DT,PHI,,True,16,PHI,2.5,2.5,2.5,False,,0.0,,4.3,2026,ADL,no_projection
-17176,DT,PHI,,True,17,PHI,,,,False,,,,5.0,2026,ADL,no_projection
+17176,DT,PHI,,True,17,PHI,,,,False,,,,5.6,2026,ADL,no_projection
 17177,DT,SFO,4.0,False,1,SFO,5.5,5.5,5.5,False,,0.0,,4.0,2026,ADL,provided
 17177,DT,SFO,4.0,False,2,SFO,4.5,4.5,4.5,False,,0.0,,4.6,2026,ADL,provided
 17177,DT,SFO,4.0,False,3,SFO,,,,True,IR,,2026-10-25,,2026,ADL,provided
@@ -22948,7 +22948,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17178,LB,ARI,5.9,False,14,ARI,,,,False,QUESTIONABLE,,2026-12-20,,2026,ADL,provided
 17178,LB,ARI,5.9,False,15,ARI,0.5,0.5,0.5,False,,0.0,,4.1,2026,ADL,provided
 17178,LB,ARI,5.9,False,16,ARI,4.5,4.5,4.5,False,,0.0,,4.4,2026,ADL,provided
-17178,LB,ARI,5.9,False,17,ARI,,,,False,QUESTIONABLE,,,4.3,2026,ADL,provided
+17178,LB,ARI,5.9,False,17,ARI,,,,False,QUESTIONABLE,,,4.2,2026,ADL,provided
 17179,CB,ATL,,True,1,ATL,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17179,CB,ATL,,True,2,ATL,,,,True,OUT,,2026-09-24,,2026,ADL,confirmed_unavailable
 17179,CB,ATL,,True,3,ATL,9.2,9.2,9.2,False,,0.0,,5.8,2026,ADL,confirmed_unavailable
@@ -23169,7 +23169,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17193,DT,MIN,2.5,False,14,MIN,12.1,12.1,12.1,False,,0.0,,3.3,2026,ADL,provided
 17193,DT,MIN,2.5,False,15,MIN,-0.5,-0.5,-0.5,False,,0.0,,3.1,2026,ADL,provided
 17193,DT,MIN,2.5,False,16,MIN,9.0,9.0,9.0,False,,0.0,,4.3,2026,ADL,provided
-17193,DT,MIN,2.5,False,17,MIN,,,,False,QUESTIONABLE,,,4.2,2026,ADL,provided
+17193,DT,MIN,2.5,False,17,MIN,,,,False,QUESTIONABLE,,,4.4,2026,ADL,provided
 17194,DT,CAR,,True,1,CAR,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17194,DT,CAR,,True,2,CAR,5.0,5.0,5.0,False,,0.0,,,2026,ADL,confirmed_unavailable
 17194,DT,CAR,,True,3,CAR,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -23254,7 +23254,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17199,DT,LAR,,True,14,LAR,9.0,9.0,9.0,False,,0.0,,4.5,2026,ADL,no_projection
 17199,DT,LAR,,True,15,LAR,2.5,2.5,2.5,False,,0.0,,5.6,2026,ADL,no_projection
 17199,DT,LAR,,True,16,LAR,-0.2,-0.2,-0.2,False,,0.0,,5.6,2026,ADL,no_projection
-17199,DT,LAR,,True,17,LAR,,,,False,,,,4.5,2026,ADL,no_projection
+17199,DT,LAR,,True,17,LAR,,,,False,,,,4.7,2026,ADL,no_projection
 17200,CB,MIA,6.5,False,1,MIA,6.4,6.4,6.4,False,,0.0,,6.5,2026,ADL,provided
 17200,CB,MIA,6.5,False,2,MIA,6.6,6.6,6.6,False,,0.0,,6.2,2026,ADL,provided
 17200,CB,MIA,6.5,False,3,MIA,2.4,2.4,2.4,False,,0.0,,5.6,2026,ADL,provided
@@ -23271,7 +23271,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17200,CB,MIA,6.5,False,14,MIA,3.4,3.4,3.4,False,,0.0,,5.4,2026,ADL,provided
 17200,CB,MIA,6.5,False,15,MIA,6.6,6.6,6.6,False,,0.0,,5.0,2026,ADL,provided
 17200,CB,MIA,6.5,False,16,MIA,3.4,3.4,3.4,False,,0.0,,5.2,2026,ADL,provided
-17200,CB,MIA,6.5,False,17,MIA,,,,False,,,,4.7,2026,ADL,provided
+17200,CB,MIA,6.5,False,17,MIA,,,,False,,,,5.2,2026,ADL,provided
 17201,LB,DAL,3.1,False,1,DAL,0.0,0.0,0.0,False,,0.0,,3.1,2026,ADL,provided
 17201,LB,DAL,3.1,False,2,DAL,2.0,2.0,2.0,False,,0.0,,3.9,2026,ADL,provided
 17201,LB,DAL,3.1,False,3,DAL,0.0,0.0,0.0,False,,0.0,,3.8,2026,ADL,provided
@@ -23305,7 +23305,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17202,S,MIA,6.7,False,14,MIA,1.5,1.5,1.5,False,,0.0,,6.0,2026,ADL,provided
 17202,S,MIA,6.7,False,15,MIA,,,,True,OUT,,2026-12-27,5.5,2026,ADL,provided
 17202,S,MIA,6.7,False,16,MIA,4.3,4.3,4.3,False,,0.0,,5.5,2026,ADL,provided
-17202,S,MIA,6.7,False,17,MIA,,,,False,QUESTIONABLE,,,5.1,2026,ADL,provided
+17202,S,MIA,6.7,False,17,MIA,,,,False,,,,5.1,2026,ADL,provided
 17203,LB,KCC,5.6,False,1,KCC,0.5,0.5,0.5,False,,0.0,,5.6,2026,ADL,provided
 17203,LB,KCC,5.6,False,2,KCC,0.5,0.5,0.5,False,,0.0,,5.6,2026,ADL,provided
 17203,LB,KCC,5.6,False,3,KCC,1.0,1.0,1.0,False,,0.0,,6.6,2026,ADL,provided
@@ -23390,7 +23390,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17207,S,SFO,3.8,False,14,SFO,10.3,10.3,10.3,False,,0.0,,3.2,2026,ADL,provided
 17207,S,SFO,3.8,False,15,SFO,17.0,17.0,17.0,False,,0.0,,3.9,2026,ADL,provided
 17207,S,SFO,3.8,False,16,SFO,7.0,7.0,7.0,False,,0.0,,3.9,2026,ADL,provided
-17207,S,SFO,3.8,False,17,SFO,,,,False,,,,4.0,2026,ADL,provided
+17207,S,SFO,3.8,False,17,SFO,,,,False,,,,4.5,2026,ADL,provided
 17208,LB,NYJ,2.7,False,1,NYJ,0.0,0.0,0.0,False,,0.0,,2.7,2026,ADL,provided
 17208,LB,NYJ,2.7,False,2,NYJ,0.0,0.0,0.0,False,,0.0,,2.9,2026,ADL,provided
 17208,LB,NYJ,2.7,False,3,NYJ,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -23458,7 +23458,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17213,TE,BUF,2.0,False,14,BUF,0.0,0.0,0.0,False,,0.0,,1.0,2026,ADL,provided
 17213,TE,BUF,2.0,False,15,BUF,-1.0,-1.0,-1.0,False,,0.0,,0.9,2026,ADL,provided
 17213,TE,BUF,2.0,False,16,BUF,0.0,0.0,0.0,False,,0.0,,0.8,2026,ADL,provided
-17213,TE,BUF,2.0,False,17,BUF,,,,False,,,,0.7,2026,ADL,provided
+17213,TE,BUF,2.0,False,17,BUF,,,,False,,,,0.8,2026,ADL,provided
 17214,CB,ARI,8.4,False,1,ARI,0.7,0.7,0.7,False,,0.0,,8.4,2026,ADL,provided
 17214,CB,ARI,8.4,False,2,ARI,-1.7,-1.7,-1.7,False,,0.0,,7.2,2026,ADL,provided
 17214,CB,ARI,8.4,False,3,ARI,10.4,10.4,10.4,False,,0.0,,7.1,2026,ADL,provided
@@ -23475,7 +23475,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17214,CB,ARI,8.4,False,14,ARI,,,,False,,,,,2026,ADL,provided
 17214,CB,ARI,8.4,False,15,ARI,8.4,8.4,8.4,False,,0.0,,8.3,2026,ADL,provided
 17214,CB,ARI,8.4,False,16,ARI,8.8,8.8,8.8,False,,0.0,,9.7,2026,ADL,provided
-17214,CB,ARI,8.4,False,17,ARI,,,,False,QUESTIONABLE,,,8.2,2026,ADL,provided
+17214,CB,ARI,8.4,False,17,ARI,,,,False,QUESTIONABLE,,,7.7,2026,ADL,provided
 17219,DT,LVR,,True,1,LVR,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17219,DT,LVR,,True,2,LVR,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 17219,DT,LVR,,True,3,LVR,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -23526,7 +23526,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17221,CB,TEN,5.3,False,14,TEN,6.2,6.2,6.2,False,,0.0,,6.5,2026,ADL,provided
 17221,CB,TEN,5.3,False,15,TEN,4.6,4.6,4.6,False,,0.0,,,2026,ADL,provided
 17221,CB,TEN,5.3,False,16,TEN,12.8,12.8,12.8,False,,0.0,,,2026,ADL,provided
-17221,CB,TEN,5.3,False,17,TEN,,,,False,,,,,2026,ADL,provided
+17221,CB,TEN,5.3,False,17,TEN,,,,False,,,,5.9,2026,ADL,provided
 17222,PK,BAL,1.1,False,1,BAL,17.3,17.3,17.3,False,,0.0,,1.1,2026,ADL,provided
 17222,PK,BAL,1.1,False,2,BAL,2.2,2.2,2.2,False,,0.0,,1.1,2026,ADL,provided
 17222,PK,BAL,1.1,False,3,BAL,11.5,11.5,11.5,False,,0.0,,0.5,2026,ADL,provided
@@ -23577,7 +23577,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17224,DT,IND,,True,14,IND,0.0,0.0,0.0,False,,0.0,,3.0,2026,ADL,no_projection
 17224,DT,IND,,True,15,IND,,,,True,OUT,,2026-12-26,2.6,2026,ADL,no_projection
 17224,DT,IND,,True,16,IND,7.5,7.5,7.5,False,,0.0,,2.7,2026,ADL,no_projection
-17224,DT,IND,,True,17,IND,,,,False,,,,3.1,2026,ADL,no_projection
+17224,DT,IND,,True,17,IND,,,,False,,,,3.3,2026,ADL,no_projection
 17225,DE,JAC,,True,1,JAC,,,,False,,,,,2026,ADL,no_projection
 17225,DE,JAC,,True,2,JAC,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17225,DE,JAC,,True,3,JAC,3.0,3.0,3.0,False,,0.0,,,2026,ADL,no_projection
@@ -23730,7 +23730,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17236,DT,BAL,,True,14,BAL,,,,True,OUT,,2026-12-20,,2026,ADL,no_projection
 17236,DT,BAL,,True,15,BAL,,,,True,OUT,,2026-12-27,,2026,ADL,no_projection
 17236,DT,BAL,,True,16,BAL,,,,True,OUT,,2026-12-31,,2026,ADL,no_projection
-17236,DT,BAL,,True,17,BAL,,,,False,,,,,2026,ADL,no_projection
+17236,DT,BAL,,True,17,BAL,,,,False,OUT,,,,2026,ADL,no_projection
 17237,CB,ATL,,True,1,ATL,,,,False,,,,,2026,ADL,no_projection
 17237,CB,ATL,,True,2,ATL,,,,False,,,,,2026,ADL,no_projection
 17237,CB,ATL,,True,3,ATL,,,,True,OUT,,2026-10-05,,2026,ADL,no_projection
@@ -23764,7 +23764,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17239,S,LAC,,True,14,LAC,3.5,3.5,3.5,False,,0.0,,,2026,ADL,confirmed_unavailable
 17239,S,LAC,,True,15,LAC,0.0,0.0,0.0,False,,0.0,,,2026,ADL,confirmed_unavailable
 17239,S,LAC,,True,16,LAC,,,,True,OUT,,2027-01-02,,2026,ADL,confirmed_unavailable
-17239,S,LAC,,True,17,LAC,,,,False,QUESTIONABLE,,,,2026,ADL,confirmed_unavailable
+17239,S,LAC,,True,17,LAC,,,,False,,,,,2026,ADL,confirmed_unavailable
 17241,PN,DEN,5.2,False,1,DEN,12.6,12.6,12.6,False,,0.0,,5.2,2026,ADL,provided
 17241,PN,DEN,5.2,False,2,DEN,0.4,0.4,0.4,False,,0.0,,6.0,2026,ADL,provided
 17241,PN,DEN,5.2,False,3,DEN,7.5,7.5,7.5,False,,0.0,,5.5,2026,ADL,provided
@@ -23883,7 +23883,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17251,CB,TEN,,True,14,TEN,1.2,1.2,1.2,False,,0.0,,1.9,2026,ADL,no_projection
 17251,CB,TEN,,True,15,TEN,3.6,3.6,3.6,False,,0.0,,1.8,2026,ADL,no_projection
 17251,CB,TEN,,True,16,TEN,4.6,4.6,4.6,False,,0.0,,1.9,2026,ADL,no_projection
-17251,CB,TEN,,True,17,TEN,,,,False,,,,3.0,2026,ADL,no_projection
+17251,CB,TEN,,True,17,TEN,,,,False,,,,3.1,2026,ADL,no_projection
 17254,WR,LAR,2.1,False,1,LAR,-1.0,-1.0,-1.0,False,,0.0,,2.1,2026,ADL,provided
 17254,WR,LAR,2.1,False,2,LAR,-1.1,-1.1,-1.1,False,,0.0,,1.9,2026,ADL,provided
 17254,WR,LAR,2.1,False,3,LAR,18.1,18.1,18.1,False,,0.0,,,2026,ADL,provided
@@ -23900,7 +23900,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17254,WR,LAR,2.1,False,14,LAR,5.9,5.9,5.9,False,,0.0,,8.3,2026,ADL,provided
 17254,WR,LAR,2.1,False,15,LAR,12.8,12.8,12.8,False,,0.0,,5.5,2026,ADL,provided
 17254,WR,LAR,2.1,False,16,LAR,8.6,8.6,8.6,False,,0.0,,5.8,2026,ADL,provided
-17254,WR,LAR,2.1,False,17,LAR,,,,False,,,,6.6,2026,ADL,provided
+17254,WR,LAR,2.1,False,17,LAR,,,,False,,,,9.2,2026,ADL,provided
 17255,WR,DET,,True,1,DET,,,,False,,,,,2026,ADL,no_projection
 17255,WR,DET,,True,2,DET,,,,False,,,,,2026,ADL,no_projection
 17255,WR,DET,,True,3,DET,,,,False,,,,,2026,ADL,no_projection
@@ -24087,7 +24087,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17274,RB,NEP,1.8,False,14,NEP,-0.3,-0.3,-0.3,False,,0.0,,2.9,2026,ADL,provided
 17274,RB,NEP,1.8,False,15,NEP,1.9,1.9,1.9,False,,0.0,,2.4,2026,ADL,provided
 17274,RB,NEP,1.8,False,16,NEP,0.8,0.8,0.8,False,,0.0,,2.8,2026,ADL,provided
-17274,RB,NEP,1.8,False,17,NEP,,,,False,,,,2.3,2026,ADL,provided
+17274,RB,NEP,1.8,False,17,NEP,,,,False,,,,2.4,2026,ADL,provided
 17276,WR,KCC,,True,1,KCC,,,,False,,,,,2026,ADL,no_projection
 17276,WR,KCC,,True,2,KCC,,,,False,,,,,2026,ADL,no_projection
 17276,WR,KCC,,True,3,KCC,,,,False,,,,,2026,ADL,no_projection
@@ -24104,7 +24104,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17276,WR,KCC,,True,14,KCC,1.1,1.1,1.1,False,,0.0,,-0.2,2026,ADL,no_projection
 17276,WR,KCC,,True,15,KCC,1.0,1.0,1.0,False,,0.0,,-0.1,2026,ADL,no_projection
 17276,WR,KCC,,True,16,KCC,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,no_projection
-17276,WR,KCC,,True,17,KCC,,,,False,,,,-0.1,2026,ADL,no_projection
+17276,WR,KCC,,True,17,KCC,,,,False,,,,0.9,2026,ADL,no_projection
 17277,PK,CAR,0.3,False,1,CAR,3.8,3.8,3.8,False,,0.0,,0.3,2026,ADL,provided
 17277,PK,CAR,0.3,False,2,CAR,4.4,4.4,4.4,False,,0.0,,0.5,2026,ADL,provided
 17277,PK,CAR,0.3,False,3,CAR,16.0,16.0,16.0,False,,0.0,,0.8,2026,ADL,provided
@@ -24291,7 +24291,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17317,S,PIT,,True,14,PIT,0.0,0.0,0.0,False,,0.0,,0.3,2026,ADL,no_projection
 17317,S,PIT,,True,15,PIT,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17317,S,PIT,,True,16,PIT,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
-17317,S,PIT,,True,17,PIT,,,,False,,,,0.3,2026,ADL,no_projection
+17317,S,PIT,,True,17,PIT,,,,False,,,,,2026,ADL,no_projection
 17319,S,DAL,2.2,False,1,DAL,1.0,1.0,1.0,False,,0.0,,2.2,2026,ADL,provided
 17319,S,DAL,2.2,False,2,DAL,0.5,0.5,0.5,False,,0.0,,2.3,2026,ADL,provided
 17319,S,DAL,2.2,False,3,DAL,6.0,6.0,6.0,False,,0.0,,2.4,2026,ADL,provided
@@ -24308,7 +24308,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17319,S,DAL,2.2,False,14,DAL,,,,False,,,,,2026,ADL,provided
 17319,S,DAL,2.2,False,15,DAL,,,,True,OUT,,2026-12-27,2.5,2026,ADL,provided
 17319,S,DAL,2.2,False,16,DAL,0.5,0.5,0.5,False,,0.0,,3.1,2026,ADL,provided
-17319,S,DAL,2.2,False,17,DAL,,,,False,,,,2.6,2026,ADL,provided
+17319,S,DAL,2.2,False,17,DAL,,,,False,,,,1.8,2026,ADL,provided
 17321,WR,LAR,,True,1,LAR,,,,False,,,,,2026,ADL,no_projection
 17321,WR,LAR,,True,2,LAR,,,,False,,,,,2026,ADL,no_projection
 17321,WR,LAR,,True,3,LAR,,,,False,,,,,2026,ADL,no_projection
@@ -24376,7 +24376,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17330,DT,TEN,,True,14,TEN,5.0,5.0,5.0,False,,0.0,,2.2,2026,ADL,no_projection
 17330,DT,TEN,,True,15,TEN,3.0,3.0,3.0,False,,0.0,,2.6,2026,ADL,no_projection
 17330,DT,TEN,,True,16,TEN,1.5,1.5,1.5,False,,0.0,,2.8,2026,ADL,no_projection
-17330,DT,TEN,,True,17,TEN,,,,False,,,,2.4,2026,ADL,no_projection
+17330,DT,TEN,,True,17,TEN,,,,False,,,,2.6,2026,ADL,no_projection
 17333,WR,PHI,1.1,False,1,PHI,3.5,3.5,3.5,False,,0.0,,1.1,2026,ADL,provided
 17333,WR,PHI,1.1,False,2,PHI,9.2,9.2,9.2,False,,0.0,,1.0,2026,ADL,provided
 17333,WR,PHI,1.1,False,3,PHI,0.5,0.5,0.5,False,,0.0,,1.6,2026,ADL,provided
@@ -24393,7 +24393,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17333,WR,PHI,1.1,False,14,PHI,-1.6,-1.6,-1.6,False,,0.0,,2.9,2026,ADL,provided
 17333,WR,PHI,1.1,False,15,PHI,,,,True,OUT,,2026-12-24,1.8,2026,ADL,provided
 17333,WR,PHI,1.1,False,16,PHI,,,,True,OUT,,2027-01-03,2.3,2026,ADL,provided
-17333,WR,PHI,1.1,False,17,PHI,,,,False,QUESTIONABLE,,,2.5,2026,ADL,provided
+17333,WR,PHI,1.1,False,17,PHI,,,,False,QUESTIONABLE,,,2.6,2026,ADL,provided
 17334,WR,DET,,True,1,DET,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17334,WR,DET,,True,2,DET,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17334,WR,DET,,True,3,DET,1.1,1.1,1.1,False,,0.0,,,2026,ADL,no_projection
@@ -24478,7 +24478,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17343,S,CIN,0.6,False,14,CIN,1.5,1.5,1.5,False,,0.0,,0.6,2026,ADL,provided
 17343,S,CIN,0.6,False,15,CIN,1.5,1.5,1.5,False,,0.0,,0.7,2026,ADL,provided
 17343,S,CIN,0.6,False,16,CIN,4.0,4.0,4.0,False,,0.0,,0.5,2026,ADL,provided
-17343,S,CIN,0.6,False,17,CIN,,,,False,,,,1.4,2026,ADL,provided
+17343,S,CIN,0.6,False,17,CIN,,,,False,,,,1.3,2026,ADL,provided
 17347,CB,MIN,,True,1,MIN,,,,False,,,,,2026,ADL,no_projection
 17347,CB,MIN,,True,2,MIN,,,,False,,,,,2026,ADL,no_projection
 17347,CB,MIN,,True,3,MIN,,,,False,,,,,2026,ADL,no_projection
@@ -24495,7 +24495,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17347,CB,MIN,,True,14,MIN,1.2,1.2,1.2,False,,0.0,,3.4,2026,ADL,no_projection
 17347,CB,MIN,,True,15,MIN,3.4,3.4,3.4,False,,0.0,,2.8,2026,ADL,no_projection
 17347,CB,MIN,,True,16,MIN,1.0,1.0,1.0,False,,0.0,,2.7,2026,ADL,no_projection
-17347,CB,MIN,,True,17,MIN,,,,False,QUESTIONABLE,,,2.6,2026,ADL,no_projection
+17347,CB,MIN,,True,17,MIN,,,,False,QUESTIONABLE,,,2.5,2026,ADL,no_projection
 17348,RB,KCC,0.7,False,1,KCC,,,,False,,,,0.7,2026,ADL,provided
 17348,RB,KCC,0.7,False,2,KCC,,,,False,,,,1.0,2026,ADL,provided
 17348,RB,KCC,0.7,False,3,KCC,,,,False,,,,0.9,2026,ADL,provided
@@ -24614,7 +24614,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17354,LB,LAC,1.8,False,14,LAC,8.0,8.0,8.0,False,,0.0,,5.6,2026,ADL,provided
 17354,LB,LAC,1.8,False,15,LAC,9.5,9.5,9.5,False,,0.0,,2.7,2026,ADL,provided
 17354,LB,LAC,1.8,False,16,LAC,4.0,4.0,4.0,False,,0.0,,1.9,2026,ADL,provided
-17354,LB,LAC,1.8,False,17,LAC,,,,False,,,,2.2,2026,ADL,provided
+17354,LB,LAC,1.8,False,17,LAC,,,,False,,,,2.7,2026,ADL,provided
 17355,DE,MIN,,True,1,MIN,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17355,DE,MIN,,True,2,MIN,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
 17355,DE,MIN,,True,3,MIN,3.0,3.0,3.0,False,,0.0,,,2026,ADL,no_projection
@@ -24784,7 +24784,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17368,CB,BAL,,True,14,BAL,6.2,6.2,6.2,False,,0.0,,,2026,ADL,no_projection
 17368,CB,BAL,,True,15,BAL,,,,True,OUT,,2026-12-27,,2026,ADL,no_projection
 17368,CB,BAL,,True,16,BAL,,,,True,OUT,,2026-12-31,,2026,ADL,no_projection
-17368,CB,BAL,,True,17,BAL,,,,False,,,,,2026,ADL,no_projection
+17368,CB,BAL,,True,17,BAL,,,,False,OUT,,,,2026,ADL,no_projection
 17369,LB,IND,,True,1,IND,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17369,LB,IND,,True,2,IND,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 17369,LB,IND,,True,3,IND,2.5,2.5,2.5,False,,0.0,,1.0,2026,ADL,confirmed_unavailable
@@ -24818,7 +24818,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17371,LB,WAS,,True,14,WAS,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
 17371,LB,WAS,,True,15,WAS,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
 17371,LB,WAS,,True,16,WAS,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
-17371,LB,WAS,,True,17,WAS,,,,False,QUESTIONABLE,,,,2026,ADL,no_projection
+17371,LB,WAS,,True,17,WAS,,,,False,,,,,2026,ADL,no_projection
 17375,TE,CLE,,True,1,CLE,,,,False,,,,,2026,ADL,no_projection
 17375,TE,CLE,,True,2,CLE,,,,False,,,,,2026,ADL,no_projection
 17375,TE,CLE,,True,3,CLE,,,,False,,,,,2026,ADL,no_projection
@@ -24937,7 +24937,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17386,DT,MIN,,True,14,MIN,1.5,1.5,1.5,False,,0.0,,,2026,ADL,confirmed_unavailable
 17386,DT,MIN,,True,15,MIN,4.0,4.0,4.0,False,,0.0,,,2026,ADL,confirmed_unavailable
 17386,DT,MIN,,True,16,MIN,4.0,4.0,4.0,False,,0.0,,3.8,2026,ADL,confirmed_unavailable
-17386,DT,MIN,,True,17,MIN,,,,False,,,,3.7,2026,ADL,confirmed_unavailable
+17386,DT,MIN,,True,17,MIN,,,,False,,,,4.0,2026,ADL,confirmed_unavailable
 17388,DT,TBB,,True,1,TBB,,,,False,,,,,2026,ADL,no_projection
 17388,DT,TBB,,True,2,TBB,,,,False,,,,,2026,ADL,no_projection
 17388,DT,TBB,,True,3,TBB,7.0,7.0,7.0,False,,0.0,,,2026,ADL,no_projection
@@ -25056,7 +25056,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17398,S,BAL,0.8,False,14,BAL,0.5,0.5,0.5,False,,0.0,,1.1,2026,ADL,provided
 17398,S,BAL,0.8,False,15,BAL,1.3,1.3,1.3,False,,0.0,,0.9,2026,ADL,provided
 17398,S,BAL,0.8,False,16,BAL,1.5,1.5,1.5,False,,0.0,,0.9,2026,ADL,provided
-17398,S,BAL,0.8,False,17,BAL,,,,False,,,,1.4,2026,ADL,provided
+17398,S,BAL,0.8,False,17,BAL,,,,False,,,,2.7,2026,ADL,provided
 17401,LB,CAR,,True,1,CAR,,,,False,,,,,2026,ADL,no_projection
 17401,LB,CAR,,True,2,CAR,,,,False,,,,,2026,ADL,no_projection
 17401,LB,CAR,,True,3,CAR,,,,False,,,,,2026,ADL,no_projection
@@ -25067,7 +25067,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17401,LB,CAR,,True,8,CAR,,,,False,,,,,2026,ADL,no_projection
 17401,LB,CAR,,True,9,CAR,,,,False,,,,,2026,ADL,no_projection
 17401,LB,CAR,,True,10,CAR,,,,False,,,,,2026,ADL,no_projection
-17401,LB,CAR,,True,11,CAR,,,,False,,,,,2026,ADL,no_projection
+17401,LB,CAR,,True,11,CAR,1.0,1.0,1.0,False,,0.0,,,2026,ADL,no_projection
 17401,LB,CAR,,True,12,CAR,,,,False,,,,,2026,ADL,no_projection
 17401,LB,CAR,,True,13,CAR,,,,False,,,,,2026,ADL,no_projection
 17401,LB,CAR,,True,14,CAR,,,,False,,,,,2026,ADL,no_projection
@@ -25226,7 +25226,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17417,DT,NEP,,True,14,NEP,,,,True,OUT,,2026-12-21,,2026,ADL,no_projection
 17417,DT,NEP,,True,15,NEP,0.0,0.0,0.0,False,,0.0,,2.2,2026,ADL,no_projection
 17417,DT,NEP,,True,16,NEP,,,,True,OUT,,2027-01-03,2.3,2026,ADL,no_projection
-17417,DT,NEP,,True,17,NEP,,,,False,,,,2.1,2026,ADL,no_projection
+17417,DT,NEP,,True,17,NEP,,,,False,QUESTIONABLE,,,2.0,2026,ADL,no_projection
 17418,WR,NYG,,True,1,NYG,,,,False,,,,,2026,ADL,no_projection
 17418,WR,NYG,,True,2,NYG,,,,False,,,,,2026,ADL,no_projection
 17418,WR,NYG,,True,3,NYG,,,,False,,,,,2026,ADL,no_projection
@@ -25260,7 +25260,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17419,TE,BUF,0.1,False,14,BUF,0.5,0.5,0.5,False,,0.0,,3.0,2026,ADL,provided
 17419,TE,BUF,0.1,False,15,BUF,,,,True,OUT,,2026-12-25,2.7,2026,ADL,provided
 17419,TE,BUF,0.1,False,16,BUF,,,,True,OUT,,2027-01-03,3.2,2026,ADL,provided
-17419,TE,BUF,0.1,False,17,BUF,,,,False,QUESTIONABLE,,,2.9,2026,ADL,provided
+17419,TE,BUF,0.1,False,17,BUF,,,,False,QUESTIONABLE,,,3.0,2026,ADL,provided
 17423,S,LAR,,True,1,LAR,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17423,S,LAR,,True,2,LAR,-3.2,-3.2,-3.2,False,,0.0,,3.6,2026,ADL,no_projection
 17423,S,LAR,,True,3,LAR,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
@@ -25430,7 +25430,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17449,LB,MIA,,True,14,MIA,0.0,0.0,0.0,False,,0.0,,1.4,2026,ADL,no_projection
 17449,LB,MIA,,True,15,MIA,1.0,1.0,1.0,False,,0.0,,1.1,2026,ADL,no_projection
 17449,LB,MIA,,True,16,MIA,7.0,7.0,7.0,False,,0.0,,1.4,2026,ADL,no_projection
-17449,LB,MIA,,True,17,MIA,,,,False,QUESTIONABLE,,,2.3,2026,ADL,no_projection
+17449,LB,MIA,,True,17,MIA,,,,False,,,,2.2,2026,ADL,no_projection
 17456,LB,LAR,,True,1,LAR,,,,False,,,,,2026,ADL,no_projection
 17456,LB,LAR,,True,2,LAR,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17456,LB,LAR,,True,3,LAR,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
@@ -25481,7 +25481,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17463,QB,LAR,,True,14,LAR,,,,True,OUT,,2026-12-20,,2026,ADL,confirmed_unavailable
 17463,QB,LAR,,True,15,LAR,,,,True,OUT,,2026-12-25,,2026,ADL,confirmed_unavailable
 17463,QB,LAR,,True,16,LAR,,,,True,OUT,,2027-01-03,,2026,ADL,confirmed_unavailable
-17463,QB,LAR,,True,17,LAR,,,,False,,,,,2026,ADL,confirmed_unavailable
+17463,QB,LAR,,True,17,LAR,,,,False,,,,-0.2,2026,ADL,confirmed_unavailable
 17466,QB,ARI,,True,1,ARI,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17466,QB,ARI,,True,2,ARI,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 17466,QB,ARI,,True,3,ARI,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -25634,7 +25634,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17476,RB,TEN,,True,14,TEN,0.5,0.5,0.5,False,,0.0,,1.0,2026,ADL,confirmed_unavailable
 17476,RB,TEN,,True,15,TEN,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,confirmed_unavailable
 17476,RB,TEN,,True,16,TEN,0.0,0.0,0.0,False,,0.0,,-0.1,2026,ADL,confirmed_unavailable
-17476,RB,TEN,,True,17,TEN,,,,False,,,,-0.1,2026,ADL,confirmed_unavailable
+17476,RB,TEN,,True,17,TEN,,,,False,,,,0.8,2026,ADL,confirmed_unavailable
 17477,RB,DEN,2.3,False,1,DEN,0.0,0.0,0.0,False,,0.0,,2.3,2026,ADL,provided
 17477,RB,DEN,2.3,False,2,DEN,10.6,10.6,10.6,False,,0.0,,2.0,2026,ADL,provided
 17477,RB,DEN,2.3,False,3,DEN,,,,True,IR,,2026-10-25,,2026,ADL,provided
@@ -25736,7 +25736,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17485,RB,SFO,3.2,False,14,SFO,14.0,14.0,14.0,False,,0.0,,2.8,2026,ADL,provided
 17485,RB,SFO,3.2,False,15,SFO,6.2,6.2,6.2,False,,0.0,,4.4,2026,ADL,provided
 17485,RB,SFO,3.2,False,16,SFO,0.5,0.5,0.5,False,,0.0,,4.0,2026,ADL,provided
-17485,RB,SFO,3.2,False,17,SFO,,,,False,,,,4.0,2026,ADL,provided
+17485,RB,SFO,3.2,False,17,SFO,,,,False,,,,4.1,2026,ADL,provided
 17486,RB,ATL,,True,1,ATL,,,,False,QUESTIONABLE,,2026-09-13,,2026,ADL,no_projection
 17486,RB,ATL,,True,2,ATL,,,,False,QUESTIONABLE,,2026-09-13,,2026,ADL,no_projection
 17486,RB,ATL,,True,3,ATL,,,,False,QUESTIONABLE,,2026-09-13,,2026,ADL,no_projection
@@ -25838,7 +25838,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17499,WR,PHI,0.9,False,14,PHI,5.9,5.9,5.9,False,,0.0,,4.3,2026,ADL,provided
 17499,WR,PHI,0.9,False,15,PHI,11.8,11.8,11.8,False,,0.0,,3.1,2026,ADL,provided
 17499,WR,PHI,0.9,False,16,PHI,2.8,2.8,2.8,False,,0.0,,4.9,2026,ADL,provided
-17499,WR,PHI,0.9,False,17,PHI,,,,False,,,,6.4,2026,ADL,provided
+17499,WR,PHI,0.9,False,17,PHI,,,,False,,,,6.0,2026,ADL,provided
 17500,WR,CLE,1.1,False,1,CLE,13.8,13.8,13.8,False,,0.0,,1.1,2026,ADL,provided
 17500,WR,CLE,1.1,False,2,CLE,20.0,20.0,20.0,False,,0.0,,3.2,2026,ADL,provided
 17500,WR,CLE,1.1,False,3,CLE,9.2,9.2,9.2,False,,0.0,,10.5,2026,ADL,provided
@@ -25855,7 +25855,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17500,WR,CLE,1.1,False,14,CLE,1.9,1.9,1.9,False,,0.0,,5.3,2026,ADL,provided
 17500,WR,CLE,1.1,False,15,CLE,-0.8,-0.8,-0.8,False,,0.0,,5.1,2026,ADL,provided
 17500,WR,CLE,1.1,False,16,CLE,15.8,15.8,15.8,False,,0.0,,4.6,2026,ADL,provided
-17500,WR,CLE,1.1,False,17,CLE,,,,False,,,,7.5,2026,ADL,provided
+17500,WR,CLE,1.1,False,17,CLE,,,,False,QUESTIONABLE,,,7.4,2026,ADL,provided
 17501,WR,CLE,2.1,False,1,CLE,2.6,2.6,2.6,False,,0.0,,2.1,2026,ADL,provided
 17501,WR,CLE,2.1,False,2,CLE,1.4,1.4,1.4,False,,0.0,,3.3,2026,ADL,provided
 17501,WR,CLE,2.1,False,3,CLE,-5.7,-5.7,-5.7,False,,0.0,,3.1,2026,ADL,provided
@@ -25872,7 +25872,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17501,WR,CLE,2.1,False,14,CLE,12.3,12.3,12.3,False,,0.0,,5.8,2026,ADL,provided
 17501,WR,CLE,2.1,False,15,CLE,6.2,6.2,6.2,False,,0.0,,8.6,2026,ADL,provided
 17501,WR,CLE,2.1,False,16,CLE,0.0,0.0,0.0,False,,0.0,,6.3,2026,ADL,provided
-17501,WR,CLE,2.1,False,17,CLE,,,,False,,,,6.8,2026,ADL,provided
+17501,WR,CLE,2.1,False,17,CLE,,,,False,,,,6.5,2026,ADL,provided
 17502,WR,NYJ,0.4,False,1,NYJ,6.0,6.0,6.0,False,,0.0,,0.4,2026,ADL,provided
 17502,WR,NYJ,0.4,False,2,NYJ,,,,True,IR,,2026-10-18,,2026,ADL,provided
 17502,WR,NYJ,0.4,False,3,NYJ,,,,True,IR,,2026-10-18,,2026,ADL,provided
@@ -25923,7 +25923,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17504,WR,LAR,,True,14,LAR,0.5,0.5,0.5,False,,0.0,,6.3,2026,ADL,confirmed_unavailable
 17504,WR,LAR,,True,15,LAR,2.4,2.4,2.4,False,,0.0,,5.6,2026,ADL,confirmed_unavailable
 17504,WR,LAR,,True,16,LAR,0.6,0.6,0.6,False,,0.0,,0.9,2026,ADL,confirmed_unavailable
-17504,WR,LAR,,True,17,LAR,,,,False,,,,1.0,2026,ADL,confirmed_unavailable
+17504,WR,LAR,,True,17,LAR,,,,False,,,,4.6,2026,ADL,confirmed_unavailable
 17505,WR,BAL,,True,1,BAL,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17505,WR,BAL,,True,2,BAL,,,,False,,,,0.5,2026,ADL,confirmed_unavailable
 17505,WR,BAL,,True,3,BAL,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -26036,7 +26036,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17511,WR,NYG,1.1,False,8,NYG,,,,False,,,,,2026,ADL,provided
 17511,WR,NYG,1.1,False,9,NYG,5.5,5.5,5.5,False,,0.0,,4.3,2026,ADL,provided
 17511,WR,NYG,1.1,False,10,NYG,11.4,11.4,11.4,False,,0.0,,4.0,2026,ADL,provided
-17511,WR,NYG,1.1,False,11,NYG,1.5,1.5,1.5,False,,0.0,,4.9,2026,ADL,provided
+17511,WR,NYG,1.1,False,11,NYG,0.5,0.5,0.5,False,,0.0,,4.9,2026,ADL,provided
 17511,WR,NYG,1.1,False,12,NYG,29.0,29.0,29.0,False,,0.0,,3.8,2026,ADL,provided
 17511,WR,NYG,1.1,False,13,NYG,-0.7,-0.7,-0.7,False,,0.0,,6.9,2026,ADL,provided
 17511,WR,NYG,1.1,False,14,NYG,-4.0,-4.0,-4.0,False,,0.0,,5.1,2026,ADL,provided
@@ -26110,7 +26110,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17518,WR,KCC,-0.3,False,14,KCC,9.6,9.6,9.6,False,,0.0,,1.6,2026,ADL,provided
 17518,WR,KCC,-0.3,False,15,KCC,1.5,1.5,1.5,False,,0.0,,2.7,2026,ADL,provided
 17518,WR,KCC,-0.3,False,16,KCC,3.0,3.0,3.0,False,,0.0,,2.5,2026,ADL,provided
-17518,WR,KCC,-0.3,False,17,KCC,,,,False,,,,2.2,2026,ADL,provided
+17518,WR,KCC,-0.3,False,17,KCC,,,,False,,,,3.7,2026,ADL,provided
 17519,WR,NOS,1.6,False,1,NOS,6.9,6.9,6.9,False,,0.0,,1.6,2026,ADL,provided
 17519,WR,NOS,1.6,False,2,NOS,-0.4,-0.4,-0.4,False,,0.0,,2.7,2026,ADL,provided
 17519,WR,NOS,1.6,False,3,NOS,-3.0,-3.0,-3.0,False,,0.0,,1.9,2026,ADL,provided
@@ -26195,7 +26195,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17527,WR,JAC,-0.2,False,14,JAC,7.8,7.8,7.8,False,,0.0,,4.3,2026,ADL,provided
 17527,WR,JAC,-0.2,False,15,JAC,4.5,4.5,4.5,False,,0.0,,3.9,2026,ADL,provided
 17527,WR,JAC,-0.2,False,16,JAC,0.0,0.0,0.0,False,,0.0,,4.7,2026,ADL,provided
-17527,WR,JAC,-0.2,False,17,JAC,,,,False,QUESTIONABLE,,,3.5,2026,ADL,provided
+17527,WR,JAC,-0.2,False,17,JAC,,,,False,,,,3.5,2026,ADL,provided
 17528,WR,MIA,-0.2,False,1,MIA,-2.0,-2.0,-2.0,False,,0.0,,-0.2,2026,ADL,provided
 17528,WR,MIA,-0.2,False,2,MIA,0.0,0.0,0.0,False,,0.0,,-0.5,2026,ADL,provided
 17528,WR,MIA,-0.2,False,3,MIA,-2.9,-2.9,-2.9,False,,0.0,,-0.6,2026,ADL,provided
@@ -26297,7 +26297,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17541,WR,NOS,-0.7,False,14,NOS,,,,True,OUT,,2026-12-20,,2026,ADL,provided
 17541,WR,NOS,-0.7,False,15,NOS,,,,True,OUT,,2026-12-27,,2026,ADL,provided
 17541,WR,NOS,-0.7,False,16,NOS,,,,True,OUT,,2027-01-03,,2026,ADL,provided
-17541,WR,NOS,-0.7,False,17,NOS,,,,False,QUESTIONABLE,,,0.4,2026,ADL,provided
+17541,WR,NOS,-0.7,False,17,NOS,,,,False,QUESTIONABLE,,,0.5,2026,ADL,provided
 17542,WR,CIN,-0.5,False,1,CIN,0.0,0.0,0.0,False,,0.0,,-0.5,2026,ADL,provided
 17542,WR,CIN,-0.5,False,2,CIN,0.9,0.9,0.9,False,,0.0,,-0.3,2026,ADL,provided
 17542,WR,CIN,-0.5,False,3,CIN,-0.1,-0.1,-0.1,False,,0.0,,1.5,2026,ADL,provided
@@ -26433,7 +26433,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17549,TE,CHI,-0.2,False,14,CHI,5.6,5.6,5.6,False,,0.0,,4.7,2026,ADL,provided
 17549,TE,CHI,-0.2,False,15,CHI,3.4,3.4,3.4,False,,0.0,,4.9,2026,ADL,provided
 17549,TE,CHI,-0.2,False,16,CHI,1.0,1.0,1.0,False,,0.0,,2.0,2026,ADL,provided
-17549,TE,CHI,-0.2,False,17,CHI,,,,False,QUESTIONABLE,,,1.9,2026,ADL,provided
+17549,TE,CHI,-0.2,False,17,CHI,,,,False,QUESTIONABLE,,,1.8,2026,ADL,provided
 17550,DE,TBB,6.2,False,1,TBB,2.0,2.0,2.0,False,,0.0,,6.2,2026,ADL,provided
 17550,DE,TBB,6.2,False,2,TBB,0.0,0.0,0.0,False,,0.0,,6.1,2026,ADL,provided
 17550,DE,TBB,6.2,False,3,TBB,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -26501,7 +26501,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17553,DE,TEN,2.1,False,14,TEN,2.0,2.0,2.0,False,,0.0,,3.1,2026,ADL,provided
 17553,DE,TEN,2.1,False,15,TEN,8.2,8.2,8.2,False,,0.0,,3.2,2026,ADL,provided
 17553,DE,TEN,2.1,False,16,TEN,1.5,1.5,1.5,False,,0.0,,3.8,2026,ADL,provided
-17553,DE,TEN,2.1,False,17,TEN,,,,False,,,,3.4,2026,ADL,provided
+17553,DE,TEN,2.1,False,17,TEN,,,,False,,,,3.5,2026,ADL,provided
 17554,DE,BUF,2.7,False,1,BUF,2.0,2.0,2.0,False,,0.0,,2.7,2026,ADL,provided
 17554,DE,BUF,2.7,False,2,BUF,2.0,2.0,2.0,False,,0.0,,3.2,2026,ADL,provided
 17554,DE,BUF,2.7,False,3,BUF,0.0,0.0,0.0,False,,0.0,,3.2,2026,ADL,provided
@@ -26518,7 +26518,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17554,DE,BUF,2.7,False,14,BUF,2.0,2.0,2.0,False,,0.0,,3.1,2026,ADL,provided
 17554,DE,BUF,2.7,False,15,BUF,4.6,4.6,4.6,False,,0.0,,3.7,2026,ADL,provided
 17554,DE,BUF,2.7,False,16,BUF,4.0,4.0,4.0,False,,0.0,,3.7,2026,ADL,provided
-17554,DE,BUF,2.7,False,17,BUF,,,,False,,,,3.5,2026,ADL,provided
+17554,DE,BUF,2.7,False,17,BUF,,,,False,,,,3.6,2026,ADL,provided
 17555,DT,KCC,0.9,False,1,KCC,7.0,7.0,7.0,False,,0.0,,0.9,2026,ADL,provided
 17555,DT,KCC,0.9,False,2,KCC,4.5,4.5,4.5,False,,0.0,,1.3,2026,ADL,provided
 17555,DT,KCC,0.9,False,3,KCC,5.5,5.5,5.5,False,,0.0,,1.5,2026,ADL,provided
@@ -26535,7 +26535,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17555,DT,KCC,0.9,False,14,KCC,0.0,0.0,0.0,False,,0.0,,2.9,2026,ADL,provided
 17555,DT,KCC,0.9,False,15,KCC,0.0,0.0,0.0,False,,0.0,,3.4,2026,ADL,provided
 17555,DT,KCC,0.9,False,16,KCC,1.5,1.5,1.5,False,,0.0,,3.3,2026,ADL,provided
-17555,DT,KCC,0.9,False,17,KCC,,,,False,,,,3.2,2026,ADL,provided
+17555,DT,KCC,0.9,False,17,KCC,,,,False,,,,2.7,2026,ADL,provided
 17556,LB,NYG,4.2,False,1,NYG,8.5,8.5,8.5,False,,0.0,,4.2,2026,ADL,provided
 17556,LB,NYG,4.2,False,2,NYG,5.0,5.0,5.0,False,,0.0,,4.3,2026,ADL,provided
 17556,LB,NYG,4.2,False,3,NYG,16.5,16.5,16.5,False,,0.0,,4.5,2026,ADL,provided
@@ -26841,7 +26841,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17575,S,CLE,1.0,False,14,CLE,9.0,9.0,9.0,False,,0.0,,2.9,2026,ADL,provided
 17575,S,CLE,1.0,False,15,CLE,7.0,7.0,7.0,False,,0.0,,2.6,2026,ADL,provided
 17575,S,CLE,1.0,False,16,CLE,16.5,16.5,16.5,False,,0.0,,2.9,2026,ADL,provided
-17575,S,CLE,1.0,False,17,CLE,,,,False,QUESTIONABLE,,,2.7,2026,ADL,provided
+17575,S,CLE,1.0,False,17,CLE,,,,False,QUESTIONABLE,,,3.1,2026,ADL,provided
 17576,S,CHI,10.7,False,1,CHI,14.5,14.5,14.5,False,,0.0,,10.7,2026,ADL,provided
 17576,S,CHI,10.7,False,2,CHI,9.0,9.0,9.0,False,,0.0,,9.5,2026,ADL,provided
 17576,S,CHI,10.7,False,3,CHI,17.0,17.0,17.0,False,,0.0,,10.8,2026,ADL,provided
@@ -26892,7 +26892,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17578,LB,MIA,,True,14,MIA,2.5,2.5,2.5,False,,0.0,,0.7,2026,ADL,no_projection
 17578,LB,MIA,,True,15,MIA,-3.0,-3.0,-3.0,False,,0.0,,0.5,2026,ADL,no_projection
 17578,LB,MIA,,True,16,MIA,0.5,0.5,0.5,False,,0.0,,0.6,2026,ADL,no_projection
-17578,LB,MIA,,True,17,MIA,,,,False,,,,0.7,2026,ADL,no_projection
+17578,LB,MIA,,True,17,MIA,,,,False,,,,0.8,2026,ADL,no_projection
 17579,DT,MIN,4.7,False,1,MIN,0.0,0.0,0.0,False,,0.0,,4.7,2026,ADL,provided
 17579,DT,MIN,4.7,False,2,MIN,14.0,14.0,14.0,False,,0.0,,4.7,2026,ADL,provided
 17579,DT,MIN,4.7,False,3,MIN,1.5,1.5,1.5,False,,0.0,,6.5,2026,ADL,provided
@@ -26909,7 +26909,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17579,DT,MIN,4.7,False,14,MIN,0.0,0.0,0.0,False,,0.0,,6.2,2026,ADL,provided
 17579,DT,MIN,4.7,False,15,MIN,0.0,0.0,0.0,False,,0.0,,5.7,2026,ADL,provided
 17579,DT,MIN,4.7,False,16,MIN,5.0,5.0,5.0,False,,0.0,,4.3,2026,ADL,provided
-17579,DT,MIN,4.7,False,17,MIN,,,,False,QUESTIONABLE,,,3.7,2026,ADL,provided
+17579,DT,MIN,4.7,False,17,MIN,,,,False,,,,3.7,2026,ADL,provided
 17580,DE,DAL,2.0,False,1,DAL,7.0,7.0,7.0,False,,0.0,,2.0,2026,ADL,provided
 17580,DE,DAL,2.0,False,2,DAL,3.5,3.5,3.5,False,,0.0,,2.7,2026,ADL,provided
 17580,DE,DAL,2.0,False,3,DAL,4.0,4.0,4.0,False,,0.0,,2.7,2026,ADL,provided
@@ -26926,7 +26926,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17580,DE,DAL,2.0,False,14,DAL,,,,False,,,,,2026,ADL,provided
 17580,DE,DAL,2.0,False,15,DAL,2.5,2.5,2.5,False,,0.0,,,2026,ADL,provided
 17580,DE,DAL,2.0,False,16,DAL,4.5,4.5,4.5,False,,0.0,,,2026,ADL,provided
-17580,DE,DAL,2.0,False,17,DAL,,,,False,,,,,2026,ADL,provided
+17580,DE,DAL,2.0,False,17,DAL,,,,False,,,,2.8,2026,ADL,provided
 17581,CB,GBP,0.2,False,1,GBP,5.2,5.2,5.2,False,,0.0,,0.2,2026,ADL,provided
 17581,CB,GBP,0.2,False,2,GBP,7.7,7.7,7.7,False,,0.0,,1.2,2026,ADL,provided
 17581,CB,GBP,0.2,False,3,GBP,6.6,6.6,6.6,False,,0.0,,0.2,2026,ADL,provided
@@ -26977,7 +26977,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17583,DE,KCC,1.8,False,14,KCC,1.0,1.0,1.0,False,,0.0,,2.2,2026,ADL,provided
 17583,DE,KCC,1.8,False,15,KCC,4.0,4.0,4.0,False,,0.0,,2.5,2026,ADL,provided
 17583,DE,KCC,1.8,False,16,KCC,0.0,0.0,0.0,False,,0.0,,2.7,2026,ADL,provided
-17583,DE,KCC,1.8,False,17,KCC,,,,False,,,,2.4,2026,ADL,provided
+17583,DE,KCC,1.8,False,17,KCC,,,,False,QUESTIONABLE,,,2.7,2026,ADL,provided
 17584,DE,NEP,1.7,False,1,NEP,9.9,9.9,9.9,False,,0.0,,1.7,2026,ADL,provided
 17584,DE,NEP,1.7,False,2,NEP,18.2,18.2,18.2,False,,0.0,,2.5,2026,ADL,provided
 17584,DE,NEP,1.7,False,3,NEP,8.7,8.7,8.7,False,,0.0,,3.1,2026,ADL,provided
@@ -27028,7 +27028,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17586,LB,MIA,1.3,False,14,MIA,16.0,16.0,16.0,False,,0.0,,7.7,2026,ADL,provided
 17586,LB,MIA,1.3,False,15,MIA,16.0,16.0,16.0,False,,0.0,,7.2,2026,ADL,provided
 17586,LB,MIA,1.3,False,16,MIA,5.5,5.5,5.5,False,,0.0,,9.0,2026,ADL,provided
-17586,LB,MIA,1.3,False,17,MIA,,,,False,QUESTIONABLE,,,8.6,2026,ADL,provided
+17586,LB,MIA,1.3,False,17,MIA,,,,False,,,,8.6,2026,ADL,provided
 17587,DE,DET,2.2,False,1,DET,0.0,0.0,0.0,False,,0.0,,2.2,2026,ADL,provided
 17587,DE,DET,2.2,False,2,DET,0.0,0.0,0.0,False,,0.0,,2.5,2026,ADL,provided
 17587,DE,DET,2.2,False,3,DET,0.0,0.0,0.0,False,,0.0,,2.5,2026,ADL,provided
@@ -27113,7 +27113,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17591,TE,JAC,1.0,False,14,JAC,3.4,3.4,3.4,False,,0.0,,2.7,2026,ADL,provided
 17591,TE,JAC,1.0,False,15,JAC,-1.0,-1.0,-1.0,False,,0.0,,2.7,2026,ADL,provided
 17591,TE,JAC,1.0,False,16,JAC,2.8,2.8,2.8,False,,0.0,,2.3,2026,ADL,provided
-17591,TE,JAC,1.0,False,17,JAC,,,,False,QUESTIONABLE,,,2.5,2026,ADL,provided
+17591,TE,JAC,1.0,False,17,JAC,,,,False,,,,2.3,2026,ADL,provided
 17592,CB,BUF,3.0,False,1,BUF,5.0,5.0,5.0,False,,0.0,,3.0,2026,ADL,provided
 17592,CB,BUF,3.0,False,2,BUF,4.6,4.6,4.6,False,,0.0,,3.4,2026,ADL,provided
 17592,CB,BUF,3.0,False,3,BUF,10.6,10.6,10.6,False,,0.0,,3.6,2026,ADL,provided
@@ -27504,7 +27504,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17614,CB,KCC,6.6,False,14,KCC,2.2,2.2,2.2,False,,0.0,,4.5,2026,ADL,provided
 17614,CB,KCC,6.6,False,15,KCC,1.2,1.2,1.2,False,,0.0,,3.7,2026,ADL,provided
 17614,CB,KCC,6.6,False,16,KCC,1.0,1.0,1.0,False,,0.0,,4.1,2026,ADL,provided
-17614,CB,KCC,6.6,False,17,KCC,,,,False,QUESTIONABLE,,,3.6,2026,ADL,provided
+17614,CB,KCC,6.6,False,17,KCC,,,,False,OUT,,,3.6,2026,ADL,provided
 17615,CB,DAL,,True,1,DAL,,,,True,IR-R,,2026-10-08,,2026,ADL,confirmed_unavailable
 17615,CB,DAL,,True,2,DAL,,,,True,IR-R,,2026-10-08,,2026,ADL,confirmed_unavailable
 17615,CB,DAL,,True,3,DAL,,,,True,IR-R,,2026-10-08,,2026,ADL,confirmed_unavailable
@@ -27640,7 +27640,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17622,CB,CHI,,True,14,CHI,19.3,19.3,19.3,False,,0.0,,6.8,2026,ADL,no_projection
 17622,CB,CHI,,True,15,CHI,7.6,7.6,7.6,False,,0.0,,8.9,2026,ADL,no_projection
 17622,CB,CHI,,True,16,CHI,9.2,9.2,9.2,False,,0.0,,8.7,2026,ADL,no_projection
-17622,CB,CHI,,True,17,CHI,,,,False,,,,7.8,2026,ADL,no_projection
+17622,CB,CHI,,True,17,CHI,,,,False,,,,8.7,2026,ADL,no_projection
 17623,LB,BUF,3.8,False,1,BUF,1.0,1.0,1.0,False,,0.0,,3.8,2026,ADL,provided
 17623,LB,BUF,3.8,False,2,BUF,1.0,1.0,1.0,False,,0.0,,4.3,2026,ADL,provided
 17623,LB,BUF,3.8,False,3,BUF,1.5,1.5,1.5,False,,0.0,,4.0,2026,ADL,provided
@@ -27657,7 +27657,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17623,LB,BUF,3.8,False,14,BUF,2.5,2.5,2.5,False,,0.0,,1.6,2026,ADL,provided
 17623,LB,BUF,3.8,False,15,BUF,0.0,0.0,0.0,False,,0.0,,1.8,2026,ADL,provided
 17623,LB,BUF,3.8,False,16,BUF,0.5,0.5,0.5,False,,0.0,,1.8,2026,ADL,provided
-17623,LB,BUF,3.8,False,17,BUF,,,,False,,,,1.4,2026,ADL,provided
+17623,LB,BUF,3.8,False,17,BUF,,,,False,,,,1.5,2026,ADL,provided
 17624,CB,CAR,2.1,False,1,CAR,15.0,15.0,15.0,False,,0.0,,2.1,2026,ADL,provided
 17624,CB,CAR,2.1,False,2,CAR,10.2,10.2,10.2,False,,0.0,,3.9,2026,ADL,provided
 17624,CB,CAR,2.1,False,3,CAR,9.4,9.4,9.4,False,,0.0,,3.6,2026,ADL,provided
@@ -27742,7 +27742,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17628,LB,ATL,,True,14,ATL,15.5,15.5,15.5,False,,0.0,,6.4,2026,ADL,no_projection
 17628,LB,ATL,,True,15,ATL,3.0,3.0,3.0,False,,0.0,,6.8,2026,ADL,no_projection
 17628,LB,ATL,,True,16,ATL,9.0,9.0,9.0,False,,0.0,,6.9,2026,ADL,no_projection
-17628,LB,ATL,,True,17,ATL,,,,False,,,,5.3,2026,ADL,no_projection
+17628,LB,ATL,,True,17,ATL,,,,False,QUESTIONABLE,,,5.9,2026,ADL,no_projection
 17629,LB,IND,6.9,False,1,IND,4.5,4.5,4.5,False,,0.0,,6.9,2026,ADL,provided
 17629,LB,IND,6.9,False,2,IND,3.5,3.5,3.5,False,,0.0,,6.4,2026,ADL,provided
 17629,LB,IND,6.9,False,3,IND,1.0,1.0,1.0,False,,0.0,,6.0,2026,ADL,provided
@@ -27793,7 +27793,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17631,CB,SFO,,True,14,SFO,,,,True,OUT,,2026-12-17,,2026,ADL,confirmed_unavailable
 17631,CB,SFO,,True,15,SFO,0.0,0.0,0.0,False,,0.0,,4.9,2026,ADL,confirmed_unavailable
 17631,CB,SFO,,True,16,SFO,0.0,0.0,0.0,False,,0.0,,3.8,2026,ADL,confirmed_unavailable
-17631,CB,SFO,,True,17,SFO,,,,False,,,,3.7,2026,ADL,confirmed_unavailable
+17631,CB,SFO,,True,17,SFO,,,,False,,,,4.0,2026,ADL,confirmed_unavailable
 17632,DT,LAC,,True,1,LAC,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17632,DT,LAC,,True,2,LAC,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
 17632,DT,LAC,,True,3,LAC,7.5,7.5,7.5,False,,0.0,,,2026,ADL,no_projection
@@ -27929,7 +27929,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17640,S,MIA,0.7,False,14,MIA,3.5,3.5,3.5,False,,0.0,,8.5,2026,ADL,provided
 17640,S,MIA,0.7,False,15,MIA,12.5,12.5,12.5,False,,0.0,,8.1,2026,ADL,provided
 17640,S,MIA,0.7,False,16,MIA,6.5,6.5,6.5,False,,0.0,,8.2,2026,ADL,provided
-17640,S,MIA,0.7,False,17,MIA,,,,False,QUESTIONABLE,,,7.6,2026,ADL,provided
+17640,S,MIA,0.7,False,17,MIA,,,,False,QUESTIONABLE,,,7.2,2026,ADL,provided
 17641,RB,MIN,0.2,False,1,MIN,0.0,0.0,0.0,False,,0.0,,0.2,2026,ADL,provided
 17641,RB,MIN,0.2,False,2,MIN,0.0,0.0,0.0,False,,0.0,,0.1,2026,ADL,provided
 17641,RB,MIN,0.2,False,3,MIN,1.0,1.0,1.0,False,,0.0,,0.1,2026,ADL,provided
@@ -28354,7 +28354,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17667,LB,ATL,1.3,False,14,ATL,8.1,8.1,8.1,False,,0.0,,4.0,2026,ADL,provided
 17667,LB,ATL,1.3,False,15,ATL,1.5,1.5,1.5,False,,0.0,,3.7,2026,ADL,provided
 17667,LB,ATL,1.3,False,16,ATL,7.0,7.0,7.0,False,,0.0,,4.0,2026,ADL,provided
-17667,LB,ATL,1.3,False,17,ATL,,,,False,,,,3.4,2026,ADL,provided
+17667,LB,ATL,1.3,False,17,ATL,,,,False,,,,3.9,2026,ADL,provided
 17668,PK,GBP,0.4,False,1,GBP,13.9,13.9,13.9,False,,0.0,,0.4,2026,ADL,provided
 17668,PK,GBP,0.4,False,2,GBP,3.2,3.2,3.2,False,,0.0,,0.3,2026,ADL,provided
 17668,PK,GBP,0.4,False,3,GBP,-5.4,-5.4,-5.4,False,,0.0,,0.7,2026,ADL,provided
@@ -28388,7 +28388,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17671,WR,JAC,,True,14,JAC,,,,True,OUT,,2026-12-20,,2026,ADL,no_projection
 17671,WR,JAC,,True,15,JAC,,,,True,OUT,,2026-12-27,0.4,2026,ADL,no_projection
 17671,WR,JAC,,True,16,JAC,0.0,0.0,0.0,False,,0.0,,0.5,2026,ADL,no_projection
-17671,WR,JAC,,True,17,JAC,,,,False,,,,0.5,2026,ADL,no_projection
+17671,WR,JAC,,True,17,JAC,,,,False,,,,-0.2,2026,ADL,no_projection
 17672,DT,DET,0.6,False,1,DET,5.5,5.5,5.5,False,,0.0,,0.6,2026,ADL,provided
 17672,DT,DET,0.6,False,2,DET,3.0,3.0,3.0,False,,0.0,,2.2,2026,ADL,provided
 17672,DT,DET,0.6,False,3,DET,3.3,3.3,3.3,False,,0.0,,2.1,2026,ADL,provided
@@ -28660,7 +28660,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17693,S,PHI,,True,14,PHI,1.5,1.5,1.5,False,,0.0,,,2026,ADL,no_projection
 17693,S,PHI,,True,15,PHI,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
 17693,S,PHI,,True,16,PHI,0.5,0.5,0.5,False,,0.0,,1.0,2026,ADL,no_projection
-17693,S,PHI,,True,17,PHI,,,,False,,,,0.9,2026,ADL,no_projection
+17693,S,PHI,,True,17,PHI,,,,False,,,,2.2,2026,ADL,no_projection
 17695,DE,NEP,2.4,False,1,NEP,0.0,0.0,0.0,False,,0.0,,2.4,2026,ADL,provided
 17695,DE,NEP,2.4,False,2,NEP,3.0,3.0,3.0,False,,0.0,,2.0,2026,ADL,provided
 17695,DE,NEP,2.4,False,3,NEP,,,,True,IR,,2026-10-22,,2026,ADL,provided
@@ -28745,7 +28745,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17702,QB,NEP,,True,14,NEP,,,,False,,,,0.7,2026,ADL,confirmed_unavailable
 17702,QB,NEP,,True,15,NEP,,,,False,,,,0.6,2026,ADL,confirmed_unavailable
 17702,QB,NEP,,True,16,NEP,-1.0,-1.0,-1.0,False,,0.0,,0.9,2026,ADL,confirmed_unavailable
-17702,QB,NEP,,True,17,NEP,,,,False,,,,0.7,2026,ADL,confirmed_unavailable
+17702,QB,NEP,,True,17,NEP,,,,False,,,,0.8,2026,ADL,confirmed_unavailable
 17704,DE,PHI,,True,1,PHI,,,,False,,,,,2026,ADL,no_projection
 17704,DE,PHI,,True,2,PHI,,,,False,,,,,2026,ADL,no_projection
 17704,DE,PHI,,True,3,PHI,,,,False,,,,,2026,ADL,no_projection
@@ -29102,7 +29102,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17753,S,MIN,1.5,False,14,MIN,19.1,19.1,19.1,False,,0.0,,2.5,2026,ADL,provided
 17753,S,MIN,1.5,False,15,MIN,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
 17753,S,MIN,1.5,False,16,MIN,0.0,0.0,0.0,False,,0.0,,,2026,ADL,provided
-17753,S,MIN,1.5,False,17,MIN,,,,False,,,,,2026,ADL,provided
+17753,S,MIN,1.5,False,17,MIN,,,,False,,,,3.2,2026,ADL,provided
 17754,WR,SEA,0.7,False,1,SEA,1.0,1.0,1.0,False,,0.0,,0.7,2026,ADL,provided
 17754,WR,SEA,0.7,False,2,SEA,,,,True,OUT,,2026-09-27,,2026,ADL,provided
 17754,WR,SEA,0.7,False,3,SEA,,,,True,OUT,,2026-10-04,,2026,ADL,provided
@@ -29136,7 +29136,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17755,S,KCC,2.0,False,14,KCC,1.0,1.0,1.0,False,,0.0,,2.2,2026,ADL,provided
 17755,S,KCC,2.0,False,15,KCC,0.0,0.0,0.0,False,,0.0,,1.9,2026,ADL,provided
 17755,S,KCC,2.0,False,16,KCC,8.0,8.0,8.0,False,,0.0,,2.0,2026,ADL,provided
-17755,S,KCC,2.0,False,17,KCC,,,,False,,,,2.0,2026,ADL,provided
+17755,S,KCC,2.0,False,17,KCC,,,,False,,,,2.4,2026,ADL,provided
 17760,QB,BAL,,True,1,BAL,,,,True,OUT,,2026-09-20,,2026,ADL,confirmed_unavailable
 17760,QB,BAL,,True,2,BAL,,,,True,OUT,,2026-09-27,,2026,ADL,confirmed_unavailable
 17760,QB,BAL,,True,3,BAL,,,,True,OUT,,2026-10-04,,2026,ADL,confirmed_unavailable
@@ -29255,7 +29255,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17766,LB,NEP,,True,14,NEP,-3.0,-3.0,-3.0,False,,0.0,,1.2,2026,ADL,confirmed_unavailable
 17766,LB,NEP,,True,15,NEP,-3.0,-3.0,-3.0,False,,0.0,,1.2,2026,ADL,confirmed_unavailable
 17766,LB,NEP,,True,16,NEP,1.5,1.5,1.5,False,,0.0,,1.6,2026,ADL,confirmed_unavailable
-17766,LB,NEP,,True,17,NEP,,,,False,QUESTIONABLE,,,1.4,2026,ADL,confirmed_unavailable
+17766,LB,NEP,,True,17,NEP,,,,False,QUESTIONABLE,,,1.3,2026,ADL,confirmed_unavailable
 17767,DT,SFO,,True,1,SFO,3.0,3.0,3.0,False,,0.0,,,2026,ADL,no_projection
 17767,DT,SFO,,True,2,SFO,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
 17767,DT,SFO,,True,3,SFO,,,,True,OUT,,2026-10-04,,2026,ADL,no_projection
@@ -29323,7 +29323,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17771,CB,CHI,,True,14,CHI,0.0,0.0,0.0,False,,0.0,,0.5,2026,ADL,no_projection
 17771,CB,CHI,,True,15,CHI,6.6,6.6,6.6,False,,0.0,,0.9,2026,ADL,no_projection
 17771,CB,CHI,,True,16,CHI,0.0,0.0,0.0,False,,0.0,,1.5,2026,ADL,no_projection
-17771,CB,CHI,,True,17,CHI,,,,False,,,,1.8,2026,ADL,no_projection
+17771,CB,CHI,,True,17,CHI,,,,False,,,,2.0,2026,ADL,no_projection
 17772,CB,IND,,True,1,IND,0.1,0.1,0.1,False,,0.0,,,2026,ADL,no_projection
 17772,CB,IND,,True,2,IND,,,,False,,,,,2026,ADL,no_projection
 17772,CB,IND,,True,3,IND,,,,False,,,,,2026,ADL,no_projection
@@ -29425,7 +29425,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17778,DE,DET,,True,14,DET,1.0,1.0,1.0,False,,0.0,,2.3,2026,ADL,no_projection
 17778,DE,DET,,True,15,DET,1.0,1.0,1.0,False,,0.0,,1.3,2026,ADL,no_projection
 17778,DE,DET,,True,16,DET,0.0,0.0,0.0,False,,0.0,,1.3,2026,ADL,no_projection
-17778,DE,DET,,True,17,DET,,,,False,,,,1.2,2026,ADL,no_projection
+17778,DE,DET,,True,17,DET,,,,False,,,,1.3,2026,ADL,no_projection
 17780,CB,NOS,,True,1,NOS,,,,False,,,,,2026,ADL,no_projection
 17780,CB,NOS,,True,2,NOS,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17780,CB,NOS,,True,3,NOS,1.2,1.2,1.2,False,,0.0,,,2026,ADL,no_projection
@@ -29663,7 +29663,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17797,S,ARI,,True,14,ARI,,,,False,,,,,2026,ADL,no_projection
 17797,S,ARI,,True,15,ARI,,,,True,OUT,,2026-12-27,1.3,2026,ADL,no_projection
 17797,S,ARI,,True,16,ARI,,,,True,OUT,,2027-01-03,1.7,2026,ADL,no_projection
-17797,S,ARI,,True,17,ARI,,,,False,QUESTIONABLE,,,1.3,2026,ADL,no_projection
+17797,S,ARI,,True,17,ARI,,,,False,QUESTIONABLE,,,1.4,2026,ADL,no_projection
 17798,S,NOS,,True,1,NOS,,,,False,,,,,2026,ADL,no_projection
 17798,S,NOS,,True,2,NOS,,,,False,,,,,2026,ADL,no_projection
 17798,S,NOS,,True,3,NOS,0.5,0.5,0.5,False,,0.0,,,2026,ADL,no_projection
@@ -30099,13 +30099,13 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17836,DT,PHI,,True,8,PHI,,,,False,,,,,2026,ADL,no_projection
 17836,DT,PHI,,True,9,PHI,,,,False,,,,,2026,ADL,no_projection
 17836,DT,PHI,,True,10,PHI,,,,False,,,,,2026,ADL,no_projection
-17836,DT,PHI,,True,11,PHI,,,,False,,,,,2026,ADL,no_projection
+17836,DT,PHI,,True,11,PHI,7.3,7.3,7.3,False,,0.0,,,2026,ADL,no_projection
 17836,DT,PHI,,True,12,PHI,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17836,DT,PHI,,True,13,PHI,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
 17836,DT,PHI,,True,14,PHI,11.5,11.5,11.5,False,,0.0,,,2026,ADL,no_projection
 17836,DT,PHI,,True,15,PHI,7.1,7.1,7.1,False,,0.0,,,2026,ADL,no_projection
 17836,DT,PHI,,True,16,PHI,7.5,7.5,7.5,False,,0.0,,,2026,ADL,no_projection
-17836,DT,PHI,,True,17,PHI,,,,False,,,,4.1,2026,ADL,no_projection
+17836,DT,PHI,,True,17,PHI,,,,False,,,,4.7,2026,ADL,no_projection
 17837,DT,BAL,,True,1,BAL,,,,False,,,,,2026,ADL,no_projection
 17837,DT,BAL,,True,2,BAL,,,,False,,,,,2026,ADL,no_projection
 17837,DT,BAL,,True,3,BAL,,,,False,,,,,2026,ADL,no_projection
@@ -30116,7 +30116,7 @@ player_id,pos,week1_team,first_fs,missing_week1_fs,week,team,points,active_score
 17837,DT,BAL,,True,8,BAL,,,,False,,,,,2026,ADL,no_projection
 17837,DT,BAL,,True,9,BAL,,,,False,,,,,2026,ADL,no_projection
 17837,DT,BAL,,True,10,BAL,,,,False,,,,,2026,ADL,no_projection
-17837,DT,BAL,,True,11,BAL,,,,False,,,,,2026,ADL,no_projection
+17837,DT,BAL,,True,11,BAL,4.0,4.0,4.0,False,,0.0,,,2026,ADL,no_projection
 17837,DT,BAL,,True,12,BAL,2.5,2.5,2.5,False,,0.0,,,2026,ADL,no_projection
 17837,DT,BAL,,True,13,BAL,,,,False,,,,,2026,ADL,no_projection
 17837,DT,BAL,,True,14,BAL,0.0,0.0,0.0,False,,0.0,,,2026,ADL,no_projection
