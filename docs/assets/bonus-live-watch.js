@@ -1331,7 +1331,7 @@ function teamStatRows(team,week){
   if(!Number.isFinite(fresh)||now-fresh<10*60000)return false;
   if(now-fresh>=75*60000||!completeGamedayForecast(latest)||latest.unverifiedFinalScores)return true;
   const players=latest.teams.flatMap(t=>[...t.starters,...(t.bench||[])]);
-  const scheduled=players.filter(p=>p.gameStatus!=='Bye'&&!(p.nflTeam==='FA'&&!p.kickoff));
+  const scheduled=players.filter(p=>p.gameStatus!=='Bye'&&!(p.gameStatus==='Final'&&Number(p.kickoff)>0&&Number(p.kickoff)*1000<=now)&&!(p.nflTeam==='FA'&&!p.kickoff));
   return !scheduled.length||scheduled.some(p=>!(Number(p.kickoff)*1000>now+3600000));
  }
  function stalePregameMatchup(now){

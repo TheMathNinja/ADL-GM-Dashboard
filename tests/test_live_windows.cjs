@@ -35,3 +35,19 @@ assert.equal(alternateDue(publication,true,false,true,now),false);
 assert.equal(alternateDue(publication,true,false,false,now),true); // manual
 assert.equal(alternateDue(publication,false,true,true,now),true); // live
 assert.equal(alternateDue({...publication,forecastsPending:true},true,false,true,now),true);
+
+// The Thursday final must not drive minute refreshes throughout the Friday gap.
+const finished={kickoff:now/1000-7*3600,gameStatus:'Final',liveProjection:9};
+sample.teams[1].starters.push(finished);
+sample.teams[4].bench=[finished,{nflTeam:'FA',kickoff:null,gameStatus:'Awaiting final status'}];
+assert.equal(due(54),false);
+assert.equal(alternateDue(publication,true,false,true,now),false);
+assert.equal(due(75),true);
+assert.equal(due(20,{unverifiedFinalScores:true}),true);
+assert.equal(alternateDue(publication,true,true,true,now),true);
+sample.teams[4].bench.push({kickoff:now/1000+1200,gameStatus:'Pregame'});
+assert.equal(due(54),true);
+sample.teams[4].bench=[{...finished,gameStatus:'Awaiting final status'}];
+assert.equal(due(54),true);
+sample.teams[4].bench=[{...finished,kickoff:null,nflTeam:'CHI'}];
+assert.equal(due(54),true);
