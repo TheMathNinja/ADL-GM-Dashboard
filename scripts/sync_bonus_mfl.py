@@ -53,6 +53,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--league', choices=BOOKS, required=True)
     p.add_argument('--dry-run', action='store_true')
+    p.add_argument('--reconcile', action='store_true')
     p.add_argument('--source-snapshot', type=Path)
     p.add_argument('--allow-queued', action='store_true',
                    help='Deprecated compatibility option; authoritative verification is always required')
@@ -69,6 +70,9 @@ def main():
         data = reports(ROOT, args.league, season, week)
         snapshot = dict(version=1,league=args.league,season=season,week=week,run_id=run_id,reports=data,reports_sha256=reports_digest(data))
     body = request_body(snapshot, 'preview' if args.dry_run else 'official')
+    if args.reconcile and not args.dry_run:
+        from reconcile_bonus import run
+        run(args.league, True, source=snapshot)
     digest = body['source_sha256']
     receipt_path = ROOT/'data/bonus_mfl_sync_metadata.json'
     ref = gspread.service_account_from_dict(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']),

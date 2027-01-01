@@ -35,6 +35,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     env:
       READY_WEEK: ${{ inputs.week }}
@@ -61,12 +62,14 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.source_run_id }}
       - name: Validate and synchronize Bonus Games
-        timeout-minutes: 8
+        timeout-minutes: 18
         env:
+          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
+          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
         run: |
-          pip install gspread==6.2.1
-          python -m unittest tests.test_score_corrections tests.test_apps_script_bridge tests.test_bonus_receipt tests.test_bonus_source_snapshot tests.test_thursday_workflow_contract
+          pip install gspread==6.2.1 beautifulsoup4==4.14.3
+          python -m unittest tests.test_reconcile_bonus tests.test_score_corrections tests.test_apps_script_bridge tests.test_bonus_receipt tests.test_bonus_source_snapshot tests.test_thursday_workflow_contract
           node tests/test_bonus_mfl.cjs
           node tests/test_bonus_direct.cjs
           node tests/test_bonus_q3.cjs
@@ -75,7 +78,7 @@ jobs:
             source_args+=(--source-snapshot artifacts/bonus-mfl-source/bonus-mfl-source.json)
           fi
           if [ "${{ inputs.mode }}" = "official" ]; then
-            python scripts/sync_bonus_mfl.py --league ADL "${source_args[@]}"
+            python scripts/sync_bonus_mfl.py --league ADL --reconcile "${source_args[@]}"
           else
             python scripts/sync_bonus_mfl.py --league ADL --dry-run "${source_args[@]}"
           fi

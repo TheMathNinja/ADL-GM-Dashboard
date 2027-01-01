@@ -362,7 +362,7 @@ jobs:
 
       - name: Synchronize and collect official Bonus Games verification
         id: bonus_mfl
-        timeout-minutes: 10
+        timeout-minutes: 23
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.schedule.outputs.score_status == 'official' && steps.elo.outcome == 'success'
         env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}

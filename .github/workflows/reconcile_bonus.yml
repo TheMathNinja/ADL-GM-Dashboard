@@ -1,0 +1,54 @@
+name: Reconcile late Bonus Game corrections
+on:
+  schedule:
+    # Early morning Eastern, before official Thursday scoring. January belongs to the prior season.
+    - cron: '13 6 * 1,9-12 *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply confirmed changes to previously verified Bonus Games
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: gm-dashboard-bonus-mfl
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the standings editor offline
+        run: |
+          python -m pip install beautifulsoup4==4.14.3
+          python -m unittest tests.test_reconcile_bonus
+      - name: Recheck previously posted quarters against official MFL scores
+        env:
+          MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
+          MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
+          MFL_PASSWORD: ${{ secrets.MFL_PASSWORD }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: |
+          args=()
+          if [ "$APPLY" = true ]; then args+=(--apply); fi
+          python -u scripts/reconcile_bonus.py --league ADL "${args[@]}"
+      - name: Save only verified replacement receipts
+        if: github.event_name == 'schedule' || inputs.apply
+        run: |
+          file=data/bonus_mfl_corrections.json
+          [ -f "$file" ] || exit 0
+          git add -- "$file"
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record verified MFL Bonus Game corrections [skip ci]' -- "$file"
+          git pull --rebase origin main
+          git push origin HEAD:main
