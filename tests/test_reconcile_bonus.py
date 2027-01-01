@@ -206,6 +206,11 @@ class ReconcileTests(unittest.TestCase):
         page+='<table><tr id=row_D_03_0005><td><input type=checkbox name=D_03_0005></td><td></td><td>3</td><td>+1 Ties</td><td>Q1 Bonus Game (#16 - 47 APW)</td></tr></table></form>'
         form = parse(page,'22686')
         self.assertEqual(form.rows[3,'0005']['T'],1)
+        mixed = parse(page.replace('+1 Ties', '+1&nbsp; Wins, +1&nbsp;Ties, '),'22686')
+        self.assertEqual([mixed.rows[3,'0005'][k] for k in 'WLT'],[1,0,1])
+        for invalid in (', ', '+1 Games'):
+            with self.assertRaises(ValueError):
+                parse(page.replace('+1 Ties',invalid),'22686')
         self.assertEqual(form.removals(3,['0005'])['D_03_0005'],'on')
         self.assertEqual(form.additions(3,{'0005':form.rows[3,'0005']})['WEEK0005'],'03')
         with self.assertRaises(ValueError):

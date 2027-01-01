@@ -75,14 +75,16 @@ def parse(page, league_id):
         match = re.fullmatch(r'row_(D_(\d+)_(\d{4}))', tr['id'])
         require(match, 'Invalid adjustment key')
         week, fid = key = int(match[2]), match[3]
-        cells = [' '.join(t.stripped_strings) for t in tr.select('td')]
+        cells = [' '.join(t.get_text(' ', strip=True).split()) for t in tr.select('td')]
         require(key not in rows and int(cells[2])==week, 'Duplicate or misdated adjustment')
         check, = tr.select('input[type=checkbox]')
         require(check['name']==match[1] and not check.has_attr('checked'), 'Wrong removal control')
         selectors[key] = check['name'], check.get('value','on')
-        row = dict(id=fid, week=week, W=0, L=0, T=0, note=' '.join(cells[4].split()))
-        for item in cells[3].strip(', ').split(','):
-            part = re.fullmatch(r'([+-]?\d+) (Wins|Losses|Ties)', item.strip())
+        row = dict(id=fid, week=week, W=0, L=0, T=0, note=cells[4])
+        parts = [p.strip() for p in cells[3].split(',') if p.strip()]
+        require(parts, 'Empty MFL record')
+        for item in parts:
+            part = re.fullmatch(r'([+-]?\d+) (Wins|Losses|Ties)', item)
             require(part, 'Unknown MFL record format')
             row[part[2][0]] += int(part[1])
         quarter = re.search(r'\bQ([1-4]) Bonus Game\b', row['note'])
