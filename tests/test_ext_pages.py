@@ -56,3 +56,18 @@ class Pages(unittest.TestCase):
                              (team['id'],board['rosterDate'],board['comp']['built_at']))
             for key,token in [('summary','cap-equation'),('comp','comp-pick-board'),('roster','cap-roster-table')]:
                 self.assertIn(token,view[key])
+
+class LatePages(unittest.TestCase):
+    def test_roster_build_finishes_after_six_minutes(self):
+        board=b'{"quotes":[1],"teams":[1],"season":2026}'
+        elapsed = 0
+        def advance(seconds):
+            nonlocal elapsed
+            elapsed += seconds
+        def ready(expected,url):
+            return elapsed >= (341 if expected == board else 351)
+        with patch.object(pages.time,'sleep',advance), patch.object(pages.subprocess,'run') as build, patch.object(pages,'matches',side_effect=ready) as read:
+            pages.verify(board, True, b'war')
+            build.assert_called_once()
+            self.assertLessEqual(read.call_count,24)
+            self.assertLess(elapsed,400)

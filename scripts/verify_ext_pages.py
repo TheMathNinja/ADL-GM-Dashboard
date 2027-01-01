@@ -36,7 +36,9 @@ def verify(expected, publish=False, war=None):
                             'repos/TheMathNinja/ADL-GM-Dashboard/pages/builds'],
                            check=True, timeout=20, stdout=subprocess.DEVNULL)
         if attempt < 11:
-            time.sleep(12)
+            # Roster Pages builds can take six minutes. Space the same 12
+            # probes farther apart after the initial fast publication check.
+            time.sleep(36 if publish and war is not None and attempt else 12)
     raise RuntimeError('Published data mismatch for '+', '.join(assets))
 
 

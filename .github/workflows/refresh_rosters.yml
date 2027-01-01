@@ -182,7 +182,7 @@ jobs:
           exit 1
 
       - name: Dispatch verified calculator deployment
-        timeout-minutes: 6
+        timeout-minutes: 11
         env:
           GH_TOKEN: ${{ secrets.ADL_GITHUB_WORKFLOW_TOKEN || github.token }}
         run: |
