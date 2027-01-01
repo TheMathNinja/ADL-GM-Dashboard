@@ -1,6 +1,9 @@
 """Read-only verification of the single shared ADL/FAFL publication."""
 from datetime import datetime, timezone, timedelta
-from chi_injury_report import verify_shared
+if __package__:
+    from .chi_injury_report import verify_shared
+else:
+    from chi_injury_report import verify_shared
 
 
 def check(read, now=None):
