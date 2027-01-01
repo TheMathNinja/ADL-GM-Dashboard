@@ -3,16 +3,16 @@
   "week": 16,
   "league_id": "60206",
   "status": "success",
-  "run_id": "52939284796",
-  "completed_at": "2026-12-31T09:44:10.183841+00:00",
+  "run_id": "53082793385",
+  "completed_at": "2027-01-01T03:53:33.991896+00:00",
   "bonus_mfl_verified": true,
   "payouts_verified": true,
   "process": "corrections",
-  "triggered_at": "2026-12-31T09:25:03.441887+00:00",
-  "trigger_run_id": "52939212407",
+  "triggered_at": "",
+  "trigger_run_id": "",
   "player_score_digest": "d1406a8eab0f01bb420c547cf56ed14bb2e19d6ea077fac5cb71bc5c3ae17e89",
-  "player_scores_captured_at": "2026-12-31T09:28:22.333884+00:00",
-  "player_scores_verified_at": "2026-12-31T09:44:10.120574+00:00",
+  "player_scores_captured_at": "2027-01-01T03:36:06.656252+00:00",
+  "player_scores_verified_at": "2027-01-01T03:53:33.904963+00:00",
   "correction_report": {
     "added": [],
     "changed_players": [
@@ -39,94 +39,331 @@
   },
   "scoring_audit": {
     "version": 1,
-    "checked": 1027,
+    "checked": 1214,
     "available": 1214,
-    "differences": [
-      {
-        "id": "13707",
-        "name": "Ward, Denzel",
-        "official": 26.4,
-        "calculated": 22.4,
-        "difference": -4.0
+    "differences": [],
+    "siteNewsAvailable": true,
+    "siteNewsApplied": {
+      "17140": {
+        "rawTotal": 9.0,
+        "changes": [
+          [
+            "Assists",
+            5,
+            4
+          ]
+        ]
       },
-      {
-        "id": "11769",
-        "name": "Lawrence, Demarcus",
-        "official": 7.5,
-        "calculated": 5.5,
-        "difference": -2.0
+      "16233": {
+        "rawTotal": 9.5,
+        "changes": [
+          [
+            "Assists",
+            1,
+            2
+          ]
+        ]
       },
-      {
-        "id": "15846",
-        "name": "Walker, Quay",
-        "official": 6.0,
-        "calculated": 7.5,
-        "difference": 1.5
+      "16450": {
+        "rawTotal": 8.0,
+        "changes": [
+          [
+            "Tackles",
+            3,
+            2
+          ]
+        ]
       },
-      {
-        "id": "16233",
-        "name": "Carter, Jalen",
-        "official": 11.0,
-        "calculated": 9.5,
-        "difference": -1.5
+      "11769": {
+        "rawTotal": 5.5,
+        "changes": [
+          [
+            "Tackles",
+            0,
+            1
+          ]
+        ]
       },
-      {
-        "id": "14957",
-        "name": "Robertson, Amik",
-        "official": 19.2,
-        "calculated": 20.4,
-        "difference": 1.2
+      "15916": {
+        "rawTotal": 0.0,
+        "changes": [
+          [
+            "Special Teams Assists",
+            0,
+            1
+          ]
+        ]
       },
-      {
-        "id": "15839",
-        "name": "Cross, Nick",
-        "official": 14.0,
-        "calculated": 13.0,
-        "difference": -1.0
+      "17390": {
+        "rawTotal": 1.2,
+        "changes": [
+          [
+            "Special Teams Tackles",
+            1,
+            0
+          ],
+          [
+            "Special Teams Assists",
+            0,
+            1
+          ]
+        ]
       },
-      {
-        "id": "16450",
-        "name": "Thomas, Drake",
-        "official": 7.0,
-        "calculated": 8.0,
-        "difference": 1.0
+      "15839": {
+        "rawTotal": 13.0,
+        "changes": [
+          [
+            "Tackles",
+            8,
+            9
+          ]
+        ]
       },
-      {
-        "id": "17187",
-        "name": "Riley, Quincy",
-        "official": 3.4,
-        "calculated": 2.4,
-        "difference": -1.0
+      "14957": {
+        "rawTotal": 20.4,
+        "changes": [
+          [
+            "Tackles",
+            7,
+            6
+          ]
+        ]
       },
-      {
-        "id": "14933",
-        "name": "Blackmon, Julian",
-        "official": 33.3,
-        "calculated": 33.8,
-        "difference": 0.5
+      "13707": {
+        "rawTotal": 22.4,
+        "changes": [
+          [
+            "Passes Defended",
+            0,
+            1
+          ]
+        ]
       },
-      {
-        "id": "15916",
-        "name": "Ogletree, Drew",
-        "official": 0.5,
-        "calculated": 0.0,
-        "difference": -0.5
+      "14933": {
+        "rawTotal": 33.8,
+        "changes": [
+          [
+            "Assists",
+            2,
+            1
+          ]
+        ]
       },
-      {
-        "id": "17140",
-        "name": "Mondon, Smael",
-        "official": 8.5,
-        "calculated": 9.0,
-        "difference": 0.5
+      "17187": {
+        "rawTotal": 2.4,
+        "changes": [
+          [
+            "Assists",
+            0,
+            1
+          ]
+        ]
       },
-      {
-        "id": "17390",
-        "name": "Edwards, Johnathan",
-        "official": 1.0,
-        "calculated": 1.2,
-        "difference": 0.2
+      "15846": {
+        "rawTotal": 7.5,
+        "changes": [
+          [
+            "Quarterback Hits",
+            1,
+            0
+          ]
+        ]
       }
-    ],
+    },
+    "reconciliation": {
+      "missingFromMFL": [],
+      "eventFeedOnly": [
+        {
+          "id": "17140",
+          "name": "Mondon, Smael",
+          "official": 8.5,
+          "raw": 9.0,
+          "prior": 9.0,
+          "corrected": 8.5,
+          "changes": [
+            [
+              "Assists",
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "16233",
+          "name": "Carter, Jalen",
+          "official": 11.0,
+          "raw": 9.5,
+          "prior": 9.5,
+          "corrected": 11.0,
+          "changes": [
+            [
+              "Assists",
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "16450",
+          "name": "Thomas, Drake",
+          "official": 7.0,
+          "raw": 8.0,
+          "prior": 8.0,
+          "corrected": 7.0,
+          "changes": [
+            [
+              "Tackles",
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "11769",
+          "name": "Lawrence, Demarcus",
+          "official": 7.5,
+          "raw": 5.5,
+          "prior": 5.5,
+          "corrected": 7.5,
+          "changes": [
+            [
+              "Tackles",
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "15916",
+          "name": "Ogletree, Drew",
+          "official": 0.5,
+          "raw": 0.0,
+          "prior": 0.0,
+          "corrected": 0.5,
+          "changes": [
+            [
+              "Special Teams Assists",
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "17390",
+          "name": "Edwards, Johnathan",
+          "official": 1.0,
+          "raw": 1.2,
+          "prior": 1.2,
+          "corrected": 1.0,
+          "changes": [
+            [
+              "Special Teams Tackles",
+              1,
+              0
+            ],
+            [
+              "Special Teams Assists",
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "15839",
+          "name": "Cross, Nick",
+          "official": 14.0,
+          "raw": 13.0,
+          "prior": 13.0,
+          "corrected": 14.0,
+          "changes": [
+            [
+              "Tackles",
+              8,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "14957",
+          "name": "Robertson, Amik",
+          "official": 19.2,
+          "raw": 20.4,
+          "prior": 20.4,
+          "corrected": 19.2,
+          "changes": [
+            [
+              "Tackles",
+              7,
+              6
+            ]
+          ]
+        },
+        {
+          "id": "13707",
+          "name": "Ward, Denzel",
+          "official": 26.4,
+          "raw": 22.4,
+          "prior": 22.4,
+          "corrected": 26.4,
+          "changes": [
+            [
+              "Passes Defended",
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "14933",
+          "name": "Blackmon, Julian",
+          "official": 33.3,
+          "raw": 33.8,
+          "prior": 33.8,
+          "corrected": 33.3,
+          "changes": [
+            [
+              "Assists",
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "17187",
+          "name": "Riley, Quincy",
+          "official": 3.4,
+          "raw": 2.4,
+          "prior": 2.4,
+          "corrected": 3.4,
+          "changes": [
+            [
+              "Assists",
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "15846",
+          "name": "Walker, Quay",
+          "official": 6.0,
+          "raw": 7.5,
+          "prior": 7.5,
+          "corrected": 6.0,
+          "changes": [
+            [
+              "Quarterback Hits",
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "unexplained": [],
+      "unverifiedNotices": []
+    },
+    "eventSource": "fresh MFL request",
+    "eventTimestamp": "1798610700",
     "digest": "d1406a8eab0f01bb420c547cf56ed14bb2e19d6ea077fac5cb71bc5c3ae17e89"
   }
 }
