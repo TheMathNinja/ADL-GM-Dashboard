@@ -3,10 +3,8 @@ library(readr)
 source("R/nfl_teams.R")
 source("R/nfl_schedule_read.R")
 
-season <- suppressWarnings(as.integer(Sys.getenv("CURRENT_SEASON", unset = format(Sys.Date(), "%Y"))))
-if (is.na(season)) {
-  season <- as.integer(format(Sys.Date(), "%Y"))
-}
+source("R/football_season.R")
+season <- football_season()
 
 dir.create("data", recursive = TRUE, showWarnings = FALSE)
 

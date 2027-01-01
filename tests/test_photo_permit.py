@@ -23,3 +23,14 @@ class PhotoPermit(unittest.TestCase):
             with patch.object(photos,'get',side_effect=error) as get:
                 with self.assertRaises(CoordinationError):photos.directory(2026)
                 self.assertEqual(get.call_count,count)
+
+class Season(unittest.TestCase):
+    def test_january_directory(self):
+        from tempfile import TemporaryDirectory
+        from datetime import datetime, timezone
+        with TemporaryDirectory() as tmp, patch.object(photos,'ROOT',Path(tmp)), patch('football_season.datetime') as clock, patch.dict('os.environ',clear=True):
+            clock.now.return_value=datetime(2027,1,2,tzinfo=timezone.utc)
+            for args, year in [([],2026),(['--year','2025'],2025)]:
+                with patch.object(sys,'argv',['photos']+args), patch.object(photos,'directory',side_effect=ValueError) as read:
+                    self.assertRaises(ValueError,photos.main)
+                    read.assert_called_once_with(year)

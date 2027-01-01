@@ -3,8 +3,10 @@ Reads all 32 official NFL rosters, then checks official profiles for remaining
 current players. Public source data only; never reads league rosters or EXT.
 """
 if __package__:
+    from .football_season import current_season
     from .mfl_budget import guarded_open, _PermitUnavailable
 else:
+    from football_season import current_season
     from mfl_budget import guarded_open, _PermitUnavailable
 import csv,io,argparse,concurrent.futures,datetime,html,json,pathlib,re,time,unicodedata,urllib.request
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -42,7 +44,7 @@ def compatible(nfl,mfl):
  return mfl in groups.get(nfl,{nfl})
 
 def main():
- parser=argparse.ArgumentParser();parser.add_argument('--year',type=int,default=datetime.datetime.now().year);parser.add_argument('--offline',action='store_true');args=parser.parse_args()
+ parser=argparse.ArgumentParser();parser.add_argument('--year',type=int,default=current_season());parser.add_argument('--offline',action='store_true');args=parser.parse_args()
  folder=ROOT/'work/player-photos';folder.mkdir(parents=True,exist_ok=True)
  authority=folder/'mfl-players.json'
  if not args.offline:authority.write_text(directory(args.year),encoding='utf-8')
@@ -100,8 +102,8 @@ def main():
   if person.get('espn_id'):by_espn.setdefault(person['espn_id'],[]).append(person)
   for name in {person.get('display_name',''),person.get('football_name','')+' '+person.get('last_name',''),person.get('first_name','')+' '+person.get('last_name','')}:
    named.setdefault(key(name),{})[person['gsis_id']]=person
- directory=json.loads((ROOT/'data/player-directory.json').read_text(encoding='utf-8')) if (ROOT/'data/player-directory.json').exists() else {}
- for pid,p in {**directory,**current}.items():
+ catalog=json.loads((ROOT/'data/player-directory.json').read_text(encoding='utf-8')) if (ROOT/'data/player-directory.json').exists() else {}
+ for pid,p in {**catalog,**current}.items():
   if pid in photos:continue
   direct=by_espn.get(str(p.get('espn_id','')),[])
   candidates=direct or [r for r in named.get(key(p['name']),{}).values()if compatible(r.get('position',''),p.get('position',p.get('pos','')))]
@@ -110,8 +112,8 @@ def main():
   if len(candidates)==1:
    r=candidates[0];photos[pid]={'mflId':pid,'name':r['display_name'],'mflName':p['name'],'team':r.get('latest_team'),'position':p.get('position',p.get('pos')),'photo':asset(r['headshot']),'source':'Official NFL GSIS headshot via nflverse player identity crosswalk','matchedBy':'shared-espn-identity-and-birthdate' if direct and birthday else 'shared-espn-identity' if direct else 'name-position-birthdate' if birthday else 'unique-name-and-position','gsisId':r['gsis_id'],'birthDate':r.get('birth_date')}
  # Preserve established official NFL images for older identities without requiring ownership.
- directory=json.loads((ROOT/'data/player-directory.json').read_text(encoding='utf-8')) if (ROOT/'data/player-directory.json').exists() else {}
- for pid,p in directory.items():
+ catalog=json.loads((ROOT/'data/player-directory.json').read_text(encoding='utf-8')) if (ROOT/'data/player-directory.json').exists() else {}
+ for pid,p in catalog.items():
   if pid not in photos and p.get('photo') and asset(p['photo']):photos[pid]={'mflId':pid,'name':p['name'],'photo':asset(p['photo']),'source':'retained official NFL CDN image','matchedBy':'existing-verified-player-id'}
  # Normalize retained entries too; never preserve blurred lazy-loading transforms.
  for entry in photos.values():
