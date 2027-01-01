@@ -4,6 +4,10 @@ run-name: ${{ inputs.authorize_official_writes != true && 'ADL manual preview' |
 on:
   workflow_dispatch:
     inputs:
+      reconcile_week_11:
+        description: Rebuild the independently audited 2026 Week 11 correction through Week 16
+        type: boolean
+        default: false
       triggered_at:
         description: "UTC time when the MFL checker dispatched this refresh"
         type: string
@@ -63,6 +67,7 @@ jobs:
 
     env:
       ADL_SCORE_WEEK: ${{ inputs.ready_week }}
+      RECONCILE_W11: ${{ inputs.reconcile_week_11 }}
       READY_WEEK: ${{ inputs.ready_week }}
       TRIGGERED_AT: ${{ inputs.triggered_at }}
       TRIGGER_RUN_ID: ${{ inputs.trigger_run_id }}
@@ -231,7 +236,17 @@ jobs:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
         run: |
           python3 scripts/correction_impact.py capture --league ADL --week "$READY_WEEK"
+          if [ "$RECONCILE_W11" = true ]; then
+            test "$CURRENT_SEASON:$READY_WEEK:$REFRESH_PROCESS" = 2026:16:corrections
+            test "${{ steps.schedule.outputs.score_status }}" = official
+            python3 scripts/score_corrections.py --capture --week 11
+            test "$(jq -r .digest .refresh_player_scores.json)" = 45a0acc4da61f4d232b7c82eb9b3cd8b74ef02ae37938a4d703c6513a815eb1f
+            mv .refresh_player_scores.json "$RUNNER_TEMP/audited-week-11.json"
+          fi
           python3 scripts/score_corrections.py --capture --week "$READY_WEEK"
+          if [ "$RECONCILE_W11" = true ]; then
+            test "$(jq -r .digest .refresh_player_scores.json)" = d1406a8eab0f01bb420c547cf56ed14bb2e19d6ea077fac5cb71bc5c3ae17e89
+          fi
 
       - name: Archive timestamped player-score input
         if: always() && inputs.ready_week != '' && steps.schedule.outputs.should_run == 'true'
@@ -316,6 +331,17 @@ jobs:
 
           echo "The Commissioner Dashboard accepted the dispatch, but its run could not be identified."
           exit 1
+
+      - name: Verify all 512 actual and potential totals against the audited source
+        if: inputs.reconcile_week_11
+        run: |
+          python3 - <<'PYTHON'
+          import csv, hashlib, json
+          rows = csv.DictReader(open('data/weekly_team_metrics.csv'))
+          data = sorted([int(r['week']), r['franchise_id'].zfill(4), round(float(r['franchise_score'])*10),
+                         round(float(r['potential_points'])*10)] for r in rows if int(r['season']) == 2026)
+          assert hashlib.sha256(json.dumps(data).encode()).hexdigest() == '732781bb7c1e7c5efcaa4852cdbc9a88ef02b58d508dede295b7848c354ada4b', 'Source changed. Recheck before publishing.'
+          PYTHON
 
       - name: Publish official workbook Elo
         id: elo
@@ -441,7 +467,7 @@ jobs:
         run: python scripts/bracket.py --league ADL
 
       - name: Reconcile completed three-team postseason matchups in MFL
-        if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.schedule.outputs.score_status == 'official' && inputs.score_revision != '' && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 13 && fromJSON(inputs.ready_week) <= 17
+        if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && steps.schedule.outputs.score_status == 'official' && inputs.score_revision != '' && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 13 && fromJSON(inputs.ready_week) <= 17 && !inputs.reconcile_week_11
         env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
@@ -455,7 +481,7 @@ jobs:
           python scripts/write_mfl.py --league ADL --official-week "$OFFICIAL_WEEK" --reconcile-completed --previous-bracket "$previous_bracket"
 
       - name: Enter and verify next postseason schedule in MFL
-        if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && ((inputs.score_revision == '' && steps.schedule.outputs.score_status == 'unofficial') || (inputs.score_revision != '' && steps.schedule.outputs.score_status == 'official')) && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 12 && fromJSON(inputs.ready_week) < 17
+        if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true && ((inputs.score_revision == '' && steps.schedule.outputs.score_status == 'unofficial') || (inputs.score_revision != '' && steps.schedule.outputs.score_status == 'official')) && inputs.ready_week != '' && fromJSON(inputs.ready_week) >= 12 && fromJSON(inputs.ready_week) < 17 && !inputs.reconcile_week_11
         env:
           MFL_ACTIONS_TOKEN: ${{ secrets.MFL_ACTIONS_TOKEN }}
           MFL_USERNAME: ${{ secrets.MFL_USERNAME }}
@@ -540,6 +566,29 @@ jobs:
         env:
           SCORE_REVISION: ${{ inputs.score_revision }}
         run: python3 scripts/correction_impact.py compare --league ADL --week "$READY_WEEK"
+
+      - name: Verify refreshed Week 11 matchups and player history before publication
+        if: inputs.reconcile_week_11
+        env:
+          BONUS_STATUS: ${{ steps.bonus_dashboard.outcome }}
+        run: |
+          test "$BONUS_STATUS" = success
+          python3 - <<'PYTHON'
+          import json, os, pathlib
+          out = pathlib.Path('docs/bonus-games/matchups')
+          scores = json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'audited-week-11.json').read_text())['scores']
+          teams = json.loads((out/'week-11.json').read_text())['teams']
+          assert len(teams) == 32
+          for t in teams:
+              for p in t['starters'] + t['bench']:
+                  assert p['score'] == float(scores.get(p['id'], 0))
+                  if p['score']:
+                      assert p['scoringDetails']['total'] == p['score']
+              assert round(sum(p['score'] for p in t['starters']), 1) == t['score']
+          games = {k:v[10][0] for f in (out/'player-history').glob('*.json')
+                   for k,v in json.loads(f.read_text())['players'].items() if len(v)>10 and v[10] and v[10][0] is not None}
+          assert games == {k:float(v) for k,v in scores.items()}
+          PYTHON
 
       - name: Test generated Playoff Picture in Chromium
         if: steps.schedule.outputs.should_run == 'true' && inputs.authorize_official_writes == true
@@ -640,6 +689,12 @@ jobs:
           for outcome in $COMPONENT_OUTCOMES; do
             test "$outcome" = success || { echo "A component did not finish; readiness poll may retry."; exit 1; }
           done
+          if [ "$RECONCILE_W11" = true ]; then
+            mv .refresh_player_scores.json "$RUNNER_TEMP/through-week.json"
+            cp "$RUNNER_TEMP/audited-week-11.json" .refresh_player_scores.json
+            python3 scripts/score_corrections.py --complete --week 11
+            mv "$RUNNER_TEMP/through-week.json" .refresh_player_scores.json
+          fi
           python3 scripts/score_corrections.py --complete --week "$READY_WEEK"
           python3 scripts/score_readiness.py --complete
           python3 scripts/correction_impact.py promote --league ADL --week "$READY_WEEK"
@@ -722,7 +777,7 @@ jobs:
   request_completion_email:
     name: Request weekly completion email
     needs: refresh
-    if: needs.refresh.result == 'success' && inputs.authorize_official_writes == true && inputs.ready_week != ''
+    if: needs.refresh.result == 'success' && inputs.authorize_official_writes == true && inputs.ready_week != '' && !inputs.reconcile_week_11
     runs-on: ubuntu-24.04
     steps:
       - name: Dispatch shared completion verifier
