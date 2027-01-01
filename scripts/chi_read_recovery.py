@@ -6,10 +6,15 @@ from http.client import IncompleteRead
 
 def guarded(request):
     delays = iter((15, 45, 60))
-    deadline = time.monotonic() + 190
+    started = time.monotonic()
+    deadline = started + 190
+    wrote = False
+    reserved = True
 
     def send(endpoint, query='', value=None):
+        nonlocal wrote, reserved
         if value is not None:
+            wrote = True
             return request(endpoint, query, value)
         while True:
             try:
@@ -27,11 +32,19 @@ def guarded(request):
                         minimum = int(wait)
                     exc.close()
                 delay = next(delays, None)
-                if delay is None:
-                    raise
-                delay = max(delay, minimum)
-                if time.monotonic() + delay + 25 > deadline:
-                    raise
+                # A slow directory may consume every retry before the PUT.
+                # Reserve one target GET after publication, never a second PUT.
+                if delay is None or time.monotonic() + max(delay, minimum) + 25 > deadline:
+                    if not (wrote and reserved and endpoint == 'defensive-playing-news'
+                            and query == '&targets=all' and isinstance(exc, HTTPError)
+                            and exc.code == 503):
+                        raise
+                    reserved = False
+                    delay = max(30, minimum)
+                    if time.monotonic() + delay + 25 > started + 245:
+                        raise
+                else:
+                    delay = max(delay, minimum)
                 print(f'CHI snapshot read unavailable. Retrying in {delay}s.', flush=True)
                 time.sleep(delay)
     return send

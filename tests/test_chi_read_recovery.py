@@ -18,6 +18,28 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(HTTPError):read('feed')
         self.assertEqual(sleep.call_args_list,[call(15),call(45),call(60)])
 
+    def test_reserved_target_read_after_slow_source(self,sleep):
+        endpoint='defensive-playing-news'
+        retry=lambda: error(503,{'Retry-After':'60'})
+        op=Mock(side_effect=[retry(),retry(),retry(),1,2,retry(),3,retry()])
+        read=guarded(op)
+        self.assertEqual(read(endpoint,'&targets=all'),1)
+        self.assertEqual(read(endpoint,value={'week':17}),2)
+        self.assertEqual(read(endpoint,'&targets=all'),3)
+        with self.assertRaises(HTTPError):read(endpoint,'&targets=all')
+        self.assertEqual(sleep.call_args_list,[call(60)]*4)
+        self.assertEqual(op.call_args_list.count(call(endpoint,'',{'week':17})),1)
+
+    def test_reserve_requires_write_and_time(self,sleep):
+        endpoint='defensive-playing-news'
+        for wrote in (True,False):
+            op=Mock(side_effect=[1,error(503,{'Retry-After':'60'})])
+            with patch('chi_read_recovery.time.monotonic',side_effect=[0,200,200]):
+                read=guarded(op)
+                read(endpoint,value={} if wrote else None)
+                with self.assertRaises(HTTPError):read(endpoint,'&targets=all')
+        sleep.assert_not_called()
+
     def test_no_replay(self,sleep):
         for exc in (error(500), TimeoutError()):
             op=Mock(side_effect=exc)
