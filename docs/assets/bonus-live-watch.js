@@ -599,7 +599,7 @@
    return impacted||series?{...t,liveMatchups:impacted?{}:t.liveMatchups,postseasonWin:undefined}:t;
   })};
  }
- if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={recoverySchedule,alternateDue,pregameRecoveryDue,applyRecovery,hoverBreakdown,retainSettledOdds,eligibleBench,reserveLabel,cachedPregameInputs,historyPopupLeft,matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,emergencyScores,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
+ if(typeof document==='undefined'){globalThis.BonusLiveWatchCore={publishedRead,recoverySchedule,alternateDue,pregameRecoveryDue,applyRecovery,hoverBreakdown,retainSettledOdds,eligibleBench,reserveLabel,cachedPregameInputs,historyPopupLeft,matchupMarkup,currentOpponent,usePlayerHistory,playerNewsUrl,applyConfirmedNflFinals,injuryBadge,lineupEfficiency,finishedLineupMetrics,playerUnavailableForLiveDisplay,finishedLineupArrow,liveApWeeks,sameStatsRegion,projectedPointsStanding,projectedPointsMarkup,readMflRefresh,readGamedayForecast,emergencyScores,recentScore,completeGamedayForecast,applyMflRefresh,weekStarted,activityMarkup,matchupLive,displayPlayerName,submissionTime,activeLineup,matchupStarted,teamAbbr,matchupDone,probabilityText,tieMarkup,canOverlay,bonusView,inWindow,clock,liveWeekLabel,sortedStarters,playerLive,playerToPlay,teamProgress,weeklyMoneyLeaders,matchingScoringDetails,allPlay,standings,bonusPercentages,nflScoreMarkup,unitOnFieldProgress,unitOnFieldMarkup,playerOnField,playerOnFieldBall};return}
 
  const gameday=!!document.querySelector('[data-gameday]');
  const snapshotKey='gameday:snapshot:v3:'+DATA.league+':'+DATA.season;
@@ -1321,6 +1321,17 @@ function teamStatRows(team,week){
  let lastPregameCheck=0;
  // The primary Watch file is still read on every poll. Avoid demanding a
  // 90-second backup of an hourly publication far from the first kickoff.
+ // A speculative download can expire while the rest of the page loads.
+ // Retry the free published file once before requesting live computation.
+ async function publishedRead(pending,started,url,read=fetch){
+  const early=pending&&Date.now()-started<20000;
+  if(early){
+   const response=await pending;
+   if(response?.ok||[401,403,429].includes(response?.status))return response;
+  }
+  try{return await read(url,{cache:'no-store',signal:AbortSignal.timeout(early?10000:20000)});}
+  catch(e){if(!early)throw e;return {ok:false,status:0};}
+ }
  function alternateDue(data,force,active,automaticGameday,now){
   const fetched=Date.parse(data.fetchedAt);
   if(!(force||active)||!(now-fetched>90000))return false;
@@ -1362,7 +1373,7 @@ function teamStatRows(team,week){
    const base=matchup&&(!sameWeek||Date.parse(matchup.fetchedAt)>Date.parse(snapshot.fetchedAt))?matchup:snapshot;
    note('Requesting MFL refresh',base);await acceptSnapshot(await (gameday?readGamedayForecast(base,fetch,true):readMflRefresh(base)));error='';refreshNotice='Lineups and scores refreshed from MFL at '+stamp.format(new Date(snapshot.fetchedAt));return;}const snapshotFile=gameday?'gameday.json':'live.json';const url=`https://raw.githubusercontent.com/TheMathNinja/${DATA.league}-GM-Dashboard/live-bonus-watch/${snapshotFile}?${force?'refresh='+Date.now()+'-'+Math.random().toString(36).slice(2):'minute='+minute}`;note('Requesting published snapshot',null,force?'manual':'poll');const pending=firstRead;
    firstRead=null;
-   const r=pending&&Date.now()-firstReadAt<20000?((await pending)||{ok:false}):await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+   const r=await publishedRead(pending,firstReadAt,url);
    if(!r.ok){
     if(gameday){
      const context=matchup??window.WeeklyMatchups?.refreshContext?.();

@@ -51,3 +51,20 @@ sample.teams[4].bench=[{...finished,gameStatus:'Awaiting final status'}];
 assert.equal(due(54),true);
 sample.teams[4].bench=[{...finished,kickoff:null,nflTeam:'CHI'}];
 assert.equal(due(54),true);
+
+(async()=>{
+ const {publishedRead}=globalThis.BonusLiveWatchCore;
+ let calls=0;
+ const good={ok:true},read=async()=>{calls++;return good;};
+ for(const response of [good,{ok:false,status:429},{ok:false,status:403},{ok:false,status:401}]){
+  assert.equal(await publishedRead(Promise.resolve(response),Date.now(),'file',read),response);
+ }
+ assert.equal(calls,0);
+ for(const response of [null,{ok:false,status:503}]){
+  assert.equal(await publishedRead(Promise.resolve(response),Date.now(),'file',read),good);
+ }
+ assert.equal(calls,2);
+ assert.equal((await publishedRead(Promise.resolve(null),Date.now(),'file',async()=>{calls++;throw Error('offline')})).ok,false);
+ assert.equal(calls,3);
+ await assert.rejects(publishedRead(null,0,'file',async()=>{throw Error('offline')}),/offline/);
+})().catch(e=>{console.error(e);process.exitCode=1;});
