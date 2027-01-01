@@ -238,7 +238,7 @@
    if(missingPoints&&bank!=null&&verifiedScore(old.projectedScore)!=null)values.push('Proj. '+fmt(bank+old.projectedScore));
    if(missingOdds&&Number.isFinite(odds?.win)&&odds.win>=0&&odds.win<=1)values.push('Win '+escape(shared().probabilityText(odds.win,false)));
   }
-  const history=values.length?' · Last simulation (not current) '+new Date(old.at).toISOString().slice(5,16).replace('T',' ')+' UTC · '+values.join(' · '):'';
+  const history=values.length?' · Last simulation (not current) '+new Date(old.at).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'})+' · '+values.join(' · '):'';
   return '<span data-forecast-pending style="display:block;white-space:normal;line-height:1.35">Forecast pending'+history+'</span>';
  }
  function cardTeam(t,other,bye=false,postseason=null,participants=[t,other]){

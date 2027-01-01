@@ -141,7 +141,7 @@ async function start(){
     await loadExt(d);
     extension(d);
   }else ({ext:basicExtension,cap,comp})[tool](d);
-  notice.textContent=tool==='comp'?'Published '+d.comp.built_at:(d.officialWeek<d.week?'UNOFFICIAL Week '+d.week+' estimates · Official scores through Week '+d.officialWeek:'Official scores through Week '+d.week)+' · Rosters '+d.rosterDate+' UTC';
+  notice.textContent=tool==='comp'?'Published '+new Date(d.comp.built_at.replace(' ','T').replace(' UTC','Z')).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'}):(d.officialWeek<d.week?'UNOFFICIAL Week '+d.week+' estimates · Official scores through Week '+d.officialWeek:'Official scores through Week '+d.week)+' · Rosters '+new Date(d.rosterDate.replace(' ','T')+'Z').toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
   const timestamp=Date.parse((tool==='comp'?d.comp.built_at:d.rosterDate+' UTC').replace(' ','T').replace(' UTC','Z'));
   if(!Number.isFinite(timestamp)||Date.now()-timestamp>86400000){
     notice.dataset.state='review';notice.textContent+=' · Check freshness before relying on this snapshot.';

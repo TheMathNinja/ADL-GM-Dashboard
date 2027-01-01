@@ -40,7 +40,7 @@ window.rosterRefresh = function (button, board, selection) {
        newer.rosterDate>board.rosterDate){
       const target=new URL(location.href);
       for(const [key,v] of Object.entries(selection()))if(v)target.searchParams.set(key,v);
-      status.textContent='Newer rosters were published at '+newer.rosterDate+' UTC.';
+      status.textContent='Newer rosters were published at '+new Date(newer.rosterDate.replace(' ','T')+'Z').toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'})+'.';
       hint.textContent='Open the updated calculation in a new tab to keep your current work.';
       link.textContent='View updated rosters';
       link.href=target.href;
