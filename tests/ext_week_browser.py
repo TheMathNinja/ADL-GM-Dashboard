@@ -41,6 +41,43 @@ with sync_playwright() as p:
   page.mouse.move(box['x']+box['width']/2,box['y']+10,steps=10)
   page.mouse.up()
   assert slider.input_value()=='8',slider.input_value()
+  assert page.locator('.robust-season-row').count()==4
+  assert page.locator('.pr-summary-section').count()==3
+  if width<600:page.get_by_role('button',name='Results',exact=True).click()
+  for sel in ('[data-points-year="2026"]','[data-salary-position]'):
+   btn=page.locator('.pr-summary-row '+sel).first
+   assert btn.get_attribute('data-points-week' if 'points' in sel else 'data-salary-week')=='8'
+   btn.click()
+   page.locator('#adl-rank-popover tbody tr').first.wait_for(timeout=4000)
+   page.keyboard.press('Escape')
+  if width<600:page.get_by_role('button',name='Inputs',exact=True).click()
+  team=page.locator('select').first
+  team.select_option('Free Agents')
+  fee=page.get_by_label('Hypothetical current salary',exact=False)
+  term=page.get_by_label('Hypothetical current contract years',exact=False)
+  assert fee.input_value()=='' and not salary.count()
+  fee.fill('-1')
+  assert not salary.count()
+  fee.fill('4.25')
+  assert salary.count() and page.locator('details tbody tr').count()==5
+  term.press('End')
+  assert not salary.count() and term.input_value()=='6'
+  term.press('Home')
+  assert salary.count()
+  picker=page.get_by_role('combobox',name='Player')
+  picker.click()
+  picker.press('ArrowDown')
+  picker.press('Enter')
+  assert fee.input_value()=='' and term.input_value()=='1'
+  team.select_option('both')
+  i=page.evaluate("()=>bank.weeks.findIndex(ws=>ws[8].option?.length>0)")
+  if i>=0:
+   page.locator('select').nth(1).select_option(str(i),force=True)
+   box5=page.locator('.fifth-year-sim input')
+   box5.check()
+   assert salary.text_content()==page.evaluate("i=>'$'+bank.weeks[i][8].option[0].toFixed(2)+'m'",i)
+   assert '5th year option' in page.locator('#output').text_content()
+   box5.uncheck()
   assert not errors,errors
   print(width,conf,'passed')
   page.close()

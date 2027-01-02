@@ -9,7 +9,7 @@ async function loadExt(d){
 function rankContent(p){
  if(!p.metric){
   // Keep only the requested extra rank, as in the original salary hover.
-  const {max,html}=bank.salary[p.position],wrap=document.createElement('template');
+  const {max,html}=(Number(p.week)===0&&bank.detail?bank.detail.offseason:bank.salary)[p.position],wrap=document.createElement('template');
   wrap.innerHTML=html;
   const table=wrap.content.querySelector('template').content;
   let last=2*Math.floor((max+2)/2)-2;
@@ -26,9 +26,15 @@ function rankContent(p){
  const avg=p.metric==='avg',current=Number(p.year)===Number(publishedSeason);
  add(box,'div',p.year+' '+p.position+(avg?' PPG':' Total points')+' Rankings','rank-popover-title');
  if(p.note)add(box,'div',p.note,'rank-popover-note');
- const rows=bank.points[[p.year,p.position,p.metric].join(' ')]||[];
+ const pool=current&&bank.detail?bank.detail.pools[Number(p.week)-1]:null;
+ let rows=bank.points[[p.year,p.position,p.metric].join(' ')]||[];
+ if(current&&bank.detail||!rows.length&&bank.detail){
+  const all=current?pool?.rows:bank.detail.priorPools[p.year];
+  rows=(all||[]).filter(r=>r.pos===p.position).map(r=>({...r,value:r[p.metric],excluded:avg&&r.gp<(pool?.min??8)}))
+   .sort((a,b)=>Number(b.value)-Number(a.value)||a.label.localeCompare(b.label));
+ }
  if(avg)add(box,'div',!current?'Ranked pool: 8+ games. Gray players are excluded.':rows.length?
-  'PPG comparison pool: '+bank.min+'+ Active games (maximum NFL games through Week '+bank.week+' = '+bank.max+')':'PPG comparison pool unavailable.','rank-popover-note');
+  'PPG comparison pool: '+(pool?.min??bank.min)+'+ Active games (maximum NFL games through Week '+p.week+' = '+(pool?.max??bank.max)+')':'PPG comparison pool unavailable.','rank-popover-note');
  if(!rows.length)add(box,'p','No scores available for this week.');
  else{
   const table=add(add(box,'div',null,'rank-popover-scroll'),'table'),head=add(add(table,'thead'),'tr');
@@ -44,9 +50,94 @@ function rankContent(p){
  }
  return '<template>'+wrap.innerHTML+'</template>';
 }
+// Reuse exported R ranks and salary curves. No requests or writes on slider movement.
+function rankInputs(q,w,season){
+ const detail=bank.detail;
+ if(!detail.byPlayer){
+  detail.byPlayer=new Map();
+  for(const row of detail.history){
+   const id=String(row.player_id);
+   if(!detail.byPlayer.has(id))detail.byPlayer.set(id,[]);
+   const recent=detail.byPlayer.get(id);
+   if(recent.length<2)recent.push(row);
+  }
+  detail.byWeek=detail.pools.map(pool=>new Map(pool.rows.map(r=>[String(r.player_id),r])));
+ }
+ const current=detail.byWeek[w-1]?.get(q.id);
+ const prior=detail.byPlayer.get(q.id)||[];
+ const now={gp:0,pos:q.name.split(' ').at(-1),...current,season};
+ const list=[now,...(now.robust_pr?[now,...prior]:prior)].slice(0,3);
+ const salary=w?bank.salary:detail.offseason;
+ const rows=list.map(r=>{
+  const floor=bank.floors[r.pos].rank;
+  const n=Math.min(r.pr_final??floor,floor);
+  return {...r,n,epv:salary[r.pos].values[n]};
+ });
+ return {rows,salary,robust:rows.length>1,best:Math.max(...rows.map(row=>row.epv))};
+}
+function hypotheticalRates(salary,years,w,best){
+ function round(n){
+  const x=n*100,a=Math.floor(x);
+  return (a+Number(x-a>=.5-2*Number.EPSILON*Math.max(1,x)))/100;
+ }
+ function annuity(n){let sum=0;for(let i=0;i<n;i++)sum+=1.1**i;return sum}
+ const base=Math.max(best,.75*salary),f=w/17;
+ return Array.from({length:6-years},(_,i)=>{
+  const y=i+1,e=Math.max(2.01,round(base*(1.15-.05*y)));
+  const amount=salary*annuity(years)-salary*f+e*1.1**years*annuity(y);
+  return [y,Math.max(2.01,round(amount/(annuity(years+y)-f))),e,round(base)];
+ });
+}
+function showInputs(zone,q,w,d,info){
+ const panel=add(zone,'div',null,'pr-summary-row');
+ const used=info.rows[1]?.season===d.season&&info.rows[1].epv===info.best?1:info.rows.findIndex(r=>r.epv===info.best);
+ function trigger(parent,label,attrs,desc){
+  const b=add(add(parent,'span',null,'rank-popover-host'),'button',label,'rank-popover-trigger');
+  b.type='button';Object.assign(b.dataset,attrs);
+  b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',desc);
+ }
+ const report=add(zone.querySelector('.eligibility-wrap'),'div',null,'robust-season-report');
+ for(let year=d.season;year>d.season-4;year--){
+  const row=year===d.season?info.rows[0]:bank.detail.priorPools[year]?.find(r=>String(r.player_id)===q.id);
+  const el=add(report,'div',null,'robust-season-row'+(info.rows.some(r=>r.season===year)?'':' not-used'));
+  add(el,'span',year+':','robust-season-year');
+  if(!row){add(el,'span','--');continue}
+  add(el,'span',(row.gp||0)+' games','robust-season-gp');
+  const state=add(el,'span',null,'robust-season-state'),yes=row.robust_pr,cls=yes?' robust':' not-robust';
+  add(state,'span',yes?'Robust':'Not Robust','robust-season-status'+cls);
+  add(state,'span',yes?'✓':'×','robust-season-icon'+cls);
+  const ranks=add(el,'span',null,'robust-season-ranks'+cls);
+  for(const [title,metric,n] of [['Tot','total',row.pr_total],['Avg','avg',row.pr_avg]]){
+   if(n==null)add(ranks,'span',title+': --');
+   else trigger(ranks,title+': '+row.pos+n,{pointsPosition:row.pos,pointsPlayer:q.id,pointsWeek:w,pointsYear:year,pointsMetric:metric},'Show '+year+' '+row.pos+' '+metric+' ranks');
+  }
+ }
+ ['Current Pos Rank','Recent Robust Pos Rank','Previous Robust Pos Rank'].forEach((name,i)=>{
+  const row=info.rows[i],p=row?.pos;
+  const block=add(panel,'div',null,'pr-summary-section'),title=add(block,'div',null,'pr-summary-title');
+  add(title,'span',name,'pr-summary-label');add(title,'span',row?.season??'--','pr-summary-year');
+  if(!i)add(title,'span',w&&w<=d.officialWeek?'(official*)':'(unofficial*)','pr-summary-year-badge');
+  const ranks=add(block,'div',null,'pr-summary-ranks');
+  for(const [label,n,metric] of [['Tot',row?.pr_total,'total'],['Avg',row?.pr_avg,'avg'],['EPV',row?.n,row?.pr_avg===row?.pr_final?'avg':'total']]){
+   const cell=add(ranks,'span'),final=label==='EPV';
+   add(cell,'span',label,'pr-summary-rank-label');
+   const price=add(cell,'span',null,(final?'pr-summary-epv-value':'pr-summary-rank-value')+(i===used&&(final||n===row?.pr_final&&n!=null)?' used':''));
+   const note=add(cell,'span',null,'pr-summary-note');
+   const value=n==null?null:info.salary[p].values[n];
+   if(value==null)price.textContent='--';
+   else trigger(price,'$'+value.toFixed(2)+'m',{salaryPosition:p,salaryWeek:w,salaryPr:n},'Show salary calculation for '+p+n);
+   if(n==null)note.textContent='--';
+   else if(final&&row.pr_final!==n)note.textContent=p+n+' (Starter Floor)';
+   else trigger(note,p+n,{pointsPosition:p,pointsPlayer:q.id,pointsWeek:w,pointsYear:row.season,pointsMetric:metric},'Show '+row.season+' '+p+' '+metric+' ranks');
+  }
+  if(!i)add(block,'div',!w?'* No current-season games completed':w<=d.officialWeek?'* Scores through Week '+w+' are official':'* Week '+w+' scores are preliminary/unofficial','pr-summary-helper');
+ });
+}
+
 let publishedSeason;
 function extension(d){
  publishedSeason=d.season;
+ if(bank.detail)d={...d,quotes:d.quotes.concat(bank.detail.agents)};
  const start=d.quotes.find(q=>q.id===params.get('player_id')&&(!params.has('conference')||q.conference===params.get('conference')));
  const group=add(add(filters,'div',null,'gm-conference-toggle'),'div',null,'shiny-options-group');
  const team=control('Franchise',[]),search=control('Search player'),player=control('Player',[]);
@@ -72,6 +163,13 @@ function extension(d){
    switcher.parentElement.scrollIntoView({block:'start'});
   };
  }
+ const fee=control('Hypothetical current salary ($m)');
+ fee.inputMode='decimal';fee.autocomplete='off';
+ const term=control('Hypothetical current contract years');
+ term.type='range';term.min=1;term.max=6;term.step=1;
+ const termTrack=add(term.parentElement,'span',null,'ext-track');
+ termTrack.append(term);
+ const termValue=add(termTrack,'output',1,'ext-bubble');
  const week=add(filters,'div',null,'ext-week-slider');
  const years=control('Years to add');years.type='range';years.value=1;
  const yearBox=years.parentElement;
@@ -86,26 +184,41 @@ function extension(d){
  function calendar(q){
   week.replaceChildren();
   const cal=d.extCalendar,team=q.name.split(' ').at(-2);
-  const date=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
+  const clock=new Date(),tz='America/New_York';
+  const date=clock.toLocaleDateString('sv-SE',{timeZone:tz});
   const days=(Date.parse(date)-Date.parse(cal?.firstThursday))/86400000;
   const now=Math.min(18,Math.max(0,1+Math.floor((days+2)/7)));
   if(Number.isFinite(now))add(week,'div','Current NFL Week = '+now,'slider-helper current-week-helper');
   add(week,'b','Extension week');
   add(week,'div','Current EXT Week = '+d.week,'slider-helper current-week-helper');
   add(week,'div','Latest completed NFL week','slider-helper completed-week-helper');
-  const kickoff=cal?.kickoffs?.[team+'-'+now];
-  if(kickoff)add(week,'div',team+' Week '+now+' begins at '+kickoff,'slider-helper');
+  const next=d.week+1,kickoff=cal?.kickoffs?.[team+'-'+next];
+  if(cal?.byes?.[team]===next)add(week,'div',team+' Week '+next+': Bye','slider-helper next-kickoff-helper');
+  else if(kickoff)add(week,'div',team+' Week '+next+' begins at '+kickoff,'slider-helper next-kickoff-helper');
   const status=add(week,'div',null,'score-publication-helper');
   const preliminary=d.officialWeek<d.week;
   add(status,'span',null,'score-publication-dot '+(preliminary?'unofficial':'official'));
   add(status,preliminary?'strong':'span','Week '+d.week+(preliminary?' scores are UNOFFICIAL · Estimated prices':' scores are official'));
+  const pending=add(week,'div',null,'slider-helper');
+  pending.role='status';pending.style.color='#8a5a00';
+  function checkDate(){
+   const instant=new Date(),today=instant.toLocaleDateString('sv-SE',{timeZone:tz});
+   const hour=Number(instant.toLocaleString('en-GB',{timeZone:tz,hour:'2-digit',hourCycle:'h23'}));
+   const elapsed=(Date.parse(today)-Date.parse(cal?.firstThursday))/86400000;
+   const expected=Math.min(16,Math.floor((elapsed+2)/7));
+   const final=Math.min(16,Math.floor((elapsed-(hour<4?1:0))/7));
+   pending.textContent=expected>d.week?'Week '+expected+' rank update pending. Showing Week '+d.week+'.':
+    final>d.officialWeek?'Official Week '+final+' update pending. Published status unchanged.':'';
+   pending.hidden=!pending.textContent;
+  }
+  clearInterval(calendar.timer);checkDate();calendar.timer=setInterval(checkDate,60000);
   add(week,'div','Unofficial ranks published Tues 1 a.m. ET','slider-helper rank-availability-helper');
   add(week,'div','Official ranks published Thurs 5 a.m. ET','slider-helper rank-availability-helper');
   const track=add(week,'div',null,'ext-track');
   const input=add(track,'input');
   input.type='range';input.min=0;input.max=d.week;input.step=1;
   input.setAttribute('aria-label','Extension week');
-  input.disabled=!bank.weeks?.[player.value]||!d.week;
+  input.disabled=(!q.free&&!bank.weeks?.[player.value])||!d.week;
   if(input.disabled)selectedWeek=d.week;
   input.value=selectedWeek;
   const bubble=add(track,'span',selectedWeek,'ext-bubble');
@@ -134,13 +247,15 @@ function extension(d){
   }
   if(cal)add(week,'div','B = bye week\nR = earliest possible Robust season','slider-legend');
  }
- const option=control('Fifth-year option',[[0,'Existing terms'],[1,'Include available option']]);
+ const option=control("Simulate exercising player's 5YO");
+ option.type='checkbox';option.parentElement.className='fifth-year-sim fifth-year-sim-row';
  window.rosterRefresh(add(filters,'button','Refresh ADL Rosters'),d,()=>({player_id:d.quotes[player.value]?.id,conference:d.quotes[player.value]?.conference}));
  filters.append(notice);
  function teams(conf){
   team.replaceChildren();add(team,'option','All teams').value='';
-  for(const id of [...new Set(d.quotes.filter(q=>!conf||q.conference===conf).map(q=>q.team))].sort())add(team,'option',id).value=id;
+  for(const id of [...new Set(d.quotes.filter(q=>!q.free&&(!conf||q.conference===conf)).map(q=>q.team))].sort())add(team,'option',id).value=id;
   if(conf&&team.options.length>1)team.selectedIndex=1;
+  if(bank.detail)add(team,'option','Free Agents').value='Free Agents';
   add(team,'option','Both conferences').value='both';
   search.value='';filter(conf);
  }
@@ -227,34 +342,47 @@ function extension(d){
  function filter(conf=conference){
   const options=document.createDocumentFragment();
   for(const {q,i} of ordered){
+   if(q.free&&team.value!=='Free Agents')continue;
    if(team.value!=='both'&&((conf&&conf!==q.conference)||(team.value&&team.value!==q.team)))continue;
    add(options,'option',q.name,/^Ineligible/.test(q.note)?'ext-ineligible-option':'').value=i;
   }
   player.replaceChildren(options);reset();
  }
- function reset(){close();week.replaceChildren();if(d.quotes[player.value])calendar(d.quotes[player.value]);option.value='0';years.max=6;years.value=1;draw()}
+ function reset(){close();week.replaceChildren();if(d.quotes[player.value])calendar(d.quotes[player.value]);option.checked=false;fee.value='';term.value=1;years.max=6;years.value=1;draw()}
  function draw(){
   out.replaceChildren();
-  const q=d.quotes[player.value],v=bank.views[player.value];
+  const sourceQuote=d.quotes[player.value],fa=sourceQuote?.free;
+  fee.parentElement.hidden=term.parentElement.hidden=!fa;
+  termValue.textContent=term.value;termTrack.style.setProperty('--point',position(+term.value,1,6));
+  const q=fa?{...sourceQuote,salary:Number(fee.value),years:Number(term.value)}:sourceQuote;
+  const v=fa?q:bank.views[player.value];
   option.parentElement.hidden=!q?.option;
   if(!q){years.disabled=true;return add(out,'p','No matching rostered player. Try another team or name.')}
-  const simulated=q.option&&option.value==='1';
+  const simulated=q.option&&option.checked;
   const historical=selectedWeek!==d.week;
   const h=historical?bank.weeks?.[player.value]?.[selectedWeek]:null;
   let prices=simulated?q.option:q.prices;
-  if(historical){
+  const info=bank.detail&&(historical||fa)?rankInputs(q,selectedWeek,d.season):null;
+  const ready=!fa||Number.isFinite(q.salary)&&q.salary>0;
+  if(fa)prices=ready?hypotheticalRates(q.salary,q.years,selectedWeek,info.best):[];
+  else if(historical){
    const pairs=simulated?h?.option:h?.prices;
    if(!h||(prices.length&&pairs?.length!==2*prices.length))return add(out,'p','Selected week is unavailable.');
    prices=prices.map((_,i)=>[i+1,pairs[2*i],pairs[2*i+1],h.base]);
   }
   years.min=prices.length?1:0;
-  years.max=prices.length;years.disabled=prices.length<2;
-  count.textContent=prices.length?'Maximum: '+prices.length+' (6 contract years max)':'No extension years available';
+  years.max=prices.length;if(prices.length&&+years.value<1)years.value=1;years.disabled=prices.length<2;
+  count.textContent=!ready?'Enter hypothetical salary':prices.length?'Maximum: '+prices.length+' (6 contract years max)':'No extension years available';
   thumb.textContent=years.value;
   yearTrack.style.setProperty('--point',position(+years.value,+years.min,+years.max));
   ticks.replaceChildren();
   for(let n=+years.min;n<=prices.length;n++)add(ticks,'span',n,'slider-tick').style.left=position(n,+years.min,+years.max);
   const identity=add(out,'div');identity.innerHTML=v.identity;
+  if(fa){
+   const values=identity.querySelectorAll('.contract-value');
+   values[0].textContent=ready?'$'+q.salary.toFixed(2)+'m':'--';
+   values[1].textContent=q.years;
+  }
   for(const image of identity.querySelectorAll('img'))image.onerror=()=>{
    if(image.classList.contains('player-headshot')){
     const initials=identity.querySelector('.player-name').firstChild.textContent.trim().split(/ +/).map(word=>word[0]).join('');
@@ -263,14 +391,25 @@ function extension(d){
    image.remove();
   };
   const zone=add(out,'div',null,'ext-rank-neighborhood');
-  add(zone,'div').innerHTML=v.badge;zone.firstChild.id='eligibility_badge';
-  if(h){
+  const badge=add(zone,'div');badge.id='eligibility_badge';
+  if(info){
+   const reasons=(q.note||'').replace(/^Ineligible: /,'').split('; ').filter(x=>x&&x!=='Likely EXT eligible'&&x!=='no Robust PRs'&&x!=='2+ current contract years');
+   if(q.years>=2)reasons.unshift('2+ current contract years');
+   if(!info.robust)reasons.push('no Robust PRs');
+   const chip=add(add(badge,'div',null,'eligibility-wrap'),'span',reasons.length?'EXT Ineligible':'EXT Eligible','eligibility-pill '+(reasons.length?'ineligible':'eligible'));
+   add(chip,'span',reasons.length?'×':'✓','eligibility-icon');
+   const sub=add(chip,'span',null,'eligibility-subtext');
+   for(const reason of reasons)add(sub,'span',reason,'eligibility-subtext-line');
+  }else badge.innerHTML=v.badge;
+  if(info)showInputs(zone,q,selectedWeek,d,info);
+  else if(h){
    const panel=add(zone,'div',null,'pr-summary-row');
    add(panel,'strong',selectedWeek?'Week '+selectedWeek+' estimate':'Offseason estimate');
    add(panel,'div',selectedWeek?(h.rank==null?'No qualifying rank · starter floor':h.pos+h.rank+' · '+h.gp+' games · $'+h.epv.toFixed(2)+'m'):'Preseason salary curve');
    if(h.used!==selectedWeek)add(panel,'div','Latest available rank from Week '+h.used);
    add(panel,'div',h.prior+' prior robust season'+(h.prior===1?'':'s')+' considered. Eligibility above is current.');
   }else add(zone,'div').innerHTML=v.summary;
+  if(!ready)return add(out,'p','Enter a positive hypothetical salary to calculate an extension.');
   if(!prices.length)return;
   const [y,s,e,base]=prices[Number(years.value)-1];
   const hasOption=simulated||v.option,delta=15-5*(y-Number(hasOption));
@@ -281,7 +420,7 @@ function extension(d){
   }
   const source=[...zone.querySelectorAll('.pr-summary-epv-value [data-salary-pr]')].find(el=>el.textContent.trim()===dollar(base));
   const year=source?.closest('.pr-summary-section').querySelector('.pr-summary-year')?.textContent.trim();
-  const note=h?(h.epv===base?h.pos+h.rank:Math.abs(base-q.salary*.75)<.005001?'Floor: 75% of current salary':'Prior robust season'):source?(year?year+' ':'')+'Position Rank ('+source.dataset.salaryPosition+source.dataset.salaryPr+')':'Floor: 75% of current salary';
+  const note=h&&!info?(h.epv===base?h.pos+h.rank:Math.abs(base-q.salary*.75)<.005001?'Floor: 75% of current salary':'Prior robust season'):source?(year?year+' ':'')+'Position Rank ('+source.dataset.salaryPosition+source.dataset.salaryPr+')':'Floor: 75% of current salary';
   step('Estimated Player\nValue (EPV)',dollar(base),note);
   add(bridge,'span','×','pricing-operator');
   step('Years Adj.',(delta>=0?'+':'')+delta+'%',y+' extension year'+(y===1?'':'s'),delta<0?'discount-good':delta?'discount-bad':'');
@@ -302,7 +441,7 @@ function extension(d){
  team.onchange=()=>{
   for(const radio of group.querySelectorAll('input'))radio.checked=team.value!=='both'&&radio.value===conference;
   filter();
- };player.onchange=reset;option.onchange=years.oninput=draw;
+ };player.onchange=reset;option.onchange=fee.oninput=term.oninput=years.oninput=draw;
  {
   conference=start?.conference||(['NFC','AFC'].includes(params.get('conference'))?params.get('conference'):'NFC');
   group.querySelector('input[value="'+conference+'"]').checked=true;
@@ -349,6 +488,6 @@ function timeline(parent,q,week,years,salary,rate,option,season){
  const min=add(floor,'tr',null,'starter-floor-min');
  add(min,'td','Min SD Sal','starter-floor-position');add(min,'td',cash(2.01),'starter-floor-rank');
  for(const [pos,item] of Object.entries(bank.floors)){
-  const tr=add(floor,'tr');add(tr,'td',pos+item.rank,'starter-floor-position');add(tr,'td',cash(item.amount),'starter-floor-rank')
+  const tr=add(floor,'tr');add(tr,'td',pos+item.rank,'starter-floor-position');add(tr,'td',cash(!week&&bank.detail?bank.detail.offseason[pos].values[item.rank]:item.amount),'starter-floor-rank')
  }
 }

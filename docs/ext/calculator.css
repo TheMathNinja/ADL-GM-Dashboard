@@ -140,3 +140,5 @@ body[data-tool=ext] #filters{flex-wrap:nowrap}
  #filters .gm-conference-toggle{margin-top:0;margin-bottom:-.55rem}
  #filters .selectize-control{margin-top:1px}
 }
+#filters label[hidden]{display:none!important}
+#filters .fifth-year-sim-row input[type=checkbox]{position:static;width:17px;height:17px;margin-left:8px;accent-color:#235789}

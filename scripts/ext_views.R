@@ -76,7 +76,10 @@ salary_bank <- function(v){
  }),positions)
 }
 ext_display <- function(v=views(),bank=rank_bank(v)){
- bank$salary <- salary_bank(v)
+ source("scripts/ext_interactive.R")
+ bank$detail <- ext_interactive()
+ bank$salary <- bank$detail$regular
+ bank$detail$regular <- NULL
  source("scripts/ext_week_prices.R")
  bank$weeks <- ext_week_prices(players,sn,hi,curves,season,week)
  bank$views <- v
