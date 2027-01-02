@@ -44,6 +44,10 @@ def refresh_playoff_navigation(page,latest,selected_value):
 def playoff_assets(page, *, archive):
  # The frozen copy lives two directories deeper than the Playoff page.
  prefix = '../../../assets/' if archive else '../assets/'
+ # Paths in inline scripts, frame URLs and week selectors resolve from the archive.
+ directory = '../../../playoff-picture/' if archive else ''
+ page = re.sub(r'''(["'])(?:\.\./\.\./\.\./playoff-picture/)?((?:index|bracket(?:-week-\d+)?|week-\d+(?:-pregame|-live)?|ADL_\d{4}_W\d+_[a-z_]+)\.(?:html|csv|json))(?=[?"'#])''',lambda m:m[1]+directory+m[2],page)
+ page = re.sub(r'''(["'])(?:\.\./){1,3}(model\.html)(?=["'?#])''',lambda m:m[1]+('../../../' if archive else '../')+m[2],page)
  return re.sub(r'''((?:src|href)=["'])(?:\.\./){1,3}assets/''',lambda m:m[1]+prefix,page)
 
 def preserve_playoff_pages(root,out,payload):
