@@ -1,0 +1,37 @@
+name: Service League Office EXT refresh requests
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: office-ext-refresh-check
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check for outstanding roster and extension changes
+        id: queue
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 --max-time 15 https://adl-league-office.fili-mikey.workers.dev/ext-refresh-status > status.json
+          jq -e '.season == 2026 and (.pending | type == "boolean")' status.json >/dev/null
+          echo "pending=$(jq -r .pending status.json)" >> "$GITHUB_OUTPUT"
+      - name: Start one shared roster publication if needed
+        if: steps.queue.outputs.pending == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          runs=$(gh run list -R "$repo" -w refresh_rosters.yml -b main -L 10 --json status,createdAt,conclusion)
+          if jq -e 'any(.[]; .status != "completed" or (.conclusion == "success" and (.createdAt | fromdateiso8601) > now - 240))' <<< "$runs" >/dev/null; then
+            echo "A roster publication is already running or just started."
+            exit 0
+          fi
+          gh workflow run refresh_rosters.yml -R "$repo" --ref main -f reason=league-office
