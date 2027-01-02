@@ -77,6 +77,8 @@ salary_bank <- function(v){
 }
 ext_display <- function(v=views(),bank=rank_bank(v)){
  bank$salary <- salary_bank(v)
+ source("scripts/ext_week_prices.R")
+ bank$weeks <- ext_week_prices(players,sn,hi,curves,season,week)
  bank$views <- v
  bank$fifth <- players$fifth_year_option_salary
  bank$floors <- setNames(lapply(positions,function(pos){
