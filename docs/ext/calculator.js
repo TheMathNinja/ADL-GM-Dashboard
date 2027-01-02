@@ -135,6 +135,48 @@ function showInputs(zone,q,w,d,info){
 }
 
 let publishedSeason;
+// Match each conference's copy independently. Preserve the immutable board indexes
+// used for the rank, eligibility and fifth-year-option banks.
+function refreshedQuotes(d,source,data){
+ if(data.league!=='ADL'||data.season!==d.season||data.teams.length!==32||
+    !Number.isFinite(Date.parse(data.checkedAt))||Math.abs(Date.now()-Date.parse(data.checkedAt))>180000)throw Error('Invalid feed');
+ const clubs=new Map(d.comp.teams.map(t=>[t.franchise_id,{conference:t.conference,
+  team:d.comp.brands.find(b=>b.franchise_name===t.franchise_name)?.franchise}]));
+ const indexes=new Map(source.map((q,i)=>[q.conference+'-'+q.id,i]));
+ const used=new Set(),seen=new Set(),quotes=source.slice();
+ for(const team of data.teams){
+  const club=clubs.get(team.id);
+  if(!club?.team||seen.has(team.id)||!team.players.length)throw Error('Incomplete team');
+  seen.add(team.id);
+  for(const p of team.players){
+   const i=indexes.get(club.conference+'-'+p.id),q=source[i];
+   if(!q||used.has(i)||!(p.salary>=0&&Number.isFinite(p.salary))||!Number.isInteger(p.years)||p.years<1||p.years>6)throw Error('Contract requires new publication');
+   used.add(i);
+   if(!q.free&&q.salary===p.salary&&q.years===p.years&&q.contract===p.contract){
+    quotes[i]={...q,team:club.team};continue;
+   }
+   // Never carry over stale option, draft, tag or cooldown assumptions.
+   const match=/^(20\d\d) (UFA|iEXT|oEXT|mEXT|B\/R)$/.exec(p.contract);
+   if(!match)throw Error('Special contract requires publication');
+   const reasons=[];
+   if(p.years>=2)reasons.push('2+ current contract years');
+   if(+match[1]===d.season&&match[2]!=='UFA')reasons.push('Signed '+p.contract+'; next eligible EXT is '+(d.season+1)+' '+(match[2]==='iEXT'?'iEXT':'oEXT'));
+   if(!rankInputs(q,d.week,d.season).robust)reasons.push('no Robust PRs');
+   quotes[i]={...q,...p,team:club.team,free:false,repriced:true,option:null,
+    note:reasons.length?'Ineligible: '+reasons.join('; '):'Likely EXT eligible'};
+  }
+ }
+ for(let i=0;i<source.length;i++){
+  const q=source[i];
+  if(!q.free&&!used.has(i)){
+
+   quotes[i]={...q,free:true,team:'Free Agents',option:null,identity:bank.views[i].identity,
+    note:rankInputs(q,d.week,d.season).robust?'Likely EXT eligible':'Ineligible: no Robust PRs'};
+  }
+ }
+ return quotes;
+}
+
 function extension(d){
  publishedSeason=d.season;
  if(bank.detail)d={...d,quotes:d.quotes.concat(bank.detail.agents)};
@@ -249,7 +291,46 @@ function extension(d){
  }
  const option=control("Simulate exercising player's 5YO");
  option.type='checkbox';option.parentElement.className='fifth-year-sim fifth-year-sim-row';
- window.rosterRefresh(add(filters,'button','Refresh ADL Rosters'),d,()=>({player_id:d.quotes[player.value]?.id,conference:d.quotes[player.value]?.conference}));
+ const refresh=add(filters,'button','Refresh ADL Rosters');
+ refresh.type='button';
+ const original=d.quotes;
+ let nextRead=0;
+ refresh.onclick=async()=>{
+  if(Date.now()<nextRead||refresh.disabled)return;
+  nextRead=Date.now()+60000;
+  refresh.disabled=true;refresh.textContent='Checking MFL…';
+  try{
+   const res=await fetch('https://mfl-live-refresh.fili-mikey.chatgpt.site/ext-rosters',
+    {credentials:'omit',redirect:'error',signal:AbortSignal.timeout(16000)});
+   if(!res.ok)throw Error('Read unavailable');
+   const data=await res.json();
+   const quotes=refreshedQuotes(d,original,data);
+   const i=player.value,y=years.value,opt=option.checked,old=d.quotes[i],q=quotes[i];
+   const salary=fee.value,length=term.value;
+   d.quotes=quotes;
+   for(const item of ordered)item.q=quotes[item.i];
+   if(team.value&&team.value!=='both'&&q)team.value=q.team;
+   filter();
+   if(q){
+    player.value=i;reset();
+    if(q.free&&old.free){fee.value=salary;term.value=length}
+    if(q.option)option.checked=opt;
+    years.value=y;draw();
+   }
+   notice.dataset.state='live';
+   notice.textContent='MFL rosters checked '+new Date(data.checkedAt).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'})+
+    ' · '+(d.officialWeek<d.week?'Unofficial':'Official')+' ranks through Week '+d.week+' · This session only';
+  }catch{
+   notice.dataset.state='review';
+   notice.textContent='Could not verify fresh MFL contracts. The previous roster remains in use. Try again in a minute.';
+  }finally{
+   refresh.textContent='Refresh available in 1 min';
+   setTimeout(()=>{refresh.disabled=false;refresh.textContent='Refresh ADL Rosters'},Math.max(0,nextRead-Date.now()));
+  }
+ };
+ const shared=add(filters,'button');
+ window.rosterRefresh(shared,d,()=>({player_id:d.quotes[player.value]?.id,conference:d.quotes[player.value]?.conference}));
+ shared.textContent='Check shared publication';
  filters.append(notice);
  function teams(conf){
   team.replaceChildren();add(team,'option','All teams').value='';
@@ -355,16 +436,16 @@ function extension(d){
   fee.parentElement.hidden=term.parentElement.hidden=!fa;
   termValue.textContent=term.value;termTrack.style.setProperty('--point',position(+term.value,1,6));
   const q=fa?{...sourceQuote,salary:Number(fee.value),years:Number(term.value)}:sourceQuote;
-  const v=fa?q:bank.views[player.value];
+  const v=fa||q?.repriced?{identity:q.identity||bank.views[player.value].identity,option:false}:bank.views[player.value];
   option.parentElement.hidden=!q?.option;
   if(!q){years.disabled=true;return add(out,'p','No matching rostered player. Try another team or name.')}
   const simulated=q.option&&option.checked;
   const historical=selectedWeek!==d.week;
   const h=historical?bank.weeks?.[player.value]?.[selectedWeek]:null;
   let prices=simulated?q.option:q.prices;
-  const info=bank.detail&&(historical||fa)?rankInputs(q,selectedWeek,d.season):null;
+  const info=bank.detail&&(historical||fa||q.repriced)?rankInputs(q,selectedWeek,d.season):null;
   const ready=!fa||Number.isFinite(q.salary)&&q.salary>0;
-  if(fa)prices=ready?hypotheticalRates(q.salary,q.years,selectedWeek,info.best):[];
+  if(fa||q.repriced)prices=ready?hypotheticalRates(q.salary,q.years,selectedWeek,info.best):[];
   else if(historical){
    const pairs=simulated?h?.option:h?.prices;
    if(!h||(prices.length&&pairs?.length!==2*prices.length))return add(out,'p','Selected week is unavailable.');
@@ -378,10 +459,12 @@ function extension(d){
   ticks.replaceChildren();
   for(let n=+years.min;n<=prices.length;n++)add(ticks,'span',n,'slider-tick').style.left=position(n,+years.min,+years.max);
   const identity=add(out,'div');identity.innerHTML=v.identity;
-  if(fa){
+  if(fa||q.repriced){
    const values=identity.querySelectorAll('.contract-value');
    values[0].textContent=ready?'$'+q.salary.toFixed(2)+'m':'--';
    values[1].textContent=q.years;
+   values[2].textContent=fa?'Hypothetical':q.contract;
+   for(const el of identity.querySelectorAll('.fifth-year-stack,.contract-eligibility-line'))el.remove();
   }
   for(const image of identity.querySelectorAll('img'))image.onerror=()=>{
    if(image.classList.contains('player-headshot')){

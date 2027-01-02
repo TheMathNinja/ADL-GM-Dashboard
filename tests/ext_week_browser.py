@@ -78,6 +78,25 @@ with sync_playwright() as p:
    assert salary.text_content()==page.evaluate("i=>'$'+bank.weeks[i][8].option[0].toFixed(2)+'m'",i)
    assert '5th year option' in page.locator('#output').text_content()
    box5.uncheck()
+  # REFRESH
+  if '--live' not in sys.argv:
+   # Use a full synthetic roster and change just the NFC contract.
+   page.goto(base+'ext/?player_id=15510&conference='+conf)
+   slider.wait_for(timeout=16000)
+   feed=page.evaluate("""async()=>{const d=await (await fetch('../team-tools/board.json')).json();
+    return {league:'ADL',season:d.season,checkedAt:new Date().toISOString(),teams:d.comp.teams.map(t=>{
+     const code=d.comp.brands.find(b=>b.franchise_name===t.franchise_name).franchise;
+     return {id:t.franchise_id,players:d.quotes.filter(q=>q.team===code).map(q=>({
+       id:q.id,salary:q.salary,years:q.years,contract:q.contract,
+       ...(q.id==='15510'&&q.conference==='NFC'?{salary:2.78,years:3,contract:'2026 iEXT'}:{})
+     }))}})}}""")
+   page.route('https://mfl-live-refresh.fili-mikey.chatgpt.site/ext-rosters',lambda r:r.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'https://themathninja.github.io'}))
+   page.get_by_role('button',name='Refresh ADL Rosters',exact=True).click()
+   page.locator('#status[data-state=live]').wait_for(state='attached',timeout=7000)
+   assert page.locator('.contract-value').nth(1).text_content()==('3' if conf=='NFC' else '1')
+   assert page.locator('.ext-years-slider input').get_attribute('max')==('3' if conf=='NFC' else '5')
+   slider.press('ArrowLeft')
+   assert slider.input_value()=='15'
   assert not errors,errors
   print(width,conf,'passed')
   page.close()
